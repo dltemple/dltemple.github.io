@@ -1,3 +1,14 @@
+.kvae-credit {
+  margin-top: 16px;
+  border-left: 3px solid var(--teal);
+  max-width: 68ch;
+  padding-left: 16px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.kvae-credit a {
+  color: var(--teal);
+}
 .replay {
   padding: clamp(12px, 2.5vw, 28px);
   scroll-margin-top: 15px;

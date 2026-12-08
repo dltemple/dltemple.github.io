@@ -57,7 +57,14 @@
 
   </div>
   <h1>Tracking a bouncing ball with a KVAE</h1>
-  <p>I wanted to know why my Kalman variational autoencoder (KVAE) lost track of a ball after it hit a wall. So I kept the part that reads and draws the images and changed how I predicted the bounce. Watch frame 13 of clip 4. Then uncheck “Show the models frame 20.”</p>
+  <p><strong>Marco Fraccaro, Simon Kamronn, Ulrich Paquet, and Ole Winther</strong> introduced the Kalman variational autoencoder (KVAE) in 2017. Their bouncing-ball experiment shows how the model separates two questions. Where’s the ball in this image? Where will it go next?</p>
+
+<div id="original-kvae" class="kvae-credit">
+  <a href="https://papers.nips.cc/paper_files/paper/2017/hash/7b7a53e239400a13bd6be6c91c4f6c4e-Abstract.html"><cite>A Disentangled Recognition and Nonlinear Dynamics Model for Unsupervised Learning</cite></a> · NeurIPS 2017<br />
+  Fraccaro and Kamronn contributed equally and released the <a href="https://github.com/simonkamronn/kvae">TensorFlow code</a>. <a href="https://sites.google.com/view/kvae">Watch the authors’ videos ↗</a>
+</div>
+
+<p>I rebuilt their model in PyTorch. When it lost the ball after a bounce, their design let me change how I predicted the motion and keep the part that reads and draws the images. Watch frame 13 of clip 4. Then uncheck “Show the models frame 20.”</p>
 
 <section class="experiment replay" id="replay" aria-label="Bouncing ball replay" hidden="">
   <div class="replay-options">
@@ -95,7 +102,7 @@
 <p>I used 5,000 training clips to fit a linear map with an offset from those numbers to the ball’s center. I also estimated where the walls were. That gave me two ways to fill in the missing frames.</p>
 
 <ul>
-  <li><strong>KVAE.</strong> A recurrent network weights three linear motion models. A Kalman filter uses each visible frame to update a four-dimensional state. With frame 20, a backward pass revises the estimates for frames 5–19. <a href="https://papers.nips.cc/paper_files/paper/2017/hash/7b7a53e239400a13bd6be6c91c4f6c4e-Abstract.html">Original KVAE paper</a></li>
+  <li><strong>KVAE.</strong> A recurrent network weights three linear motion models. A Kalman filter uses each visible frame to update a four-dimensional state. With frame 20, a backward pass revises the estimates for frames 5–19.</li>
   <li><strong>Fitted box.</strong> I assume constant velocity until the ball hits a wall. At a vertical wall I reverse the horizontal velocity. At a horizontal wall I reverse the vertical velocity.</li>
 </ul>
 
@@ -115,7 +122,7 @@
   </tbody>
 </table>
 
-<p>With frame 20, average overlap went from 67.6% to 93.1% when I used the fitted box. The encoder had kept enough information to place the ball pretty accurately. The KVAE was losing much of that accuracy when it predicted the motion.</p>
+<p>With frame 20, average overlap went from 67.6% to 93.1% when I used the fitted box. The encoder had kept enough information to place the ball pretty accurately. My PyTorch version was losing much of that accuracy when it predicted the motion.</p>
 
 <p><a id="counterexample">Try clip 2 with just the first four frames</a>. The KVAE does better there, 78.4% to 73.1%. And the fitted box has a big advantage in this simulation. I know the walls are straight and the ball travels in a straight line between bounces.</p>
 

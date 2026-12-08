@@ -228,3 +228,27 @@ main:has(.research) {
     padding-inline: 3px;
   }
 }
+.preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.preview-controls button {
+  min-width: 72px;
+  font-size: 0.9rem;
+  color: #92dacc;
+}
+.trace-pair span {
+  position: relative;
+}
+.trace-pair span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0.88;
+  clip-path: inset(0 0 0 var(--reveal, 100%));
+}
