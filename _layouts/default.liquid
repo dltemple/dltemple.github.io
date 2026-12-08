@@ -38,6 +38,13 @@
       <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
       <nav aria-label="Main">
         <a
+          href="/experiments/"
+          {% if page.url == '/experiments/' %}
+            aria-current="page"
+          {% endif %}
+          >Experiments</a
+        >
+        <a
           href="/blog/"
           {% if page.url == '/blog/' or page.layout == 'post' %}
             aria-current="true"
@@ -49,7 +56,7 @@
           {% if page.url == '/publications/' %}
             aria-current="page"
           {% endif %}
-          >Research</a
+          >Papers</a
         >
         <a
           href="/running/"

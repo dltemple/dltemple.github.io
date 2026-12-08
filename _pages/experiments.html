@@ -1,0 +1,63 @@
+---
+layout: default
+title: Experiments
+permalink: /experiments/
+description: Try Dwight Temple’s interactive experiments with machine learning, satellite tracking, physics, and running.
+examples:
+  kvae: I hid 15 frames. How well can two different models reconstruct a bounce?
+  double_pendulum: Change the starting angle by 0.1° and watch the two paths diverge.
+  activation-functions: Pick two of ten functions and compare the gradients they pass back.
+  radar: Move a third station to tell two possible beacon locations apart.
+---
+
+<link rel="stylesheet" href="/assets/css/notebook.css" />
+<h1>Experiments</h1>
+<p><a href="#models">Models&nbsp;↓</a> · <a href="#tracking">Satellites&nbsp;↓</a> · <a href="#runs">Running&nbsp;↓</a></p>
+<section id="models">
+  <h2>Models and motion</h2>
+  <ul class="notebook" role="list">
+    {% for post in site.posts %}
+      {% if post.demo and page.examples[post.demo] %}
+        <li>
+          <a href="{{ post.url }}">
+            <img src="/assets/img/{{ post.demo }}.webp" alt="" width="112" height="112" loading="lazy" />
+            <div>
+              <h3>{{ post.short_title | default: post.title | escape }} <span aria-hidden="true">→</span></h3>
+              <p>{{ page.examples[post.demo] | escape }}</p>
+            </div>
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  <p><a href="/transaction-transformer/">Does this $1,400 charge look odd?&nbsp;→</a> Choose how many purchases to flag and compare three models at that cutoff.</p>
+</section>
+{% include tracking.html %}
+<ul class="notebook" role="list">
+  <li>
+    <a href="/cv/#night-sky">
+      <img src="/assets/photos/astro1.webp" alt="" width="112" height="112" loading="lazy" />
+      <div>
+        <h3>Star or satellite? <span aria-hidden="true">→</span></h3>
+        <p>Leave the shutter open. Now move the camera with the stars and see what streaks.</p>
+      </div>
+    </a>
+  </li>
+</ul>
+<p><a href="/publications/">Explore the figures from my AMOS papers&nbsp;→</a></p>
+<section id="runs">
+  <h2>Running</h2>
+  <ul class="notebook" role="list">
+    <li>
+      <a href="/running/#run-game">
+        <span aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--teal);color:white;font:400 clamp(24px,5vw,44px) var(--display)">6:26?</span>
+        <div>
+          <h3>Can you predict my next three miles? <span aria-hidden="true">→</span></h3>
+          <p>See my opening splits, take a look at the hills, and try to beat four predictions.</p>
+        </div>
+      </a>
+    </li>
+  </ul>
+  <p><a href="/running/#run-weather">Do I run slower in the heat?&nbsp;→</a></p>
+  <p><a href="/running/#run-race">Race two of my runs on the same route&nbsp;→</a></p>
+</section>

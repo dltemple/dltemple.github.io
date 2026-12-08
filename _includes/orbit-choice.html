@@ -1,0 +1,45 @@
+<link rel="stylesheet" href="/assets/css/orbit-choice.css" />
+<section class="orbit-choice" aria-labelledby="orbit-question">
+  <div>
+    <h2 id="orbit-question">Did the satellite change course?</h2>
+    <p>Or did the telescope get it wrong? Both simulations gave me these five readings.</p>
+    <ol role="list" aria-label="Five readings in time order">
+      <li>42″</li>
+      <li>−268 m</li>
+      <li>24″</li>
+      <li>68″</li>
+      <li>82″</li>
+    </ol>
+    <small>Offsets from the predicted orbit in arcseconds (″) or meters (m) for radar.</small>
+  </div>
+  <div>
+    <fieldset>
+      <legend>Which reading would you take next?</legend>
+      <div class="orbit-options" aria-live="polite">
+        <input type="radio" name="reading" id="same-scope" />
+        <label for="same-scope">Same telescope <small>in 12 s</small></label>
+        <p>
+          After that reading, my model put the chance of a course change at <b>94%</b> in the run where it happened and <b>under 1%</b> in the run
+          with a bad reading.
+        </p>
+        <input type="radio" name="reading" id="second-scope" />
+        <label for="second-scope">Second telescope <small>in 85 s</small></label>
+        <p>
+          After that reading, my model put the chance of a course change at <b>over 99%</b> in the run where it happened and <b>under 1%</b> in the
+          run with a bad reading.
+        </p>
+        <input type="radio" name="reading" id="radar-range" />
+        <label for="radar-range">Radar range <small>in 64 s</small></label>
+        <p>
+          After that reading, my model put the chance of a course change at <b>22%</b> in the run where it happened and <b>39%</b> in the run with a
+          bad reading.
+        </p>
+        <p class="orbit-verdict">
+          My model picked radar in advance. In the run with a course change, it missed by 24.5 km one orbit later. Either telescope cut that to 4.1
+          km. With no extra reading, it missed by 12.4 km.
+        </p>
+      </div>
+    </fieldset>
+    <a href="/one-more-look/">Try all 256 orbits&nbsp;→</a> · <a href="/experiments/">All experiments&nbsp;→</a>
+  </div>
+</section>

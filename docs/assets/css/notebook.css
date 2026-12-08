@@ -199,13 +199,13 @@ main {
 }
 @media (max-width: 760px) {
   main {
-    padding-top: 24px;
+    padding-top: 16px;
   }
   .intro {
     grid-template-areas: "name print" "bio bio";
-    grid-template-columns: 1fr 34%;
+    grid-template-columns: 1fr 29%;
     column-gap: 4%;
-    margin-bottom: 26px;
+    margin-bottom: 18px;
   }
   .intro h1 {
     align-self: center;
@@ -216,8 +216,9 @@ main {
     display: block;
   }
   .intro p {
-    margin: 14px 0 0;
-    line-height: 1.48;
+    margin: 10px 0 0;
+    font-size: 1rem;
+    line-height: 1.42;
   }
   .prints {
     width: min(92%, 124px);

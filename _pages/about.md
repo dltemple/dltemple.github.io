@@ -5,18 +5,13 @@ preview:
   image: dwight-temple.png
   alt: Dwight Temple on the black sand beach in Vík, Iceland.
 permalink: /
-examples:
-  kvae: I hid 15 frames. How well can two different models reconstruct a bounce?
-  double_pendulum: Change the starting angle by 0.1° and watch the two paths diverge.
-  activation-functions: Pick two of ten functions and compare the gradients they pass back.
-  radar: Move a third station to tell two possible beacon locations apart.
 ---
 
 <link rel="stylesheet" href="/assets/css/notebook.css" />
 <section class="intro">
   <h1>Dwight <i>Temple</i></h1>
   <div class="bio">
-    <p>I’m a staff machine learning engineer at <a href="#ramp-work">Ramp</a>. I build models to catch card and invoice fraud.</p>
+    <p>I’m a staff machine learning engineer at <a href="#ramp-work">Ramp</a>. I train models, build the systems they run on, and test whether coding agents can fix real bugs.</p>
     <p>At ExoAnalytic, I used a camera to <a href="/publications/">track satellites</a>. These days I point one at <a href="/photos/#astro1">the Milky Way</a>. <a href="/cv/">More about me&nbsp;→</a></p>
     <div class="contact">
       <a class="email" href="mailto:{{ site.email }}"><span aria-hidden="true">✉︎</span> Email me</a>
@@ -41,6 +36,9 @@ examples:
     </figure>
   </div>
 </section>
+<section id="experiments" aria-label="Featured experiment">
+  <div id="tracking">{% include orbit-choice.html %}</div>
+</section>
 <div class="features">
   <section class="txn-feature">
     <h2><a href="/transaction-transformer/">A Transformer at checkout</a></h2>
@@ -50,45 +48,8 @@ examples:
   </section>
   {% include mileage.html %}
 </div>
-{% include tracking.html %}
-<section id="experiments">
-  <div class="section-title"><h2>Experiments</h2><a href="/blog/">All writing <span aria-hidden="true">→</span></a></div>
-  <ul class="notebook" role="list">
-    <li>
-      <a href="/running/#run-game">
-        <span aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--teal);color:white;font:400 clamp(24px,5vw,44px) var(--display)">6:26?</span>
-        <div>
-          <h3>Can you predict my next three miles? <span aria-hidden="true">→</span></h3>
-          <p>See my opening splits, take a look at the hills, and try to beat four predictions.</p>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a href="/cv/#night-sky">
-        <img src="/assets/photos/astro1.webp" alt="" width="112" height="112" loading="lazy" />
-        <div>
-          <h3>Star or satellite? <span aria-hidden="true">→</span></h3>
-          <p>Leave the shutter open. Now move the camera with the stars and see what streaks.</p>
-        </div>
-      </a>
-    </li>
-    {% for post in site.posts %}
-      {% if post.demo and page.examples[post.demo] %}
-        <li>
-          <a href="{{ post.url }}">
-            <img src="/assets/img/{{ post.demo }}.webp" alt="" width="112" height="112" loading="lazy" />
-            <div>
-              <h3>{{ post.short_title | default: post.title | escape }} <span aria-hidden="true">→</span></h3>
-              <p>{{ page.examples[post.demo] | escape }}</p>
-            </div>
-          </a>
-        </li>
-      {% endif %}
-    {% endfor %}
-  </ul>
-</section>
 <section>
-  <div class="section-title"><h2 id="ramp-work">My work at Ramp</h2><a href="/publications/">Research papers <span aria-hidden="true">→</span></a></div>
+  <div class="section-title"><h2 id="ramp-work">My work at Ramp</h2><a href="/blog/">All writing <span aria-hidden="true">→</span></a></div>
   <ul class="work-notes" role="list">
     {% for article in site.data.ramp %}
       <li>

@@ -10,11 +10,11 @@ Run `python3 _scripts/snapshot.py` to build the site, check page links, and refr
 
 ## Editing
 
-- `_pages/about.md` contains the introduction and the four homepage experiment descriptions.
-- Add articles to `_posts`. A post with `demo: name` loads `assets/css/name.css` and `assets/js/name.js`. To feature it, add a matching entry to the homepage and a thumbnail in `assets/img/name.webp`.
+- `_pages/about.md` contains the introduction. The homepage decision in `_includes/orbit-choice.html` uses test orbit 31 from the observation budget study.
+- Add articles to `_posts`. A post with `demo: name` loads `assets/css/name.css` and `assets/js/name.js`. To feature it, add a matching entry to `_pages/experiments.html` and a thumbnail in `assets/img/name.webp`.
 - `_data/clips.json` holds four simulated video replays for the KVAE article.
 - The first five photos in `_data/photos.yml` appear on the homepage. WebP previews are in `assets/photos` and originals in `assets/img`.
-- `_includes/tracking.html` features the satellite and radar studies on the homepage and research page.
+- `_includes/tracking.html` features the satellite and radar studies on the Experiments and Papers pages.
 - For a link preview, set `preview.image` and `preview.alt` in the page’s front matter. Put the 1200 × 630 image in `assets/share`.
 
 ## Reproduce the experiments

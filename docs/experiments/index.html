@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Experiments ·
+      Dwight Temple
+    </title>
+    <meta name="description" content="Try Dwight Temple’s interactive experiments with machine learning, satellite tracking, physics, and running.">
+    <link rel="canonical" href="https://www.dwght.com/experiments/">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    <link rel="stylesheet" href="/assets/css/temple.css">
+
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <nav aria-label="Main">
+        <a
+          href="/experiments/"
+
+            aria-current="page"
+
+          >Experiments</a
+        >
+        <a
+          href="/blog/"
+
+          >Writing</a
+        >
+        <a
+          href="/publications/"
+
+          >Papers</a
+        >
+        <a
+          href="/running/"
+
+          >Running</a
+        >
+        <a
+          href="/photos/"
+
+          >Photos</a
+        >
+      </nav>
+    </header>
+    <main id="main"><link rel="stylesheet" href="/assets/css/notebook.css" />
+<h1>Experiments</h1>
+<p><a href="#models">Models&nbsp;↓</a> · <a href="#tracking">Satellites&nbsp;↓</a> · <a href="#runs">Running&nbsp;↓</a></p>
+<section id="models">
+  <h2>Models and motion</h2>
+  <ul class="notebook" role="list">
+
+
+        <li>
+          <a href="/kvae/">
+            <img src="/assets/img/kvae.webp" alt="" width="112" height="112" loading="lazy" />
+            <div>
+              <h3>Tracking a bouncing ball with a KVAE <span aria-hidden="true">→</span></h3>
+              <p>I hid 15 frames. How well can two different models reconstruct a bounce?</p>
+            </div>
+          </a>
+        </li>
+
+
+
+        <li>
+          <a href="/thoughts/2023/interactive-double-pendulum/">
+            <img src="/assets/img/double_pendulum.webp" alt="" width="112" height="112" loading="lazy" />
+            <div>
+              <h3>Chaos in a double pendulum <span aria-hidden="true">→</span></h3>
+              <p>Change the starting angle by 0.1° and watch the two paths diverge.</p>
+            </div>
+          </a>
+        </li>
+
+
+
+        <li>
+          <a href="/thoughts/2023/activation-functions/">
+            <img src="/assets/img/activation-functions.webp" alt="" width="112" height="112" loading="lazy" />
+            <div>
+              <h3>Activation functions and their slopes <span aria-hidden="true">→</span></h3>
+              <p>Pick two of ten functions and compare the gradients they pass back.</p>
+            </div>
+          </a>
+        </li>
+
+
+
+        <li>
+          <a href="/thoughts/2022/kalman-filter-radar-tensoflow/">
+            <img src="/assets/img/radar.webp" alt="" width="112" height="112" loading="lazy" />
+            <div>
+              <h3>Radar tracking with Kalman filters <span aria-hidden="true">→</span></h3>
+              <p>Move a third station to tell two possible beacon locations apart.</p>
+            </div>
+          </a>
+        </li>
+
+
+
+
+
+
+  </ul>
+  <p><a href="/transaction-transformer/">Does this $1,400 charge look odd?&nbsp;→</a> Choose how many purchases to flag and compare three models at that cutoff.</p>
+</section>
+<link rel="stylesheet" href="/assets/css/tracking.css" />
+<section id="tracking" aria-labelledby="tracking-title">
+  <h2 id="tracking-title">Satellites and radar</h2>
+  <div class="tracking-spread">
+    <a class="tracking-lead" href="/orbit-lab/?maneuver=plane">
+      <img src="/assets/img/orbit-lab.webp" width="900" height="600" loading="lazy" alt="" />
+      <div>
+        <h3>Tracking a satellite through a burn <span aria-hidden="true">→</span></h3>
+        <p>Hide ten readings while a simulated satellite changes orbits. Watch the tracker catch up.</p>
+      </div>
+    </a>
+    <div class="tracking-studies">
+      <a href="/lsq-iod/">
+        <h3>Which part of an orbit should I correct? <span aria-hidden="true">→</span></h3>
+        <p>
+          I revisited LSQ_IOD with Sentinel-3B data. Adding a ridge correction to the physics forecast cut radial error by 63% and 3D error by just
+          4%.
+        </p>
+      </a>
+      <a href="/one-more-look/">
+        <h3>Is this orbit worth another look? <span aria-hidden="true">→</span></h3>
+        <p>In my simulation, a change of course and a bad telescope reading look identical. What would you measure next?</p>
+      </a>
+      <a href="/radar-study/">
+        <h3>When do later readings make tracking worse? <span aria-hidden="true">→</span></h3>
+        <p>I flew the same simulated balloon 1,000 times. Using later radar readings made my estimate worse in 434 of those runs.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<ul class="notebook" role="list">
+  <li>
+    <a href="/cv/#night-sky">
+      <img src="/assets/photos/astro1.webp" alt="" width="112" height="112" loading="lazy" />
+      <div>
+        <h3>Star or satellite? <span aria-hidden="true">→</span></h3>
+        <p>Leave the shutter open. Now move the camera with the stars and see what streaks.</p>
+      </div>
+    </a>
+  </li>
+</ul>
+<p><a href="/publications/">Explore the figures from my AMOS papers&nbsp;→</a></p>
+<section id="runs">
+  <h2>Running</h2>
+  <ul class="notebook" role="list">
+    <li>
+      <a href="/running/#run-game">
+        <span aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--teal);color:white;font:400 clamp(24px,5vw,44px) var(--display)">6:26?</span>
+        <div>
+          <h3>Can you predict my next three miles? <span aria-hidden="true">→</span></h3>
+          <p>See my opening splits, take a look at the hills, and try to beat four predictions.</p>
+        </div>
+      </a>
+    </li>
+  </ul>
+  <p><a href="/running/#run-weather">Do I run slower in the heat?&nbsp;→</a></p>
+  <p><a href="/running/#run-race">Race two of my runs on the same route&nbsp;→</a></p>
+</section>
+</main>
+    <footer>
+      <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span
+      ><a href="mailto:dltemple93@gmail.com">dltemple93@gmail.com</a>
+    </footer>
+  </body>
+</html>

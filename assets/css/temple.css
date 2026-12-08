@@ -454,12 +454,16 @@ article > details summary {
   font-size: 0.72em;
 }
 
-@media (max-width: 410px) {
+@media (max-width: 520px) {
   header {
     flex-wrap: wrap;
-    gap: 8px;
+    padding: 10px 0;
+    gap: 4px;
   }
-  nav {
+  header nav {
+    gap: 4px;
+    flex-wrap: wrap;
+    font-size: clamp(0.78rem, 3.6vw, 0.88rem);
     width: 100%;
     justify-content: space-between;
   }

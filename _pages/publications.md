@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Research
+title: Papers
 permalink: /publications/
 description: Explore my three AMOS conference papers, try a satellite maneuver, and compare orbit predictions against Sentinel-3 measurements.
 ---
@@ -8,7 +8,7 @@ description: Explore my three AMOS conference papers, try a satellite maneuver, 
 <link rel="stylesheet" href="/assets/css/research.css" />
 <script src="/assets/js/research.js" defer></script>
 <div class="research">
-  <h1>Research</h1>
+  <h1>Papers</h1>
   <p>At ExoAnalytic, I spent a lot of time looking at satellites that were only a few pixels wide. Pick a paper to explore the images and orbit plots I published. You can also <a href="#tracking">try my satellite and radar experiments&nbsp;↓</a>.</p>
   <section aria-label="AMOS conference papers">
     <nav class="paper-list" aria-label="Choose an AMOS conference paper">
