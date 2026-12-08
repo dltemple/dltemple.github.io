@@ -36,9 +36,6 @@ permalink: /
     </figure>
   </div>
 </section>
-<section id="experiments" aria-label="Featured experiment">
-  <div id="tracking">{% include orbit-choice.html %}</div>
-</section>
 <div class="features">
   <section class="txn-feature">
     <h2><a href="/transaction-transformer/">A Transformer at checkout</a></h2>
@@ -61,6 +58,9 @@ permalink: /
       </li>
     {% endfor %}
   </ul>
+</section>
+<section id="experiments" aria-label="Featured experiment">
+  <div id="tracking">{% include orbit-choice.html %}</div>
 </section>
 <section>
   <div class="section-title"><h2>Outside work</h2><a href="/photos/">All photos <span aria-hidden="true">→</span></a></div>
