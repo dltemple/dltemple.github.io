@@ -1,57 +1,67 @@
-<link rel="stylesheet" href="/assets/css/double_pendulum_simulation.css" />
-
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Double Pendulum Simulation</title>
-  </head>
-  <body>
-    <div id="simulation-and-plots">
-      <div id="double-pendulum-container">
-        <div id="double-pendulum-plot"></div>
-        <div class="buttons">
-          <button id="start-button">Start</button>
-          <button id="stop-button">Stop</button>
-        </div>
-        <div class="params-container">
-          <div class="param-group">
-            <label for="m1">Mass 1:</label>
-            <input type="number" id="m1" step="0.1" value="1" />
-          </div>
-          <div class="param-group">
-            <label for="m2">Mass 2:</label>
-            <input type="number" id="m2" step="0.1" value="1" />
-          </div>
-          <div class="param-group">
-            <label for="fade-duration">Fade duration (seconds):</label>
-            <input type="range" id="fade-duration" name="fade-duration" min="0" max="10" step="0.1" value="1" />
-          </div>
-          <div class="param-group">
-            <label for="gravity">Gravity:</label>
-            <input type="number" id="gravity" value="9.81" step="0.1" min="0" />
-          </div>
-          <div class="param-group">
-            <label for="time-step">Time step:</label>
-            <input type="number" id="time-step" value="0.01" step="0.001" min="0" />
-          </div>
-          <div class="param-group">
-            <label for="steps">Steps:</label>
-            <input type="number" id="steps" value="1000" step="10" min="0" />
-          </div>
-          <div class="param-group">
-            <label for="damping">Damping:</label>
-            <input type="number" id="damping" value="0.0001" step="0.01" min="0" max="1" />
-          </div>
-        </div>
-      </div>
-      <div id="simulation-container">
-        <div id="state-plot"></div>
-        <div id="deriv-plot"></div>
-      </div>
+<noscript>Enable JavaScript to run the pendulums.</noscript>
+<section class="experiment pendulum" aria-label="Compare two double pendulums" hidden>
+  <div class="pendulum-stage">
+    <div class="pendulum-legend">
+      <span>Reference</span>
+      <span>Offset</span>
     </div>
-    <script src="{{ '/assets/js/double_pendulum.js' | relative_url }}"></script>
-  </body>
-</html>
-
-<div style="clear: both"></div>
+    <canvas
+      id="swings"
+      role="img"
+      aria-label="The dashed pendulum starts with an extra angle on its lower rod. The trails trace both tips over the last three seconds."
+    ></canvas>
+    <div class="pendulum-playback">
+      <button type="button" id="play">Play from start</button>
+      <input id="seek" type="range" min="0" max="600" value="480" aria-label="Elapsed time" />
+      <span id="elapsed">8.00 s</span>
+    </div>
+  </div>
+  <div class="pendulum-panel">
+    <div class="pendulum-heading"><strong>Distance between tips</strong><span id="distance"></span></div>
+    <canvas id="gap" role="img" aria-label="Tip distance over ten seconds"></canvas>
+    <form id="release">
+      <div class="pendulum-presets">
+        <button type="button" data-angle="130" aria-pressed="true">Large swing</button>
+        <button type="button" data-angle="12" aria-pressed="false">Small swing</button>
+      </div>
+      <div class="pendulum-setting">
+        <label for="upper">Upper rod angle</label>
+        <output for="upper" aria-live="off">130°</output>
+        <input id="upper" type="range" min="-180" max="180" step="1" value="130" data-unit="°" />
+      </div>
+      <div class="pendulum-setting">
+        <label for="lower">Lower rod angle</label>
+        <output for="lower" aria-live="off">0°</output>
+        <input id="lower" type="range" min="-180" max="180" step="1" value="0" data-unit="°" />
+      </div>
+      <div class="pendulum-setting">
+        <label for="offset">Offset on lower rod</label>
+        <output for="offset" aria-live="off">0.1°</output>
+        <input id="offset" type="range" min="0" max="1" step="0.01" value="0.1" data-unit="°" />
+      </div>
+      <details>
+        <summary>Mass, gravity, and drag</summary>
+        <div class="pendulum-setting">
+          <label for="upper-mass">Upper mass</label>
+          <output for="upper-mass" aria-live="off">1 kg</output>
+          <input id="upper-mass" type="range" min="0.5" max="2" step="0.1" value="1" data-unit=" kg" />
+        </div>
+        <div class="pendulum-setting">
+          <label for="lower-mass">Lower mass</label>
+          <output for="lower-mass" aria-live="off">1 kg</output>
+          <input id="lower-mass" type="range" min="0.5" max="2" step="0.1" value="1" data-unit=" kg" />
+        </div>
+        <div class="pendulum-setting">
+          <label for="gravity">Gravity</label>
+          <output for="gravity" aria-live="off">9.81 m/s²</output>
+          <input id="gravity" type="range" min="0" max="10" step="0.01" value="9.81" data-unit=" m/s²" />
+        </div>
+        <div class="pendulum-setting">
+          <label for="drag">Drag rate</label>
+          <output for="drag" aria-live="off">0 s⁻¹</output>
+          <input id="drag" type="range" min="0" max="1" step="0.05" value="0" data-unit=" s⁻¹" />
+        </div>
+      </details>
+    </form>
+  </div>
+</section>

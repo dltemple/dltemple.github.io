@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Running ·
+      Dwight Temple
+    </title>
+    <meta name="description" content="Dwight Temple’s monthly running mileage, moving time, pace, and climbing.">
+    <link rel="canonical" href="https://www.dwght.com/running/">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    <link rel="stylesheet" href="/assets/css/temple.css">
+
+      <link rel="stylesheet" href="/assets/css/running.css">
+      <script defer src="/assets/js/running.js"></script>
+
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <nav aria-label="Main">
+        <a
+          href="/blog/"
+
+          >Writing</a
+        >
+        <a
+          href="/publications/"
+
+          >Research</a
+        >
+        <a
+          href="/photos/"
+
+          >Photos</a
+        >
+      </nav>
+    </header>
+    <main id="main">
+
+<section id="running" aria-labelledby="running-title">
+  <div class="run-heading">
+    <h1 id="running-title">Running</h1>
+  </div>
+
+
+
+  <p id="run-fallback">168 runs and 1204 miles in 2026.</p>
+  <div id="run-history" hidden>
+    <div class="run-tools">
+      <button id="run-year" aria-pressed="true">2026 to date</button>
+      <div role="group" aria-label="Distance units">
+        <button id="mi" aria-pressed="true">mi</button><button id="km" aria-pressed="false">km</button>
+      </div>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="run-total"><strong id="distance"></strong> <span id="period"></span></div>
+      <div class="run-stats"></div>
+      <p id="equivalent"></p>
+    </div>
+    <div class="run-tools">
+      <label>Compare months
+        <select id="metric">
+          <option value="distance">Distance</option>
+          <option value="pace">Moving pace</option>
+          <option value="climb">Climbing per mile</option>
+          <option value="average">Distance per run</option>
+        </select>
+      </label>
+      <small id="scale"></small>
+    </div>
+    <div class="run-chart" role="group" aria-label="Select a month"></div>
+    <p class="run-caption">Select a month for its totals. <span id="partial"></span></p>
+  </div>
+  <div class="run-bottom">
+    <small>Running totals through Dec 8, 2026.</small>
+  </div>
+</section>
+<script type="application/json" id="run-data">{"through":"2026-12-08","months":[{"runs":11,"meters":126022.1,"seconds":34135,"feet":4598},{"runs":7,"meters":65733.9,"seconds":18229,"feet":2322},{"runs":11,"meters":121109.5,"seconds":33586,"feet":4809},{"runs":12,"meters":142902.1,"seconds":39679,"feet":5656},{"runs":13,"meters":146360.2,"seconds":39497,"feet":5421},{"runs":12,"meters":134339.9,"seconds":35791,"feet":4627},{"runs":15,"meters":144894.9,"seconds":38511,"feet":3911},{"runs":19,"meters":227734.4,"seconds":58086,"feet":6162},{"runs":20,"meters":240158.1,"seconds":58830,"feet":7961},{"runs":22,"meters":249013.1,"seconds":59886,"feet":10899},{"runs":20,"meters":244499.6,"seconds":58122,"feet":10528},{"runs":6,"meters":94879.6,"seconds":23452,"feet":3290}]}</script>
+</main>
+    <footer>
+      <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span
+      ><a href="mailto:dltemple93@gmail.com">dltemple93@gmail.com</a>
+    </footer>
+  </body>
+</html>

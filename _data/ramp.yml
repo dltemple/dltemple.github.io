@@ -1,0 +1,9 @@
+- title: "Invoice fraud prevention: How Ramp detects it and what AP teams can do"
+  url: https://ramp.com/blog/how-ramp-detects-invoice-fraud
+  date: 2026-11-24
+- title: Putting a Transformer inside every card authorization
+  url: https://builders.ramp.com/post/sequence-aware-card-fraud
+  date: 2026-10-07
+- title: Apache Arrow cut Snowflake fetch memory growth by up to 79%
+  url: https://builders.ramp.com/post/apache-arrow-ml-data-loading
+  date: 2026-07-22

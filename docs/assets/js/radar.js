@@ -184,10 +184,10 @@
     setValue(second, "#radar-time-value", t + " s");
     const step =
       reading === null
-        ? `Radar is silent. The filter predicts ${meters(range)}.`
-        : `The filter moves ${(100 * gain).toFixed(1)}% from its prediction of ${meters(prediction.range)} toward the reading of ${meters(
-            reading
-          )}, to ${meters(range)}.`;
+        ? `No reading. The filter predicts ${meters(range)}.`
+        : `The filter predicts ${meters(prediction.range)}. Radar reads ${meters(reading)}. A gain of ${(100 * gain).toFixed(
+            1
+          )}% gives an estimate of ${meters(range)}.`;
     const revision = hindsight.checked ? ` The smoother estimates ${meters(smoothed)}.` : "";
     demo.querySelector("#radar-step").textContent = step + revision + ` The true range is ${meters(truth)}.`;
     drawChart();

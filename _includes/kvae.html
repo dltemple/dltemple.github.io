@@ -1,0 +1,30 @@
+<section class="experiment replay" id="replay" aria-label="Bouncing ball replay" hidden>
+  <div class="replay-options">
+    <label><input type="checkbox" id="last" checked /> Show the models frame 20</label>
+    <label
+      >Clip
+      <select id="clip">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option selected>4</option>
+      </select></label
+    >
+  </div>
+  <div class="replay-views">
+    <div><strong>Actual</strong><canvas aria-label="Actual ball position" role="img"></canvas><span id="visibility"></span></div>
+    <div><strong>KVAE</strong><canvas aria-label="KVAE prediction" role="img"></canvas><span></span></div>
+    <div><strong>Fitted box</strong><canvas aria-label="Fitted box prediction" role="img"></canvas><span></span></div>
+  </div>
+  <div class="transport">
+    <button type="button">Play</button>
+    <input id="frame" aria-label="Frame number" type="range" min="1" max="20" value="13" />
+    <span></span>
+  </div>
+  <p>The gray shadow marks the actual ball. Percentages show overlap on this frame.</p>
+  <p class="clip-score" aria-live="polite"></p>
+</section>
+<noscript>Enable JavaScript to play the four clips.</noscript>
+<script type="application/json" id="clips">
+  {{ site.data.clips | jsonify }}
+</script>

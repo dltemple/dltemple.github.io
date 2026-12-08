@@ -130,7 +130,7 @@ function compare() {
     const [name, north, error] = radio.parentElement.querySelectorAll("span");
     north.textContent = probability(estimate.above);
     error.textContent = estimate.error.toFixed(1) + " m";
-    const label = name.textContent + ", " + north.textContent + " probability north, mean error " + error.textContent;
+    const label = name.textContent + ", " + north.textContent + " probability north of the line, distance from mean to beacon " + error.textContent;
     radio.setAttribute("aria-label", label);
     if (radio.checked) {
       const offMap = estimate.mean.some((v) => Math.abs(v) > result.extent);

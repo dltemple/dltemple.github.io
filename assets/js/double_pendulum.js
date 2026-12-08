@@ -1,333 +1,273 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const container = document.getElementById("double-pendulum-container");
-  const width = container.offsetWidth;
-  const height = container.offsetHeight;
+(() => {
+  const fps = 60;
+  const duration = 10;
 
-  const plotData = [
-    {
-      x: [0],
-      y: [0],
-      mode: "markers",
-      marker: {
-        color: "rgba(255, 165, 0, 0.8)",
-        size: 14,
-      },
-    },
-    {
-      x: [0],
-      y: [0],
-      mode: "markers",
-      marker: {
-        color: "rgba(128, 0, 128, 0.8)",
-        size: 14,
-      },
-    },
-  ];
+  function trajectory(upper, lower, mass1, mass2, gravity, drag) {
+    const ratio = mass2 / (mass1 + mass2);
 
-  const layout = {
-    xaxis: {
-      range: [-2, 2],
-      zeroline: false,
-      showgrid: false,
-      showticklabels: false,
-      fixedrange: true,
-      linecolor: "rgba(128, 128, 128, 0.5)",
-      linewidth: 1,
-    },
-    yaxis: {
-      range: [-2, 2],
-      scaleanchor: "x",
-      zeroline: false,
-      showgrid: false,
-      showticklabels: false,
-      fixedrange: true,
-      linecolor: "rgba(128, 128, 128, 0.5)",
-      linewidth: 1,
-    },
-    plot_bgcolor: "rgba(40, 40, 40, 0.5)",
-    paper_bgcolor: "rgba(40, 40, 40, 1)",
-    width: width,
-    height: height,
-    showlegend: false,
-    margin: {
-      t: 0,
-      r: 0,
-      l: 0,
-      b: 0,
-    },
-    font: {
-      color: "white",
-    },
-  };
+    function dynamics([a, b, u, v]) {
+      const sine = Math.sin(a - b);
+      const cosine = Math.cos(a - b);
+      const upperForce = -gravity * Math.sin(a) - ratio * v * v * sine;
+      const lowerForce = -gravity * Math.sin(b) + u * u * sine;
+      const upperAccel = (upperForce - ratio * cosine * lowerForce) / (1 - ratio * cosine * cosine);
+      const lowerAccel = lowerForce - cosine * upperAccel;
+      return [u, v, upperAccel - drag * u, lowerAccel - drag * v];
+    }
 
-  const lineTrace = {
-    x: [0, 0, 0],
-    y: [0, 0, 0],
-    mode: "lines",
-    line: {
-      color: "white",
-      width: 2,
-    },
-  };
+    function rungeKutta4(state, dt) {
+      const k1 = dynamics(state);
+      const k2 = dynamics(state.map((x, i) => x + (k1[i] * dt) / 2));
+      const k3 = dynamics(state.map((x, i) => x + (k2[i] * dt) / 2));
+      const k4 = dynamics(state.map((x, i) => x + k3[i] * dt));
+      return state.map((x, i) => x + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+    }
 
-  const trail1 = {
-    x: [],
-    y: [],
-    mode: "lines",
-    line: {
-      color: "rgba(255, 165, 0, 0.5)",
-      width: 1,
-    },
-  };
-  const trail2 = {
-    x: [],
-    y: [],
-    mode: "lines",
-    line: {
-      color: "rgba(128, 0, 128, 0.5)",
-      width: 1,
-    },
-  };
-
-  plotData.push(lineTrace);
-
-  plotData.push(trail1, trail2);
-
-  const statePlotData = [
-    { x: [], y: [], mode: "lines", name: "theta1", line: { color: "rgba(255, 165, 0, 0.8)" } },
-    { x: [], y: [], mode: "lines", name: "theta2", line: { color: "rgba(128, 0, 128, 0.8)" } },
-  ];
-
-  const derivPlotData = [
-    { x: [], y: [], mode: "lines", name: "dtheta1", line: { color: "orange" } },
-    { x: [], y: [], mode: "lines", name: "dtheta2", line: { color: "green" } },
-  ];
-
-  const subplotLayout = {
-    width: 600,
-    height: 300,
-    plot_bgcolor: "rgba(40, 40, 40, 0.5)",
-    paper_bgcolor: "rgba(40, 40, 40, 1)",
-    font: {
-      color: "white",
-    },
-  };
-
-  Plotly.newPlot("double-pendulum-plot", plotData, layout, {
-    staticPlot: true,
-  });
-  Plotly.newPlot("state-plot", statePlotData, subplotLayout);
-  Plotly.newPlot("deriv-plot", derivPlotData, subplotLayout);
-
-  let time = 0;
-
-  // Double pendulum parameters
-  let m1 = 1;
-  let m2 = 1;
-  let l1 = 1;
-  let l2 = 1;
-  let g = 9.81;
-
-  // Initial conditions
-  let th1_0 = Math.PI / 2;
-  let th2_0 = Math.PI;
-  let dth1_0 = 0;
-  let dth2_0 = 0;
-
-  // Time step and number of steps for the simulation
-  let dt = 0.01;
-  let steps = 1000;
-
-  let state = [th1_0, th2_0, dth1_0, dth2_0];
-  let deriv = [0, 0, 0, 0];
-  let damping = 0;
-
-  let plotUpdateInterval = 2; // Update the plot every 100 simulation steps
-  let maxDataPoints = 1000; // Maximum number of data points to store in the arrays
-  let frameRate = 60; // frames per second
-  let lastFrameTime = 0; // Add this variable to store the time of the last frame
-  const maxStateDerivDataPoints = 1000;
-
-  function rungeKutta4(f, state, dt) {
-    const k1 = f(state);
-    const k2 = f(state.map((x, i) => x + (k1[i] * dt) / 2));
-    const k3 = f(state.map((x, i) => x + (k2[i] * dt) / 2));
-    const k4 = f(state.map((x, i) => x + k3[i] * dt));
-
-    return state.map((x, i) => x + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+    // Roundoff in sin(π) would tip a perfectly balanced upright pendulum.
+    const stationary = gravity === 0 || (upper % 180 === 0 && lower % 180 === 0);
+    const points = [];
+    let state = [(upper * Math.PI) / 180, (lower * Math.PI) / 180, 0, 0];
+    for (let frame = 0; frame <= duration * fps; frame++) {
+      const [a, b] = state;
+      const x = Math.sin(a);
+      const y = Math.cos(a);
+      points.push({ x, y, tipX: x + Math.sin(b), tipY: y + Math.cos(b) });
+      if (stationary || frame === duration * fps) continue;
+      for (let step = 0; step < 8; step++) state = rungeKutta4(state, 1 / (8 * fps));
+    }
+    return points;
   }
 
-  function pendulumDynamics(state) {
-    const [th1, th2, dth1, dth2] = state;
+  const panel = document.querySelector(".pendulum");
+  const style = getComputedStyle(panel);
+  const rust = style.getPropertyValue("--accent").trim();
+  const teal = style.getPropertyValue("--teal").trim();
+  const ink = style.getPropertyValue("--ink").trim();
+  const line = style.getPropertyValue("--line").trim();
+  const stage = document.querySelector("#swings");
+  const graph = document.querySelector("#gap");
+  const time = document.querySelector("#elapsed");
+  const distance = document.querySelector("#distance");
+  const play = document.querySelector("#play");
+  const seek = document.querySelector("#seek");
+  const release = document.querySelector("#release");
+  const presets = release.querySelectorAll("button");
+  const last = fps * duration;
+  const chartLeft = 52;
+  const chartRight = 14;
 
-    // Apply damping
-    const damping1 = -damping * dth1;
-    const damping2 = -damping * dth2;
+  let reference, offset, gaps, axisMax;
+  let frame = 8 * fps;
+  let playing = false;
+  let preview = true;
+  let animation;
 
-    const d2th1 =
-      (-g * (2 * m1 + m2) * Math.sin(th1) -
-        m2 * g * Math.sin(th1 - 2 * th2) -
-        2 * Math.sin(th1 - th2) * m2 * (dth2 * dth2 * l2 + dth1 * dth1 * l1 * Math.cos(th1 - th2))) /
-      (l1 * (2 * m1 + m2 - m2 * Math.cos(2 * th1 - 2 * th2)));
-
-    const d2th2 =
-      (2 * Math.sin(th1 - th2) * (dth1 * dth1 * l1 * (m1 + m2) + g * (m1 + m2) * Math.cos(th1) + dth2 * dth2 * l2 * m2 * Math.cos(th1 - th2))) /
-      (l2 * (2 * m1 + m2 - m2 * Math.cos(2 * th1 - 2 * th2)));
-
-    return [dth1 + damping1, dth2 + damping2, d2th1, d2th2];
+  function formatGap(meters) {
+    if (meters === 0) return "0 m";
+    if (meters < 0.00001) return "<0.01 mm";
+    if (meters < 0.01) return (meters * 1000).toFixed(2) + " mm";
+    return meters.toFixed(2) + " m";
   }
 
-  function updatePlotData(state) {
-    const fadeDuration = parseFloat(document.getElementById("fade-duration").value); // Get fade duration from the dial
-    const maxTrailLength = Math.ceil(fadeDuration / dt);
-
-    const [th1, th2] = state;
-    const x1 = l1 * Math.sin(th1);
-    const y1 = -l1 * Math.cos(th1);
-    const x2 = x1 + l2 * Math.sin(th2);
-    const y2 = y1 - l2 * Math.cos(th2);
-    plotData[0].x = [x1];
-    plotData[0].y = [y1];
-    plotData[1].x = [x2];
-    plotData[1].y = [y2];
-
-    // Update line trace coordinates
-    lineTrace.x = [0, x1, x2];
-    lineTrace.y = [0, y1, y2];
-
-    // Append new coordinates to the trail traces
-    trail1.x = [x1, ...trail1.x.slice(0, maxTrailLength - 1)];
-    trail1.y = [y1, ...trail1.y.slice(0, maxTrailLength - 1)];
-    trail2.x = [x2, ...trail2.x.slice(0, maxTrailLength - 1)];
-    trail2.y = [y2, ...trail2.y.slice(0, maxTrailLength - 1)];
+  function calculate() {
+    for (const input of release.querySelectorAll("input")) {
+      const text = input.value + input.dataset.unit;
+      input.previousElementSibling.value = text;
+      input.setAttribute("aria-valuetext", text);
+    }
+    const value = (id) => release.elements[id].valueAsNumber;
+    const model = ["upper-mass", "lower-mass", "gravity", "drag"].map(value);
+    reference = trajectory(value("upper"), value("lower"), ...model);
+    offset = trajectory(value("upper"), value("lower") + value("offset"), ...model);
+    gaps = reference.map(({ tipX, tipY }, i) => Math.hypot(tipX - offset[i].tipX, tipY - offset[i].tipY));
+    const peak = Math.max(...gaps);
+    axisMax = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1, 2, 4].find((limit) => limit >= peak);
+    graph.setAttribute("aria-label", "Tip distance over ten seconds. Largest sampled distance " + formatGap(peak));
+    draw();
   }
 
-  function updatePlot() {
-    if (!isRunning) return;
-
-    updatePlotData(state);
-    Plotly.update("double-pendulum-plot", {
-      x: plotData.map((trace) => trace.x),
-      y: plotData.map((trace) => trace.y),
-    });
+  function context(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const width = Math.round(canvas.clientWidth * dpr);
+    const height = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+    return ctx;
   }
 
-  function updateTimeSeriesPlots() {
-    const currentTime = statePlotData[0].x.length * dt;
-    const startTime = Math.max(0, currentTime - 2); // Start from 0 or 5 seconds ago, whichever is greater
-
-    // Update statePlotData
-    statePlotData[0].x.push(currentTime);
-    statePlotData[0].y.push(state[0]);
-    statePlotData[1].x.push(currentTime);
-    statePlotData[1].y.push(state[1]);
-
-    // Update derivPlotData
-    derivPlotData[0].x.push(currentTime);
-    derivPlotData[0].y.push(deriv[0]);
-    derivPlotData[1].x.push(currentTime);
-    derivPlotData[1].y.push(deriv[1]);
-
-    // Set the layout for the state plot
-    const stateLayout = {
-      xaxis: {
-        title: "Time (s)",
-        range: [startTime, currentTime],
-      },
-      yaxis: {
-        title: "State",
-      },
-    };
-
-    // Set the layout for the derivative plot
-    const derivLayout = {
-      xaxis: {
-        title: "Time (s)",
-        range: [startTime, currentTime],
-      },
-      yaxis: {
-        title: "Derivative",
-      },
-    };
-
-    Plotly.update("state-plot", { x: statePlotData.map((trace) => trace.x), y: statePlotData.map((trace) => trace.y) }, stateLayout);
-    Plotly.update("deriv-plot", { x: derivPlotData.map((trace) => trace.x), y: derivPlotData.map((trace) => trace.y) }, derivLayout);
+  function circle(ctx, x, y, radius, fill) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    ctx.stroke();
   }
 
-  function stepSimulation() {
-    state = rungeKutta4(pendulumDynamics, state, dt);
-    time += dt;
-  }
+  function drawSwings() {
+    const ctx = context(stage);
+    const scale = (Math.min(stage.clientWidth, stage.clientHeight) - 32) / 4;
+    ctx.translate(stage.clientWidth / 2, stage.clientHeight / 2);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = line;
+    circle(ctx, 0, 0, 2 * scale);
+    circle(ctx, 0, 0, scale);
 
-  let stepCounter = 0;
-
-  function simulate(currentTime) {
-    if (!isRunning) return;
-
-    const elapsed = currentTime - lastFrameTime;
-
-    if (elapsed > maxDataPoints / frameRate) {
-      stepSimulation();
-      deriv = pendulumDynamics(state);
-      stepCounter++;
-      updatePlot();
-
-      if (stepCounter >= plotUpdateInterval) {
-        updateTimeSeriesPlots();
-        stepCounter = 0;
+    function trail(points, color) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.6;
+      const length = 3 * fps;
+      for (let i = Math.max(1, frame - length + 1); i <= frame; i++) {
+        ctx.globalAlpha = 0.8 * (1 - (frame - i) / length);
+        ctx.beginPath();
+        ctx.moveTo(scale * points[i - 1].tipX, scale * points[i - 1].tipY);
+        ctx.lineTo(scale * points[i].tipX, scale * points[i].tipY);
+        ctx.stroke();
       }
-
-      lastFrameTime = currentTime;
+      ctx.globalAlpha = 1;
     }
-
-    requestAnimationFrame(simulate);
-  }
-
-  // Variables to control the simulation
-  let isRunning = false;
-
-  // Start simulation
-  function startSimulation() {
-    if (isRunning) return;
-
-    isRunning = true;
-    requestAnimationFrame(simulate);
-  }
-
-  // Stop simulation
-  function stopSimulation() {
-    isRunning = false;
-    clearInterval(updatePlot);
-  }
-
-  // Update parameters
-  function updateParameters(event) {
-    isRunning = false;
-
-    if (event.target.id === "m1") {
-      m1 = parseFloat(event.target.value);
-    } else if (event.target.id === "m2") {
-      m2 = parseFloat(event.target.value);
-    } else if (event.target.id === "gravity") {
-      g = parseFloat(event.target.value);
-    } else if (event.target.id === "time-step") {
-      dt = parseFloat(event.target.value);
-    } else if (event.target.id === "steps") {
-      steps = parseInt(event.target.value);
-    } else if (event.target.id === "damping") {
-      damping = parseFloat(event.target.value);
+    function rods(point, color, dashed) {
+      const { x, y, tipX, tipY } = point;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      if (dashed) ctx.setLineDash([7, 5]);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(scale * x, scale * y);
+      ctx.lineTo(scale * tipX, scale * tipY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      circle(ctx, scale * x, scale * y, 6, dashed ? "white" : color);
+      circle(ctx, scale * tipX, scale * tipY, 9, dashed ? "white" : color);
     }
-
-    startSimulation();
+    trail(reference, rust);
+    trail(offset, teal);
+    rods(reference[frame], rust, false);
+    rods(offset[frame], teal, true);
+    ctx.strokeStyle = ink;
+    circle(ctx, 0, 0, 4, ink);
   }
 
-  // Add event listeners for buttons
-  document.getElementById("start-button").addEventListener("click", startSimulation);
-  document.getElementById("stop-button").addEventListener("click", stopSimulation);
-  document.getElementById("m1").addEventListener("input", updateParameters);
-  document.getElementById("m2").addEventListener("input", updateParameters);
-  document.getElementById("gravity").addEventListener("input", updateParameters);
-  document.getElementById("steps").addEventListener("input", updateParameters);
-  document.getElementById("damping").addEventListener("input", updateParameters);
-  document.getElementById("time-step").addEventListener("input", updateParameters);
-});
+  function drawGraph() {
+    const ctx = context(graph);
+    const width = graph.clientWidth - chartLeft - chartRight;
+    const baseline = graph.clientHeight - 25;
+    const x = (i) => chartLeft + (width * i) / last;
+    const y = (gap) => baseline - ((baseline - 16) * gap) / axisMax;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = line;
+    ctx.fillStyle = ink;
+    ctx.font = "13px dm-sans, sans-serif";
+    ctx.textAlign = "right";
+    for (const gap of [0, axisMax / 2, axisMax]) {
+      ctx.beginPath();
+      ctx.moveTo(x(0), y(gap));
+      ctx.lineTo(x(last), y(gap));
+      ctx.stroke();
+    }
+    const scaleLabel = axisMax < 0.01 ? axisMax * 1000 + " mm" : axisMax + " m";
+    ctx.fillText(scaleLabel, chartLeft - 6, 20);
+    ctx.fillText("0", chartLeft - 6, baseline + 4);
+    ctx.textAlign = "center";
+    for (const second of [0, 5, 10]) ctx.fillText(second + " s", x(second * fps), baseline + 20);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    gaps.forEach((gap, i) => ctx.lineTo(x(i), y(gap)));
+    ctx.stroke();
+    ctx.lineTo(x(last), baseline);
+    ctx.lineTo(x(0), baseline);
+    ctx.fillStyle = ink;
+    ctx.globalAlpha = 0.07;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = rust;
+    ctx.beginPath();
+    ctx.moveTo(x(frame), 16);
+    ctx.lineTo(x(frame), baseline);
+    ctx.stroke();
+    ctx.strokeStyle = "white";
+    circle(ctx, x(frame), y(gaps[frame]), 5, rust);
+  }
+
+  function draw() {
+    drawSwings();
+    drawGraph();
+    seek.value = frame;
+    time.textContent = (frame / fps).toFixed(2) + " s";
+    distance.textContent = formatGap(gaps[frame]);
+    seek.setAttribute("aria-valuetext", time.textContent + ", tip distance " + distance.textContent);
+  }
+
+  function pause() {
+    playing = false;
+    preview = false;
+    cancelAnimationFrame(animation);
+    play.textContent = frame === last ? "Replay" : "Play";
+  }
+
+  play.onclick = () => {
+    if (playing) {
+      pause();
+      return;
+    }
+    if (preview || frame === last) frame = 0;
+    playing = true;
+    preview = false;
+    play.textContent = "Pause";
+    const start = performance.now() - (frame * 1000) / fps;
+    function advance(now) {
+      frame = Math.min(last, Math.max(frame, Math.round(((now - start) * fps) / 1000)));
+      draw();
+      if (frame === last) pause();
+      else animation = requestAnimationFrame(advance);
+    }
+    animation = requestAnimationFrame(advance);
+  };
+
+  seek.oninput = () => {
+    frame = seek.valueAsNumber;
+    pause();
+    draw();
+  };
+
+  function scrub(event) {
+    if (!graph.hasPointerCapture(event.pointerId)) return;
+    const fraction = (event.clientX - graph.getBoundingClientRect().left - chartLeft) / (graph.clientWidth - chartLeft - chartRight);
+    seek.value = Math.round(fraction * last);
+    seek.oninput();
+  }
+  graph.onpointerdown = (event) => {
+    graph.setPointerCapture(event.pointerId);
+    scrub(event);
+  };
+  graph.onpointermove = scrub;
+
+  function reset(preset) {
+    frame = 0;
+    pause();
+    presets.forEach((button) => button.setAttribute("aria-pressed", button === preset));
+    calculate();
+  }
+  release.oninput = () => reset();
+  presets.forEach((button) => {
+    button.onclick = () => {
+      release.reset();
+      release.elements.upper.value = button.dataset.angle;
+      reset(button);
+    };
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && playing) pause();
+  });
+
+  panel.hidden = false;
+  calculate();
+  new ResizeObserver(draw).observe(stage);
+})();

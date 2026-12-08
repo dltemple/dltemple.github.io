@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="/assets/css/localization.css" />
+<script type="module" src="/assets/js/localization.js"></script>
+<section class="experiment locator" aria-label="Locate a stationary beacon" id="beacon" hidden>
+  <div class="locator-map">
+    <div class="locator-key">
+      <span>◇ Beacon</span><span>× Mean</span><span>Low <i></i> High</span>
+    </div>
+    <div class="locator-field">
+      <canvas role="img" aria-label="Location probability map. North is up. Brighter colors mark more likely locations."></canvas>
+      <span class="station-c" aria-hidden="true">C</span>
+    </div>
+    <div class="locator-status" aria-live="polite"></div>
+  </div>
+  <div class="locator-panel">
+    <fieldset class="locator-steps">
+      <legend>Readings used</legend>
+      <label><input type="radio" name="step" value="0" />None</label>
+      <label><input type="radio" name="step" value="1" />A</label>
+      <label><input type="radio" name="step" value="2" checked />A + B</label>
+      <label><input type="radio" name="step" value="3" />A + B + C</label>
+    </fieldset>
+    <fieldset class="locator-models">
+      <legend>Choose a probability map</legend>
+      <div aria-hidden="true"><span>Map</span><span>North</span><span>Error</span></div>
+      <label><input name="model" type="radio" value="grid" checked /><span>Bayes grid</span><span></span><span></span></label>
+      <label><input name="model" type="radio" value="ekf" /><span>Extended KF</span><span></span><span></span></label>
+      <label><input name="model" type="radio" value="ukf" /><span>Unscented KF</span><span></span><span></span></label>
+    </fieldset>
+    <label for="stationY">Station C <span></span></label>
+    <input id="stationY" type="range" min="-65" max="65" value="65" />
+    <label for="priorY">Initial guess <span></span></label>
+    <input id="priorY" type="range" min="-25" max="25" value="0" />
+    <label for="noise">Range uncertainty <span></span></label>
+    <input id="noise" type="range" min="2" max="10" value="3" />
+    <button type="button">Reset</button>
+  </div>
+</section>
+<noscript>Enable JavaScript to place the third station and compare probability maps.</noscript>

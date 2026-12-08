@@ -1,8 +1,13 @@
 ---
-layout: cv
+layout: default
+title: Background
 permalink: /cv/
-title: cv
-nav: true
-nav_order: 1
-cv_pdf: temple_resume_v3.pdf
 ---
+
+# Background
+
+I work in Applied Science at Ramp. Previously, I worked on fraud models at Apple and satellite tracking at ExoAnalytic Solutions.
+
+I studied aerospace engineering at Mississippi State University and earned a master’s in business analytics at the University of Alabama in Huntsville.
+
+[LinkedIn](https://www.linkedin.com/in/dtemp93/) · [Research](/publications/)

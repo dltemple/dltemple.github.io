@@ -1,0 +1,51 @@
+---
+layout: default
+title: Running
+permalink: /running/
+description: Dwight Temple’s monthly running mileage, moving time, pace, and climbing.
+demo: running
+---
+{% assign log = site.data.running %}
+{% assign year = log.through | date: "%Y" %}
+<section id="running" aria-labelledby="running-title">
+  <div class="run-heading">
+    <h1 id="running-title">Running</h1>
+  </div>
+  {% assign runs = 0 %}
+  {% assign meters = 0 %}
+  {% for row in log.months %}
+    {% assign runs = runs | plus: row.runs %}
+    {% assign meters = meters | plus: row.meters %}
+  {% endfor %}
+  <p id="run-fallback">{{ runs }} runs and {{ meters | divided_by: 1609.344 | round }} miles in {{ year }}.</p>
+  <div id="run-history" hidden>
+    <div class="run-tools">
+      <button id="run-year" aria-pressed="true">{{ year }} to date</button>
+      <div role="group" aria-label="Distance units">
+        <button id="mi" aria-pressed="true">mi</button><button id="km" aria-pressed="false">km</button>
+      </div>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="run-total"><strong id="distance"></strong> <span id="period"></span></div>
+      <div class="run-stats"></div>
+      <p id="equivalent"></p>
+    </div>
+    <div class="run-tools">
+      <label>Compare months
+        <select id="metric">
+          <option value="distance">Distance</option>
+          <option value="pace">Moving pace</option>
+          <option value="climb">Climbing per mile</option>
+          <option value="average">Distance per run</option>
+        </select>
+      </label>
+      <small id="scale"></small>
+    </div>
+    <div class="run-chart" role="group" aria-label="Select a month"></div>
+    <p class="run-caption">Select a month for its totals. <span id="partial"></span></p>
+  </div>
+  <div class="run-bottom">
+    <small>Running totals through {{ log.through | date: "%b %-d, %Y" }}.</small>
+  </div>
+</section>
+<script type="application/json" id="run-data">{{ log | jsonify }}</script>
