@@ -56,6 +56,10 @@
 }
 
 @media (max-width: 440px) {
-  .contact { gap: 14px; }
-  .contact span { display: none; }
+  .contact {
+    gap: 14px;
+  }
+  .contact span {
+    display: none;
+  }
 }

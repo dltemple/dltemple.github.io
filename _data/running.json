@@ -1,0 +1,77 @@
+{
+  "through": "2026-12-08",
+  "months": [
+    {
+      "runs": 11,
+      "meters": 126022.1,
+      "seconds": 34135,
+      "feet": 4598
+    },
+    {
+      "runs": 7,
+      "meters": 65733.9,
+      "seconds": 18229,
+      "feet": 2322
+    },
+    {
+      "runs": 11,
+      "meters": 121109.5,
+      "seconds": 33586,
+      "feet": 4809
+    },
+    {
+      "runs": 12,
+      "meters": 142902.1,
+      "seconds": 39679,
+      "feet": 5656
+    },
+    {
+      "runs": 13,
+      "meters": 146360.2,
+      "seconds": 39497,
+      "feet": 5421
+    },
+    {
+      "runs": 12,
+      "meters": 134339.9,
+      "seconds": 35791,
+      "feet": 4627
+    },
+    {
+      "runs": 15,
+      "meters": 144894.9,
+      "seconds": 38511,
+      "feet": 3911
+    },
+    {
+      "runs": 19,
+      "meters": 227734.4,
+      "seconds": 58086,
+      "feet": 6162
+    },
+    {
+      "runs": 20,
+      "meters": 240158.1,
+      "seconds": 58830,
+      "feet": 7961
+    },
+    {
+      "runs": 22,
+      "meters": 249013.1,
+      "seconds": 59886,
+      "feet": 10899
+    },
+    {
+      "runs": 20,
+      "meters": 244499.6,
+      "seconds": 58122,
+      "feet": 10528
+    },
+    {
+      "runs": 6,
+      "meters": 94879.6,
+      "seconds": 23452,
+      "feet": 3290
+    }
+  ]
+}

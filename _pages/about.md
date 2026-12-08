@@ -13,7 +13,7 @@ examples:
   <div>
     <h1>Dwight <i>Temple</i></h1>
     <p>I’m a staff machine learning engineer at <a href="https://ramp.com">Ramp</a>. I build models to catch fraud and match invoices to purchase orders. Before that, I worked on fraud at Apple and tracked satellites at ExoAnalytic.</p>
-    <p>Outside work, I run, build furniture, photograph the night sky, and <a href="#experiments">play around with simulations</a>.</p>
+    <p>Outside work, I <a href="/running/">run</a>, build furniture, photograph the night sky, and <a href="#experiments">play around with simulations</a>.</p>
     <div class="contact">
       <a class="email" href="mailto:{{ site.email }}"><span aria-hidden="true">✉︎</span> Email me</a>
       <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>

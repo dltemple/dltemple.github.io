@@ -1,0 +1,156 @@
+#running {
+  max-width: 880px;
+  margin: auto;
+  font-variant-numeric: tabular-nums;
+}
+.run-heading,
+.run-tools,
+.run-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.run-heading h1 {
+  margin: 0;
+}
+#running button,
+#metric {
+  cursor: pointer;
+  font: inherit;
+}
+#running button,
+#metric {
+  color: inherit;
+  background: none;
+  border: 0;
+}
+#running :focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+.run-tools {
+  margin: 24px 0 14px;
+  font-size: 1rem;
+}
+#running .run-tools button,
+#metric {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+}
+#metric {
+  margin-left: 6px;
+}
+#running .run-tools [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.run-total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+#distance {
+  font: 400 clamp(60px, 10vw, 98px) / 1 var(--display);
+  color: var(--accent);
+}
+.run-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+.run-stats b {
+  display: block;
+  font: 400 clamp(29px, 4vw, 40px) / 1.2 var(--display);
+}
+#running small,
+.run-caption {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+#equivalent {
+  font-size: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+.run-chart {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+#running .run-month {
+  display: grid;
+  grid-template-rows: 145px 28px;
+  gap: 5px;
+  padding: 28px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+.run-column {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.run-value {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--height) + 4px);
+  font-size: 13px;
+}
+.run-fill {
+  position: absolute;
+  bottom: 0;
+  left: 14%;
+  width: 72%;
+  height: var(--height);
+  background: var(--teal);
+  border-radius: 4px 4px 0 0;
+}
+.pace .run-fill {
+  width: 16px;
+  height: 16px;
+  left: calc(50% - 8px);
+  bottom: calc(var(--height) - 16px);
+  border-radius: 50%;
+}
+.partial .run-fill {
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, #ffffff75 5px 7px);
+}
+.run-month:is(:hover, :focus-visible, [aria-pressed="true"]) .run-fill {
+  background-color: var(--accent);
+}
+.run-month[aria-pressed="true"] > span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.run-caption {
+  margin: 8px 0 22px;
+}
+.run-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .run-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .run-chart {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+  #running .run-month {
+    grid-template-rows: 92px 28px;
+  }
+  .run-tools label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #metric {
+    margin: 0;
+  }
+}
