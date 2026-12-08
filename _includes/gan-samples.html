@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="/assets/css/gan-samples.css" />
+<script defer src="/assets/js/gan-samples.js"></script>
+<div class="gan-samples">
+  <div class="gan-picker">
+    <div class="gan-grid">
+      <img
+        src="/assets/img/amos-2018.jpg"
+        width="857"
+        height="478"
+        draggable="false"
+        alt="Nine rows of generated telescope images. Across each row, bright spots and streaks gradually change shape against a dark background."
+      />
+    </div>
+    <div class="gan-zoom" aria-hidden="true" hidden></div>
+    <div class="gan-controls" hidden>
+      <label for="gan-row"
+        >Row <span aria-hidden="true"></span>
+        <input type="range" id="gan-row" min="1" max="9" value="2" />
+      </label>
+      <label for="gan-sample"
+        >Sample <span aria-hidden="true"></span>
+        <input type="range" id="gan-sample" min="1" max="16" value="14" />
+      </label>
+    </div>
+  </div>
+</div>

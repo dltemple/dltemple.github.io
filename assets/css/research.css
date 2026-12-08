@@ -1,0 +1,230 @@
+main:has(.research) {
+  padding-top: 40px;
+}
+.research h1 {
+  margin-bottom: 12px;
+}
+.research > p {
+  margin: 0;
+  max-width: 69ch;
+}
+.paper-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 32px 0 26px;
+}
+.paper-list a {
+  border-bottom: 2px solid var(--line);
+  padding: 10px 12px;
+  text-decoration: none;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.paper-list a:hover {
+  background: #f0ede4;
+}
+.paper-list small {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+.paper-list [aria-current] {
+  color: var(--teal);
+  background: #e7efeb;
+  border-color: var(--teal);
+}
+.paper:not([hidden]) {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 0 5%;
+  grid-template-areas: "title viewer" "story viewer" "cite cite";
+  grid-template-rows: min-content 1fr auto;
+  align-items: start;
+  scroll-margin-top: 116px;
+}
+.paper h2 {
+  grid-area: title;
+  margin: 6px 0 0;
+  font-size: clamp(2.15rem, 4vw, 2.8rem);
+}
+.paper-story {
+  grid-area: story;
+  font-size: 1.04rem;
+}
+.paper-citation {
+  grid-area: cite;
+  border-block: 1px solid var(--line);
+  margin: 24px 0 8px;
+  padding: 18px 0;
+  font-size: 1rem;
+}
+.paper-citation a {
+  text-decoration: none;
+  font-weight: 600;
+}
+.paper-citation b {
+  color: var(--accent);
+  font-size: 0.86rem;
+  white-space: nowrap;
+  margin-left: 4px;
+}
+.paper-citation small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.paper-view {
+  grid-area: viewer;
+  background: #111e2c;
+  color: #f4f7fe;
+  border-radius: 14px;
+  padding: clamp(14px, 2vw, 24px);
+  font-size: 0.94rem;
+  line-height: 1.46;
+}
+.paper-view p {
+  margin: 14px 0;
+}
+.paper-view img {
+  max-width: 100%;
+  height: auto;
+}
+.paper-view :focus-visible {
+  outline-color: #ffca84;
+}
+.paper-view button {
+  font: inherit;
+  background: none;
+  color: inherit;
+  border: 1px solid #637486;
+  border-radius: 6px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.paper-view button:hover {
+  border-color: white;
+}
+.paper-credit {
+  -webkit-text-size-adjust: 100%;
+  font-size: 0.8rem;
+  color: #bac7d6;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #445669;
+  margin-top: 16px;
+}
+.paper-credit a {
+  color: #92dacc;
+}
+.tracking-pair,
+.trace-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: center;
+}
+.telescope-image,
+.trace-pair span {
+  display: block;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+.telescope-image {
+  margin-top: 8px;
+  background: black url("/assets/img/amos-2019.webp") var(--frame, 80%) top / 600% 200%;
+}
+.tracking-pair div + div span {
+  background-position-y: bottom;
+}
+.frame-controls:not([hidden]),
+.trace-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 16px;
+}
+.frame-controls span {
+  margin-right: 8px;
+}
+.frame-controls button {
+  flex: 1;
+}
+.paper-view button[aria-pressed="true"],
+.paper-view .miss {
+  background: #92dacc;
+  color: #111e2c;
+  border-color: #92dacc;
+}
+#frame-note,
+#trace-answer {
+  min-height: 3em;
+}
+#trace-question {
+  margin-top: 0;
+  font-weight: 600;
+}
+.trace-pair button {
+  padding: 6px;
+  font-weight: 600;
+}
+.trace-pair span {
+  background: white url("/assets/img/amos-2017.webp") 0 0 /400% 200%;
+  margin-bottom: 6px;
+  border-radius: 3px;
+}
+.trace-controls button {
+  padding: 6px 14px;
+}
+@media (max-width: 760px) {
+  main:has(.research) {
+    padding-top: 28px;
+  }
+  .paper-list {
+    gap: 4px;
+    margin: 18px 0;
+  }
+  .paper-list a {
+    align-self: stretch;
+    padding: 8px 6px;
+  }
+  .paper-list small {
+    font-size: 0.7rem;
+  }
+  .paper:not([hidden]) {
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "viewer" "story" "cite";
+    gap: 0;
+  }
+  .paper h2 {
+    margin: 0 0 20px;
+  }
+  .paper-view {
+    min-width: 0;
+  }
+  .paper-citation {
+    margin-top: 4px;
+  }
+  .frame-controls span {
+    display: none;
+  }
+  .tracking-pair {
+    font-size: 0.84rem;
+  }
+  #frame-note {
+    min-height: 4.5em;
+  }
+}
+@media (max-width: 360px) {
+  .paper-list a {
+    font-size: 0.79rem;
+    padding-inline: 3px;
+  }
+}

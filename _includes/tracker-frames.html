@@ -1,0 +1,12 @@
+<link rel="preload" href="/assets/img/amos-2019.webp" as="image" />
+<div class="tracking-pair">
+  <div>Without tracking<span class="telescope-image" role="img" aria-label="Intelsat-29e, detections" aria-describedby="frame-note"></span></div>
+  <div>With tracking<span class="telescope-image" role="img" aria-label="Intelsat-29e, tracked detections" aria-describedby="frame-note"></span></div>
+</div>
+<div id="frames" class="frame-controls" role="group" aria-label="Intelsat-29e frame" hidden>
+  <span>Frame</span>
+  {% for f in (1..6) %}<button aria-label="Frame {{ f }}">{{ f }}</button>{% endfor %}
+</div>
+<p id="frame-note" aria-live="polite">
+  Frame 5. Two blue boxes disappear, one near the center and one in the upper right. The orange plume box stays.
+</p>

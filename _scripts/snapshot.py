@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import os
+import re
 import shutil
 import subprocess
 from urllib.parse import unquote, urljoin, urlsplit
@@ -33,7 +34,10 @@ class Links(HTMLParser):
                 target /= "index.html"
             if not target.is_file():
                 raise ValueError(f"{page} links to missing file {value}")
-            if url.fragment and f'id="{unquote(url.fragment)}"' not in target.read_text():
+            if url.fragment and target.suffix == ".pdf":
+                if not re.fullmatch(r"page=[1-9][0-9]*", url.fragment):
+                    raise ValueError(f"{page} links to an invalid PDF page {value}")
+            elif url.fragment and f'id="{unquote(url.fragment)}"' not in target.read_text():
                 raise ValueError(f"{page} links to missing anchor {value}")
             files.add(target)
 

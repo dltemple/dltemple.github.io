@@ -7,7 +7,7 @@
       Research ·
       Dwight Temple
     </title>
-    <meta name="description" content="Interactive simulations, research papers, essays, and photos by Dwight Temple, a machine learning engineer at Ramp.">
+    <meta name="description" content="Explore the telescope images, simulated orbits, and neural network results from my three AMOS conference papers.">
     <link rel="canonical" href="https://www.dwght.com/publications/">
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
     <link rel="stylesheet" href="/assets/css/temple.css">
@@ -42,16 +42,134 @@
         >
       </nav>
     </header>
-    <main id="main"><h1>Research</h1>
-<p>I hid 15 frames of a bouncing ball to see how well a Kalman variational autoencoder could track it. Then I swapped in a model that knows how a ball bounces off a wall. <a href="/kvae/">Compare the two frame by frame</a>.</p>
-<p>At ExoAnalytic, I used neural networks to detect debris plumes in telescope images of satellites. <i>The Journal of the Astronautical Sciences</i> published my <a href="https://doi.org/10.1007/s40295-020-00237-w">paper on plume detection</a> in 2020.</p>
+    <main id="main"><link rel="stylesheet" href="/assets/css/research.css" />
 
-<h2>Conference papers</h2>
-<ul class="entries">
-  <li><a href="/assets/pdf/amos_2019_temple.pdf"><time>2019</time><span>Conditionally Augmented Temporal Anomaly Reasoner And Convolutional Tracking System (CATARACTS)</span><small>PDF ↗</small></a></li>
-  <li><a href="/assets/pdf/amos_2018_temple.pdf"><time>2018</time><span>Synthetic Heterogeneous Anomaly and Maneuver - Neural Network Event Winnowing System (SHAM NNEWS)</span><small>PDF ↗</small></a></li>
-  <li><a href="/assets/pdf/amos_2017_temple.pdf"><time>2017</time><span>Network Enabled - Unresolved Residual Analysis and Learning (NEURAL)</span><small>PDF ↗</small></a></li>
-</ul>
+<script src="/assets/js/research.js" defer=""></script>
+
+<div class="research">
+  <h1>Research</h1>
+  <p>At ExoAnalytic, I spent a lot of time looking at satellites that were only a few pixels wide. Pick a paper to explore the images and orbit plots I published.</p>
+  <section aria-label="AMOS conference papers">
+    <nav class="paper-list" aria-label="Choose an AMOS conference paper">
+
+        <a href="#amos-2019"><small>AMOS 2019</small>Debris plumes</a>
+
+        <a href="#amos-2018"><small>AMOS 2018</small>Synthetic images</a>
+
+        <a href="#amos-2017"><small>AMOS 2017</small>Orbital maneuvers</a>
+
+    </nav>
+
+
+      <article class="paper" id="amos-2019" aria-labelledby="question-2019">
+        <h2 id="question-2019">Which detections hold up from one frame to the next?</h2>
+        <div class="paper-view">
+          <link rel="preload" href="/assets/img/amos-2019.webp" as="image" />
+<div class="tracking-pair">
+  <div>Without tracking<span class="telescope-image" role="img" aria-label="Intelsat-29e, detections" aria-describedby="frame-note"></span></div>
+  <div>With tracking<span class="telescope-image" role="img" aria-label="Intelsat-29e, tracked detections" aria-describedby="frame-note"></span></div>
+</div>
+<div id="frames" class="frame-controls" role="group" aria-label="Intelsat-29e frame" hidden="">
+  <span>Frame</span>
+  <button aria-label="Frame 1">1</button><button aria-label="Frame 2">2</button><button aria-label="Frame 3">3</button><button aria-label="Frame 4">4</button><button aria-label="Frame 5">5</button><button aria-label="Frame 6">6</button>
+</div>
+<p id="frame-note" aria-live="polite">
+  Frame 5. Two blue boxes disappear, one near the center and one in the upper right. The orange plume box stays.
+</p>
+
+          <div class="paper-credit">
+            <a href="/assets/pdf/amos_2019_temple.pdf#page=7">Figures 12–13 · p. 7 ↗</a>
+            <span>© 2019 AMOS</span>
+          </div>
+        </div>
+        <div class="paper-story">
+          <p>I trained a network to draw boxes around objects, glints, and debris plumes. A Kalman filter predicted where each box would be in the next image. The tracker matched those predictions to the new detections.</p>
+          <p>I reported 37.5% fewer spurious tracks across these six frames of Intelsat-29e. Look at frame 4, though. The tracker also dropped a plume label. Fewer boxes alone can’t tell you how many real events you missed.</p>
+        </div>
+        <div class="paper-citation">
+          <a href="/assets/pdf/amos_2019_temple.pdf">Conditionally Augmented Temporal Anomaly Reasoner And Convolutional Tracking System (CATARACTS) <b>PDF ↗</b></a>
+          <small>Dwight Temple · Advanced Maui Optical and Space Surveillance Technologies Conference, 2019</small>
+        </div>
+      </article>
+
+
+      <article class="paper" id="amos-2018" aria-labelledby="question-2018">
+        <h2 id="question-2018">How do you train on something you rarely see?</h2>
+        <div class="paper-view">
+          <link rel="stylesheet" href="/assets/css/gan-samples.css" />
+<script defer="" src="/assets/js/gan-samples.js"></script>
+<div class="gan-samples">
+  <div class="gan-picker">
+    <div class="gan-grid">
+      <img src="/assets/img/amos-2018.jpg" width="857" height="478" draggable="false" alt="Nine rows of generated telescope images. Across each row, bright spots and streaks gradually change shape against a dark background." />
+    </div>
+    <div class="gan-zoom" aria-hidden="true" hidden=""></div>
+    <div class="gan-controls" hidden="">
+      <label for="gan-row">Row <span aria-hidden="true"></span>
+        <input type="range" id="gan-row" min="1" max="9" value="2" />
+      </label>
+      <label for="gan-sample">Sample <span aria-hidden="true"></span>
+        <input type="range" id="gan-sample" min="1" max="16" value="14" />
+      </label>
+    </div>
+  </div>
+</div>
+
+          <div class="paper-credit">
+            <a href="/assets/pdf/amos_2018_temple.pdf#page=5">Figure 7 · p. 5 ↗</a>
+            <span>© 2018 AMOS</span>
+          </div>
+        </div>
+        <div class="paper-story">
+          <p>Most nights a satellite looks like a little dot. I had plenty of those images and very few of a satellite shedding debris. So I trained a generative adversarial network (GAN) to make more examples of unusual images. It took about six hours on a 6 GB GTX 1060.</p>
+          <p>Try sliding along a row. Each step moves between two inputs to the generator. In the second row, short horizontal marks turn into a bent streak. Every tile is synthetic. I used generated images to train a classifier, but the paper doesn’t show how the classifier would have done without them.</p>
+        </div>
+        <div class="paper-citation">
+          <a href="/assets/pdf/amos_2018_temple.pdf">Synthetic Heterogeneous Anomaly and Maneuver - Neural Network Event Winnowing System (SHAM NNEWS) <b>PDF ↗</b></a>
+          <small>Dwight Temple · Advanced Maui Optical and Space Surveillance Technologies Conference, 2018</small>
+        </div>
+      </article>
+
+
+      <article class="paper" id="amos-2017" aria-labelledby="question-2017">
+        <h2 id="question-2017">Can you tell from a few lines whether a satellite maneuvered?</h2>
+        <div class="paper-view">
+          <div class="trace-game" hidden="">
+  <p id="trace-question">Which trace did the network misclassify?</p>
+  <div class="trace-pair" role="group" aria-labelledby="trace-question">
+    <button><span role="img"></span>A</button>
+    <button><span role="img"></span>B</button>
+  </div>
+  <p id="trace-answer" aria-live="polite"></p>
+  <div class="trace-controls"><span id="pair-number"></span><button id="next-traces">Next pair →</button></div>
+</div>
+<noscript>
+  <img width="400" height="200" src="/assets/img/amos-2017.webp" alt="Eight simulated traces. Several look like nearly straight diagonals." />
+  <p>The network classified the top four correctly and missed the bottom four.</p>
+</noscript>
+
+          <div class="paper-credit">
+            <a href="/assets/pdf/amos_2017_temple.pdf#page=6">Traces and Table 1 · p. 6 ↗</a>
+            <span>© 2017 AMOS</span>
+          </div>
+        </div>
+        <div class="paper-story">
+          <p>We simulated satellites with and without a maneuver, then plotted where you’d see them in the sky. Each point gives a compass direction and an angle above the horizon. We trained a convolutional network on pictures of those paths.</p>
+          <p>The eight traces here are examples we picked for the paper. In a separate test on simulated orbits, our network with two convolutional layers scored 95.56% accuracy. With four or eight layers it scored 50.22%. All three had 2,048 neurons in the dense layer and 25 passes through the training data.</p>
+        </div>
+        <div class="paper-citation">
+          <a href="/assets/pdf/amos_2017_temple.pdf">Network Enabled - Unresolved Residual Analysis and Learning (NEURAL) <b>PDF ↗</b></a>
+          <small>Dwight Temple, Mark Poole, and Matt Camp · Advanced Maui Optical and Space Surveillance Technologies Conference, 2017</small>
+        </div>
+      </article>
+
+  </section>
+  <section>
+    <h2>Where I went from here</h2>
+    <p>In 2020, <i>The Journal of the Astronautical Sciences</i> published my <a href="https://doi.org/10.1007/s40295-020-00237-w">paper on detecting debris plumes</a>.</p>
+    <p>I cited the Kalman variational autoencoder in the 2018 paper. I recently revisited it with a bouncing ball. I hid 15 frames, including the bounce, and compared it with a model that knows where the walls are. <a href="/kvae/">See where it lost the ball&nbsp;→</a></p>
+  </section>
+</div>
 </main>
     <footer>
       <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span

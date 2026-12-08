@@ -1,0 +1,80 @@
+.gan-samples {
+  container-type: inline-size;
+  width: 100%;
+  --mint: #92dacc;
+}
+.gan-grid {
+  position: relative;
+}
+.gan-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gan-picker:has(.gan-zoom:not([hidden])) {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 12px;
+}
+.gan-picker:has(.gan-zoom:not([hidden])) .gan-grid {
+  grid-column: 1 / -1;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+}
+.gan-picker:has(.gan-zoom:not([hidden])) .gan-grid::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--sample) * 100% / 16);
+  top: calc(var(--row) * 100% / 9);
+  width: calc(100% / 16);
+  height: calc(100% / 9);
+  outline: 2px solid var(--mint);
+  box-shadow: 0 0 0 3px #111e2c;
+  pointer-events: none;
+}
+.gan-zoom {
+  width: 100%;
+  aspect-ratio: 1;
+  background-size: 1600% 900%;
+  background-position: calc(var(--sample) * 100% / 15) calc(var(--row) * 100% / 8);
+  box-shadow: 0 0 0 1px var(--mint);
+}
+.gan-controls:not([hidden]) {
+  display: grid;
+  gap: 8px;
+}
+.gan-controls label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.gan-controls span {
+  color: var(--mint);
+}
+.gan-controls input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  min-width: 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+.gan-controls input:focus-visible {
+  outline: 2px solid var(--mint);
+}
+@container (min-width: 460px) {
+  .gan-picker:has(.gan-zoom:not([hidden])) {
+    grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
+  }
+  .gan-picker:has(.gan-zoom:not([hidden])) .gan-grid {
+    grid-column: auto;
+  }
+  .gan-controls:not([hidden]) {
+    grid-column: 1 / -1;
+    grid-template-columns: 9fr 16fr;
+    gap: 18px;
+  }
+}

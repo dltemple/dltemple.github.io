@@ -1,0 +1,30 @@
+- year: 2019
+  topic: Debris plumes
+  question: Which detections hold up from one frame to the next?
+  method: I trained a network to draw boxes around objects, glints, and debris plumes. A Kalman filter predicted where each box would be in the next image. The tracker matched those predictions to the new detections.
+  result: I reported 37.5% fewer spurious tracks across these six frames of Intelsat-29e. Look at frame 4, though. The tracker also dropped a plume label. Fewer boxes alone can’t tell you how many real events you missed.
+  title: Conditionally Augmented Temporal Anomaly Reasoner And Convolutional Tracking System (CATARACTS)
+  authors: Dwight Temple
+  source: Figures 12–13
+  page: 7
+  viewer: tracker-frames.html
+- year: 2018
+  topic: Synthetic images
+  question: How do you train on something you rarely see?
+  method: Most nights a satellite looks like a little dot. I had plenty of those images and very few of a satellite shedding debris. So I trained a generative adversarial network (GAN) to make more examples of unusual images. It took about six hours on a 6 GB GTX 1060.
+  result: Try sliding along a row. Each step moves between two inputs to the generator. In the second row, short horizontal marks turn into a bent streak. Every tile is synthetic. I used generated images to train a classifier, but the paper doesn’t show how the classifier would have done without them.
+  title: Synthetic Heterogeneous Anomaly and Maneuver - Neural Network Event Winnowing System (SHAM NNEWS)
+  authors: Dwight Temple
+  source: Figure 7
+  page: 5
+  viewer: gan-samples.html
+- year: 2017
+  topic: Orbital maneuvers
+  question: Can you tell from a few lines whether a satellite maneuvered?
+  method: We simulated satellites with and without a maneuver, then plotted where you’d see them in the sky. Each point gives a compass direction and an angle above the horizon. We trained a convolutional network on pictures of those paths.
+  result: The eight traces here are examples we picked for the paper. In a separate test on simulated orbits, our network with two convolutional layers scored 95.56% accuracy. With four or eight layers it scored 50.22%. All three had 2,048 neurons in the dense layer and 25 passes through the training data.
+  title: Network Enabled - Unresolved Residual Analysis and Learning (NEURAL)
+  authors: Dwight Temple, Mark Poole, and Matt Camp
+  source: Traces and Table 1
+  page: 6
+  viewer: trace-pairs.html
