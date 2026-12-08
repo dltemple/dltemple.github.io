@@ -61,6 +61,15 @@ examples:
 <section id="experiments">
   <div class="section-title"><h2>Experiments</h2><a href="/blog/">All writing <span aria-hidden="true">→</span></a></div>
   <ul class="notebook" role="list">
+    <li>
+      <a href="/running/#run-game">
+        <span aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--teal);color:white;font:400 clamp(24px,5vw,44px) var(--display)">6:26?</span>
+        <div>
+          <h3>Can you predict my next three miles? <span aria-hidden="true">→</span></h3>
+          <p>See my opening splits, take a look at the hills, and try to beat four predictions.</p>
+        </div>
+      </a>
+    </li>
     {% for post in site.posts %}
       {% if post.demo and page.examples[post.demo] %}
         <li>

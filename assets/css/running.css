@@ -15,7 +15,13 @@
 .run-heading h1 {
   margin: 0;
 }
+#running a,
+#running summary {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
 #running button,
+#running summary,
 #metric {
   cursor: pointer;
   font: inherit;
@@ -153,4 +159,14 @@
   #metric {
     margin: 0;
   }
+}
+.run-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 1rem;
+}
+.run-method {
+  margin-top: 1rem;
+  font-size: 0.95rem;
 }

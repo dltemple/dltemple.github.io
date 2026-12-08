@@ -1,0 +1,141 @@
+#run-race {
+  max-width: 880px;
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+  margin-block: 3rem;
+  border-top: 1px solid var(--line);
+}
+.race-controls,
+.race-lane > div:first-child,
+.race-axis {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.race-controls {
+  margin: 1.5rem 0;
+}
+#run-race #race-play {
+  width: 5.5rem;
+  padding: 0.6rem;
+  background: var(--ink);
+  color: white;
+  border: 0;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+#race-clock {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  height: 2rem;
+  cursor: pointer;
+  accent-color: var(--ink);
+}
+#race-time,
+.race-lane span {
+  white-space: nowrap;
+  font-size: 1rem;
+}
+.race-course {
+  margin-inline: 8px;
+}
+.race-lane,
+.race-hill span {
+  --place: var(--first);
+  color: var(--teal);
+}
+.race-lane + .race-lane,
+.race-hill span + span {
+  --place: var(--second);
+  color: var(--accent);
+}
+.race-track {
+  position: relative;
+  height: 4px;
+  margin: 0.7rem 0 1.5rem;
+  background: linear-gradient(to right, currentColor var(--place), var(--line) var(--place));
+}
+.race-track::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: var(--place);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: currentColor;
+  border-radius: 50%;
+}
+.race-axis,
+.race-profile small,
+#run-race caption,
+#race-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.race-hill {
+  height: 90px;
+  margin: 0.5rem 0 0.3rem;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.race-hill::before,
+.race-hill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--profile);
+  background: var(--muted);
+}
+.race-hill::after {
+  transform: translateY(2px);
+  background: var(--line);
+}
+.race-hill span {
+  position: absolute;
+  left: var(--place);
+  z-index: 1;
+  height: 100%;
+  border-left: 2px solid;
+}
+.race-hill span + span {
+  border-left-style: dashed;
+}
+#race-gap {
+  font: 400 clamp(1.6rem, 4vw, 2rem) / 1.25 var(--display);
+}
+#run-race summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+#run-race table {
+  width: min(100%, 32rem);
+  margin-top: 1rem;
+  font-size: 1rem;
+  border-collapse: collapse;
+}
+#run-race :is(td, th) {
+  text-align: right;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+#run-race caption,
+#run-race th:first-child {
+  text-align: left;
+}
+#run-race tbody th {
+  font-weight: 400;
+}
+@media (max-width: 480px) {
+  .race-controls {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  #race-clock {
+    order: 1;
+    flex: 1 0 100%;
+  }
+}

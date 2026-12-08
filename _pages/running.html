@@ -2,7 +2,7 @@
 layout: default
 title: Running
 permalink: /running/
-description: Dwight Temple’s monthly running mileage, moving time, pace, and climbing.
+description: Explore Dwight Temple’s running mileage, predict his next three miles, and replay two runs on the same hills.
 demo: running
 ---
 {% assign log = site.data.running %}
@@ -12,6 +12,7 @@ demo: running
     <h1 id="running-title">Running</h1>
   </div>
   {% assign runs = 0 %}
+  <p class="run-links"><a href="#run-game">Guess my pace ↓</a> <a href="#run-race">Race my past self ↓</a></p>
   {% assign meters = 0 %}
   {% for row in log.months %}
     {% assign runs = runs | plus: row.runs %}
@@ -34,7 +35,7 @@ demo: running
       <label>Compare months
         <select id="metric">
           <option value="distance">Distance</option>
-          <option value="pace">Moving pace</option>
+          <option value="pace">Average pace</option>
           <option value="climb">Climbing per mile</option>
           <option value="average">Distance per run</option>
         </select>
@@ -45,7 +46,15 @@ demo: running
     <p class="run-caption">Select a month for its totals. <span id="partial"></span></p>
   </div>
   <div class="run-bottom">
-    <small>Running totals through {{ log.through | date: "%b %-d, %Y" }}.</small>
+    <small>Watch totals through {{ log.through | date: "%b %-d, %Y" }}.</small>
   </div>
+  <details class="run-method">
+    <summary>How I count a mile</summary>
+    <p>I divide total watch timer time by total distance for average pace. The timer excludes pauses. I estimate climbing by adding elevation gains every 0.05 miles. Climbing per mile uses only runs with elevation data. Watch totals can differ from Strava’s.</p>
+    <p>For the experiments below, I use elapsed time, including pauses. I interpolate between watch readings at each distance marker.</p>
+  </details>
 </section>
 <script type="application/json" id="run-data">{{ log | jsonify }}</script>
+<script type="application/json" id="experiment-data">{{ site.data.run_experiments | jsonify }}</script>
+{% include run-game.html %}
+{% include run-race.html %}
