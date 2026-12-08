@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>
-      Chaos in a double pendulum · 
+      Chaos in a double pendulum ·
       Dwight Temple
     </title>
     <meta name="description" content="Release two double pendulums a tenth of a degree apart and see how long it takes for their paths to diverge.">
     <link rel="canonical" href="https://www.dwght.com/thoughts/2023/interactive-double-pendulum/">
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
     <link rel="stylesheet" href="/assets/css/temple.css">
-    
+
       <link rel="stylesheet" href="/assets/css/double_pendulum.css">
       <script defer src="/assets/js/double_pendulum.js"></script>
-    
+
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -23,45 +23,45 @@
       <nav aria-label="Main">
         <a
           href="/blog/"
-          
+
             aria-current="true"
-          
+
           >Writing</a
         >
         <a
           href="/publications/"
-          
+
           >Research</a
         >
         <a
           href="/photos/"
-          
+
           >Photos</a
         >
       </nav>
     </header>
     <main id="main"><article
-  
+
     class="interactive"
-  
+
 >
   <div class="post-meta">
     <a href="/blog/">← All writing</a>
-    
+
       <time datetime="2026-12-08">Updated Dec 8, 2026</time>
-    
+
   </div>
   <h1>Chaos in a double pendulum</h1>
-  <p>In this simulation, two pendulums start with their tips 1.75 millimeters apart. Eight seconds later, the gap is 2.62 meters. Play the swing from the start, or drag across the graph to find where the two paths split.</p>
+  <p>I ran the same double pendulum simulation twice, changing the starting angle of the lower rod by 0.1°. At release, the tips were 1.75 millimeters apart. Eight seconds later, they were 2.62 meters apart. Press play to see the full swing, or drag across the graph to pick a time.</p>
 
-<noscript>Enable JavaScript to run the pendulums. The two releases are compared below.</noscript>
+<noscript>Enable JavaScript to run the pendulums.</noscript>
 <section class="experiment pendulum" aria-label="Compare two double pendulums" hidden="">
   <div class="pendulum-stage">
     <div class="pendulum-legend">
       <span>Reference</span>
       <span>Offset</span>
     </div>
-    <canvas id="swings" role="img" aria-label="Overlaid pendulums with trails tracing their tips. The reference has solid rods and the offset has dashed rods."></canvas>
+    <canvas id="swings" role="img" aria-label="The dashed pendulum starts with an extra angle on its lower rod. The trails trace both tips over the last three seconds."></canvas>
     <div class="pendulum-playback">
       <button type="button" id="play">Play from start</button>
       <input id="seek" type="range" min="0" max="600" value="480" aria-label="Elapsed time" />
@@ -77,17 +77,17 @@
         <button type="button" data-angle="12" aria-pressed="false">Small swing</button>
       </div>
       <div class="pendulum-setting">
-        <label for="upper">Upper rod at release</label>
+        <label for="upper">Upper rod angle</label>
         <output for="upper" aria-live="off">130°</output>
         <input id="upper" type="range" min="-180" max="180" step="1" value="130" data-unit="°" />
       </div>
       <div class="pendulum-setting">
-        <label for="lower">Lower rod at release</label>
+        <label for="lower">Lower rod angle</label>
         <output for="lower" aria-live="off">0°</output>
         <input id="lower" type="range" min="-180" max="180" step="1" value="0" data-unit="°" />
       </div>
       <div class="pendulum-setting">
-        <label for="offset">Lower rod offset</label>
+        <label for="offset">Offset on lower rod</label>
         <output for="offset" aria-live="off">0.1°</output>
         <input id="offset" type="range" min="0" max="1" step="0.01" value="0.1" data-unit="°" />
       </div>
@@ -118,37 +118,31 @@
   </div>
 </section>
 
-<h2 id="change-the-height-of-the-drop">Change the height of the drop</h2>
+<h2 id="when-the-tips-come-close-again">When the tips come close again</h2>
 
-<p>Each pendulum has two hinged rods. The solid and dashed lines show separate runs laid over each other. Both start at rest. Only the dashed one gets the extra 0.1° on its lower rod. The faint trails follow the tips over the last three seconds.</p>
+<p>Drag slowly through the dip in the graph at 6.43 seconds. The tips are just 16 centimeters apart again. Watch the upper rods, though. They’re swinging in opposite directions.</p>
 
-<p>The angles are measured from straight down. At 90° a rod points right. At 180° it points straight up.</p>
+<p>I plotted the straight-line distance between the tips at each instant. To predict where either tip goes next, I need the angle and angular velocity of <strong>both</strong> rods. The faint trails show where each tip has been over the last three seconds.</p>
 
-<ul>
-  <li><strong>Large swing.</strong> The upper rod starts at 130°. The tips first get a meter apart about 5.1 seconds into the swing. At 6.43 seconds the gap is back down to 16 centimeters, but the upper rods are swinging in opposite directions.</li>
-  <li><strong>Small swing.</strong> The upper rod starts at 12°. The gap stays below 2.1 millimeters for the full ten seconds. Watch the vertical scale on the graph switch from meters to millimeters.</li>
-  <li><strong>Set the offset to zero.</strong> The paths coincide for the entire run, even on the large swing.</li>
-</ul>
+<h2 id="changing-the-release-angle">Changing the release angle</h2>
 
-<h2 id="why-the-gap-grows">Why the gap grows</h2>
+<p>Both pendulums start at rest. I measure each rod’s angle from straight down. At 90°, it points right. At 180°, it points straight up. The dashed pendulum gets the extra 0.1° on its lower rod. Set that offset to zero, and the paths coincide for the entire swing.</p>
 
-<p>As the upper rod swings, it moves the pivot of the lower rod. The lower mass pulls back on that pivot. How much it changes the upper rod’s motion depends on the angle between the two rods and how fast each is turning.</p>
+<p>Suppose I want the two predictions to agree within a meter. With <strong>Large swing</strong>, I release the upper rod at 130°. I get about 5.1 seconds before the tips first reach a meter apart. With <strong>Small swing</strong>, I release it at 12°. The graph switches to millimeters, and the distance stays below 2.1 mm for all ten seconds.</p>
 
-<p>For small swings, the motion is close to a combination of two regular oscillations. In one, the rods swing together. In the other, they swing in opposite directions.</p>
+<p>That’s the same uncertainty in the starting angle in both cases. How long I can predict the tip’s position depends on where I release the pendulum as well as how precisely I measure the angle.</p>
 
-<p>At larger angles, a slight change in timing can decide whether the lower rod swings back or goes all the way around. Each time that happens, the two runs start the next swing with different angles and speeds. The equations are deterministic. The difficulty is measuring the starting state precisely enough to predict a particular swing.</p>
+<p>The upper rod moves the pivot of the lower rod. The lower mass pulls on that pivot, changing how the upper rod swings. The effect depends on the angle between the rods and how fast each is turning.</p>
 
-<h2 id="what-the-graph-measures">What the graph measures</h2>
+<p>For small swings, I can approximate the motion by adding two regular oscillations. In one, the rods swing together. In the other, they swing in opposite directions. For a large swing, a small difference in timing can determine whether the lower rod turns back or goes all the way around. The equations are deterministic, but the two runs can start the next swing with very different angles and velocities.</p>
 
-<p>The graph shows the straight-line distance between the two lower masses at each instant. A dip means the tips passed near each other. They can still be moving in opposite directions. To predict what happens next, you need both angles and both angular velocities.</p>
+<h2 id="checking-the-simulation">Checking the simulation</h2>
 
-<p>For a concrete forecast, suppose I need the tip position to within one meter. With the default large swing, these two predictions disagree by that much after about five seconds. Change the release angle or the size of the offset and that time changes.</p>
+<p>I used two rigid, massless rods, each one meter long. There’s a point mass at the hinge and another at the free tip. Both presets use one kilogram per mass, gravity of 9.81 m/s², and zero drag. With drag, each mass feels a force proportional to its speed and opposite its motion.</p>
 
-<h2 id="inside-the-simulation">Inside the simulation</h2>
+<p>I solve for both angular accelerations together, then advance the angles and velocities using fourth-order Runge–Kutta at 480 steps per second. I save 60 positions per second for playback, so you can pause or scrub through the same run. <a href="/assets/js/double_pendulum.js">Simulation code</a></p>
 
-<p>Each rod is rigid, one meter long, and massless. One point mass sits at the hinge between the rods and another at the free tip. Both presets use one kilogram per mass, gravity of 9.81 m/s², and zero drag. Increasing drag adds a force on each mass proportional to its speed, opposite its motion.</p>
-
-<p>The <a href="/assets/js/double_pendulum.js">simulation code</a> solves for both angular accelerations together. It advances the angles and velocities with fourth-order Runge–Kutta at 480 steps per second and records 60 positions per second. Playback reads those positions, so pausing or scrubbing has no effect on the result.</p>
+<p>A chaotic swing amplifies rounding and integration errors too. I reran the large swing with half the time step to check the 2.62 m gap at eight seconds. It changed by less than 0.1 mm. I’d repeat that check for a different release or a longer prediction.</p>
 
 <details>
   <summary>Equations of motion</summary>
@@ -158,43 +152,40 @@
   <p>Here Δ = <i>a</i> − <i>b</i>, <i>g</i> is gravity, and <i>r</i> is the lower mass divided by the total mass. The cosine terms couple the accelerations. Once the code solves for both, it subtracts the drag rate times each rod’s angular velocity from that rod’s acceleration.</p>
 </details>
 
-<p>Rounding and integration errors also grow in a chaotic swing. Halving the time step changes the default eight-second gap by less than 0.1 millimeter. That check applies to this release and this time.</p>
+<p>In an earlier simulation, I plotted both angular velocities every time the upper rod crossed vertical. In another, I plotted the tip’s final position for many different starting states. Each plot is about 9 MB. <a href="/assets/html/double_pendulum_poincare.html">Poincaré section</a> · <a href="/assets/html/double_pendulum_heatmap.html">End-position map</a></p>
 
-<p>Two plots from my earlier simulations show other ways to study the motion. The <a href="/assets/html/double_pendulum_poincare.html">Poincaré section</a> plots the two angular velocities when the upper rod crosses vertical. The <a href="/assets/html/double_pendulum_heatmap.html">end-position map</a> plots where the tip finishes for many different starting states. Each opens a separate interactive plot of about 9 MB.</p>
 
-  
-    
+
     <aside>
       <h2>More to try</h2>
       <ul class="entries">
-  
+
   <li>
     <a href="/kvae/"
       ><time datetime="2026-12-08">Dec 2026</time>
-      <span>Can a KVAE see a bounce coming?</span><b aria-hidden="true">→</b>
+      <span>Tracking a bouncing ball with a KVAE</span><b aria-hidden="true">→</b>
     </a>
   </li>
-  
+
   <li>
     <a href="/thoughts/2023/activation-functions/"
       ><time datetime="2023-04-04">Apr 2023</time>
       <span>Activation functions and their slopes</span><b aria-hidden="true">→</b>
     </a>
   </li>
-  
+
   <li>
     <a href="/thoughts/2022/kalman-filter-radar-tensoflow/"
       ><time datetime="2022-09-25">Sep 2022</time>
-      <span>When Kalman filters disagree</span><b aria-hidden="true">→</b>
+      <span>Radar tracking with Kalman filters</span><b aria-hidden="true">→</b>
     </a>
   </li>
-  
+
 </ul>
 
     </aside>
-  
-</article>
 
+</article>
 </main>
     <footer>
       <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span

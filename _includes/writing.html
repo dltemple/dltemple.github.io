@@ -1,0 +1,10 @@
+<ul class="entries">
+  {% for post in include.posts %}
+  <li>
+    <a href="{{ post.url }}"
+      ><time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%b %Y' }}</time>
+      <span>{{ post.short_title | default: post.title | escape }}</span><b aria-hidden="true">{% if include.external %}↗{% else %}→{% endif %}</b>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

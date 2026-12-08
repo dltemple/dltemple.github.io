@@ -1,172 +1,139 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://www.dwght.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.dwght.com/" rel="alternate" type="text/html" /><updated>2026-12-08T14:52:17+00:00</updated><id>https://www.dwght.com/feed.xml</id><title type="html">Dwight Temple</title><subtitle>Machine learning engineer at Ramp. Writing, research, and photography by Dwight Temple.</subtitle><entry><title type="html">Can a KVAE see a bounce coming?</title><link href="https://www.dwght.com/kvae/" rel="alternate" type="text/html" title="Can a KVAE see a bounce coming?" /><published>2026-12-08T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/kvae</id><author><name></name></author><summary type="html"><![CDATA[Hide 15 frames of a bouncing ball. Compare a Kalman variational autoencoder with a model that knows how walls work.]]></summary></entry><entry><title type="html">Chaos in a double pendulum</title><link href="https://www.dwght.com/thoughts/2023/interactive-double-pendulum/" rel="alternate" type="text/html" title="Chaos in a double pendulum" /><published>2023-04-08T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2023/interactive-double-pendulum</id><author><name></name></author><summary type="html"><![CDATA[Release two double pendulums a tenth of a degree apart and see how long it takes for their paths to diverge.]]></summary></entry><entry><title type="html">Activation functions and their slopes</title><link href="https://www.dwght.com/thoughts/2023/activation-functions/" rel="alternate" type="text/html" title="Activation functions and their slopes" /><published>2023-04-04T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2023/activation-functions</id><author><name>Dwight Temple</name></author><category term="deep learning" /><category term="machine learning" /><category term="deep learning" /><category term="activation function" /><summary type="html"><![CDATA[Tune JaSIN, FINER, Snake, and HTAF alongside six familiar activations. See how the shape of each curve changes the gradient it passes backward.]]></summary></entry><entry><title type="html">When Kalman filters disagree</title><link href="https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow/" rel="alternate" type="text/html" title="When Kalman filters disagree" /><published>2022-09-25T01:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow</id><author><name></name></author><summary type="html"><![CDATA[Compare three ways to locate a beacon from distance readings. Then reconstruct a weather balloon’s flight through a radar blackout.]]></summary></entry><entry><title type="html">MacroFactor - Data Driven and Mentally Freeing</title><link href="https://www.dwght.com/thoughts/2022/macro-factor-is-the-best/" rel="alternate" type="text/html" title="MacroFactor - Data Driven and Mentally Freeing" /><published>2022-09-23T01:00:00+00:00</published><updated>2022-09-23T01:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2022/macro-factor-is-the-best</id><content type="html" xml:base="https://www.dwght.com/thoughts/2022/macro-factor-is-the-best/"><![CDATA[<p>If there’s one thing about me anyone knows, it’s that I’m frugal to the point of being _<em>slightly</em> off-putting_.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://www.dwght.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.dwght.com/" rel="alternate" type="text/html" /><updated>2026-12-08T15:06:21+00:00</updated><id>https://www.dwght.com/feed.xml</id><title type="html">Dwight Temple</title><subtitle>Interactive simulations, research papers, essays, and photos by Dwight Temple, a machine learning engineer at Ramp.</subtitle><entry><title type="html">Tracking a bouncing ball with a KVAE</title><link href="https://www.dwght.com/kvae/" rel="alternate" type="text/html" title="Tracking a bouncing ball with a KVAE" /><published>2026-12-08T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/kvae</id><author><name></name></author><summary type="html"><![CDATA[Hide 15 frames of a bouncing ball. Compare a Kalman variational autoencoder with a model that knows how walls work.]]></summary></entry><entry><title type="html">Chaos in a double pendulum</title><link href="https://www.dwght.com/thoughts/2023/interactive-double-pendulum/" rel="alternate" type="text/html" title="Chaos in a double pendulum" /><published>2023-04-08T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2023/interactive-double-pendulum</id><author><name></name></author><summary type="html"><![CDATA[Release two double pendulums a tenth of a degree apart and see how long it takes for their paths to diverge.]]></summary></entry><entry><title type="html">Activation functions and their slopes</title><link href="https://www.dwght.com/thoughts/2023/activation-functions/" rel="alternate" type="text/html" title="Activation functions and their slopes" /><published>2023-04-04T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2023/activation-functions</id><author><name>Dwight Temple</name></author><category term="deep learning" /><category term="machine learning" /><category term="deep learning" /><category term="activation function" /><summary type="html"><![CDATA[Tune JaSIN, FINER, Snake, and HTAF alongside six familiar activations. See how the shape of each curve changes the gradient it passes backward.]]></summary></entry><entry><title type="html">Radar tracking with Kalman filters</title><link href="https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow/" rel="alternate" type="text/html" title="Radar tracking with Kalman filters" /><published>2022-09-25T01:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow</id><author><name></name></author><summary type="html"><![CDATA[Compare three ways to locate a beacon from distance readings. Then reconstruct a weather balloon’s flight through a radar blackout.]]></summary></entry><entry><title type="html">Why I paid for MacroFactor</title><link href="https://www.dwght.com/thoughts/2022/macro-factor-is-the-best/" rel="alternate" type="text/html" title="Why I paid for MacroFactor" /><published>2022-09-23T01:00:00+00:00</published><updated>2022-09-23T01:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2022/macro-factor-is-the-best</id><content type="html" xml:base="https://www.dwght.com/thoughts/2022/macro-factor-is-the-best/"><![CDATA[<p>If there’s one thing people know about me, it’s that I’m frugal to the point of being <em>slightly</em> off-putting.</p>
 
-<p>Appetizers, non-essential fashion, random gadgets, and items that everyone deems as “must-have” completely pass me by.</p>
+<p>Appetizers, clothes I don’t need, random gadgets, and just about anything anyone deems a “must-have” completely pass me by.</p>
 
-<p>Apps (applications, like the kind on your phone) are by-and-far the easiest for me to pass.</p>
+<p>Apps (applications, like the kind on your phone) are by far the easiest for me to pass up. Why would I pay for an app to do something I can do myself, figure out how to do myself, or probably don’t need to do in the first place?</p>
 
-<p>Why would I buy an app to do something I can do myself, figure out how to do myself, or maybe I just don’t need to use?</p>
+<p>I’ve been a fitness and diet junkie for as long as I can remember. I’m the guy who’s had streaks of over three years on MyFitnessPal. You don’t want to compete against me in a close-your-rings challenge on the Apple Watch. I have notebooks, spreadsheets, and Evernote files full of years of workouts, progression plans, and aspirations.</p>
 
-<p>That being said; I’ve been a fitness and health and diet junkie for as long as I can remember.
-I’m that guy who has had 3+ year streaks on MyFitnessPal. You don’t want to compete against me in a Close-your-rings challenge with the Apple Watch. I have notebooks and spreadsheets and Evernotes laden with years of workouts, progression plans, and aspirations.</p>
-
-<p>I’ve always been increasingly skeptical of pay-for-service fitness apps because the typical use-case is preying on peoples’ insecurities in exchange for a promise of faster, better, and to be honest… lackluster results.</p>
-
-<hr />
+<p>I’m especially skeptical of paid fitness apps. Too many prey on people’s insecurities. They promise faster and better results and, to be honest, deliver pretty lackluster ones.</p>
 
 <h2 id="enter-stronger-by-science">Enter <a href="https://www.strongerbyscience.com/">Stronger By Science</a></h2>
 
-<p><a href="http://gregnuckols.com/">Greg Nuckols</a> and <a href="https://www.strongerbyscience.com/coaching/eric-trexler/">Eric Trexler</a> (two guest co-hosts on a globally distributed, audience captivating, strength science <a href="https://www.strongerbyscience.com/podcast/">podcast</a>) were also similarly frustrated with the fitness app landscape.</p>
+<p><a href="http://gregnuckols.com/">Greg Nuckols</a> and <a href="https://www.strongerbyscience.com/coaching/eric-trexler/">Eric Trexler</a>, two guest co-hosts of a <a href="https://www.strongerbyscience.com/podcast/">globally distributed podcast</a>, had their own frustrations with fitness apps. They helped put together a team to build one.</p>
 
-<p>Instead of abstaining from participating in the ecosystem, they decided to craft a potent team and deliver to market the most superior diet-assistance application.</p>
+<p>A year after <a href="https://www.strongerbyscience.com/macrofactor/">MacroFactor</a> launched, and after listening to well over 200 episodes of their podcast, I finally paid for it to see what all the hubbub was about.</p>
 
-<p>Of course, I was equally hesitant about falling for the same old song-and-dance. However, one year after the launch of <a href="https://www.strongerbyscience.com/macrofactor/">MacroFactor</a>, and after listening to <strong>»</strong> 200 podcasts from them, I decided to purchase and evaluate the new-fangled hubbaboloo.</p>
+<p>Working in machine learning and data science, I can’t help but be a little overly scrupulous about the math behind an app like this. Greg and Eric are smart guys, and they’re every bit as scrupulous.</p>
 
-<hr />
+<h2 id="how-much-do-i-actually-burn-in-a-day">How much do I actually burn in a day?</h2>
 
-<p>Being someone in the machine learning and data science field, I can’t help but be overly scrupulous with what goes into the backend of some basic apps. Greg and Eric are smart guys, and they are equally as scrupulous. As a result, they have delivered something that is scientifically sound, dynamic, and user-friendly in the truest sense.</p>
+<p>Total daily energy expenditure (TDEE) sounds simple and is awfully easy to get wrong.</p>
 
-<p>One of the simplest sounding, and easiest to compute improperly metrics is one’s total daily energy expenditure (TDEE).</p>
+<p>Put your age, weight, sex, body composition, and best guess at your activity level into a few online calculators. Say the estimates come back anywhere from 1,750 to 2,500 calories a day to maintain your weight. What am I supposed to do with a range that wide?</p>
 
-<p>On many online calculators, you can get a range of estimates by parametrizing your age, weight, sex, body-composition, and activity level estimates. You’ll quickly discover that these estimates vary wildly from (for example) 1,750 to 2,500 calories per day required for weight maintenance. Of course, that range is unwieldly large and can create confusion about how much and of what to consume for optimal body-composition results.</p>
+<p>Even if I log every workout, how do I account for all the fidgeting, wiggling, and moving around I do the rest of the day? The energy you spend doing that stuff is called non-exercise activity thermogenesis (NEAT).</p>
 
-<p>MacroFactor does something novel and data-driven about this and I’m obsessed.</p>
+<p>MacroFactor works backward from how much you eat and how your weight changes over time. I’m obsessed.</p>
 
-<p>Unlike other apps, it doesn’t add in estimates for all your steps, entered workouts, and other estimated expenditures because there is simply too much variance to account for between individuals. To complicate the picture further, non-exercise activity thermogenesis (NEAT), basically how much fidgeting and wiggling and non-planned output you perform can range from 200 – 1,000 calories per day.</p>
+<details>
+<summary>The math behind one way to smooth a weight trend</summary>
 
-<p>To resolve these many variances, MacroFactor <strong><em>appears</em></strong> to use some exponential smoothing and attempts to evaluate your estimated TDEE based on accurate energy consumption and your daily weigh-in trends.</p>
+<p>When I first tried the app, I suspected it used some form of exponential smoothing. Here’s how I’d do it on paper with Holt’s method. I don’t know the app’s exact formula.</p>
 
-<hr />
+<p>Let <i>y</i> be the weight on the scale, <i>S</i> the smoothed weight, and <i>b</i> the estimated change per day. For day <i>t</i>, the two updates are</p>
 
-<h2 id="for-those-who-are-interested-heres-the-formulas-and-initial-value-parameters">For those who are interested… here’s the formulas and initial value parameters.</h2>
+<p>S<sub>t</sub> = αy<sub>t</sub> + (1 − α)(S<sub>t−1</sub> + b<sub>t−1</sub>)<br />
+b<sub>t</sub> = γ(S<sub>t</sub> − S<sub>t−1</sub>) + (1 − γ)b<sub>t−1</sub></p>
 
-<p>\begin{eqnarray}
-S<em>t &amp; = &amp; \alpha y_t + (1 - \alpha)(S</em>{t-1} + b_{t-1}) &amp; &amp; 0 \le \alpha \le 1 <br />
-\end{eqnarray}</p>
+<p>Both α and γ range from 0 to 1. A larger α gives today’s weigh-in more say in the weight estimate. A larger γ gives the latest change in smoothed weight more say in the estimated daily trend.</p>
 
-<p>\begin{eqnarray}
-b<em>t &amp; = &amp; \gamma(S_t - S</em>{t-1}) + (1 - \gamma) b_{t-1} &amp; &amp; 0 \le \gamma \le 1
-\end{eqnarray}</p>
+<p>With four daily weigh-ins, you could start at the fourth weight and average the first three daily changes to estimate the trend. That gives S<sub>4</sub> = y<sub>4</sub> and b<sub>4</sub> = (y<sub>4</sub> − y<sub>1</sub>) / 3. The updates start on day five.</p>
+</details>
 
-<p>\begin{eqnarray}
-b_1 &amp; = &amp; \frac{1}{3} \left[ (y_2 - y_1) + (y_3 - y_2) + (y_4 - y_3) \right] <br />
-\end{eqnarray}</p>
+<h2 id="what-happens-when-my-weight-changes">What happens when my weight changes?</h2>
 
-<p>\(\alpha\) and \(\gamma\) are tunable parameters used in determining how much historical information
-and how much current informatino to keep and incorporate, respectively.</p>
+<p>If I’m consistent (and honest) about what I eat and weigh myself daily under the same conditions, it’s the best estimate of my expenditure I’ve come across.</p>
 
-<p>\(\alpha\) dictates how much of the current observation to add to the projected values
-\(\gamma\) is a term used to define how much of the historically trend to incorporate.</p>
+<p>Say I’m eating what I think are my maintenance calories, logging my food consistently, and weighing myself under similar conditions each morning. My weight trends up half a pound a week. Using the rough estimate of 3,500 calories per pound, that works out to a daily surplus of about 250 calories. I probably overestimated my expenditure, and now I have some idea by how much.</p>
 
-<p>In general… The larger \(\alpha\), the more emphasis is placed on new updates. the larger \(\gamma\), the “heavier” the historical trend is considered.</p>
+<p>Fine. You can do that with a pencil, paper, and a calculator. Why pay for it?</p>
 
-<p>Using Equation (3), one can kick-start the smoothing process. this requires (4) initial observations. In this case, the observations are weight.</p>
+<p>Because it’s <strong>COOL</strong> and it’s <strong>PRETTY</strong>.</p>
 
-<h2 id="its-beautiful-its-dynamic-it-tells-the-truth">It’s beautiful. It’s dynamic. It tells the truth.</h2>
+<p>Also, there’s the soy sauce problem.</p>
 
-<p>If the user is consistent (and honest) with energy consumption and weighing daily under identical circumstances, it appears to be the best true estimate of expenditure I’ve ever observed.</p>
+<p>Suppose your weight has been holding steady. One night, you have most of a bottle of soy sauce (please don’t do this), retain a bunch of water, and wake up five pounds heavier. Apply that same arithmetic to a single weigh-in and you’ve apparently eaten 17,500 calories over maintenance. A couple of days later, the water comes off and you’re back where you started.</p>
 
-<p>As your weight trend and eating patterns are established, the smoothing formula can be initialized, and the fun begins.</p>
+<p>That’s where the <a href="https://help.macrofactorapp.com/en/articles/21-weight-trend">weight trend</a> comes in. A single high weigh-in nudges the trend up a little. A few weeks of higher weigh-ins can move it a lot.</p>
 
-<p>If your weight being trending up, say, 0.5 pounds per week, and you’re eating “at” your supposed maintenance calories required. The TDEE estimation dynamically adjusts to fit the supposition that you (the user) are actually in a daily 250 calorie surplus. This means that your TDEE is actually 250 calories LOWER than what you initially suspected. The beauty is, now you can take action, lower your calories, and adjust without making radical changes abruptly.</p>
+<h2 id="why-does-it-matter">Why does it matter?</h2>
 
-<p>Well, one might say, that sounds really basic and doesn’t require anything other than pencil, paper, and a calculator if you can’t do basic math in your head. Why would someone pay for this?</p>
+<p>Mental health. It’s all about mental health.</p>
 
-<p>Because it’s <strong>COOL</strong> and it’s <strong>PRETTY</strong></p>
+<p>If you’ve been through periods of restriction, body recomposition, or intentional weight gain, you know how wild it can be. Unless you have a Spock-like demeanor, emotions happen, and you overreact.</p>
 
-<p>Let’s think of another practical scenario.</p>
+<p>You spend days restricting what you eat to compensate for your soy sauce mistake, go a little too hard on the donuts trying to gain weight, or just second-guess what to do every day.</p>
 
-<p>You’re targeting weight maintenance, and you’ve been holding steady, but one night you decide to have most of a bottle of soy sauce (please don’t do this). Because of physiological necessity to balance your blood-ion and intracellular ratios, you retain significantly more water.</p>
+<p>I like that MacroFactor doesn’t berate me for going over my target or suggest some wild swing in calories to make up for it. If you’ve ever seen <em>Matilda</em>, MacroFactor is Miss Honey, and every other app is the Trunchbull.</p>
 
-<p>As a result, your weight increases 5 pounds overnight.
-This is the beauty in using some exponential smoothing method. There is a time-weighted decay factor that “remembers” and “forgets” recent and forgone events (fluctuations in weight). The app won’t see a 5-pound overnight gain and assume you were in a 17,500 (5 * 3,500) calorie surplus and gained that much body tissue. Most likely, your weight will adjust down to baseline over the course of two days as your body sheds the excess water and you return to baseline. The smoothing model captures the trend; as a result, your TDEE estimate remains on track for the maintenance calories you’ve been consuming.</p>
+<p>I’m a lifelong skeptic, and I think it’s worth a try. Being able to look at the trend and go on with my day has been a relief. And you’re in the good hands of two guest co-hosts of a globally distributed podcast.</p>]]></content><author><name></name></author><category term="ramblings" /><summary type="html"><![CDATA[I could track my weight in a spreadsheet. What I liked about MacroFactor was how little I worried about any one weigh-in.]]></summary></entry><entry><title type="html">Podcasts ruined my life</title><link href="https://www.dwght.com/thoughts/2022/podcasts-ruined-my-life/" rel="alternate" type="text/html" title="Podcasts ruined my life" /><published>2022-09-12T18:40:16+00:00</published><updated>2022-09-12T18:40:16+00:00</updated><id>https://www.dwght.com/thoughts/2022/podcasts-ruined-my-life</id><content type="html" xml:base="https://www.dwght.com/thoughts/2022/podcasts-ruined-my-life/"><![CDATA[<p>I got to the point where I couldn’t imagine walking to the mailbox without a podcast playing.</p>
 
-<hr />
+<p>Optimization, entrepreneurship, emotionalism, connectedness, and the endless pursuit of excellence are fundamental to me. Probably to you, too.</p>
 
-<h2 id="what-does-all-this-mean-and-why-does-it-matter">What does all this mean and why does it matter?</h2>
+<p>Stumbling upon Lex Fridman, Sam Parr, Andrew Huberman, and Chase Chewning was a godsend. They and their guests can dramatically shift your perspective on any number of topics, and each host has his own cadence, sound, and demeanor.</p>
 
-<p>Mental health; it’s all about mental health</p>
+<p><strong>Lex</strong> blends scientific rigor with compassion, empathy, childlike curiosity, and hope.</p>
 
-<p>For those who have been through periods of restriction, body recomposition, or intentional weight gain, it is a WILD rollercoaster. Unless you have the diligence and a Spock-like demeanor, emotions happen, and you overreact.</p>
+<p><strong>Sam</strong> is a happy-go-lucky yet driven and passionate entrepreneur, always looking for an opportunity.</p>
 
-<p>These overreactions can be: days of sever-restriction to compensate for your soy sauce mistake, binging on too many donuts to accelerate your weight-gain endeavor, or simply being unsure about what to do on a daily basis.</p>
+<p><strong>Andrew</strong> is a practitioner and professor with a little bit of punk rocker in him and a pretty tumultuous upbringing. I like hearing him explain how to put the science to use in your own life.</p>
 
-<p>MacroFactor attempts to not penalize the user harshly through wild compensations in calories or berating you for being over your target for the day. As stated in the beginning, it is a diet assistance. If you’ve ever seen Matilda, MacroFactor is Ms. Honey and (every other app) is the Trunchbull.</p>
-
-<p>As someone who’s been a lifelong skeptic, I’ve given it a shot and I think you should likely try it too. It’s been relieving and comforting. Nonetheless, you’re in the good hands of two guest cohosts to a globally distributed podcast.</p>]]></content><author><name></name></author><category term="ramblings" /><summary type="html"><![CDATA[A newer and better way to track TDEE]]></summary></entry><entry><title type="html">Podcasts Ruined my Life</title><link href="https://www.dwght.com/thoughts/2022/podcasts-ruined-my-life/" rel="alternate" type="text/html" title="Podcasts Ruined my Life" /><published>2022-09-12T18:40:16+00:00</published><updated>2022-09-12T18:40:16+00:00</updated><id>https://www.dwght.com/thoughts/2022/podcasts-ruined-my-life</id><content type="html" xml:base="https://www.dwght.com/thoughts/2022/podcasts-ruined-my-life/"><![CDATA[<h1>Listening to Lex Fridman, Sam Parr, Andrew Huberman, and Chase Chewning slowly ruined my life. Here’s how I fixed it.</h1>
-
-<p>Optimization, entrepreneurship, emotionalism, connectedness, and the endless pursuit of excellence: each of these tenants are fundamental to me and probably you too!</p>
-
-<p>To stumble upon these guys is a Godsend. The words they and their guests breathe can dramatically shift your perspective on numerous topics and each host does so with their own distinct cadence, sound, and demeanor.</p>
-
-<p><strong>Lex:</strong> melding of scientific rigor, compassion, empathy, and child-like curiosity and hope.</p>
-
-<p><strong>Sam:</strong> happy-go-lucky, yet driven and passionate entrepreneur seeking opportunity</p>
-
-<p><strong>Andrew:</strong> insight into the mind of a practitioner, proclaimer, and professor of all things cutting edge and how to most potently apply to your life with a little bit of punk rocker and tumultuous underdog upbringing.</p>
-
-<p><strong>Chase:</strong> endless exploration, experimentation, and pursuit of everything self-care, self-actualization, and focusing on the truly important aspects of living a fulfilled life</p>
+<p><strong>Chase</strong> is always experimenting, trying to figure out how to take care of himself and what really matters in living a fulfilled life.</p>
 
 <p>You’ve probably experienced what I have.</p>
 
-<p>Thoughtfully preparing your morning coffee while eagerly awaiting the podcast to download for your run, commute, or existence.</p>
+<p>You’re making your morning coffee, eagerly waiting for a podcast to download for your run, commute, or existence.</p>
 
 <p>You did it! You hacked the system.</p>
 
-<p>You transformed into that idealized dream of a person who enjoys long cardio, lifting, or just not despising your commute. To top it off, you get to factually saturate every wrinkle in your brain. Your brain that was convinced it was becoming increasingly attuned to your weaknesses, improving them, and bursting through next obstacles. You’re going to conquer the world!</p>
+<p>You’ve become someone who enjoys long bouts of cardio, enjoys lifting, or at least no longer despises the commute. To top it off, you get to saturate every wrinkle in your brain with facts. You’re getting better at spotting your weaknesses and working on them. You’re going to conquer the world!</p>
 
-<p>Weeks, months, years pass, and you’re a bit better at whatever activity you’ve chosen. You’ve probably burned through numerous pairs of shoes and purchased some more secure headphones for your runs to ensure you don’t miss a single utterance of a Fridman phrase. You’re now getting 5-10 minutes of sunlight after waking up to optimize your circadian rhythm. You prolong your caffeine intake, fast for 16 hours, don’t eat within 2 hours of sleep, keep your eyes open for arbitrage opportunities in the market… the list continues indefinitely.</p>
+<p>Weeks, months, years pass, and you’re a bit better at whatever activity you’ve chosen. You’ve burned through several pairs of shoes and bought headphones that stay put on your runs so you don’t miss a single utterance of a Fridman phrase. You’re getting 5 to 10 minutes of sunlight when you wake up. You time your caffeine intake, fast for 16 hours, avoid eating within 2 hours of bedtime, and keep an eye out for arbitrage opportunities.</p>
 
-<p>Life is great! I mean, how can it not be? You’ve been exposed to philosophy, cutting-edge genomics, hormonal optimization, copywriting, micro dosing psilocybin for and its anxiolytic
-effects, dietary and training approaches for longevity, how to best market to your audience, how to create an audience, the importance of sleep, cryptocurrency and all its promise, flaws, schemes, and scams.</p>
+<p>Life is great! I mean, how could it not be? You’ve heard people talk about philosophy, genomics, hormones, copywriting, microdosing psilocybin, training for longevity, building an audience, and cryptocurrency in all its promise, flaws, schemes, and scams.</p>
 
 <ul>
-  <li>How to be focused</li>
+  <li>How to focus</li>
   <li>How to start your morning</li>
   <li>What to eat</li>
-  <li>When to sleep</li>
-  <li>When to wake up</li>
-  <li>What temperature you should sleep at</li>
+  <li>When to sleep and when to wake up</li>
+  <li>What temperature your bedroom should be</li>
   <li>Which muscles to target</li>
-  <li>Which compound lifts are most potent</li>
-  <li>How long should I be able to dead-hang for</li>
+  <li>Which compound lifts are most effective</li>
+  <li>How long you should be able to dead hang</li>
   <li>How to bulletproof your knees</li>
   <li>How to bulletproof your coffee</li>
 </ul>
 
-<p><strong>…</strong></p>
+<p>I think you get it.</p>
 
-<p>I think you get it</p>
+<p>Seemingly out of nowhere, and yet <em>slowly</em>, you start to feel uneasy. You haven’t abruptly changed anything. You’ve just managed to squeeze most of what you’ve learned from your “peers” into an already cramped daily routine.</p>
 
-<p>Seemingly, out of nowhere, and yet <em>slowly</em>, you began to feel uneasy. Your finely tuned routines and habits were fine. You hadn’t abruptly changed anything. You’d just carefully sewn and injected most of what you’d been learning from your “peers” into your cramped daily routine. Life was good though if you were consuming more high-density information.</p>
+<p>You queue up as many podcasts as possible. Walking the dog, going to the mailbox, stumbling down the hall to the kitchen? At least one headphone in, piping someone’s melodious voice into your skull.</p>
 
-<p>You’d queue as many podcasts as possible to listen to throughout the day. You couldn’t imagine walking the dog, going to the mailbox, corralling yourself to the kitchen, stumbling down the hall, without one or both of your headphones playing someone’s melodious facts and voice into your skull.</p>
+<p>Your mind is perpetually churning through all the things you ought to be doing. Let a few slip and your life will be in shambles. You’ll be in tattered rags, unfulfilled, suboptimal… anything but great and definitely not excellent.</p>
 
-<p>Your mind was perpetually churning with the incessant life optimization schemas. Schemas that if you didn’t follow, your life would return to shambles. You’d be in tattered rags, unfulfilled, non-optimal… anything but great and definitely not excellent.</p>
+<p>You’re eternally confused and pursuing everything.</p>
 
-<p>You’d be eternal confused and pursuing everything.</p>
+<p>You start to feel like you’re addicted to podcasts, or to collecting information in general. But that’s not possible, is it? Addictions are detrimental. How can learning to be a better person 100% of the time be an addiction? You rationalize it, move on with your day, and try to ignore the uncomfortable feeling that maybe something isn’t quite right.</p>
 
-<p>You feel like your addicted to podcasts and information curation in general. But that’s not possible, is it? Addictions are for people with problems. Addictions are detrimental. How can learning to be a better person 100% of the time be an addiction? You rationalize, move on with your day, and silence the uncomfortable itch that maybe something isn’t quite right.</p>
+<p>For months, I couldn’t figure out why I wasn’t as content as I thought I should be. I had so much going right for me. Why couldn’t I quiet my mind anymore and just relax?</p>
 
-<p>For months, you failed to pinpoint the source of the muted yet screaming voice emanating from somewhere within as to why EXACTLY you aren’t as content as you should be. You’ve got so much going right for you. Where is this discomfort coming from? Why can’t I quite my mind anymore and just relax?</p>
-
-<p>Because it isn’t exactly coming from within you in the first place.</p>
-
-<p>It is reinforced day-in and day-out through recognition of the short fallings in your life and the life that you are supposed to be executing according to all the brilliant information you intentionally consume.</p>
-
-<p>After all, how can you be presented with the truth and then actively turn away from it? How could you viscerally connect with these phenoms of humans only to disregard their evidence-based practices that will help you have a better life?</p>
+<p>All day, every day, I was comparing the life I led with the one I ought to be leading if I took every bit of advice I’d heard. After all, if I believed these people and the evidence they presented, how could I justify ignoring them?</p>
 
 <p>Lex, Sam, Chase, and Andrew would never recommend this all-or-nothing approach. Of course, they don’t expect perfection or disciple-like compliance with their recommendations, thoughts, and opinions.</p>
 
-<p>So, what can you do about it? How could you possibly escape the gravitron wheel of self-betterment, performance optimization, mental clarity, entrepreneurship, while trying to lead a fulfilled and meaningful life?</p>
+<p>So, what can you do about it?</p>
 
 <p>It’s incredibly simple, but it is incredibly uncomfortable.</p>
 
-<p>Be with yourself. Be with your thoughts. Be someone who thinks deeply without the incessant external stimulus of thought-leaders.</p>
+<p>Be with yourself. Be with your thoughts.</p>
 
-<p>Instead of listening to these people day-in and day-out, pause between their words. Let them simmer. Much like any stressor, lifting weights, learning a foreign language, getting better at a new job… it’s tough. It requires bouts of resistance and bouts of recovery. You shouldn’t treat your mind any differently. It needs deep rest. It needs moments of solitude to refine the tremendous stimulus you subject it to.</p>
+<p>Instead of listening to these people day in and day out, pause between their words. Let them simmer. Lifting weights, learning a foreign language, getting better at a new job… it’s tough. It takes bouts of effort and bouts of recovery. You shouldn’t treat your mind any differently. It needs deep rest. It needs moments of solitude to make sense of everything you subject it to.</p>
 
-<p>Give it a try. Let yourself get lost within your own thoughts. Let your mind wonder as you wander.</p>
+<p>Give it a try. Let yourself get lost in your own thoughts. Let your mind wonder as you wander.</p>
 
-<p>Something that I can guarantee is that you will be astounded by the mental clarification that occurs when you begin to pay attention to the spaces in between words of wisdom. When you let them crystalize and intentionally thread them into your own thought patterns instead of conforming to someone else’s.</p>
+<p>I think you’ll be astounded by how much clearer your thinking gets when you start paying attention to the spaces between words of wisdom. Give those ideas time to crystallize and figure out which ones you want to make your own.</p>
 
-<h1 id="be-you">Be you.</h1>]]></content><author><name></name></author><category term="ramblings" /><summary type="html"><![CDATA[Something about my mind]]></summary></entry></feed>
+<p><strong>Be you.</strong></p>]]></content><author><name></name></author><category term="ramblings" /><summary type="html"><![CDATA[I got to the point where I couldn’t imagine walking to the mailbox without a podcast playing.]]></summary></entry></feed>

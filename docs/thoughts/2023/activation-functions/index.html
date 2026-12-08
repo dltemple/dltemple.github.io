@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>
-      Activation functions and their slopes · 
+      Activation functions and their slopes ·
       Dwight Temple
     </title>
     <meta name="description" content="Tune JaSIN, FINER, Snake, and HTAF alongside six familiar activations. See how the shape of each curve changes the gradient it passes backward.">
     <link rel="canonical" href="https://www.dwght.com/thoughts/2023/activation-functions/">
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
     <link rel="stylesheet" href="/assets/css/temple.css">
-    
+
       <link rel="stylesheet" href="/assets/css/activation-functions.css">
       <script defer src="/assets/js/activation-functions.js"></script>
-    
+
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -23,36 +23,36 @@
       <nav aria-label="Main">
         <a
           href="/blog/"
-          
+
             aria-current="true"
-          
+
           >Writing</a
         >
         <a
           href="/publications/"
-          
+
           >Research</a
         >
         <a
           href="/photos/"
-          
+
           >Photos</a
         >
       </nav>
     </header>
     <main id="main"><article
-  
+
     class="interactive"
-  
+
 >
   <div class="post-meta">
     <a href="/blog/">← All writing</a>
-    
+
       <time datetime="2026-12-08">Updated Dec 8, 2026</time>
-    
+
   </div>
   <h1>Activation functions and their slopes</h1>
-  <p>Two ways to fit fine detail in an image are to make a neuron oscillate in a narrow window or to make it oscillate faster as the input grows. With the settings below, JaSIN passes no gradient at <i>x</i> = 3. FINER multiplies it by 2.56.</p>
+  <p>Suppose I’m training a network to take a pixel’s coordinates and predict its color. To draw fine stripes, the color has to change quickly over a short distance. Both JaSIN and FINER let me do that. But at <i>x</i> = 3 with these settings, JaSIN cuts the gradient to zero and FINER multiplies it by about 2.56.</p>
 
 <div class="experiment activations" hidden="">
   <div class="activation-controls">
@@ -88,44 +88,40 @@
       <canvas aria-hidden="true"></canvas>
     </div>
   </div>
-  <div class="activation-hint">Drag either plot to set <i>x</i>. The vertical scales adjust to fit both curves.</div>
+  <div class="activation-hint">Drag across either plot to set <i>x</i>. The vertical scales adjust to fit both curves.</div>
 </div>
 
-<noscript>Enable JavaScript to compare the curves interactively.</noscript>
+<noscript>Enable JavaScript to plot the curves.</noscript>
 
-<h2 id="what-travels-backward">What travels backward?</h2>
+<h2 id="reading-the-slope-plot">Reading the slope plot</h2>
 
-<p>A neuron receives a weighted sum <i>x</i> and sends its activation <i>f(x)</i> to the next layer. During backpropagation, we know how sensitive the loss is to that output. To find its sensitivity to the input, we multiply by the local slope <i>f′(x)</i>. That’s the chain rule.</p>
+<p>A neuron takes a weighted sum <i>x</i> and outputs <i>f(x)</i>. During backpropagation, I multiply the gradient of the loss at the output by <i>f′(x)</i> to get the gradient at the input. That’s the chain rule. The slope plot shows the multiplier at each input.</p>
 
-<p>Say the gradient arriving at the output is 2. At <i>x</i> = 0, the gradient at the input is 2 for tanh and 0.5 for sigmoid. <a data-first="Tanh" data-second="Sigmoid" data-input="3">Move the input to 3</a> and the order reverses. It’s about 0.020 for tanh and 0.090 for sigmoid. Both curves flatten out as the input grows, but tanh flattens faster.</p>
+<p><a data-first="JaSIN" data-second="FINER" data-input="3">JaSIN and FINER</a> behave differently as you move away from zero. JaSIN fits all its triangular waves into a fixed interval. Double the cycle count and each segment gets twice as steep. Outside that interval, the slope is zero. FINER’s waves get closer together farther from zero. The output stays between −1 and 1, but the slope oscillates over a wider range.</p>
 
-<h2 id="waves-ripples-and-switches">Waves, ripples, and switches</h2>
+<p>To see what a parameter does, I’d pick the same function in both menus and adjust one slider. That leaves the original curve on the plot for comparison.</p>
 
-<p><a data-first="JaSIN" data-second="FINER" data-input="3">Compare JaSIN and FINER at 3</a>. Imagine a network that takes a pixel’s coordinates and predicts its color. To draw fine stripes, the output has to vary quickly across neighboring pixels. JaSIN fits a chosen number of triangular waves inside a fixed interval. Doubling the cycle count doubles the slope magnitude on each segment. Outside the interval, the slope stays zero. FINER packs waves closer together as you move away from zero. Its output stays between −1 and 1 even as its slope swings through a wider range.</p>
+<p><a data-first="Snake" data-second="Swish" data-input="0.39">Compare Snake and Swish near 0.4</a>. Raise Snake’s scale <i>a</i>. The oscillation it adds to a straight line gets smaller and repeats more often. Even as the output gets closer to a straight line, the slope still varies from 0 to 2. Snake never slopes downward.</p>
 
-<p><a data-first="Snake" data-second="Swish" data-input="0.39">Compare Snake and Swish near 0.4</a>. Snake adds a periodic ripple to a straight line. Raise its scale <i>a</i> and the ripple gets smaller and repeats more often. Watch the slope. It still oscillates between 0 and 2. The curve can flatten or steepen without ever turning downward.</p>
+<p><a data-first="HTAF" data-second="Sigmoid" data-input="0">HTAF and sigmoid</a> both output 0.5 at zero. HTAF applies a sigmoid to a scaled tanh. At the default gain of 6, its slope there is 2.25, nine times sigmoid’s. Raising the gain makes the transition steeper. Move out to 3 and almost none of the gradient gets through.</p>
 
-<p><a data-first="HTAF" data-second="Sigmoid" data-input="0">Compare HTAF and sigmoid at zero</a>. HTAF applies a sigmoid to a scaled tanh. Both curves pass through 0.5, but at the default gain of 6, HTAF’s slope there is 2.25, nine times sigmoid’s. Raise the gain and the output looks more like a binary switch. Slide out to 3 to see how little gradient gets through far from the switch.</p>
+<h2 id="which-inputs-does-the-neuron-actually-see">Which inputs does the neuron actually see?</h2>
 
-<p>To isolate one parameter, pick the same function twice and move just one of its sliders.</p>
+<p>For a hidden layer, I’d plot the distribution of <i>x</i> across examples before choosing between two curves. A tanh unit that usually sees inputs near zero behaves quite differently from one that usually sees inputs near 4.</p>
 
-<h2 id="what-happens-below-zero">What happens below zero?</h2>
+<p>Take an incoming gradient of 2. At zero, I get 2 back through tanh and 0.5 through sigmoid. <a data-first="Tanh" data-second="Sigmoid" data-input="3">At 3, sigmoid passes back more than tanh</a>. I get about 0.020 through tanh and 0.090 through sigmoid. Both curves flatten as the input grows, but tanh flattens faster.</p>
 
-<p><a data-first="ReLU" data-second="Leaky ReLU" data-input="-2">Compare ReLU and leaky ReLU at −2</a>. ReLU outputs zero for every negative input. Its slope is zero there, so this example contributes no gradient through that neuron. Leaky ReLU keeps a small slope of 0.01. At exactly zero, both curves have a corner. The open circles mark the two one-sided slopes. Training code has to choose a value at that point.</p>
+<p>For ReLU, I’d check how often each unit sees a positive input. <a data-first="ReLU" data-second="Leaky ReLU" data-input="-2">Compare ReLU and leaky ReLU at −2</a>. ReLU’s output and slope are both zero for any negative input. That example contributes no gradient through the unit. Leaky ReLU keeps a slope of 0.01. At zero, both curves have a corner. I’ve marked the slopes on either side with open circles. The derivative is undefined there, so the training code has to choose a value.</p>
 
-<p><a data-first="ELU" data-second="Swish" data-input="-2">Compare ELU and Swish at −2</a>. Both outputs are negative, but their slopes have opposite signs. ELU increases as the input increases. Swish dips to a minimum near −1.28 before rising again. To the left of that minimum, it reverses the sign of the gradient.</p>
+<p><a data-first="ELU" data-second="Swish" data-input="-2">ELU and Swish at −2</a> both give negative outputs, but their slopes have opposite signs. ELU increases as the input increases. Swish reaches a minimum near −1.28. To the left of that minimum, it reverses the sign of the gradient.</p>
 
-<h2 id="which-slope-matters-in-practice">Which slope matters in practice?</h2>
-
-<p>For a hidden layer, I’d start by plotting the inputs the neurons actually receive. A tanh unit that spends most of its time near zero behaves very differently from one that spends most of its time near 4. For ReLU, check how often each unit sees a positive input across examples.</p>
-
-<p>The output layer has a different job. In binary classification, sigmoid maps a score to a probability. With binary cross-entropy, the gradient of the loss with respect to that score simplifies to <em>predicted probability − target</em>. A confidently wrong prediction can still produce a large gradient even where the sigmoid curve looks flat.</p>
+<p>At the output layer, I’d look at the loss and the activation together. In binary classification, sigmoid turns a score into a probability. With binary cross-entropy, the gradient of the loss with respect to that score simplifies to <em>predicted probability − target</em>. A confidently wrong prediction can still produce a large gradient where the sigmoid curve looks flat.</p>
 
 <details class="activation-formulas">
   <summary>Formulas and original papers</summary>
   <dl>
     <dt>JaSIN</dt>
-    <dd>I set b = 1.2. For |x| &lt; 2b, the output is b T(nx/b), where T is the triangle wave that joins (−2, 0), (−1, −1), (0, 0), (1, 1), and (2, 0) and repeats every 4 units. The slope is +n or −n on each segment. Beyond the window, output and slope are zero. Open circles mark the one-sided slopes at each corner and window edge, where the derivative is undefined. <a href="https://arxiv.org/abs/2611.31666">Hekal et al., November 2026 preprint, Eq. 1</a>.</dd>
+    <dd>I set b = 1.2. For |x| &lt; 2b, the output is b T(nx/b), where T is the triangle wave that joins (−2, 0), (−1, −1), (0, 0), (1, 1), and (2, 0) and repeats every 4 units. The slope is +n or −n on each segment. The output and slope are zero outside that interval. Open circles mark the one-sided slopes at each corner and window edge, where the derivative is undefined. <a href="https://arxiv.org/abs/2611.31666">Hekal et al., November 2026 preprint, Eq. 1</a>.</dd>
     <dt>FINER</dt>
     <dd>Let u = ω(1 + |x|)x. The output is sin(u) and the slope is ω(1 + 2|x|) cos(u). The plot shows the scalar activation used in the FINER coordinate network. <a href="https://arxiv.org/abs/2312.02434">Liu et al., CVPR 2024</a>.</dd>
     <dt>Snake</dt>
@@ -145,39 +141,38 @@
   </dl>
 </details>
 
-  
-    
+
+
     <aside>
       <h2>More to try</h2>
       <ul class="entries">
-  
+
   <li>
     <a href="/kvae/"
       ><time datetime="2026-12-08">Dec 2026</time>
-      <span>Can a KVAE see a bounce coming?</span><b aria-hidden="true">→</b>
+      <span>Tracking a bouncing ball with a KVAE</span><b aria-hidden="true">→</b>
     </a>
   </li>
-  
+
   <li>
     <a href="/thoughts/2023/interactive-double-pendulum/"
       ><time datetime="2023-04-08">Apr 2023</time>
       <span>Chaos in a double pendulum</span><b aria-hidden="true">→</b>
     </a>
   </li>
-  
+
   <li>
     <a href="/thoughts/2022/kalman-filter-radar-tensoflow/"
       ><time datetime="2022-09-25">Sep 2022</time>
-      <span>When Kalman filters disagree</span><b aria-hidden="true">→</b>
+      <span>Radar tracking with Kalman filters</span><b aria-hidden="true">→</b>
     </a>
   </li>
-  
+
 </ul>
 
     </aside>
-  
-</article>
 
+</article>
 </main>
     <footer>
       <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span

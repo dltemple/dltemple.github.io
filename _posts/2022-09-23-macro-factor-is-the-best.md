@@ -1,103 +1,78 @@
 ---
 layout: post
-title: MacroFactor - Data Driven and Mentally Freeing
+title: Why I paid for MacroFactor
 date: 2022-09-23 01:00:00
-description: A newer and better way to track TDEE
+description: I could track my weight in a spreadsheet. What I liked about MacroFactor was how little I worried about any one weigh-in.
 categories: ramblings
 ---
 
-If there’s one thing about me anyone knows, it’s that I’m frugal to the point of being \__slightly_ off-putting\_.
+If there’s one thing people know about me, it’s that I’m frugal to the point of being _slightly_ off-putting.
 
-Appetizers, non-essential fashion, random gadgets, and items that everyone deems as “must-have” completely pass me by.
+Appetizers, clothes I don’t need, random gadgets, and just about anything anyone deems a “must-have” completely pass me by.
 
-Apps (applications, like the kind on your phone) are by-and-far the easiest for me to pass.
+Apps (applications, like the kind on your phone) are by far the easiest for me to pass up. Why would I pay for an app to do something I can do myself, figure out how to do myself, or probably don’t need to do in the first place?
 
-Why would I buy an app to do something I can do myself, figure out how to do myself, or maybe I just don’t need to use?
+I’ve been a fitness and diet junkie for as long as I can remember. I’m the guy who’s had streaks of over three years on MyFitnessPal. You don’t want to compete against me in a close-your-rings challenge on the Apple Watch. I have notebooks, spreadsheets, and Evernote files full of years of workouts, progression plans, and aspirations.
 
-That being said; I’ve been a fitness and health and diet junkie for as long as I can remember.
-I’m that guy who has had 3+ year streaks on MyFitnessPal. You don’t want to compete against me in a Close-your-rings challenge with the Apple Watch. I have notebooks and spreadsheets and Evernotes laden with years of workouts, progression plans, and aspirations.
-
-I’ve always been increasingly skeptical of pay-for-service fitness apps because the typical use-case is preying on peoples’ insecurities in exchange for a promise of faster, better, and to be honest… lackluster results.
-
----
+I’m especially skeptical of paid fitness apps. Too many prey on people’s insecurities. They promise faster and better results and, to be honest, deliver pretty lackluster ones.
 
 ## Enter [Stronger By Science](https://www.strongerbyscience.com/)
 
-[Greg Nuckols](http://gregnuckols.com/) and [Eric Trexler](https://www.strongerbyscience.com/coaching/eric-trexler/) (two guest co-hosts on a globally distributed, audience captivating, strength science [podcast](https://www.strongerbyscience.com/podcast/)) were also similarly frustrated with the fitness app landscape.
+[Greg Nuckols](http://gregnuckols.com/) and [Eric Trexler](https://www.strongerbyscience.com/coaching/eric-trexler/), two guest co-hosts of a [globally distributed podcast](https://www.strongerbyscience.com/podcast/), had their own frustrations with fitness apps. They helped put together a team to build one.
 
-Instead of abstaining from participating in the ecosystem, they decided to craft a potent team and deliver to market the most superior diet-assistance application.
+A year after [MacroFactor](https://www.strongerbyscience.com/macrofactor/) launched, and after listening to well over 200 episodes of their podcast, I finally paid for it to see what all the hubbub was about.
 
-Of course, I was equally hesitant about falling for the same old song-and-dance. However, one year after the launch of [MacroFactor](https://www.strongerbyscience.com/macrofactor/), and after listening to **>>** 200 podcasts from them, I decided to purchase and evaluate the new-fangled hubbaboloo.
+Working in machine learning and data science, I can’t help but be a little overly scrupulous about the math behind an app like this. Greg and Eric are smart guys, and they’re every bit as scrupulous.
 
----
+## How much do I actually burn in a day?
 
-Being someone in the machine learning and data science field, I can’t help but be overly scrupulous with what goes into the backend of some basic apps. Greg and Eric are smart guys, and they are equally as scrupulous. As a result, they have delivered something that is scientifically sound, dynamic, and user-friendly in the truest sense.
+Total daily energy expenditure (TDEE) sounds simple and is awfully easy to get wrong.
 
-One of the simplest sounding, and easiest to compute improperly metrics is one’s total daily energy expenditure (TDEE).
+Put your age, weight, sex, body composition, and best guess at your activity level into a few online calculators. Say the estimates come back anywhere from 1,750 to 2,500 calories a day to maintain your weight. What am I supposed to do with a range that wide?
 
-On many online calculators, you can get a range of estimates by parametrizing your age, weight, sex, body-composition, and activity level estimates. You’ll quickly discover that these estimates vary wildly from (for example) 1,750 to 2,500 calories per day required for weight maintenance. Of course, that range is unwieldly large and can create confusion about how much and of what to consume for optimal body-composition results.
+Even if I log every workout, how do I account for all the fidgeting, wiggling, and moving around I do the rest of the day? The energy you spend doing that stuff is called non-exercise activity thermogenesis (NEAT).
 
-MacroFactor does something novel and data-driven about this and I’m obsessed.
+MacroFactor works backward from how much you eat and how your weight changes over time. I’m obsessed.
 
-Unlike other apps, it doesn’t add in estimates for all your steps, entered workouts, and other estimated expenditures because there is simply too much variance to account for between individuals. To complicate the picture further, non-exercise activity thermogenesis (NEAT), basically how much fidgeting and wiggling and non-planned output you perform can range from 200 – 1,000 calories per day.
+<details>
+<summary>The math behind one way to smooth a weight trend</summary>
 
-To resolve these many variances, MacroFactor **_appears_** to use some exponential smoothing and attempts to evaluate your estimated TDEE based on accurate energy consumption and your daily weigh-in trends.
+<p>When I first tried the app, I suspected it used some form of exponential smoothing. Here’s how I’d do it on paper with Holt’s method. I don’t know the app’s exact formula.</p>
 
----
+<p>Let <i>y</i> be the weight on the scale, <i>S</i> the smoothed weight, and <i>b</i> the estimated change per day. For day <i>t</i>, the two updates are</p>
 
-## For those who are interested... here's the formulas and initial value parameters.
+<p>S<sub>t</sub> = αy<sub>t</sub> + (1 − α)(S<sub>t−1</sub> + b<sub>t−1</sub>)<br />
+b<sub>t</sub> = γ(S<sub>t</sub> − S<sub>t−1</sub>) + (1 − γ)b<sub>t−1</sub></p>
 
-\begin{eqnarray}
-S*t & = & \alpha y_t + (1 - \alpha)(S*{t-1} + b\_{t-1}) & & 0 \le \alpha \le 1 \\
-\end{eqnarray}
+<p>Both α and γ range from 0 to 1. A larger α gives today’s weigh-in more say in the weight estimate. A larger γ gives the latest change in smoothed weight more say in the estimated daily trend.</p>
 
-\begin{eqnarray}
-b*t & = & \gamma(S_t - S*{t-1}) + (1 - \gamma) b\_{t-1} & & 0 \le \gamma \le 1
-\end{eqnarray}
+<p>With four daily weigh-ins, you could start at the fourth weight and average the first three daily changes to estimate the trend. That gives S<sub>4</sub> = y<sub>4</sub> and b<sub>4</sub> = (y<sub>4</sub> − y<sub>1</sub>) / 3. The updates start on day five.</p>
+</details>
 
-\begin{eqnarray}
-b_1 & = & \frac{1}{3} \left[ (y_2 - y_1) + (y_3 - y_2) + (y_4 - y_3) \right] \\
-\end{eqnarray}
+## What happens when my weight changes?
 
-$$\alpha$$ and $$ \gamma $$ are tunable parameters used in determining how much historical information
-and how much current informatino to keep and incorporate, respectively.
+If I’m consistent (and honest) about what I eat and weigh myself daily under the same conditions, it’s the best estimate of my expenditure I’ve come across.
 
-$$\alpha$$ dictates how much of the current observation to add to the projected values
-$$\gamma$$ is a term used to define how much of the historically trend to incorporate.
+Say I’m eating what I think are my maintenance calories, logging my food consistently, and weighing myself under similar conditions each morning. My weight trends up half a pound a week. Using the rough estimate of 3,500 calories per pound, that works out to a daily surplus of about 250 calories. I probably overestimated my expenditure, and now I have some idea by how much.
 
-In general... The larger $$\alpha$$, the more emphasis is placed on new updates. the larger $$\gamma$$, the "heavier" the historical trend is considered.
+Fine. You can do that with a pencil, paper, and a calculator. Why pay for it?
 
-Using Equation (3), one can kick-start the smoothing process. this requires (4) initial observations. In this case, the observations are weight.
+Because it’s **COOL** and it’s **PRETTY**.
 
-## It’s beautiful. It’s dynamic. It tells the truth.
+Also, there’s the soy sauce problem.
 
-If the user is consistent (and honest) with energy consumption and weighing daily under identical circumstances, it appears to be the best true estimate of expenditure I’ve ever observed.
+Suppose your weight has been holding steady. One night, you have most of a bottle of soy sauce (please don’t do this), retain a bunch of water, and wake up five pounds heavier. Apply that same arithmetic to a single weigh-in and you’ve apparently eaten 17,500 calories over maintenance. A couple of days later, the water comes off and you’re back where you started.
 
-As your weight trend and eating patterns are established, the smoothing formula can be initialized, and the fun begins.
+That’s where the [weight trend](https://help.macrofactorapp.com/en/articles/21-weight-trend) comes in. A single high weigh-in nudges the trend up a little. A few weeks of higher weigh-ins can move it a lot.
 
-If your weight being trending up, say, 0.5 pounds per week, and you’re eating “at” your supposed maintenance calories required. The TDEE estimation dynamically adjusts to fit the supposition that you (the user) are actually in a daily 250 calorie surplus. This means that your TDEE is actually 250 calories LOWER than what you initially suspected. The beauty is, now you can take action, lower your calories, and adjust without making radical changes abruptly.
+## Why does it matter?
 
-Well, one might say, that sounds really basic and doesn’t require anything other than pencil, paper, and a calculator if you can’t do basic math in your head. Why would someone pay for this?
+Mental health. It’s all about mental health.
 
-Because it’s **COOL** and it’s **PRETTY**
+If you’ve been through periods of restriction, body recomposition, or intentional weight gain, you know how wild it can be. Unless you have a Spock-like demeanor, emotions happen, and you overreact.
 
-Let’s think of another practical scenario.
+You spend days restricting what you eat to compensate for your soy sauce mistake, go a little too hard on the donuts trying to gain weight, or just second-guess what to do every day.
 
-You’re targeting weight maintenance, and you’ve been holding steady, but one night you decide to have most of a bottle of soy sauce (please don’t do this). Because of physiological necessity to balance your blood-ion and intracellular ratios, you retain significantly more water.
+I like that MacroFactor doesn’t berate me for going over my target or suggest some wild swing in calories to make up for it. If you’ve ever seen _Matilda_, MacroFactor is Miss Honey, and every other app is the Trunchbull.
 
-As a result, your weight increases 5 pounds overnight.
-This is the beauty in using some exponential smoothing method. There is a time-weighted decay factor that “remembers” and “forgets” recent and forgone events (fluctuations in weight). The app won’t see a 5-pound overnight gain and assume you were in a 17,500 (5 \* 3,500) calorie surplus and gained that much body tissue. Most likely, your weight will adjust down to baseline over the course of two days as your body sheds the excess water and you return to baseline. The smoothing model captures the trend; as a result, your TDEE estimate remains on track for the maintenance calories you’ve been consuming.
-
----
-
-## What does all this mean and why does it matter?
-
-Mental health; it’s all about mental health
-
-For those who have been through periods of restriction, body recomposition, or intentional weight gain, it is a WILD rollercoaster. Unless you have the diligence and a Spock-like demeanor, emotions happen, and you overreact.
-
-These overreactions can be: days of sever-restriction to compensate for your soy sauce mistake, binging on too many donuts to accelerate your weight-gain endeavor, or simply being unsure about what to do on a daily basis.
-
-MacroFactor attempts to not penalize the user harshly through wild compensations in calories or berating you for being over your target for the day. As stated in the beginning, it is a diet assistance. If you’ve ever seen Matilda, MacroFactor is Ms. Honey and (every other app) is the Trunchbull.
-
-As someone who’s been a lifelong skeptic, I’ve given it a shot and I think you should likely try it too. It’s been relieving and comforting. Nonetheless, you’re in the good hands of two guest cohosts to a globally distributed podcast.
+I’m a lifelong skeptic, and I think it’s worth a try. Being able to look at the trend and go on with my day has been a relief. And you’re in the good hands of two guest co-hosts of a globally distributed podcast.

@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article
+  {% if page.demo %}
+    class="interactive"
+  {% endif %}
+>
+  <div class="post-meta">
+    <a href="/blog/">← All writing</a>
+    {% if page.last_modified_at %}
+      <time datetime="{{ page.last_modified_at | date: '%F' }}">Updated {{ page.last_modified_at | date: '%b %-d, %Y' }}</time>
+    {% else %}
+      <time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    {% endif %}
+  </div>
+  <h1>{{ page.title | escape }}</h1>
+  {{ content }}
+  {% if page.demo %}
+    {% assign related = site.posts | where_exp: 'post', 'post.demo and post.url != page.url' %}
+    <aside>
+      <h2>More to try</h2>
+      {% include writing.html posts=related %}
+    </aside>
+  {% endif %}
+</article>
