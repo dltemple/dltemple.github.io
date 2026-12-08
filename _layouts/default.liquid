@@ -36,6 +36,13 @@
           >Research</a
         >
         <a
+          href="/running/"
+          {% if page.url == '/running/' %}
+            aria-current="page"
+          {% endif %}
+          >Running</a
+        >
+        <a
           href="/photos/"
           {% if page.url == '/photos/' %}
             aria-current="page"

@@ -374,7 +374,7 @@ article > details summary {
     padding: 16px 0;
   }
   nav {
-    gap: clamp(10px, 4vw, 22px);
+    gap: clamp(10px, 2.7vw, 22px);
     font-size: 0.88rem;
   }
   main {
@@ -452,4 +452,15 @@ article > details summary {
 }
 .weight-math sub {
   font-size: 0.72em;
+}
+
+@media (max-width: 410px) {
+  header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  nav {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
