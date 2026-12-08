@@ -6,7 +6,7 @@ description: Explore Dwight Temple’s running mileage, predict his next three m
 demo: running
 ---
 {% assign log = site.data.running %}
-{% assign year = log.through | date: "%Y" %}
+{% assign year = log.through | date: '%Y' %}
 <section id="running" aria-labelledby="running-title">
   <div class="run-heading">
     <h1 id="running-title">Running</h1>
@@ -18,10 +18,12 @@ demo: running
     {% assign runs = runs | plus: row.runs %}
     {% assign meters = meters | plus: row.meters %}
   {% endfor %}
-  <p id="run-fallback">{{ runs }} runs and {{ meters | divided_by: 1609.344 | round }} miles in {{ year }}.</p>
+  <p id="run-fallback">{{ runs }} runs and {{ meters | divided_by: 1609.344 | round }} miles through {{ log.through | date: '%b %-d, %Y' }}.</p>
   <div id="run-history" hidden>
     <div class="run-tools">
-      <button id="run-year" aria-pressed="true">{{ year }} to date</button>
+      <select id="year" aria-label="Running year">
+        <option value="{{ year }}">{{ year }} to date</option>
+      </select>
       <div role="group" aria-label="Distance units">
         <button id="mi" aria-pressed="true">mi</button><button id="km" aria-pressed="false">km</button>
       </div>
@@ -31,30 +33,59 @@ demo: running
       <div class="run-stats"></div>
       <p id="equivalent"></p>
     </div>
-    <div class="run-tools">
-      <label>Compare months
-        <select id="metric">
-          <option value="distance">Distance</option>
-          <option value="pace">Average pace</option>
-          <option value="climb">Climbing per mile</option>
-          <option value="average">Distance per run</option>
-        </select>
-      </label>
-      <small id="scale"></small>
+    <div id="annual" hidden>
+      <p class="run-caption">Select a year to see its monthly totals.</p>
+      <div class="run-years" role="group" aria-label="Distance by year"></div>
     </div>
-    <div class="run-chart" role="group" aria-label="Select a month"></div>
-    <p class="run-caption">Select a month for its totals. <span id="partial"></span></p>
-  </div>
-  <div class="run-bottom">
-    <small>Watch totals through {{ log.through | date: "%b %-d, %Y" }}.</small>
+    <div id="monthly">
+      <div class="run-tools">
+        <label
+          >Compare months
+          <select id="metric">
+            <option value="distance">Distance</option>
+            <option value="pace">Average pace</option>
+            <option value="climb">Climbing per mile</option>
+            <option value="average">Distance per run</option>
+          </select>
+        </label>
+        <small id="scale"></small>
+      </div>
+      <div class="run-chart" role="group" aria-label="Select a month"></div>
+      <p class="run-caption">
+        <span id="run-hint">Select a month for its totals.</span>
+        <button id="run-year" hidden>Show year total</button>
+        <span id="partial"></span>
+      </p>
+    </div>
+    <div class="run-bottom">
+      <small id="run-source"></small>
+    </div>
   </div>
   <details class="run-method">
     <summary>How I count a mile</summary>
-    <p>I divide total watch timer time by total distance for average pace. The timer excludes pauses. I estimate climbing by adding elevation gains every 0.05 miles. Climbing per mile uses only runs with elevation data. Watch totals can differ from Strava’s.</p>
+    <p>
+      For {{ year }}, I use my watch’s timer, which excludes pauses. I estimate climbing by adding elevation gains every 0.05 miles on runs with
+      elevation data.
+    </p>
+    <p>
+      For earlier years, I added up the runs in Strava’s activity list. That includes virtual runs. I left out one 2020 entry with an implausibly
+      short time. Strava shows miles to two decimal places and elevation gain in feet.
+    </p>
+    <p>
+      Average pace is total time divided by total distance. Strava’s time column doesn’t say how it counts pauses, so I keep pace and time separate by
+      year.
+    </p>
     <p>For the experiments below, I use elapsed time, including pauses. I interpolate between watch readings at each distance marker.</p>
   </details>
 </section>
-<script type="application/json" id="run-data">{{ log | jsonify }}</script>
-<script type="application/json" id="experiment-data">{{ site.data.run_experiments | jsonify }}</script>
+<script type="application/json" id="run-data">
+  {{ log | jsonify }}
+</script>
+<script type="application/json" id="past-runs">
+  {{ site.data.running_history | jsonify }}
+</script>
+<script type="application/json" id="experiment-data">
+  {{ site.data.run_experiments | jsonify }}
+</script>
 {% include run-game.html %}
 {% include run-race.html %}

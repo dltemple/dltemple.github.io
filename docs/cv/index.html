@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>
-      Background ·
+      About me ·
       Dwight Temple
     </title>
     <meta name="description" content="Interactive simulations, research papers, essays, and photos by Dwight Temple, a machine learning engineer at Ramp.">
@@ -40,13 +40,62 @@
         >
       </nav>
     </header>
-    <main id="main"><h1 id="background">Background</h1>
+    <main id="main"><h1 id="a-little-more-about-me">A little more about me</h1>
 
-<p>I work in Applied Science at Ramp. Previously, I worked on fraud models at Apple and satellite tracking at ExoAnalytic Solutions.</p>
+<p>I studied aerospace engineering at Mississippi State and played in the Famous Maroon Marching Band. I still play guitar. I’d like to play the saxophone more.</p>
 
-<p>I studied aerospace engineering at Mississippi State University and earned a master’s in business analytics at the University of Alabama in Huntsville.</p>
+<p>At ExoAnalytic, I designed a setup to photograph satellites in low Earth orbit with an off-the-shelf DSLR and estimate their orbits from the images. I also trained a neural network to pick out <a href="/publications/">debris plumes in telescope images</a>. I still like taking pictures of <a href="/photos/#astro1">the Milky Way</a>.</p>
 
-<p><a href="https://www.linkedin.com/in/dtemp93/">LinkedIn</a> · <a href="/publications/">Research</a></p>
+<h2 id="night-sky">Star or satellite?</h2>
+
+<p>Here’s an easier case to picture. Say I point my camera at a geostationary satellite. It stays in the same spot in the sky from where I’m standing. What happens if I leave the shutter open?</p>
+
+<link rel="stylesheet" href="/assets/css/exposure.css" />
+
+<script defer="" src="/assets/js/exposure.js"></script>
+
+<section class="experiment exposure" aria-label="Simulated night-sky exposure" hidden="">
+  <div class="exposure-controls">
+    <label for="sky-mount">Camera</label>
+    <select id="sky-mount">
+      <option value="fixed">Fixed tripod</option>
+      <option value="tracking">Star-tracking mount</option>
+    </select>
+    <label for="sky-seconds">Exposure</label>
+    <input type="range" id="sky-seconds" min="1" max="60" value="20" />
+    <span class="exposure-time" aria-hidden="true"></span>
+  </div>
+  <div class="exposure-sky">
+    <canvas role="img" aria-label="Simulated exposure" aria-describedby="sky-result"></canvas>
+    <span aria-hidden="true">Satellite</span>
+  </div>
+  <p id="sky-result" aria-live="polite"></p>
+  <p>
+    This simulated view spans 1° near the celestial equator. As Earth turns, stars drift about 15 arcseconds per second. An ideal geostationary
+    satellite stays over one spot on Earth. Brightness and colors are illustrative.
+  </p>
+</section>
+<noscript>On a fixed tripod, stars trail past a geostationary satellite. When the camera follows the stars, the satellite leaves a trail.</noscript>
+
+<h2 id="from-satellites-to-fraud-models">From satellites to fraud models</h2>
+
+<p>I earned a master’s in business analytics at the University of Alabama in Huntsville and went on to work on fraud at Apple. One of my projects there cut the time it took us to notice an error in a decision system from about four hours to under five minutes.</p>
+
+<p>At Ramp, I work on <a href="/#ramp-work">card and invoice fraud</a> and matching invoices to purchase orders. I’m still interested in tracking things you can only see occasionally. In one <a href="/kvae/">experiment</a>, I hid a stretch of video that includes a bounce, then tried to reconstruct where the ball went.</p>
+
+<h2 id="on-any-given-day">On any given day</h2>
+
+<p>I’m probably <a href="/running/">running</a>, lifting weights, walking my dog, or finding something niche to obsess over. I also cycle, build furniture, and do a lot of my own home improvement work.</p>
+
+<p>My <a href="/running/?year=2025">2025 runs</a> add up to 999.8 miles. That’s less than a lap of a track short of 1,000. Strava shows two decimal places per run. Add up 138 of those and I can’t even tell you which side of 1,000 I landed on.</p>
+
+<p>Here’s how I described my listening habits in <a href="/thoughts/2022/podcasts-ruined-my-life/">Podcasts ruined my life</a>.</p>
+
+<blockquote>
+  <p>Walking the dog, going to the mailbox, stumbling down the hall to the kitchen? At least one headphone in, piping someone’s melodious voice into your skull.</p>
+</blockquote>
+
+<p><a href="/photos/">Photos</a> · <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn</a> · <a href="mailto:dltemple93@gmail.com">Email me</a></p>
 </main>
     <footer>
       <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span

@@ -45,8 +45,8 @@
 <section class="intro">
   <div>
     <h1>Dwight <i>Temple</i></h1>
-    <p>I’m a staff machine learning engineer at <a href="https://ramp.com">Ramp</a>. I build models to catch fraud and match invoices to purchase orders. Before that, I worked on fraud at Apple and tracked satellites at ExoAnalytic.</p>
-    <p>Outside work, I run, build furniture, photograph the night sky, and <a href="#experiments">play around with simulations</a>.</p>
+    <p>I’m a staff machine learning engineer at <a href="https://ramp.com">Ramp</a>. I build models to <a href="#ramp-work">catch fraud</a> and match invoices to purchase orders. Before that, I worked on fraud at Apple and tracked satellites at ExoAnalytic.</p>
+    <p>I also run, lift, build furniture, and photograph the night sky. <a href="/cv/">A little more about me&nbsp;→</a></p>
     <div class="contact">
       <a class="email" href="mailto:dltemple93@gmail.com"><span aria-hidden="true">✉︎</span> Email me</a>
       <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>
@@ -93,6 +93,10 @@
 
       </div>
     </a>
+
+
+      <a class="history-link" href="/running/?year=all">Compare years since 2020 <span aria-hidden="true">→</span></a>
+
   </div>
   <div class="prints">
     <figure>
@@ -135,6 +139,15 @@
         <div>
           <h3>Can you predict my next three miles? <span aria-hidden="true">→</span></h3>
           <p>See my opening splits, take a look at the hills, and try to beat four predictions.</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a href="/cv/#night-sky">
+        <img src="/assets/photos/astro1.webp" alt="" width="112" height="112" loading="lazy" />
+        <div>
+          <h3>Star or satellite? <span aria-hidden="true">→</span></h3>
+          <p>Leave the shutter open. Now move the camera with the stars and see what streaks.</p>
         </div>
       </a>
     </li>
@@ -194,29 +207,83 @@
   </ul>
 </section>
 <section>
-  <h2>Writing at Ramp</h2>
-  <ul class="entries">
+  <div class="section-title"><h2 id="ramp-work">My work at Ramp</h2><a href="/publications/">Research papers <span aria-hidden="true">→</span></a></div>
+  <ul class="work-notes" role="list">
 
-  <li>
-    <a href="https://ramp.com/blog/how-ramp-detects-invoice-fraud"><time datetime="2026-11-24">Nov 2026</time>
-      <span>Invoice fraud prevention: How Ramp detects it and what AP teams can do</span><b aria-hidden="true">↗</b>
-    </a>
-  </li>
+      <li>
+        <a href="https://ramp.com/blog/how-ramp-detects-invoice-fraud">
+          <h3>Catching invoice fraud <span aria-hidden="true">↗</span></h3>
+          <p>The vendor’s name and the amount look right, but the bank account has changed. How do we catch that before the bill gets paid?</p>
+          <small>Nov 2026 · With Harry Channing</small>
+        </a>
+      </li>
 
-  <li>
-    <a href="https://builders.ramp.com/post/sequence-aware-card-fraud"><time datetime="2026-10-07">Oct 2026</time>
-      <span>Putting a Transformer inside every card authorization</span><b aria-hidden="true">↗</b>
-    </a>
-  </li>
+      <li>
+        <a href="https://builders.ramp.com/post/sequence-aware-card-fraud">
+          <h3>Reading a sequence of card transactions <span aria-hidden="true">↗</span></h3>
+          <p>We trained a Transformer on the transactions leading up to each swipe. Adding it to our dollar-weighted XGBoost model improved average precision by 12%.</p>
+          <small>Oct 2026 · With Simon Miller</small>
+        </a>
+      </li>
 
-  <li>
-    <a href="https://builders.ramp.com/post/apache-arrow-ml-data-loading"><time datetime="2026-07-22">Jul 2026</time>
-      <span>Apache Arrow cut Snowflake fetch memory growth by up to 79%</span><b aria-hidden="true">↗</b>
-    </a>
-  </li>
+      <li>
+        <a href="https://builders.ramp.com/post/apache-arrow-ml-data-loading">
+          <h3>Fitting twice the training history in memory <span aria-hidden="true">↗</span></h3>
+          <p>We tried Apache Arrow on three Snowflake queries. Median peak memory growth fell 60–79% during the fetch. One training job could use twice as much history on the same cluster.</p>
+          <small>Jul 2026</small>
+        </a>
+      </li>
 
-</ul>
+  </ul>
+</section>
+<section>
+  <div class="section-title"><h2>Outside work</h2><a href="/photos/">All photos <span aria-hidden="true">→</span></a></div>
+  <div class="contact-sheet">
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <a href="/photos/#volcano1"><img src="/assets/photos/volcano1.webp" alt="Orange lava and smoke rising from a dark lava field" loading="lazy" /><span>Volcano</span></a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <a href="/photos/#waterfall_long_exposure"><img src="/assets/photos/waterfall_long_exposure.webp" alt="White water flowing over a rock shelf into a blue pool" loading="lazy" /><span>Long exposure</span></a>
+
+
+
+      <a href="/photos/#yosemite"><img src="/assets/photos/yosemite.webp" alt="Granite cliffs rising above a green meadow" loading="lazy" /><span>Yosemite Valley</span></a>
+
+
+
+
+
+
+  </div>
+  <p>I’ve written about <a href="/thoughts/2022/podcasts-ruined-my-life/">listening to podcasts on the walk to the mailbox</a> and <a href="/thoughts/2022/macro-factor-is-the-best/">how much a single weigh-in should count</a>. I got far enough into that second one to work out the math.</p>
 </section>
 <script src="/assets/js/prints.js" defer=""></script>
 

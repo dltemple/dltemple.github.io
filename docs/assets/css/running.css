@@ -22,12 +22,12 @@
 }
 #running button,
 #running summary,
-#metric {
+#running select {
   cursor: pointer;
   font: inherit;
 }
 #running button,
-#metric {
+#running select {
   color: inherit;
   background: none;
   border: 0;
@@ -41,9 +41,10 @@
   font-size: 1rem;
 }
 #running .run-tools button,
-#metric {
+#running select {
   padding: 7px 13px;
   border: 1px solid var(--line);
+  min-height: 44px;
 }
 #metric {
   margin-left: 6px;
@@ -86,7 +87,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
 }
-#running .run-month {
+#running .run-month:not([hidden]) {
   display: grid;
   grid-template-rows: 145px 28px;
   gap: 5px;
@@ -121,7 +122,8 @@
   bottom: calc(var(--height) - 16px);
   border-radius: 50%;
 }
-.partial .run-fill {
+.partial .run-fill,
+.partial .year-bar {
   background-image: repeating-linear-gradient(135deg, transparent 0 5px, #ffffff75 5px 7px);
 }
 .run-month:is(:hover, :focus-visible, [aria-pressed="true"]) .run-fill {
@@ -133,6 +135,42 @@
 }
 .run-caption {
   margin: 8px 0 22px;
+}
+#running #run-year {
+  color: var(--accent);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.run-years {
+  margin-bottom: 24px;
+}
+#running .run-years button {
+  display: grid;
+  grid-template-columns: 5.5em 1fr 7em;
+  gap: 0.5em;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  text-align: left;
+  font-size: clamp(0.875rem, 2vw, 1rem);
+}
+.year-bar {
+  width: var(--width);
+  height: 1.25em;
+  border-radius: 0 4px 4px 0;
+  background-color: var(--teal);
+}
+.run-years button:is(:hover, :focus-visible) .year-bar {
+  background-color: var(--accent);
+}
+.run-years span:last-child {
+  text-align: right;
+}
+#running .run-years button:disabled {
+  cursor: default;
+  color: var(--muted);
 }
 .run-bottom {
   border-top: 1px solid var(--line);
@@ -147,7 +185,7 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
     row-gap: 12px;
   }
-  #running .run-month {
+  #running .run-month:not([hidden]) {
     grid-template-rows: 92px 28px;
   }
   .run-tools label {

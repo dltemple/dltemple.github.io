@@ -1,9 +1,17 @@
 - title: "Invoice fraud prevention: How Ramp detects it and what AP teams can do"
   url: https://ramp.com/blog/how-ramp-detects-invoice-fraud
   date: 2026-11-24
+  subject: Catching invoice fraud
+  coauthor: Harry Channing
+  note: The vendor’s name and the amount look right, but the bank account has changed. How do we catch that before the bill gets paid?
 - title: Putting a Transformer inside every card authorization
   url: https://builders.ramp.com/post/sequence-aware-card-fraud
   date: 2026-10-07
+  subject: Reading a sequence of card transactions
+  coauthor: Simon Miller
+  note: We trained a Transformer on the transactions leading up to each swipe. Adding it to our dollar-weighted XGBoost model improved average precision by 12%.
 - title: Apache Arrow cut Snowflake fetch memory growth by up to 79%
   url: https://builders.ramp.com/post/apache-arrow-ml-data-loading
   date: 2026-07-22
+  subject: Fitting twice the training history in memory
+  note: We tried Apache Arrow on three Snowflake queries. Median peak memory growth fell 60–79% during the fetch. One training job could use twice as much history on the same cluster.

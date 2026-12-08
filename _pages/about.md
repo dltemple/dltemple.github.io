@@ -12,8 +12,8 @@ examples:
 <section class="intro">
   <div>
     <h1>Dwight <i>Temple</i></h1>
-    <p>I’m a staff machine learning engineer at <a href="https://ramp.com">Ramp</a>. I build models to catch fraud and match invoices to purchase orders. Before that, I worked on fraud at Apple and tracked satellites at ExoAnalytic.</p>
-    <p>Outside work, I run, build furniture, photograph the night sky, and <a href="#experiments">play around with simulations</a>.</p>
+    <p>I’m a staff machine learning engineer at <a href="https://ramp.com">Ramp</a>. I build models to <a href="#ramp-work">catch fraud</a> and match invoices to purchase orders. Before that, I worked on fraud at Apple and tracked satellites at ExoAnalytic.</p>
+    <p>I also run, lift, build furniture, and photograph the night sky. <a href="/cv/">A little more about me&nbsp;→</a></p>
     <div class="contact">
       <a class="email" href="mailto:{{ site.email }}"><span aria-hidden="true">✉︎</span> Email me</a>
       <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>
@@ -41,6 +41,10 @@ examples:
         {% endfor %}
       </div>
     </a>
+    {% if site.data.running_history %}
+      {% assign first_log = site.data.running_history | first %}
+      <a class="history-link" href="/running/?year=all">Compare years since {{ first_log[0] }} <span aria-hidden="true">→</span></a>
+    {% endif %}
   </div>
   <div class="prints">
     <figure>
@@ -70,6 +74,15 @@ examples:
         </div>
       </a>
     </li>
+    <li>
+      <a href="/cv/#night-sky">
+        <img src="/assets/photos/astro1.webp" alt="" width="112" height="112" loading="lazy" />
+        <div>
+          <h3>Star or satellite? <span aria-hidden="true">→</span></h3>
+          <p>Leave the shutter open. Now move the camera with the stars and see what streaks.</p>
+        </div>
+      </a>
+    </li>
     {% for post in site.posts %}
       {% if post.demo and page.examples[post.demo] %}
         <li>
@@ -86,7 +99,28 @@ examples:
   </ul>
 </section>
 <section>
-  <h2>Writing at Ramp</h2>
-  {% include writing.html posts=site.data.ramp external=true %}
+  <div class="section-title"><h2 id="ramp-work">My work at Ramp</h2><a href="/publications/">Research papers <span aria-hidden="true">→</span></a></div>
+  <ul class="work-notes" role="list">
+    {% for article in site.data.ramp %}
+      <li>
+        <a href="{{ article.url }}">
+          <h3>{{ article.subject }} <span aria-hidden="true">↗</span></h3>
+          <p>{{ article.note }}</p>
+          <small>{{ article.date | date: '%b %Y' }}{% if article.coauthor %} · With {{ article.coauthor }}{% endif %}</small>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+<section>
+  <div class="section-title"><h2>Outside work</h2><a href="/photos/">All photos <span aria-hidden="true">→</span></a></div>
+  <div class="contact-sheet">
+    {% for photo in site.data.photos %}
+      {% if photo[0] == "volcano1" or photo[0] == "waterfall_long_exposure" or photo[0] == "yosemite" %}
+      <a href="/photos/#{{ photo[0] }}"><img src="/assets/photos/{{ photo[0] }}.webp" alt="{{ photo[2] }}" loading="lazy"><span>{{ photo[1] }}</span></a>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <p>I’ve written about <a href="/thoughts/2022/podcasts-ruined-my-life/">listening to podcasts on the walk to the mailbox</a> and <a href="/thoughts/2022/macro-factor-is-the-best/">how much a single weigh-in should count</a>. I got far enough into that second one to work out the math.</p>
 </section>
 <script src="/assets/js/prints.js" defer></script>

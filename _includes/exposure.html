@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="/assets/css/exposure.css" />
+<script defer src="/assets/js/exposure.js"></script>
+<section class="experiment exposure" aria-label="Simulated night-sky exposure" hidden>
+  <div class="exposure-controls">
+    <label for="sky-mount">Camera</label>
+    <select id="sky-mount">
+      <option value="fixed">Fixed tripod</option>
+      <option value="tracking">Star-tracking mount</option>
+    </select>
+    <label for="sky-seconds">Exposure</label>
+    <input type="range" id="sky-seconds" min="1" max="60" value="20" />
+    <span class="exposure-time" aria-hidden="true"></span>
+  </div>
+  <div class="exposure-sky">
+    <canvas role="img" aria-label="Simulated exposure" aria-describedby="sky-result"></canvas>
+    <span aria-hidden="true">Satellite</span>
+  </div>
+  <p id="sky-result" aria-live="polite"></p>
+  <p>
+    This simulated view spans 1° near the celestial equator. As Earth turns, stars drift about 15 arcseconds per second. An ideal geostationary
+    satellite stays over one spot on Earth. Brightness and colors are illustrative.
+  </p>
+</section>
+<noscript>On a fixed tripod, stars trail past a geostationary satellite. When the camera follows the stars, the satellite leaves a trail.</noscript>
