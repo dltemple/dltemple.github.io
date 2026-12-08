@@ -1,0 +1,63 @@
+<link rel="stylesheet" href="/assets/css/run-game.css" />
+<script defer src="/assets/js/run-game.js"></script>
+<section id="run-game" aria-labelledby="guess-title">
+  <h2 id="guess-title">Can you predict my next three miles?</h2>
+  <p>Guess my average pace for miles 4–6, including stops. For a second guess, take a look at the hills.</p>
+  <noscript>Enable JavaScript to play.</noscript>
+  <div class="experiment" hidden>
+    <div class="guess-round">
+      <select id="guess-set" aria-label="Choose a set of runs">
+        <option value="test">Original test</option>
+        <option value="future">Future runs</option>
+      </select>
+      <span id="guess-progress"></span>
+    </div>
+    <div id="guess-board">
+      <ol id="guess-splits" aria-label="Elapsed mile splits"></ol>
+      <p id="guess-caption"></p>
+      <form id="guess-form">
+        <label for="guess-pace">Your guess in min/mi (6:30 or 630)</label>
+        <input id="guess-pace" type="text" placeholder="m:ss" inputmode="numeric" required autocomplete="off" />
+        <button type="submit" class="guess-primary">Reveal miles 4–6</button>
+        <button type="submit" id="guess-clue">See the hills first</button>
+      </form>
+      <div id="guess-result" hidden>
+        <p id="guess-actual" tabindex="-1"></p>
+        <ul id="guess-comparison"></ul>
+        <button id="guess-next" class="guess-primary">Next run →</button>
+      </div>
+    </div>
+    <details id="guess-score">
+      <summary>Scorecard &amp; biggest misses</summary>
+      <div id="guess-scores" hidden>
+        <table>
+          <caption>
+            Average miss in seconds per mile. Lower is better. Each column compares the same runs.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Predictor</th>
+              <th scope="col" id="guess-all"></th>
+              <th scope="col" id="guess-played"></th>
+              <th scope="col" id="guess-paired"></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="guess-change"></p>
+        <div id="guess-history" hidden>
+          <label for="guess-revisit">Biggest misses on played runs</label>
+          <select id="guess-sort" aria-label="Rank misses by predictor"></select>
+          <select id="guess-revisit"></select>
+        </div>
+      </div>
+      <p id="guess-method"></p>
+      <p>
+        The pace model fits a line from opening pace to pace over miles 4–6. The hills model adds the difference in net climb per mile between the two
+        stretches. It gets the upcoming terrain as a clue, just as you do. I shrink the hill coefficient with ridge regression. Up and down within a
+        mile can cancel out.
+      </p>
+      <p>I score unrounded predictions. One unusual run can change the ranking in a small sample. <span id="guess-storage"></span></p>
+    </details>
+  </div>
+</section>

@@ -4,7 +4,7 @@
   const [year, month, day] = through.split("-").map(Number);
   const partial = day < new Date(year, month, 0).getDate();
   const names = "January February March April May June July August September October November December".split(" ");
-  const total = { runs: 0, meters: 0, seconds: 0, feet: 0 };
+  const total = { runs: 0, meters: 0, seconds: 0, feet: 0, graded: 0 };
   for (const row of months) {
     for (const key of Object.keys(total)) total[key] += row[key];
   }
@@ -37,7 +37,7 @@
       distance,
       ascent,
       pace: distance ? row.seconds / distance : null,
-      climb: distance ? ascent / distance : null,
+      climb: row.graded ? ascent / (row.graded / (unit === "mi" ? 1609.344 : 1000)) : null,
       average: row.runs ? distance / row.runs : null,
     };
   }
@@ -51,9 +51,9 @@
     get("#period").textContent = selected < 0 ? "Jan 1 – " + names[month - 1].slice(0, 3) + " " + day : range(selected);
     const stats = [
       [row.runs, "runs"],
-      [Math.floor(minutes / 60) + "h " + (minutes % 60) + "m", "moving time"],
+      [Math.floor(minutes / 60) + "h " + (minutes % 60) + "m", "timer time"],
       [m.pace === null ? "–" : clock(m.pace), "avg pace / " + unit],
-      [number(Math.round(m.ascent)), vertical + " climbed"],
+      [row.graded ? number(Math.round(m.ascent)) : "–", vertical + " climbed (est.)"],
     ];
     get(".run-stats").innerHTML = stats.map(([value, label]) => "<div><b>" + value + "</b><small>" + label + "</small></div>").join("");
     get("#equivalent").textContent = row.runs

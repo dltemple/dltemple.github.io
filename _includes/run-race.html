@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="/assets/css/run-race.css" />
+<section id="run-race" aria-labelledby="race-title" hidden>
+  <h2 id="race-title">Race my past self</h2>
+  <p id="race-note"></p>
+  <div class="race-controls">
+    <button id="race-play" type="button">Play</button>
+    <input type="range" id="race-clock" min="0" step="1" value="0" aria-label="Elapsed race time" />
+    <span id="race-time"></span>
+  </div>
+  <div class="race-course">
+    <div class="race-lane">
+      <div><b></b><span></span></div>
+      <div class="race-track"></div>
+    </div>
+    <div class="race-lane">
+      <div><b></b><span></span></div>
+      <div class="race-track"></div>
+    </div>
+    <div class="race-profile" hidden>
+      <small></small>
+      <div class="race-hill" aria-hidden="true"><span></span><span></span></div>
+    </div>
+    <div class="race-axis"><span>0 mi</span><span></span></div>
+  </div>
+  <p id="race-gap"></p>
+  <details>
+    <summary>Compare mile splits</summary>
+    <table>
+      <caption>
+        Elapsed time per segment. The quicker split is in bold.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Miles</th>
+          <th scope="col"></th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </details>
+</section>
+<script defer src="/assets/js/run-race.js"></script>

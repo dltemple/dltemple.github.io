@@ -3,75 +3,87 @@
   "months": [
     {
       "runs": 11,
-      "meters": 126022.1,
-      "seconds": 34135,
-      "feet": 4598
+      "meters": 126022.03,
+      "seconds": 34145.181,
+      "feet": 4389,
+      "graded": 126022.03
     },
     {
       "runs": 7,
-      "meters": 65733.9,
-      "seconds": 18229,
-      "feet": 2322
+      "meters": 66798.25,
+      "seconds": 18586.959,
+      "feet": 2237,
+      "graded": 66798.25
     },
     {
       "runs": 11,
-      "meters": 121109.5,
-      "seconds": 33586,
-      "feet": 4809
+      "meters": 121109.49,
+      "seconds": 33598.285,
+      "feet": 4610,
+      "graded": 121109.49
     },
     {
       "runs": 12,
-      "meters": 142902.1,
-      "seconds": 39679,
-      "feet": 5656
+      "meters": 142952.24,
+      "seconds": 39731.414,
+      "feet": 5435,
+      "graded": 142952.24
     },
     {
       "runs": 13,
-      "meters": 146360.2,
-      "seconds": 39497,
-      "feet": 5421
+      "meters": 146387.0,
+      "seconds": 39527.495,
+      "feet": 5210,
+      "graded": 146387.0
     },
     {
       "runs": 12,
-      "meters": 134339.9,
-      "seconds": 35791,
-      "feet": 4627
+      "meters": 134340.08,
+      "seconds": 35797.019,
+      "feet": 4487,
+      "graded": 134340.08
     },
     {
       "runs": 15,
-      "meters": 144894.9,
-      "seconds": 38511,
-      "feet": 3911
+      "meters": 144894.86,
+      "seconds": 38523.005,
+      "feet": 3761,
+      "graded": 137897.42
     },
     {
       "runs": 19,
-      "meters": 227734.4,
-      "seconds": 58086,
-      "feet": 6162
+      "meters": 227734.69,
+      "seconds": 58097.903,
+      "feet": 6133,
+      "graded": 227734.69
     },
     {
       "runs": 20,
-      "meters": 240158.1,
-      "seconds": 58830,
-      "feet": 7961
+      "meters": 240143.77,
+      "seconds": 58827.824,
+      "feet": 7538,
+      "graded": 240143.77
     },
     {
       "runs": 22,
-      "meters": 249013.1,
-      "seconds": 59886,
-      "feet": 10899
+      "meters": 249070.64,
+      "seconds": 59918.763,
+      "feet": 9759,
+      "graded": 249070.64
     },
     {
       "runs": 20,
-      "meters": 244499.6,
-      "seconds": 58122,
-      "feet": 10528
+      "meters": 244499.61,
+      "seconds": 58136.786,
+      "feet": 10316,
+      "graded": 244499.61
     },
     {
       "runs": 6,
-      "meters": 94879.6,
-      "seconds": 23452,
-      "feet": 3290
+      "meters": 94879.64,
+      "seconds": 23452.115,
+      "feet": 3794,
+      "graded": 94879.64
     }
   ]
 }
