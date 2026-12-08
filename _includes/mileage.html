@@ -1,0 +1,52 @@
+{% assign log = site.data.running %}
+{% assign through_year = log.through | date: '%Y' %}
+{% assign meters = 0 %}
+{% assign runs = 0 %}
+{% assign peak = 1 %}
+{% assign years = '' | split: ',' %}
+{% for pair in site.data.running_history %}
+  {% assign years = years | push: pair[0] %}
+{% endfor %}
+{% assign years = years | push: through_year | uniq | sort %}
+{% assign distances = '' | split: ',' %}
+{% for year in years %}
+  {% assign months = site.data.running_history[year] %}
+  {% if year == through_year %}{% assign months = log.months %}{% endif %}
+  {% assign distance = 0 %}
+  {% for row in months %}
+    {% assign distance = distance | plus: row.meters %}
+    {% assign runs = runs | plus: row.runs %}
+  {% endfor %}
+  {% assign distances = distances | push: distance %}
+  {% assign peak = peak | at_least: distance %}
+  {% assign meters = meters | plus: distance %}
+{% endfor %}
+{% assign miles = meters | divided_by: 1609.344 | round %}
+<section class="mileage">
+  <a class="mileage-heading" href="/running/?year=all">
+    <h2>Running</h2>
+    <span>All years →</span>
+  </a>
+  <p>
+    <strong>{{ miles | divided_by: 1000 }},{{ miles | slice: -3, 3 }} miles</strong> · {{ runs | divided_by: 1000 }},{{ runs | slice: -3, 3 }} runs
+  </p>
+  <div class="mileage-bars" role="group" aria-label="Miles run by year">
+    {% for year in years %}
+      {% assign distance = distances[forloop.index0] %}
+      {% assign annual = distance | divided_by: 1609.344 | round: 1 %}
+      <a
+        href="/running/?year={{ year }}"
+        style="--height: {{ distance | times: 100.0 | divided_by: peak | round: 2 }}%"
+        aria-label="{{ year }}, {{ annual }} miles"
+        title="{{ year }} · {{ annual }} miles"
+      >
+        <span class="mileage-column"
+          ><span>{{ annual | round }}</span><i></i
+        ></span>
+        <span>{{ year }}</span>
+      </a>
+    {% endfor %}
+  </div>
+  <small>Whole miles by year · Through {{ log.through | date: '%b %-d, %Y' }}</small>
+  <a class="weather-question" href="/running/#run-weather">Do I run slower in the heat? <span>→</span></a>
+</section>

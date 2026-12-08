@@ -7,9 +7,10 @@
 - title: Putting a Transformer inside every card authorization
   url: https://builders.ramp.com/post/sequence-aware-card-fraud
   date: 2026-10-07
-  subject: Reading a sequence of card transactions
+  subject: Scoring card purchases at checkout
+  study: /transaction-transformer/
   coauthor: Simon Miller
-  note: We trained a Transformer on the transactions leading up to each swipe. Adding it to our dollar-weighted XGBoost model improved average precision by 12%.
+  note: We ran two versions of our fraud model on 80,149 live authorizations. The faster version returned exactly the same score every time.
 - title: Apache Arrow cut Snowflake fetch memory growth by up to 79%
   url: https://builders.ramp.com/post/apache-arrow-ml-data-loading
   date: 2026-07-22

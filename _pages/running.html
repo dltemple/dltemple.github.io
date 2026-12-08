@@ -10,9 +10,13 @@ demo: running
 <section id="running" aria-labelledby="running-title">
   <div class="run-heading">
     <h1 id="running-title">Running</h1>
+    <nav class="run-links" aria-label="Running experiments">
+      <a href="#run-weather">Weather &amp; location <span aria-hidden="true">↓</span></a>
+      <a href="#run-game">Guess my pace <span aria-hidden="true">↓</span></a>
+      <a href="#run-race">Race my past self <span aria-hidden="true">↓</span></a>
+    </nav>
   </div>
   {% assign runs = 0 %}
-  <p class="run-links"><a href="#run-weather">Weather &amp; location ↓</a> <a href="#run-game">Guess my pace ↓</a> <a href="#run-race">Race my past self ↓</a></p>
   {% assign meters = 0 %}
   {% for row in log.months %}
     {% assign runs = runs | plus: row.runs %}
@@ -20,47 +24,49 @@ demo: running
   {% endfor %}
   <p id="run-fallback">{{ runs }} runs and {{ meters | divided_by: 1609.344 | round }} miles through {{ log.through | date: '%b %-d, %Y' }}.</p>
   <div id="run-history" hidden>
-    <div class="run-tools">
-      <select id="year" aria-label="Running year">
-        <option value="{{ year }}">{{ year }} to date</option>
-      </select>
-      <div role="group" aria-label="Distance units">
-        <button id="mi" aria-pressed="true">mi</button><button id="km" aria-pressed="false">km</button>
+    <div class="run-summary">
+      <div class="run-controls">
+        <div role="group" aria-label="Year">
+          <select id="year" aria-label="Running year">
+            <option value="{{ year }}">{{ year }}</option>
+          </select>
+          <button id="compare-years" hidden>All years</button>
+        </div>
+        <div role="group" aria-label="Distance units">
+          <button id="mi" aria-label="Miles" aria-pressed="true">mi</button>
+          <button id="km" aria-label="Kilometers" aria-pressed="false">km</button>
+        </div>
+      </div>
+      <div class="run-total" aria-live="polite" aria-atomic="true">
+        <strong id="distance"></strong>
+        <span id="period"></span>
       </div>
     </div>
-    <div aria-live="polite" aria-atomic="true">
-      <div class="run-total"><strong id="distance"></strong> <span id="period"></span></div>
-      <div class="run-stats"></div>
-      <p id="equivalent"></p>
-    </div>
     <div id="annual" hidden>
-      <p class="run-caption">Select a year to see its monthly totals.</p>
+      <p class="run-caption">Select a year to see its months.</p>
       <div class="run-years" role="group" aria-label="Distance by year"></div>
     </div>
     <div id="monthly">
       <div class="run-tools">
-        <label
-          >Compare months
-          <select id="metric">
-            <option value="distance">Distance</option>
-            <option value="pace">Average pace</option>
-            <option value="climb">Climbing per mile</option>
-            <option value="average">Distance per run</option>
-          </select>
-        </label>
-        <small id="scale"></small>
+        <select id="metric" aria-label="Monthly metric">
+          <option value="distance">Distance</option>
+          <option value="pace">Pace</option>
+          <option value="climb">Climb</option>
+          <option value="average">Distance per run</option>
+        </select>
+        <span id="run-hint">Select a month</span>
+        <button id="run-year" hidden>Show year total</button>
       </div>
       <div class="run-chart" role="group" aria-label="Select a month"></div>
-      <p class="run-caption">
-        <span id="run-hint">Select a month for its totals.</span>
-        <button id="run-year" hidden>Show year total</button>
+      <div class="run-caption">
+        <span id="scale"></span>
         <span id="partial"></span>
-      </p>
+      </div>
+      <div class="run-stats" aria-live="polite" aria-atomic="true"></div>
     </div>
-    <div class="run-bottom">
-      <small id="run-source"></small>
-    </div>
+    <p id="equivalent"></p>
   </div>
+  <small id="run-source"></small>
   <details class="run-method">
     <summary>How I count a mile</summary>
     <p>

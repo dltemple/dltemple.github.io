@@ -1,0 +1,68 @@
+.flag-budget {
+  max-width: 46rem;
+  padding: clamp(0.8rem, 3vw, 1.6rem);
+  background: #fffdf7;
+  line-height: 1.45;
+}
+.flag-setting {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.flag-setting span {
+  color: var(--accent);
+}
+.flag-setting input {
+  width: 100%;
+  min-height: 38px;
+  margin: 0;
+}
+.flag-budget table {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.flag-budget caption,
+.flag-budget p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: left;
+}
+.flag-budget :is(th, td) {
+  padding: 0.7rem 0 0.7rem 0.5rem;
+}
+.flag-budget th:first-child {
+  width: 38%;
+  padding-left: 0;
+}
+.flag-budget tbody tr {
+  border-top: 1px solid var(--line);
+}
+.flag-budget tbody th {
+  font-weight: 400;
+}
+.flag-budget td {
+  color: var(--muted);
+}
+.flag-weighted td {
+  color: var(--accent);
+  font-weight: 600;
+}
+.flag-history td {
+  color: var(--teal);
+  font-weight: 600;
+}
+.flag-budget td::after {
+  content: "";
+  display: block;
+  width: calc(var(--ratio, 1) * 55%);
+  margin-top: 0.25rem;
+  border-top: 4px solid;
+  border-radius: 4px;
+}

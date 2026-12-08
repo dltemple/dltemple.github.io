@@ -1,34 +1,55 @@
+main:has(#running) {
+  padding-top: clamp(22px, 3vw, 40px);
+}
 #running {
   max-width: 880px;
   margin: auto;
   font-variant-numeric: tabular-nums;
+  --wash: #edf5f3;
+}
+#running [hidden] {
+  display: none;
 }
 .run-heading,
 .run-tools,
-.run-bottom {
+.run-controls,
+.run-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px 16px;
 }
 .run-heading h1 {
+  font-size: clamp(3rem, 6vw, 4rem);
   margin: 0;
 }
-#running a,
-#running summary {
-  color: var(--accent);
-  text-underline-offset: 4px;
+.run-links {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px 20px;
+  font-size: 0.96rem;
 }
-#running button,
-#running summary,
-#running select {
+.run-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.run-links a:hover {
+  text-decoration: underline;
+}
+#run-history {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 30px);
+  margin: 22px 0 12px;
+}
+#running :is(button, select, summary) {
+  color: inherit;
   cursor: pointer;
   font: inherit;
 }
-#running button,
-#running select {
-  color: inherit;
+#running button {
   background: none;
   border: 0;
 }
@@ -36,52 +57,74 @@
   outline: 3px solid var(--teal);
   outline-offset: 2px;
 }
-.run-tools {
-  margin: 24px 0 14px;
-  font-size: 1rem;
+.run-summary {
+  flex-direction: row-reverse;
+  align-items: flex-start;
 }
-#running .run-tools button,
-#running select {
-  padding: 7px 13px;
-  border: 1px solid var(--line);
-  min-height: 44px;
+.run-controls {
+  gap: 8px;
+  font-size: 0.95rem;
 }
-#metric {
-  margin-left: 6px;
-}
-#running .run-tools [aria-pressed="true"] {
-  background: var(--ink);
-  color: white;
-}
-.run-total {
+.run-controls [role="group"] {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 14px;
+  padding: 3px;
+  background: #f4f3ed;
+  border-radius: 10px;
 }
-#distance {
-  font: 400 clamp(60px, 10vw, 98px) / 1 var(--display);
+#running .run-controls button,
+#running select {
+  padding: 5px 13px;
+  min-height: 40px;
+  border-radius: 7px;
+}
+#running select {
+  font-size: 1rem;
+  border: 1px solid var(--line);
+  background-color: white;
+  padding-right: 1.75rem;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-size: 5px 5px;
+  background-position:
+    right 16px center,
+    right 11px center;
+  background-repeat: no-repeat;
+}
+#running .run-controls [aria-pressed="true"] {
+  color: white;
+  background-color: var(--teal);
+}
+#running :is(#compare-years, #run-year) {
   color: var(--accent);
 }
-.run-stats {
+#running :is(#compare-years, #run-year):hover {
+  text-decoration: underline;
+}
+.run-total {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 22px;
+  gap: 6px;
 }
-.run-stats b {
-  display: block;
-  font: 400 clamp(29px, 4vw, 40px) / 1.2 var(--display);
+#period {
+  font-size: 0.95rem;
 }
-#running small,
-.run-caption {
+#distance {
+  font: 400 clamp(52px, 7vw, 74px) / 1 var(--display);
+  color: var(--ink);
+}
+#distance span {
+  font-size: 0.55em;
+  color: var(--accent);
+}
+.run-tools {
+  margin: 20px 0 8px;
   color: var(--muted);
   font-size: 0.9rem;
 }
-#equivalent {
-  font-size: 1rem;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 22px;
+#running #metric {
+  color: var(--ink);
+}
+#running #run-year {
+  padding: 0;
 }
 .run-chart {
   display: grid;
@@ -89,122 +132,190 @@
 }
 #running .run-month:not([hidden]) {
   display: grid;
-  grid-template-rows: 145px 28px;
+  grid-template-rows: 120px 26px;
   gap: 5px;
-  padding: 28px 0 0;
+  padding: 26px 0 0;
   text-align: center;
   font-size: 14px;
+  border-radius: 6px;
 }
 .run-column {
   position: relative;
+  background-image: linear-gradient(#22231f10 1px, transparent 1px);
+  background-size: 100% 25%;
   border-bottom: 1px solid var(--line);
 }
 .run-value {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--height) + 4px);
+  inset: auto 0 calc(var(--height) + 3px);
   font-size: 13px;
+  font-weight: 600;
 }
 .run-fill {
   position: absolute;
   bottom: 0;
-  left: 14%;
-  width: 72%;
+  left: 18%;
+  width: 64%;
   height: var(--height);
   background: var(--teal);
-  border-radius: 4px 4px 0 0;
+  border-radius: 5px 5px 0 0;
 }
 .pace .run-fill {
-  width: 16px;
-  height: 16px;
-  left: calc(50% - 8px);
-  bottom: calc(var(--height) - 16px);
+  width: 14px;
+  height: 14px;
+  left: calc(50% - 7px);
+  bottom: calc(var(--height) - 13px);
   border-radius: 50%;
 }
 .partial .run-fill,
-.partial .year-bar {
-  background-image: repeating-linear-gradient(135deg, transparent 0 5px, #ffffff75 5px 7px);
+.partial .year-bar,
+#partial:not(:empty)::before {
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, #ffffff70 4px 7px);
 }
-.run-month:is(:hover, :focus-visible, [aria-pressed="true"]) .run-fill {
+#partial:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  background-color: var(--teal);
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+#running :is(.run-month, .run-years button):is(:hover, :focus-visible):enabled:not([aria-pressed="true"]) {
+  background: var(--wash);
+}
+#running .run-month[aria-pressed="true"] {
+  color: var(--accent);
+  background: #fcf2ed;
+  font-weight: 600;
+}
+.run-month[aria-pressed="true"] .run-fill {
   background-color: var(--accent);
 }
 .run-month[aria-pressed="true"] > span:last-child {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.run-caption {
-  margin: 8px 0 22px;
+.run-caption,
+#equivalent,
+#running small {
+  font-size: 0.9rem;
+  color: var(--muted);
 }
-#running #run-year {
-  color: var(--accent);
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.run-caption {
+  margin: 10px 0 0;
+  text-align: right;
+}
+#scale,
+#partial {
+  display: inline-block;
+}
+.run-stats {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 20px;
+  margin-top: 14px;
+}
+.run-stats b {
+  display: block;
+  font: 400 clamp(28px, 3vw, 34px) / 1.1 var(--display);
+}
+#equivalent {
+  margin: 14px 0 0;
 }
 .run-years {
-  margin-bottom: 24px;
+  margin-top: 6px;
 }
 #running .run-years button {
   display: grid;
-  grid-template-columns: 5.5em 1fr 7em;
+  grid-template-columns: 5.25em 1fr 6em;
   gap: 0.5em;
   align-items: center;
   width: 100%;
   min-height: 44px;
-  padding: 0;
+  padding: 0 6px;
+  border-radius: 6px;
   text-align: left;
-  font-size: clamp(0.875rem, 2vw, 1rem);
+  font-size: clamp(0.84rem, 2vw, 1rem);
 }
 .year-bar {
   width: var(--width);
-  height: 1.25em;
-  border-radius: 0 4px 4px 0;
+  height: 1.4em;
+  border-radius: 0 5px 5px 0;
   background-color: var(--teal);
-}
-.run-years button:is(:hover, :focus-visible) .year-bar {
-  background-color: var(--accent);
 }
 .run-years span:last-child {
   text-align: right;
+  font-weight: 600;
 }
 #running .run-years button:disabled {
   cursor: default;
   color: var(--muted);
 }
-.run-bottom {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-  align-items: start;
+.run-method {
+  margin-top: 6px;
+  font-size: 0.95rem;
 }
-@media (max-width: 640px) {
+#running summary {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .run-links {
+    gap: 6px 14px;
+    font-size: 0.875rem;
+  }
+  .run-summary {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .run-controls {
+    width: 100%;
+  }
+  .run-tools {
+    margin-top: 14px;
+  }
   .run-stats {
     grid-template-columns: 1fr 1fr;
   }
   .run-chart {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    row-gap: 12px;
+    row-gap: 8px;
   }
   #running .run-month:not([hidden]) {
-    grid-template-rows: 92px 28px;
-  }
-  .run-tools label {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  #metric {
-    margin: 0;
+    grid-template-rows: 78px 22px;
+    gap: 3px;
   }
 }
-.run-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  font-size: 1rem;
+@media (max-width: 400px) {
+  #running .run-controls button {
+    padding-inline: 7px;
+  }
+  #year:has(:checked:not([value="all"])) {
+    width: 5rem;
+  }
+  #running select {
+    padding-left: 7px;
+  }
+  #run-history {
+    padding: 14px 10px;
+  }
+  .run-tools {
+    gap: 5px;
+    font-size: 0.82rem;
+  }
+  .run-value {
+    font-size: 12px;
+  }
 }
-.run-method {
-  margin-top: 1rem;
-  font-size: 0.95rem;
+@media (forced-colors: active) {
+  #running select {
+    appearance: auto;
+  }
+  .run-fill,
+  .year-bar {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
 }

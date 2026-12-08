@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      A Transformer for card fraud ·
+      Dwight Temple
+    </title>
+    <meta name="description" content="Compare three of Ramp’s card fraud models at the same flag count and see how we cut scoring latency after a rollback.">
+    <link rel="canonical" href="https://www.dwght.com/transaction-transformer/">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    <link rel="stylesheet" href="/assets/css/temple.css">
+
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <nav aria-label="Main">
+        <a
+          href="/blog/"
+
+          >Writing</a
+        >
+        <a
+          href="/publications/"
+
+          >Research</a
+        >
+        <a
+          href="/running/"
+
+          >Running</a
+        >
+        <a
+          href="/photos/"
+
+          >Photos</a
+        >
+      </nav>
+    </header>
+    <main id="main"><link rel="stylesheet" href="/assets/css/transactions.css">
+
+<article class="transactions">
+  <a class="article-source" href="https://builders.ramp.com/post/sequence-aware-card-fraud">With Simon Miller · Ramp Builders, Oct 2026 ↗</a>
+  <h1>Does this $1,400 charge look odd?</h1>
+  <div class="transaction-lead">
+    <div>
+      <p>
+        Depends on who’s buying the laptop. Say you buy laptops for everyone at work. I buy lunch, software, and the occasional Uber ride. The exact
+        same charge would look a lot stranger on my card.
+      </p>
+      <p>
+        At Ramp, we trained a small Transformer to predict the next purchase. It sees your recent transactions across your cards at one business.
+        XGBoost learns which surprises are worth flagging as fraud.
+      </p>
+      <a href="#models">Compare the three models ↓</a>
+    </div>
+    <aside class="receipt" aria-label="Example purchase">
+      <div>Electronics · Online <b>$1,400.00</b></div>
+      <p>How likely is an electronics purchase next?</p>
+      <dl>
+        <dt>Buys electronics regularly</dt>
+        <dd>1 in 25</dd>
+        <dt>Lunch, rideshares, software, subscriptions</dt>
+        <dd>1 in 830</dd>
+      </dl>
+      <small>Two made-up histories from our article. These odds refer to the purchase category.</small>
+    </aside>
+  </div>
+  <h2 id="models">How much did the history help?</h2>
+  <p>
+    We changed two things at once. We gave larger purchases more weight in training, and we added the recent card history. To see how much each change
+    helped, we also trained a version with just the weighting change. Try cutting the number of transactions we flag in half.
+  </p>
+  <link rel="stylesheet" href="/assets/css/flag-budget.css" />
+<script defer src="/assets/js/flag-budget.js"></script>
+<section class="experiment flag-budget" aria-label="Compare card fraud models">
+  <div class="flag-setting">
+    <label for="flag-count">Transactions flagged</label>
+    <span>100% of the original count</span>
+    <input type="range" id="flag-count" min="5" max="150" step="5" value="100" hidden />
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <table>
+      <caption>
+        At each setting, all three models flag the same number of transactions. The previous model sets the scale for the bars. Percentages show the
+        change from that baseline.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th scope="col">Fraud dollars</th>
+          <th scope="col">Fraud count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Previous</th>
+          <td>Baseline</td>
+          <td>Baseline</td>
+        </tr>
+        <tr class="flag-weighted">
+          <th scope="row">Dollar weighting</th>
+          <td style="--ratio: 1.294">+29.4%</td>
+          <td style="--ratio: 1.032">+3.2%</td>
+        </tr>
+        <tr class="flag-history">
+          <th scope="row">Dollar weighting + recent history</th>
+          <td style="--ratio: 1.318">+31.8%</td>
+          <td style="--ratio: 1.061">+6.1%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Calculated from rounded results on past transactions. <a href="https://builders.ramp.com/post/sequence-aware-card-fraud">Ramp, Figure 7</a></p>
+</section>
+
+  <p>
+    At 50%, weighting alone picked up more fraud dollars but missed more fraudulent purchases than the old model. With the history, we improved on
+    both counts.
+  </p>
+  <p>
+    At 100%, weighting alone accounted for most of the gain in fraud dollars. Across thresholds, adding recent history improved
+    <b>average precision by 12%</b> relative to the weighted model. That comparison includes both the Transformer and the counts we computed directly
+    from the history.
+  </p>
+  <h2>How do you train it before you know what’s fraud?</h2>
+  <p>
+    Fraud labels can take weeks to arrive. For pretraining, the next purchase is the answer. We also hid earlier purchases for the model to
+    reconstruct and swapped fields between purchases to see if it could pick out what didn’t belong.
+  </p>
+  <p>
+    We froze the Transformer after one pass through two years of transactions. Once we had fraud labels, we trained XGBoost on its outputs, the
+    counts, and our existing features. We used the same history definition in training and at checkout. A purchase only counted if it had happened
+    <em>and</em> reached us in time.
+  </p>
+  <h2>Why we rolled it back</h2>
+  <p>The first release roughly doubled the time it took to get a score. Some scores came back after the authorization deadline.</p>
+  <p>
+    We were padding every request to 32 purchases. Even for a single swipe, we’d score roughly 47,000 possible merchants 32 times. That took more than
+    half the model’s time. We removed the padding, moved a large lookup table out of Python’s garbage collector, and built small inputs directly in
+    NumPy.
+  </p>
+  <table class="latency">
+    <caption>
+      Time to run the card fraud models in production
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Build</th>
+        <th scope="col">Median</th>
+        <th scope="col">99th percentile</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">First launch</th>
+        <td>145 ms</td>
+        <td>180 ms</td>
+      </tr>
+      <tr>
+        <th scope="row">After the fix</th>
+        <td>65 ms</td>
+        <td>105 ms</td>
+      </tr>
+      <tr>
+        <th scope="row">A week later</th>
+        <td>54 ms</td>
+        <td>84 ms</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Our decision thresholds depended on the exact score. We ran both builds on the same <b>80,149 live authorizations</b>. Every score matched bit for
+    bit. We shipped again less than a day after the rollback.
+  </p>
+  <p><a href="https://builders.ramp.com/post/sequence-aware-card-fraud">Read the full article on Ramp Builders ↗</a></p>
+</article>
+</main>
+    <footer>
+      <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span
+      ><a href="mailto:dltemple93@gmail.com">dltemple93@gmail.com</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+.transactions {
+  max-width: 900px;
+  margin: auto;
+}
+.transactions h1 {
+  font-size: clamp(2.9rem, 6vw, 4.8rem);
+  margin: 18px 0 28px;
+}
+.transactions h2 {
+  max-width: 25ch;
+  scroll-margin-top: 20px;
+}
+.transactions a {
+  color: var(--accent);
+}
+.article-source,
+.transaction-lead a {
+  font-size: 0.95rem;
+}
+.transaction-lead {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.transaction-lead p:first-child {
+  margin: 0;
+}
+.receipt {
+  font-size: 1rem;
+  padding: 20px 24px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 4px 5px 0 #e9e4d7;
+  transform: rotate(1deg);
+  line-height: 1.4;
+}
+.receipt div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 14px;
+}
+.receipt b {
+  font:
+    600 1.15rem ui-monospace,
+    monospace;
+}
+.receipt dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+.receipt dd {
+  margin: 0;
+  text-align: right;
+  font: 1.7rem var(--display);
+  color: var(--teal);
+}
+.receipt p {
+  font-weight: 600;
+}
+.receipt small {
+  display: block;
+  color: var(--muted);
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.latency {
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  width: min(100%, 620px);
+  font-size: 1rem;
+}
+.latency caption {
+  text-align: left;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.latency :is(td, th) {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.latency th:first-child {
+  text-align: left;
+}
+.latency tbody th {
+  font-weight: 400;
+}
+@media (max-width: 760px) {
+  .transaction-lead {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .receipt {
+    padding: 16px;
+  }
+  .latency {
+    font-size: 0.9rem;
+  }
+}
