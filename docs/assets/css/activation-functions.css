@@ -1,0 +1,179 @@
+.activations {
+  --inset: clamp(14px, 3vw, 28px);
+  scroll-margin-top: 16px;
+}
+a[data-input]:not([href]) {
+  color: inherit;
+}
+.activation-metric,
+.activation-first,
+.activation-second,
+.activation-input {
+  display: flex;
+  align-items: center;
+}
+.activation-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 12px 24px;
+  padding: 18px var(--inset);
+  border-bottom: 1px solid var(--line);
+}
+.activation-controls label {
+  position: relative;
+}
+.activation-slot {
+  min-width: 0;
+}
+.activation-parameter:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto 1fr 4ch;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+.activation-parameter input {
+  width: 100%;
+  margin: 0;
+}
+.activation-parameter span:last-child {
+  text-align: right;
+}
+.activation-second + .activation-parameter {
+  accent-color: var(--teal);
+}
+.activation-controls label:has(select)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  right: 11px;
+  width: 6px;
+  height: 6px;
+  border: solid;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.activation-first {
+  color: var(--accent);
+}
+.activation-second {
+  color: var(--teal);
+}
+.activation-first::before,
+.activation-second::before {
+  content: "";
+  width: 24px;
+  flex-shrink: 0;
+  border-top: 3px solid;
+  margin-right: 8px;
+}
+.activation-second::before {
+  border-top-style: dashed;
+}
+.activation-controls select {
+  appearance: none;
+  min-width: 0;
+  padding-inline: 8px 22px;
+  flex: 1;
+}
+.activation-controls .activation-input {
+  min-width: 0;
+  gap: 6px;
+}
+.activation-input input {
+  min-width: 0;
+  flex: 1;
+  margin-inline: 8px;
+}
+.activation-input span {
+  min-width: 5ch;
+  text-align: right;
+}
+.activation-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--inset);
+  padding: var(--inset);
+}
+.activation-metric {
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+.activation-metric strong {
+  margin-right: auto;
+}
+.activation-metric i {
+  color: var(--muted);
+  font-weight: 400;
+}
+.activation-metric span {
+  min-width: 8ch;
+}
+.activation-charts canvas {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 22vw, 260px);
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+}
+.activation-hint {
+  padding: 0 var(--inset) 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+.activation-formulas dt {
+  font-weight: 600;
+}
+.activation-formulas dd {
+  margin: 0 0 18px;
+}
+@media (max-width: 850px) {
+  .activation-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .activation-input {
+    grid-column: 1 / -1;
+  }
+  .activation-charts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+@media (max-width: 500px) {
+  .activation-controls {
+    gap: 12px;
+  }
+  .activation-parameter:not([hidden]) {
+    grid-template-columns: 1fr auto;
+  }
+  .activation-parameter input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .activation-first::before,
+  .activation-second::before {
+    width: 18px;
+    margin-right: 5px;
+  }
+  .activation-metric {
+    gap: 4px 8px;
+  }
+  .activation-metric strong {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .activation-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .activation-parameter:not([hidden]) {
+    grid-template-columns: auto 1fr 4ch;
+  }
+  .activation-parameter input {
+    grid-area: auto;
+  }
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Activation functions and their slopes · 
+      Dwight Temple
+    </title>
+    <meta name="description" content="Tune JaSIN, FINER, Snake, and HTAF alongside six familiar activations. See how the shape of each curve changes the gradient it passes backward.">
+    <link rel="canonical" href="https://www.dwght.com/thoughts/2023/activation-functions/">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    <link rel="stylesheet" href="/assets/css/temple.css">
+    
+      <link rel="stylesheet" href="/assets/css/activation-functions.css">
+      <script defer src="/assets/js/activation-functions.js"></script>
+    
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <nav aria-label="Main">
+        <a
+          href="/blog/"
+          
+            aria-current="true"
+          
+          >Writing</a
+        >
+        <a
+          href="/publications/"
+          
+          >Research</a
+        >
+        <a
+          href="/photos/"
+          
+          >Photos</a
+        >
+      </nav>
+    </header>
+    <main id="main"><article
+  
+    class="interactive"
+  
+>
+  <div class="post-meta">
+    <a href="/blog/">← All writing</a>
+    
+      <time datetime="2026-12-08">Updated Dec 8, 2026</time>
+    
+  </div>
+  <h1>Activation functions and their slopes</h1>
+  <p>Two ways to fit fine detail in an image are to make a neuron oscillate in a narrow window or to make it oscillate faster as the input grows. With the settings below, JaSIN passes no gradient at <i>x</i> = 3. FINER multiplies it by 2.56.</p>
+
+<div class="experiment activations" hidden="">
+  <div class="activation-controls">
+    <div class="activation-slot">
+      <label class="activation-first"><select aria-label="First function, solid line"></select></label>
+      <label class="activation-parameter"><span></span><input type="range" /><span></span></label>
+    </div>
+    <div class="activation-slot">
+      <label class="activation-second"><select aria-label="Second function, dashed line"></select></label>
+      <label class="activation-parameter"><span></span><input type="range" /><span></span></label>
+    </div>
+    <label class="activation-input" for="activation-x">
+      Input <i>x</i>
+      <input id="activation-x" type="range" min="-5" max="5" step="0.01" value="3" aria-label="Input x" />
+      <span></span>
+    </label>
+  </div>
+  <div class="activation-charts">
+    <div>
+      <div class="activation-metric">
+        <strong>Output <i>f(x)</i></strong>
+        <span class="activation-first"></span>
+        <span class="activation-second"></span>
+      </div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div>
+      <div class="activation-metric">
+        <strong>Slope <i>f′(x)</i></strong>
+        <span class="activation-first"></span>
+        <span class="activation-second"></span>
+      </div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="activation-hint">Drag either plot to set <i>x</i>. The vertical scales adjust to fit both curves.</div>
+</div>
+
+<noscript>Enable JavaScript to compare the curves interactively.</noscript>
+
+<h2 id="what-travels-backward">What travels backward?</h2>
+
+<p>A neuron receives a weighted sum <i>x</i> and sends its activation <i>f(x)</i> to the next layer. During backpropagation, we know how sensitive the loss is to that output. To find its sensitivity to the input, we multiply by the local slope <i>f′(x)</i>. That’s the chain rule.</p>
+
+<p>Say the gradient arriving at the output is 2. At <i>x</i> = 0, the gradient at the input is 2 for tanh and 0.5 for sigmoid. <a data-first="Tanh" data-second="Sigmoid" data-input="3">Move the input to 3</a> and the order reverses. It’s about 0.020 for tanh and 0.090 for sigmoid. Both curves flatten out as the input grows, but tanh flattens faster.</p>
+
+<h2 id="waves-ripples-and-switches">Waves, ripples, and switches</h2>
+
+<p><a data-first="JaSIN" data-second="FINER" data-input="3">Compare JaSIN and FINER at 3</a>. Imagine a network that takes a pixel’s coordinates and predicts its color. To draw fine stripes, the output has to vary quickly across neighboring pixels. JaSIN fits a chosen number of triangular waves inside a fixed interval. Doubling the cycle count doubles the slope magnitude on each segment. Outside the interval, the slope stays zero. FINER packs waves closer together as you move away from zero. Its output stays between −1 and 1 even as its slope swings through a wider range.</p>
+
+<p><a data-first="Snake" data-second="Swish" data-input="0.39">Compare Snake and Swish near 0.4</a>. Snake adds a periodic ripple to a straight line. Raise its scale <i>a</i> and the ripple gets smaller and repeats more often. Watch the slope. It still oscillates between 0 and 2. The curve can flatten or steepen without ever turning downward.</p>
+
+<p><a data-first="HTAF" data-second="Sigmoid" data-input="0">Compare HTAF and sigmoid at zero</a>. HTAF applies a sigmoid to a scaled tanh. Both curves pass through 0.5, but at the default gain of 6, HTAF’s slope there is 2.25, nine times sigmoid’s. Raise the gain and the output looks more like a binary switch. Slide out to 3 to see how little gradient gets through far from the switch.</p>
+
+<p>To isolate one parameter, pick the same function twice and move just one of its sliders.</p>
+
+<h2 id="what-happens-below-zero">What happens below zero?</h2>
+
+<p><a data-first="ReLU" data-second="Leaky ReLU" data-input="-2">Compare ReLU and leaky ReLU at −2</a>. ReLU outputs zero for every negative input. Its slope is zero there, so this example contributes no gradient through that neuron. Leaky ReLU keeps a small slope of 0.01. At exactly zero, both curves have a corner. The open circles mark the two one-sided slopes. Training code has to choose a value at that point.</p>
+
+<p><a data-first="ELU" data-second="Swish" data-input="-2">Compare ELU and Swish at −2</a>. Both outputs are negative, but their slopes have opposite signs. ELU increases as the input increases. Swish dips to a minimum near −1.28 before rising again. To the left of that minimum, it reverses the sign of the gradient.</p>
+
+<h2 id="which-slope-matters-in-practice">Which slope matters in practice?</h2>
+
+<p>For a hidden layer, I’d start by plotting the inputs the neurons actually receive. A tanh unit that spends most of its time near zero behaves very differently from one that spends most of its time near 4. For ReLU, check how often each unit sees a positive input across examples.</p>
+
+<p>The output layer has a different job. In binary classification, sigmoid maps a score to a probability. With binary cross-entropy, the gradient of the loss with respect to that score simplifies to <em>predicted probability − target</em>. A confidently wrong prediction can still produce a large gradient even where the sigmoid curve looks flat.</p>
+
+<details class="activation-formulas">
+  <summary>Formulas and original papers</summary>
+  <dl>
+    <dt>JaSIN</dt>
+    <dd>I set b = 1.2. For |x| &lt; 2b, the output is b T(nx/b), where T is the triangle wave that joins (−2, 0), (−1, −1), (0, 0), (1, 1), and (2, 0) and repeats every 4 units. The slope is +n or −n on each segment. Beyond the window, output and slope are zero. Open circles mark the one-sided slopes at each corner and window edge, where the derivative is undefined. <a href="https://arxiv.org/abs/2611.31666">Hekal et al., November 2026 preprint, Eq. 1</a>.</dd>
+    <dt>FINER</dt>
+    <dd>Let u = ω(1 + |x|)x. The output is sin(u) and the slope is ω(1 + 2|x|) cos(u). The plot shows the scalar activation used in the FINER coordinate network. <a href="https://arxiv.org/abs/2312.02434">Liu et al., CVPR 2024</a>.</dd>
+    <dt>Snake</dt>
+    <dd>The output is x + sin²(ax)/a. Its slope is 1 + sin(2ax). <a href="https://proceedings.neurips.cc/paper/2020/hash/1160453108d3e537255e9f7b931f4e90-Abstract.html">Ziyin et al., NeurIPS 2020</a>.</dd>
+    <dt>Heavy-Tailed Activation Function (HTAF)</dt>
+    <dd>I fix α₀ at 1.5. Let t = tanh(α₀x) and y = σ(α₁t). The output is y and the slope is α₀α₁(1 − t²)y(1 − y). The two limiting outputs are σ(−α₁) and σ(α₁). <a href="https://arxiv.org/abs/2605.11558">Park et al., May 2026 preprint, Eq. 1</a>.</dd>
+    <dt>Sigmoid</dt>
+    <dd>σ(x) = 1 / (1 + e<sup>−x</sup>). Its slope is σ(x)(1 − σ(x)).</dd>
+    <dt>Tanh</dt>
+    <dd>tanh(x) = 2σ(2x) − 1. Its slope is 1 − tanh²(x).</dd>
+    <dt>ReLU and leaky ReLU</dt>
+    <dd>For x &gt; 0, both return x with slope 1. For x &lt; 0, ReLU returns 0 with slope 0, and leaky ReLU returns 0.01x with slope 0.01. Both return 0 at x = 0, where the derivative is undefined.</dd>
+    <dt>ELU (α = 1)</dt>
+    <dd>For x ≥ 0, the output is x and the slope is 1. For x &lt; 0, the output is e<sup>x</sup> − 1 and the slope is e<sup>x</sup>.</dd>
+    <dt>Swish (β = 1, also called SiLU)</dt>
+    <dd>The output is xσ(x). Its slope is σ(x) + xσ(x)(1 − σ(x)).</dd>
+  </dl>
+</details>
+
+  
+    
+    <aside>
+      <h2>More to try</h2>
+      <ul class="entries">
+  
+  <li>
+    <a href="/kvae/"
+      ><time datetime="2026-12-08">Dec 2026</time>
+      <span>Can a KVAE see a bounce coming?</span><b aria-hidden="true">→</b>
+    </a>
+  </li>
+  
+  <li>
+    <a href="/thoughts/2023/interactive-double-pendulum/"
+      ><time datetime="2023-04-08">Apr 2023</time>
+      <span>Chaos in a double pendulum</span><b aria-hidden="true">→</b>
+    </a>
+  </li>
+  
+  <li>
+    <a href="/thoughts/2022/kalman-filter-radar-tensoflow/"
+      ><time datetime="2022-09-25">Sep 2022</time>
+      <span>When Kalman filters disagree</span><b aria-hidden="true">→</b>
+    </a>
+  </li>
+  
+</ul>
+
+    </aside>
+  
+</article>
+
+</main>
+    <footer>
+      <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span
+      ><a href="mailto:dltemple93@gmail.com">dltemple93@gmail.com</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      When Kalman filters disagree · 
+      Dwight Temple
+    </title>
+    <meta name="description" content="Compare three ways to locate a beacon from distance readings. Then reconstruct a weather balloon’s flight through a radar blackout.">
+    <link rel="canonical" href="https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow/">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    <link rel="stylesheet" href="/assets/css/temple.css">
+    
+      <link rel="stylesheet" href="/assets/css/radar.css">
+      <script defer src="/assets/js/radar.js"></script>
+    
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <nav aria-label="Main">
+        <a
+          href="/blog/"
+          
+            aria-current="true"
+          
+          >Writing</a
+        >
+        <a
+          href="/publications/"
+          
+          >Research</a
+        >
+        <a
+          href="/photos/"
+          
+          >Photos</a
+        >
+      </nav>
+    </header>
+    <main id="main"><article
+  
+    class="interactive"
+  
+>
+  <div class="post-meta">
+    <a href="/blog/">← All writing</a>
+    
+      <time datetime="2026-12-08">Updated Dec 8, 2026</time>
+    
+  </div>
+  <h1>When Kalman filters disagree</h1>
+  <p>Two stations measure the distance to a beacon. Two locations fit the readings equally well. Their average is somewhere neither station would put it. Drag station C to break the tie, or <a href="#balloon">skip to tracking a balloon through a radar blackout</a>.</p>
+
+<link rel="stylesheet" href="/assets/css/localization.css" />
+
+<script type="module" src="/assets/js/localization.js"></script>
+
+<section class="experiment locator" aria-label="Locate a stationary beacon" id="beacon" hidden="">
+  <div class="locator-map">
+    <div class="locator-key">
+      <span>◇ Beacon</span><span>× Mean</span><span>Low <i></i> High</span>
+    </div>
+    <div class="locator-field">
+      <canvas role="img" aria-label="Location probability map. North is up. Brighter colors mark more likely locations."></canvas>
+      <span class="station-c" aria-hidden="true">C</span>
+    </div>
+    <div class="locator-status" aria-live="polite"></div>
+  </div>
+  <div class="locator-panel">
+    <fieldset class="locator-steps">
+      <legend>Readings used</legend>
+      <label><input type="radio" name="step" value="0" />None</label>
+      <label><input type="radio" name="step" value="1" />A</label>
+      <label><input type="radio" name="step" value="2" checked="" />A + B</label>
+      <label><input type="radio" name="step" value="3" />A + B + C</label>
+    </fieldset>
+    <fieldset class="locator-models">
+      <legend>Compare estimates</legend>
+      <div aria-hidden="true"><span>Map</span><span>North</span><span>Mean error</span></div>
+      <label><input name="model" type="radio" value="grid" checked="" /><span>Bayes grid</span><span></span><span></span></label>
+      <label><input name="model" type="radio" value="ekf" /><span>Extended KF</span><span></span><span></span></label>
+      <label><input name="model" type="radio" value="ukf" /><span>Unscented KF</span><span></span><span></span></label>
+    </fieldset>
+    <label for="stationY">Station C <span></span></label>
+    <input id="stationY" type="range" min="-65" max="65" value="65" />
+    <label for="priorY">Initial guess <span></span></label>
+    <input id="priorY" type="range" min="-25" max="25" value="0" />
+    <label for="noise">Range uncertainty <span></span></label>
+    <input id="noise" type="range" min="2" max="10" value="3" />
+    <button type="button">Reset</button>
+  </div>
+</section>
+<noscript>Enable JavaScript to place the third station and compare probability maps.</noscript>
+
+<h2 id="where-did-the-second-answer-go">Where did the second answer go?</h2>
+
+<p>A and B sit on the dashed line. Each circle shows the distance one station measured. The circles cross twice, once north of the line and once south. The diamond marks the simulated beacon. The × marks the mean of the selected map. <strong>North</strong> is the probability above the line. <strong>Mean error</strong> is the distance from × to ◇ on this one trial.</p>
+
+<p>Select each row to see what it took away from the same readings.</p>
+
+<ul>
+  <li><strong>Bayes grid</strong> keeps a probability for each square meter. Both crossings light up. The mean falls in the dark space between them.</li>
+  <li><strong>Extended Kalman filter (EKF)</strong> approximates the distance function by its slope at the current estimate. On the dashed line, moving a little north or south barely changes the distance. The slope in that direction is zero.</li>
+  <li><strong>Unscented Kalman filter (UKF)</strong> evaluates distance at five points spread around the estimate. It can capture some curvature, but still summarizes the result with one Gaussian. Neither Kalman filter can put a separate peak at each crossing.</li>
+</ul>
+
+<p><a data-prior="0">Add the third reading</a>. The northern crossing fits C’s reading. Slide C back onto the dashed line. All three stations now give exactly the same distances for the beacon and its reflection. Even perfect range measurements would leave the tie intact.</p>
+
+<p><a data-prior="-25">Start with a guess 25 m south</a>. Switch between A + B and A + B + C. After two readings, the grid assigns just 1.1% of its probability to the north. After three, its mean is about 2.4 m from the beacon. Both Kalman estimates miss by over 30 m. Keeping a small probability on the other side mattered.</p>
+
+<details>
+<summary>How the three maps are calculated</summary>
+
+<p>The beacon stays at (16, 39) m, measured east and north from the midpoint between A and B. The initial guess is centered on the vertical axis, with a standard deviation of 20 m along each axis. The filters assume independent Gaussian range errors. For a repeatable comparison, I offset the true distances by +0.60, −0.90, and +0.35 times the range uncertainty slider value, in station order.</p>
+
+<p>The grid covers 200 × 200 m. At each cell center I multiply the previous probability by the likelihood of the next reading, then normalize the grid. The Kalman maps show a Gaussian with the updated mean and covariance. Brightness is relative to each map’s peak, with a square-root scale to bring out the tails. The Kalman estimates can extend beyond the map.</p>
+
+<p>In two dimensions, the grid needs 40,000 cells. Keeping the same resolution across 12 state variables would take 200<sup>12</sup> cells. A Kalman filter stores a mean vector and a covariance matrix. <a href="/assets/js/range-localization.js">Read the model code</a> · <a href="https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf">Bayesian Filtering and Smoothing</a></p>
+</details>
+
+<h2 id="balloon">Tracking through a radar blackout</h2>
+
+<p>A weather balloon drifts away from a radar station. The next reading puts it a few meters closer. Did the wind change, or was the reading off? A Kalman filter weighs that reading against where it expected the balloon to be.</p>
+
+<section class="experiment radar" aria-label="Weather balloon simulation" hidden="">
+  <div class="radar-plot">
+    <div class="radar-options">
+      <label><input type="checkbox" id="radar-blackout" /> Hide readings at 35–45 s</label>
+      <label><input type="checkbox" id="radar-hindsight" /> Smooth with later readings</label>
+    </div>
+    <div class="radar-legend">
+      <span class="radar-truth">True range</span>
+      <span class="radar-reading">Radar reading</span>
+      <span class="radar-estimate">Filter</span>
+      <span class="radar-smoothed">Smoother</span>
+    </div>
+    <canvas role="img" aria-label="Simulated range over time. The balloon moves away, turns during a wind shift from 35 to 45 seconds, then drifts back. Use the time slider to inspect each reading."></canvas>
+    <label class="radar-time" for="radar-second">Inspect time <span aria-hidden="true" id="radar-time-value"></span></label>
+    <input type="range" id="radar-second" min="0" max="80" value="45" />
+    <div id="radar-step" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <div class="radar-settings">
+    <div>
+      <label for="radar-noise">Radar noise <span aria-hidden="true" id="radar-noise-value"></span></label>
+      <input type="range" id="radar-noise" min="2" max="25" value="14" aria-describedby="radar-noise-help" />
+      <div id="radar-noise-help">Higher values spread the readings farther from the true range.</div>
+    </div>
+    <div>
+      <label for="radar-accel">Acceleration uncertainty <span aria-hidden="true" id="radar-accel-value"></span></label>
+      <input type="range" id="radar-accel" min="-2" max="1" step="0.05" value="-0.5" aria-describedby="radar-accel-help" />
+      <div id="radar-accel-help">Raise this to let the filter respond faster when the wind changes.</div>
+    </div>
+    <div class="radar-scores" aria-live="polite" aria-atomic="true">
+      <table>
+        <caption>Root mean square error</caption>
+        <thead>
+          <tr><td></td><th scope="col">Observed</th><th scope="col" class="radar-gap">Gap</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Radar</th><td id="radar-raw-error"></td><td class="radar-gap">N/A</td></tr>
+          <tr class="radar-estimate"><th scope="row">Filter</th><td id="radar-filter-error"></td><td class="radar-gap" id="radar-filter-gap"></td></tr>
+          <tr class="radar-smoothed"><th scope="row">Smoother</th><td id="radar-smooth-error"></td><td class="radar-gap" id="radar-smooth-gap"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <button type="button">Reset</button>
+  </div>
+</section>
+<noscript>Enable JavaScript to adjust the filter and inspect individual readings.</noscript>
+
+<h2 id="watch-the-turn">Watch the turn</h2>
+
+<p>Leave radar noise at 14 m and move acceleration uncertainty all the way left. The filter expects the balloon to keep moving at nearly the same speed. For several seconds after the balloon turns back, the estimate keeps climbing.</p>
+
+<p>Now move the same slider all the way right. The filter follows the turn sooner, but a single bad reading can pull the estimate off course. Try to find a middle setting where the error is smaller than at either extreme.</p>
+
+<p>The score is the square root of the average squared range error, in meters. Large misses count more. By default, all three methods can be scored at the same 81 times. Hide the readings during the turn and the table splits the flight into 70 observed times and 11 missing ones.</p>
+
+<h2 id="what-happens-at-each-reading">What happens at each reading?</h2>
+
+<p>The filter keeps two estimates, range and radial velocity. Radial velocity tells you how fast the distance to the station is changing. The radar here measures only range.</p>
+
+<ol>
+  <li><strong>Predict.</strong> Add one second of travel at the estimated velocity to the last range estimate. Account for how much the balloon could accelerate during that second.</li>
+  <li><strong>Compare.</strong> Subtract the predicted range from the radar reading. That difference is the <em>innovation</em>.</li>
+  <li><strong>Correct.</strong> Add a fraction of the innovation to the prediction. That fraction is the <em>range gain</em>. A second gain adjusts velocity. Several readings below the prediction can eventually turn the velocity estimate negative.</li>
+</ol>
+
+<p>Suppose the filter predicts 200 m and the radar reads 180 m. With a range gain of ¼, the estimate moves 5 m toward the reading, to 195 m.</p>
+
+<p>The range gain is <strong>P / (P + R)</strong>, where <em>P</em> is the variance of the predicted range error and <em>R</em> is the variance of the radar error. When the prediction and the reading are equally uncertain, the filter splits the difference. Raising acceleration uncertainty increases <em>P</em>, so a new reading has more say in the correction.</p>
+
+<h2 id="can-later-readings-recover-a-missed-turn">Can later readings recover a missed turn?</h2>
+
+<p>Reset the controls and hide the readings from 35 through 45 s. The filter keeps the last velocity estimate until radar picks up the balloon again at 46 s. By then, the balloon has already reversed direction.</p>
+
+<p>Turn on <strong>Smooth with later readings</strong>. A Rauch–Tung–Striebel smoother starts at the final estimate and works backward. At each step it asks how far the revised range and velocity at the next second differ from the filter’s prediction. It uses the correlation between successive states to work out how much to revise the earlier estimate. <a href="https://doi.org/10.2514/3.3166">Original smoothing paper</a></p>
+
+<p>On this flight the smoother rounds off the peak so much that the error in the gap <strong>rises from 8.9 m to 22.1 m</strong>. Lower radar noise to 2 m. Now smoothing <strong>cuts the gap error from 14.8 m to 6.5 m</strong>. Later readings help locate the turn, but its shape still depends on how much acceleration the model allows. Only the forward filter’s estimate was available during the gap.</p>
+
+<details>
+<summary>How I generated the flight and tuned the filter</summary>
+
+<p>The balloon starts 100 m away. Its radial velocity is +3 m/s until 35 s, falls steadily to −3 m/s over the next 10 s, then stays there. The filter starts with a guess of 100 m and 0 m/s, with independent standard deviations of 15 m and 4 m/s.</p>
+
+<p>I add independent Gaussian noise to the true range once per second. The radar noise slider sets its standard deviation and tells the filter that same value. I reuse the same random draws so you can compare settings on the same flight.</p>
+
+<p>The acceleration slider sets a standard deviation on a logarithmic scale. The filter assumes a fresh, zero-mean acceleration each second. For a time step Δt, an acceleration error <i>a</i> changes range by <i>a</i>Δt²/2 and velocity by <i>a</i>Δt. These errors are correlated because they come from the same acceleration. Their covariance is the process noise matrix <i>Q</i>.</p>
+
+<p>Both methods use the same readings. With the gap enabled, the filter at 45 s has seen readings through 34 s. The smoother also gets the readings from 46 through 80 s. Neither sees the true path. <a href="/assets/js/radar.js">Read the simulation code</a>.</p>
+</details>
+
+<p>In the <a href="/kvae/">KVAE replay</a>, I give the smoother one more image after a gap and see if it can reconstruct a bounce.</p>
+
+<h2 id="from-range-to-a-3d-track">From range to a 3D track</h2>
+
+<p>Range alone puts the balloon somewhere on a sphere around the station. A radar that also measures azimuth and elevation can locate it in three dimensions.</p>
+
+<p>The tricky part is carrying the uncertainty through the coordinate change. At 1 km, a 0.0015 radian error in elevation shifts the apparent position by about 1.5 m perpendicular to the line of sight. At 10 km, the same angular error costs about 15 m. Even independent range and angle errors can become correlated when expressed in Cartesian coordinates. The filter needs to account for that correlation and any bias from the conversion. <a href="https://hal.science/hal-01081009">How to convert radar measurements</a></p>
+
+<p>My original model used <strong>12 states</strong>. Each of the three axes had its own position, velocity, acceleration, and jerk. Jerk is the rate at which acceleration changes. When I predict the next state, I let the estimated jerk decay over time. <a href="https://doi.org/10.1109/7.624345">The jerk model</a></p>
+
+<p>Do the extra states earn their keep? I’d replay the same 3D readings through two filters, one with just position and velocity on each axis and one with all 12 states. I’d compare position error during turns and during steady drift. A single average could hide a filter that follows turns well but chases noise for the rest of the flight.</p>
+
+  
+    
+    <aside>
+      <h2>More to try</h2>
+      <ul class="entries">
+  
+  <li>
+    <a href="/kvae/"
+      ><time datetime="2026-12-08">Dec 2026</time>
+      <span>Can a KVAE see a bounce coming?</span><b aria-hidden="true">→</b>
+    </a>
+  </li>
+  
+  <li>
+    <a href="/thoughts/2023/interactive-double-pendulum/"
+      ><time datetime="2023-04-08">Apr 2023</time>
+      <span>Chaos in a double pendulum</span><b aria-hidden="true">→</b>
+    </a>
+  </li>
+  
+  <li>
+    <a href="/thoughts/2023/activation-functions/"
+      ><time datetime="2023-04-04">Apr 2023</time>
+      <span>Activation functions and their slopes</span><b aria-hidden="true">→</b>
+    </a>
+  </li>
+  
+</ul>
+
+    </aside>
+  
+</article>
+
+</main>
+    <footer>
+      <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span
+      ><a href="mailto:dltemple93@gmail.com">dltemple93@gmail.com</a>
+    </footer>
+  </body>
+</html>

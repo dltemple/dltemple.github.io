@@ -1,0 +1,196 @@
+.locator:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1.23fr 1fr;
+  scroll-margin-top: 16px;
+}
+.locator-map {
+  background: #11242d;
+  color: white;
+  border-radius: 15px 0 0 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.locator-field {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.locator-field canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.station-c {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  font: 600 13px system-ui;
+  color: white;
+  background: #11242d;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+.station-c.active {
+  color: #11242d;
+  background: white;
+  border: 1px solid white;
+}
+.station-c::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+.station-c::after {
+  content: "↕";
+  position: absolute;
+  left: 29px;
+  color: white;
+  font-size: 16px;
+  text-shadow: 0 0 5px #11242d;
+}
+.locator-key,
+.locator-status {
+  padding: 16px clamp(12px, 2vw, 24px);
+  font-size: 0.9rem;
+}
+.locator-key {
+  display: flex;
+  gap: 6px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.locator-key span:last-child {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.locator-key i {
+  display: block;
+  width: clamp(42px, 6vw, 82px);
+  height: 9px;
+  border: 1px solid #ffffff55;
+}
+.locator-panel {
+  padding: clamp(16px, 2.5vw, 32px);
+  align-self: center;
+  min-width: 0;
+  font-size: 0.95rem;
+}
+.locator fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 24px;
+  min-width: 0;
+}
+.locator legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.locator-steps {
+  display: flex;
+  gap: 4px;
+}
+.locator fieldset label {
+  cursor: pointer;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.locator-steps label {
+  white-space: nowrap;
+  flex: auto;
+  display: grid;
+  place-items: center;
+  padding-inline: 4px;
+}
+.locator-steps label:has(:checked) {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.locator fieldset label:hover {
+  border-color: var(--accent);
+}
+.locator input[type="radio"] {
+  position: absolute;
+  clip-path: inset(100%);
+}
+.locator fieldset label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.locator-models :is(div, label) {
+  display: grid;
+  grid-template-columns: 1fr 5em 6em;
+  align-items: center;
+  padding: 4px 10px;
+}
+.locator-models div {
+  color: var(--muted);
+}
+.locator-models label {
+  margin-top: 4px;
+}
+.locator-models span ~ span {
+  text-align: right;
+}
+.locator-models label:has(:checked) {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: #edf6f4;
+  font-weight: 600;
+}
+.locator-panel > label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.locator-panel > label span {
+  color: var(--accent);
+  font-weight: 600;
+}
+.locator-panel > input {
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  height: 28px;
+}
+@media (max-width: 860px) {
+  .locator:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+  .locator-map {
+    border-radius: 15px 15px 0 0;
+  }
+  .locator-field {
+    max-width: 560px;
+    align-self: center;
+  }
+}
+@media (max-width: 440px) {
+  .locator-panel {
+    font-size: 0.875rem;
+    padding: 14px;
+  }
+  .locator-models :is(div, label) {
+    grid-template-columns: 1fr 4em 5.5em;
+    padding-inline: 6px;
+  }
+  .locator-key {
+    font-size: 0.8rem;
+    gap: 4px 10px;
+  }
+}
