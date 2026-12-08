@@ -1,0 +1,74 @@
+<link rel="stylesheet" href="/assets/css/run-weather.css" />
+<script type="application/json" id="weather-data">
+  {{ site.data.run_weather | jsonify }}
+</script>
+<script defer src="/assets/js/run-weather.js"></script>
+<section id="run-weather" aria-labelledby="weather-title">
+  <h2 id="weather-title">How does my pace vary with the weather?</h2>
+  {% assign weather = site.data.run_weather %}
+  <p>I matched hourly weather to {{ weather.matched }} of {{ weather.eligible }} outdoor runs from January 2026 through {{ weather.through | date: "%b %-d, %Y" }}.</p>
+  <noscript>Enable JavaScript to explore the weather comparisons.</noscript>
+  <div class="experiment" hidden>
+    <div class="weather-controls">
+      <label
+        >Weather
+        <select id="weather-metric">
+          <option value="temp">Temperature</option>
+          <option value="dew">Dew point</option>
+          <option value="rh">Relative humidity</option>
+        </select>
+      </label>
+      <p>Select an area. Each shows my average pace and conditions there.</p>
+    </div>
+    <div id="weather-location" role="group" aria-label="Location"></div>
+    <div aria-live="polite" aria-atomic="true">
+      <h3 id="weather-contrast"></h3>
+      <div class="weather-estimates">
+        <div id="weather-raw"></div>
+        <div id="weather-adjusted"></div>
+      </div>
+    </div>
+    <table id="weather-chart">
+      <caption>
+        Average pace by weather group. Dots farther left mean faster miles.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" id="weather-axis"></th>
+          <td aria-hidden="true">
+            <div class="weather-scale"><span id="weather-fast"></span><span id="weather-slow"></span></div>
+          </td>
+          <th scope="col">min/mi</th>
+          <th scope="col">Runs</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <details>
+      <summary>How I compare runs</summary>
+      <p>
+        I use my watch timer for pace and average the hourly weather estimates over the run. I round the weather location to the nearest tenth of a
+        degree. Local conditions can vary within that area.
+      </p>
+      <p>
+        I sort runs by the selected weather measure and split them into roughly equal groups of at least five. Each dot shows a group’s average
+        weather and pace. Each run counts once. I name metros with at least ten runs.
+      </p>
+      <p>
+        I fit each weather measure separately. The adjusted estimate compares runs in the same calendar month and metro, accounting for distance,
+        climbing per mile, and a linear trend within the month. It skips months with only one run in that metro. Adjusted r is the correlation after
+        accounting for those factors.
+      </p>
+      <p>
+        I resample whole weeks 1,000 times for the 95% intervals. An interval spanning zero leaves the direction uncertain. I ran in different cities
+        at different times of year. The weather, my fitness, and my workouts changed together.
+      </p>
+    </details>
+  </div>
+  <small
+    >Weather from <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>, grouped and averaged here. Areas from the
+    <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html">U.S. Census Bureau</a> and
+    <a href="https://www.geonames.org/">GeoNames</a>. Open-Meteo and GeoNames data use
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small
+  >
+</section>
