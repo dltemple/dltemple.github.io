@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      When do later readings make tracking worse? ·
+      Dwight Temple
+    </title>
+    <meta name="description" content="Compare a Kalman filter with a smoother over 1,000 simulated radar blackouts. Pick any trial and follow the balloon through the missing readings.">
+    <link rel="canonical" href="https://www.dwght.com/radar-study/">
+
+      <meta property="og:site_name" content="Dwight Temple">
+      <meta property="og:type" content="article">
+      <meta property="og:url" content="https://www.dwght.com/radar-study/">
+      <meta property="og:title" content="When do later readings make tracking worse?">
+      <meta property="og:description" content="Compare a Kalman filter with a smoother over 1,000 simulated radar blackouts. Pick any trial and follow the balloon through the missing readings.">
+      <meta property="og:image" content="https://www.dwght.com/assets/share/radar-study.png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="Each dot shows the error on one simulated balloon flight. Smoothing made 434 of 1,000 tracks worse.">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:creator" content="@dwight_temple_">
+      <meta name="twitter:image" content="https://www.dwght.com/assets/share/radar-study.png">
+      <meta name="twitter:image:alt" content="Each dot shows the error on one simulated balloon flight. Smoothing made 434 of 1,000 tracks worse.">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    <link rel="stylesheet" href="/assets/css/temple.css">
+
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <nav aria-label="Main">
+        <a
+          href="/blog/"
+
+          >Writing</a
+        >
+        <a
+          href="/publications/"
+
+          >Research</a
+        >
+        <a
+          href="/running/"
+
+          >Running</a
+        >
+        <a
+          href="/photos/"
+
+          >Photos</a
+        >
+      </nav>
+    </header>
+    <main id="main"><link rel="stylesheet" href="/assets/css/radar-study.css">
+<script type="module" src="/assets/js/radar-study.js"></script>
+<article class="interactive">
+  <div class="post-meta"><a href="/publications/#tracking">← Research</a></div>
+  <h1>When do later readings make tracking worse?</h1>
+  <p>
+    I hid 11 radar readings while a <a href="/thoughts/2022/kalman-filter-radar-tensoflow/#balloon">simulated balloon</a> turned around. The
+    <b>Kalman filter</b> estimates distance as the readings arrive. The <b>smoother</b> revises that estimate afterward. I flew the same path 1,000
+    times, changing only the noise.
+  </p>
+  <section class="experiment radar-trials" aria-label="Compare 1,000 simulated flights" hidden>
+    <div class="trial-settings">
+      <label
+        >Flight path
+        <select id="flight-path">
+          <option value="turn">Turn back</option>
+          <option value="straight">Fly straight</option>
+        </select>
+      </label>
+      <label
+        >Missing readings
+        <select id="flight-gap">
+          <option>3</option>
+          <option>7</option>
+          <option selected>11</option>
+          <option>21</option>
+          <option>31</option>
+        </select>
+      </label>
+      <label
+        >Radar noise
+        <select id="flight-noise">
+          <option value="2">2 m</option>
+          <option value="7">7 m</option>
+          <option value="14" selected>14 m</option>
+          <option value="25">25 m</option>
+        </select>
+      </label>
+      <button type="button" id="flight-reset">Reset</button>
+    </div>
+    <div class="trial-summary" aria-live="polite" aria-atomic="true">
+      <span>Filter error <b id="pooled-filter"></b></span>
+      <span>Smoother error <b id="pooled-smoother"></b></span>
+      <span>Smoother worse <b id="trials-worse"></b></span>
+      <span>More than double <b id="trials-doubled"></b></span>
+    </div>
+    <div class="trial-plots">
+      <div>
+        <h2>All 1,000 trials</h2>
+        <p id="scatter-help">Above the diagonal, smoothing hurt. Below it, smoothing helped. Tap a dot or enter a trial number to replay the turn.</p>
+        <canvas
+          id="trial-scatter"
+          role="img"
+          aria-label="Filter error across, smoother error up, both in meters."
+          aria-describedby="scatter-help"
+        ></canvas>
+        <p id="trial-bias" aria-live="polite"></p>
+      </div>
+      <div>
+        <h2><label for="trial-index">Trial</label> <input id="trial-index" type="number" inputmode="numeric" min="1" max="1000" value="1"></h2>
+        <p id="trial-result" aria-live="polite"></p>
+        <div class="trial-key" aria-hidden="true"><span>True range</span><span>Radar</span><span>Filter</span><span>Smoother</span></div>
+        <canvas
+          id="trial-path"
+          role="img"
+          aria-label="Range over time. Shading marks the gap. Use the time slider to inspect the readings and estimates."
+        ></canvas>
+        <div class="trial-time">
+          <button type="button" id="flight-play">Play</button>
+          <input id="flight-second" type="range" min="0" max="80" value="40" aria-label="Time into flight" aria-describedby="trial-reading">
+          <span aria-hidden="true"></span>
+        </div>
+        <p id="trial-reading"></p>
+      </div>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to inspect the individual trials.</noscript>
+  <h2>Why the smoother missed the turn</h2>
+  <p>
+    Using later readings cut the overall error from <strong>16.3 to 13.4 m</strong>. It made <strong>434 trials worse</strong> and more than doubled
+    the error in 60 of those. I scored both estimates by root mean square error (RMSE) during the gap.
+  </p>
+  <p>
+    Trial 1 is my original example. During the gap, the filter keeps projecting the last velocity it estimated. The smoother sees the balloon coming
+    back and rounds off the peak. Its error across the gap is 22.1 m. The filter’s is 8.9 m.
+  </p>
+  <p>
+    I removed the turn and kept the same noise in every reading. At 40 seconds, the smoother now fell short by just 0.1 m on average, compared with
+    14.9 m at the peak of the turn. My model assumes independent changes in velocity. During the turn, the balloon slows steadily for ten seconds.
+  </p>
+  <p>
+    Even on the straight path, smoothing made 191 of the 1,000 trials worse. Try turning back again with 2 m of noise. This time smoothing improved
+    all 1,000 trials, though it still underestimated the peak by 6.2 m on average.
+  </p>
+  <h2>Run the comparison</h2>
+  <p>
+    I simulated one reading a second from 0 through 80 s. By default I hid seconds 35 through 45 and added Gaussian noise with a standard deviation of
+    14 m. I used that same noise level in the filter and set its acceleration uncertainty to 0.32 m/s². Each trial keeps its random draws when you
+    change a setting.
+  </p>
+  <p>
+    For the pooled error, I squared each range error across all missing seconds and all trials, averaged those squares, then took the square root. For
+    the counts, I compared the two errors within each trial.
+  </p>
+  <p>
+    The 43.4% estimate has a sampling error of about 1.6 percentage points (one standard error). That accounts for measurement noise on this one path.
+    A different turn or a gap elsewhere in the flight could change the result.
+  </p>
+  <p>From the root of the site repository, run the four comparisons with Node.js.</p>
+  <pre><code>node _scripts/radar-study.mjs</code></pre>
+  <p>
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/radar-core.mjs">Simulation and scoring</a> ·
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/radar-study.mjs">Runner</a> ·
+    <a href="/thoughts/2022/kalman-filter-radar-tensoflow/#balloon">Original experiment and assumptions</a>
+  </p>
+</article>
+</main>
+    <footer>
+      <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span
+      ><a href="mailto:dltemple93@gmail.com">dltemple93@gmail.com</a>
+    </footer>
+  </body>
+</html>

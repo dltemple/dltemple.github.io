@@ -1,5 +1,8 @@
 ---
 layout: post
+preview:
+  image: radar.png
+  alt: Two circles cross at two equally likely locations for a beacon.
 last_modified_at: 2026-12-08
 demo: radar
 title: Radar tracking with Kalman filters
@@ -43,7 +46,7 @@ Select each map to see what happens to the two bright spots.
 
 <h2 id="balloon">Tracking a balloon through a radar blackout</h2>
 
-I simulated a weather balloon drifting away from a radar station and then back toward it. Try dropping the readings during the turn. At the default noise level, using later readings to reconstruct the turn more than doubles the error.
+I simulated a weather balloon drifting away from a radar station and then back toward it. Try dropping the readings during the turn. With this set of noisy readings, using later readings to reconstruct the turn more than doubles the error. [How often does that happen? I tried 1,000 flights.](/radar-study/)
 
 <section class="experiment radar" aria-label="Weather balloon simulation" hidden>
   <div class="radar-plot">
@@ -120,7 +123,7 @@ The range gain is **P / (P + R)**, where _P_ is the variance of the predicted ra
 
 <p>I add independent Gaussian noise to the true range once per second. The radar noise slider changes its standard deviation and gives the new value to the filter. I use the true path to simulate readings and score predictions.</p>
 
-<p>The filter assumes an independent, zero-mean acceleration each second. The acceleration slider sets its standard deviation on a logarithmic scale. Over a time step Δt, an acceleration error <i>a</i> changes range by <i>a</i>Δt²/2 and velocity by <i>a</i>Δt. The errors are correlated because both come from the same acceleration. Their covariance matrix is the process noise matrix <i>Q</i>. <a href="/assets/js/radar.js">Simulation code</a></p>
+<p>The filter assumes an independent, zero-mean acceleration each second. The acceleration slider sets its standard deviation on a logarithmic scale. Over a time step Δt, an acceleration error <i>a</i> changes range by <i>a</i>Δt²/2 and velocity by <i>a</i>Δt. The errors are correlated because both come from the same acceleration. Their covariance matrix is the process noise matrix <i>Q</i>. <a href="/assets/js/radar-core.mjs">Simulation code</a></p>
 </details>
 
 ## My original 12-state tracker

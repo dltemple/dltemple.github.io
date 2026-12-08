@@ -9,6 +9,22 @@
     </title>
     <meta name="description" content="{{ page.description | default: site.description | escape }}">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
+    {%- if page.preview %}
+      {% assign image = page.preview.image | prepend: '/assets/share/' | absolute_url %}
+      <meta property="og:site_name" content="{{ site.title }}">
+      <meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
+      <meta property="og:url" content="{{ page.url | absolute_url }}">
+      <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+      <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+      <meta property="og:image" content="{{ image }}">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="{{ page.preview.alt | escape }}">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:creator" content="@dwight_temple_">
+      <meta name="twitter:image" content="{{ image }}">
+      <meta name="twitter:image:alt" content="{{ page.preview.alt | escape }}">
+    {%- endif %}
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
     <link rel="stylesheet" href="/assets/css/temple.css">
     {% if page.demo %}

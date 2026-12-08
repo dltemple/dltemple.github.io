@@ -10,4 +10,5 @@ permalink: /blog/
 {% include writing.html posts=site.data.ramp external=true %}
 
 <h2>Experiments and essays</h2>
+<p><a href="/publications/#tracking">Satellite and radar experiments →</a></p>
 {% include writing.html posts=site.posts %}

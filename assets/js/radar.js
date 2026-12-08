@@ -1,4 +1,5 @@
-(() => {
+(async () => {
+  const { noiseSequences, simulate, rmse } = await import("./radar-core.mjs");
   const demo = document.querySelector(".radar");
   const canvas = demo.querySelector("canvas");
   const ctx = canvas.getContext("2d");
@@ -18,79 +19,7 @@
   const left = 40;
   const right = 18;
 
-  // Fix the draws across settings and visits so only the slider values change the experiment.
-  let seed = 12345;
-  function uniform() {
-    seed = (16807 * seed) % 2147483647;
-    return seed / 2147483647;
-  }
-
-  const draws = Array.from({ length: end + 1 }, () => Math.sqrt(-2 * Math.log(uniform())) * Math.cos(2 * Math.PI * uniform()));
-
-  function trueRange(t) {
-    if (t <= 35) return 100 + 3 * t;
-    if (t < 45) return 205 + 3 * (t - 35) - 0.3 * (t - 35) ** 2;
-    return 205 - 3 * (t - 45);
-  }
-
-  function simulate(radarSD, accelerationSD, skipTurn) {
-    const r = radarSD ** 2;
-    const q = accelerationSD ** 2;
-    let range = 100;
-    let velocity = 0;
-    let rangeVariance = 15 ** 2;
-    let velocityVariance = 4 ** 2;
-    let covariance = 0;
-
-    return draws.map((draw, t) => {
-      const truth = trueRange(t);
-      const reading = skipTurn && t >= 35 && t <= 45 ? null : truth + radarSD * draw;
-      if (t > 0) {
-        range += velocity;
-        rangeVariance += 2 * covariance + velocityVariance + q / 4;
-        covariance += velocityVariance + q / 2;
-        velocityVariance += q;
-      }
-      const prediction = { range, velocity, rangeVariance, velocityVariance, covariance };
-      let gain = 0;
-      if (reading !== null) {
-        const innovation = reading - range;
-        gain = rangeVariance / (rangeVariance + r);
-        const velocityGain = covariance / (rangeVariance + r);
-        range += gain * innovation;
-        velocity += velocityGain * innovation;
-        rangeVariance *= 1 - gain;
-        velocityVariance -= velocityGain * covariance;
-        covariance *= 1 - gain;
-      }
-      return { t, truth, reading, prediction, gain, range, velocity, rangeVariance, velocityVariance, covariance };
-    });
-  }
-
-  function smooth(samples) {
-    const last = samples.at(-1);
-    last.smoothed = last.range;
-    let velocity = last.velocity;
-    for (let t = samples.length - 2; t >= 0; t--) {
-      const current = samples[t];
-      const next = samples[t + 1];
-      const predicted = next.prediction;
-      const rangeChange = next.smoothed - predicted.range;
-      const velocityChange = velocity - predicted.velocity;
-      // Solve P_predicted * w = change, then apply P_filtered * Fᵀ * w for the one-second transition.
-      const determinant = predicted.rangeVariance * predicted.velocityVariance - predicted.covariance ** 2;
-      const wRange = (predicted.velocityVariance * rangeChange - predicted.covariance * velocityChange) / determinant;
-      const wVelocity = (predicted.rangeVariance * velocityChange - predicted.covariance * rangeChange) / determinant;
-      current.smoothed = current.range + current.rangeVariance * wRange + current.covariance * (wRange + wVelocity);
-      velocity = current.velocity + current.covariance * wRange + current.velocityVariance * (wRange + wVelocity);
-    }
-  }
-
-  function rmse(samples, key) {
-    const sum = samples.reduce((total, sample) => total + (sample[key] - sample.truth) ** 2, 0);
-    return Math.sqrt(sum / samples.length);
-  }
-
+  const [draws] = noiseSequences(1);
   let samples;
   function drawChart() {
     const { width, height } = canvas.getBoundingClientRect();
@@ -196,8 +125,7 @@
   function update() {
     const radarSD = Number(noise.value);
     const accelerationSD = Number((10 ** Number(accel.value)).toPrecision(2));
-    samples = simulate(radarSD, accelerationSD, blackout.checked);
-    smooth(samples);
+    samples = simulate(draws, { radarSD, accelerationSD, gap: blackout.checked ? 11 : 0 });
     setValue(noise, "#radar-noise-value", radarSD + " m");
     setValue(accel, "#radar-accel-value", accelerationSD + " m/s²");
     const observed = samples.filter((s) => s.reading !== null);

@@ -1,11 +1,11 @@
 """Build the public snapshot, checking local links before copying any files."""
 
-from html.parser import HTMLParser
-from pathlib import Path
 import os
 import re
 import shutil
 import subprocess
+from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 os.chdir(Path(__file__).resolve().parents[1])
@@ -19,10 +19,13 @@ docs = Path("docs")
 files = {root / name for name in ("CNAME", "LICENSE", "robots.txt", "feed.xml")}
 files.update((root / "assets/fonts").glob("*"))
 files.update((root / "assets/js").glob("*.js"))
+files.update((root / "assets/js").glob("*.mjs"))
 
 
 class Links(HTMLParser):
     def handle_starttag(self, tag, attrs):
+        if tag == "meta" and ("property", "og:image") in attrs:
+            attrs = [("src", urlsplit(dict(attrs)["content"]).path)]
         for key, value in attrs:
             if key not in ("href", "src") or not value:
                 continue
@@ -37,7 +40,10 @@ class Links(HTMLParser):
             if url.fragment and target.suffix == ".pdf":
                 if not re.fullmatch(r"page=[1-9][0-9]*", url.fragment):
                     raise ValueError(f"{page} links to an invalid PDF page {value}")
-            elif url.fragment and f'id="{unquote(url.fragment)}"' not in target.read_text():
+            elif (
+                url.fragment
+                and f'id="{unquote(url.fragment)}"' not in target.read_text()
+            ):
                 raise ValueError(f"{page} links to missing anchor {value}")
             files.add(target)
 

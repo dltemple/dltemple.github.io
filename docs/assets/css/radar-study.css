@@ -1,0 +1,126 @@
+.radar-trials {
+  --smoother: #623fa2;
+  line-height: 1.4;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.trial-settings,
+.trial-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.trial-settings {
+  grid-template-columns: repeat(3, 1fr) auto;
+  align-items: end;
+}
+.trial-settings label,
+.trial-summary span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.trial-settings select {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  color: var(--ink);
+  font-size: 1rem;
+  padding-inline: 0.45rem;
+}
+.trial-summary {
+  margin: 1.4rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+}
+.trial-summary b {
+  display: block;
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+.trial-plots {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 2.5rem;
+}
+.trial-plots h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 2rem;
+  min-height: 44px;
+  margin: 0;
+}
+#trial-index {
+  width: 5.4rem;
+  min-height: 44px;
+  border: 1px solid #a7a397;
+  border-radius: 7px;
+  font:
+    1rem dm-sans,
+    sans-serif;
+  text-align: center;
+}
+.trial-plots p,
+.trial-key {
+  font-size: 0.9rem;
+  margin: 0.65rem 0;
+}
+.trial-plots canvas {
+  display: block;
+  width: 100%;
+}
+#trial-scatter {
+  height: auto;
+  aspect-ratio: 1;
+  cursor: crosshair;
+}
+#trial-path {
+  height: clamp(16rem, 30vw, 21rem);
+}
+.trial-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+.trial-key span::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  border-top: 2px dashed var(--ink);
+  margin-right: 0.25rem;
+  vertical-align: middle;
+}
+.trial-key span:nth-child(2)::before {
+  width: 0;
+  border: 3px solid var(--teal);
+  border-radius: 50%;
+}
+.trial-key span:nth-child(3)::before {
+  border-top: 2px solid var(--accent);
+}
+.trial-key span:nth-child(4)::before {
+  border-top: 2px dotted var(--smoother);
+}
+.trial-time {
+  display: grid;
+  grid-template-columns: 5em 1fr 2.5em;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+.trial-time input {
+  width: 100%;
+  min-height: 36px;
+}
+@media (max-width: 800px) {
+  .trial-settings,
+  .trial-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trial-plots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  #trial-scatter {
+    max-height: 24rem;
+  }
+}

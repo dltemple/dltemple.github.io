@@ -1,5 +1,9 @@
 ---
 layout: default
+title: Dwight Temple
+preview:
+  image: dwight-temple.png
+  alt: Dwight Temple on the black sand beach in Vík, Iceland.
 permalink: /
 examples:
   kvae: I hid 15 frames. How well can two different models reconstruct a bounce?
@@ -12,7 +16,7 @@ examples:
 <section class="intro">
   <h1>Dwight <i>Temple</i></h1>
   <div class="bio">
-    <p>I’m a staff machine learning engineer at <a href="#ramp-work">Ramp</a>. I build models to catch fraud and match invoices to purchase orders.</p>
+    <p>I’m a staff machine learning engineer at <a href="#ramp-work">Ramp</a>. I build models to catch card and invoice fraud.</p>
     <p>At ExoAnalytic, I used a camera to <a href="/publications/">track satellites</a>. These days I point one at <a href="/photos/#astro1">the Milky Way</a>. <a href="/cv/">More about me&nbsp;→</a></p>
     <div class="contact">
       <a class="email" href="mailto:{{ site.email }}"><span aria-hidden="true">✉︎</span> Email me</a>
@@ -46,6 +50,7 @@ examples:
   </section>
   {% include mileage.html %}
 </div>
+{% include tracking.html %}
 <section id="experiments">
   <div class="section-title"><h2>Experiments</h2><a href="/blog/">All writing <span aria-hidden="true">→</span></a></div>
   <ul class="notebook" role="list">

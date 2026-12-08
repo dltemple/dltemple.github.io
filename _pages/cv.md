@@ -10,6 +10,8 @@ I studied aerospace engineering at Mississippi State and played in the Famous Ma
 
 At ExoAnalytic, I designed a setup to photograph satellites in low Earth orbit with an off-the-shelf DSLR and estimate their orbits from the images. I also trained a neural network to pick out [debris plumes in telescope images](/publications/). I still like taking pictures of [the Milky Way](/photos/#astro1).
 
+I wrote [LSQ_IOD](https://github.com/dltemple/LSQ_IOD) to estimate an orbit from angles. I went back to the problem with [archived Sentinel-3 data](/lsq-iod/) to see how far off I’d be one orbit later.
+
 <h2 id="night-sky">Star or satellite?</h2>
 
 Here’s an easier case to picture. Say I point my camera at a geostationary satellite. It stays in the same spot in the sky from where I’m standing. What happens if I leave the shutter open?
@@ -20,7 +22,7 @@ Here’s an easier case to picture. Say I point my camera at a geostationary sat
 
 I earned a master’s in business analytics at the University of Alabama in Huntsville and went on to work on fraud at Apple. One of my projects there cut the time it took us to notice an error in a decision system from about four hours to under five minutes.
 
-At Ramp, I work on [card and invoice fraud](/#ramp-work) and matching invoices to purchase orders. I’m still interested in tracking things you can only see occasionally. In one [experiment](/kvae/), I hid a stretch of video that includes a bounce, then tried to reconstruct where the ball went.
+At Ramp, I work on [card and invoice fraud](/#ramp-work). I’m still interested in tracking things you can only see occasionally. In one [experiment](/kvae/), I hid a stretch of video that includes a bounce, then tried to reconstruct where the ball went.
 
 ## On any given day
 

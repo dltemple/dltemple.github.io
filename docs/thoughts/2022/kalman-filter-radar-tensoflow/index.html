@@ -9,6 +9,20 @@
     </title>
     <meta name="description" content="Compare three ways to locate a beacon from distance readings. Then reconstruct a weather balloon’s flight through a radar blackout.">
     <link rel="canonical" href="https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow/">
+
+      <meta property="og:site_name" content="Dwight Temple">
+      <meta property="og:type" content="article">
+      <meta property="og:url" content="https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow/">
+      <meta property="og:title" content="Radar tracking with Kalman filters">
+      <meta property="og:description" content="Compare three ways to locate a beacon from distance readings. Then reconstruct a weather balloon’s flight through a radar blackout.">
+      <meta property="og:image" content="https://www.dwght.com/assets/share/radar.png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="Two circles cross at two equally likely locations for a beacon.">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:creator" content="@dwight_temple_">
+      <meta name="twitter:image" content="https://www.dwght.com/assets/share/radar.png">
+      <meta name="twitter:image:alt" content="Two circles cross at two equally likely locations for a beacon.">
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
     <link rel="stylesheet" href="/assets/css/temple.css">
 
@@ -132,7 +146,7 @@
 
 <h2 id="balloon">Tracking a balloon through a radar blackout</h2>
 
-<p>I simulated a weather balloon drifting away from a radar station and then back toward it. Try dropping the readings during the turn. At the default noise level, using later readings to reconstruct the turn more than doubles the error.</p>
+<p>I simulated a weather balloon drifting away from a radar station and then back toward it. Try dropping the readings during the turn. With this set of noisy readings, using later readings to reconstruct the turn more than doubles the error. <a href="/radar-study/">How often does that happen? I tried 1,000 flights.</a></p>
 
 <section class="experiment radar" aria-label="Weather balloon simulation" hidden="">
   <div class="radar-plot">
@@ -209,7 +223,7 @@
 
 <p>I add independent Gaussian noise to the true range once per second. The radar noise slider changes its standard deviation and gives the new value to the filter. I use the true path to simulate readings and score predictions.</p>
 
-<p>The filter assumes an independent, zero-mean acceleration each second. The acceleration slider sets its standard deviation on a logarithmic scale. Over a time step Δt, an acceleration error <i>a</i> changes range by <i>a</i>Δt²/2 and velocity by <i>a</i>Δt. The errors are correlated because both come from the same acceleration. Their covariance matrix is the process noise matrix <i>Q</i>. <a href="/assets/js/radar.js">Simulation code</a></p>
+<p>The filter assumes an independent, zero-mean acceleration each second. The acceleration slider sets its standard deviation on a logarithmic scale. Over a time step Δt, an acceleration error <i>a</i> changes range by <i>a</i>Δt²/2 and velocity by <i>a</i>Δt. The errors are correlated because both come from the same acceleration. Their covariance matrix is the process noise matrix <i>Q</i>. <a href="/assets/js/radar-core.mjs">Simulation code</a></p>
 </details>
 
 <h2 id="my-original-12-state-tracker">My original 12-state tracker</h2>

@@ -1,5 +1,8 @@
 ---
 layout: default
+preview:
+  image: transaction-transformer.png
+  alt: The same $1,400 laptop looks more surprising on a card typically used for lunch and rideshares.
 permalink: /transaction-transformer/
 title: A Transformer for card fraud
 description: Compare three of Ramp’s card fraud models at the same flag count and see how we cut scoring latency after a rollback.
@@ -98,5 +101,10 @@ description: Compare three of Ramp’s card fraud models at the same flag count 
     Our decision thresholds depended on the exact score. We ran both builds on the same <b>80,149 live authorizations</b>. Every score matched bit for
     bit. We shipped again less than a day after the rollback.
   </p>
-  <p><a href="{{ article.url }}">Read the full article on Ramp Builders ↗</a></p>
+  <p>
+    I built the flag-count slider from the rounded results in Figure 7 of
+    <a href="{{ article.url }}">the article Simon and I wrote for Ramp Builders</a>. At each flag count, I divided each result by the previous model’s
+    result at that same count.
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/flag-budget.js">Check the numbers and calculation ↗</a>
+  </p>
 </article>

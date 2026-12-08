@@ -9,6 +9,20 @@
     </title>
     <meta name="description" content="Hide 15 frames of a bouncing ball. Compare a Kalman variational autoencoder with a model that knows how walls work.">
     <link rel="canonical" href="https://www.dwght.com/kvae/">
+
+      <meta property="og:site_name" content="Dwight Temple">
+      <meta property="og:type" content="article">
+      <meta property="og:url" content="https://www.dwght.com/kvae/">
+      <meta property="og:title" content="Tracking a bouncing ball with a KVAE">
+      <meta property="og:description" content="Hide 15 frames of a bouncing ball. Compare a Kalman variational autoencoder with a model that knows how walls work.">
+      <meta property="og:image" content="https://www.dwght.com/assets/share/kvae.png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="A KVAE and a fitted box reconstruct frame 13 of a bouncing ball. The fitted box matches the ball exactly.">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:creator" content="@dwight_temple_">
+      <meta name="twitter:image" content="https://www.dwght.com/assets/share/kvae.png">
+      <meta name="twitter:image:alt" content="A KVAE and a fitted box reconstruct frame 13 of a bouncing ball. The fitted box matches the ball exactly.">
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
     <link rel="stylesheet" href="/assets/css/temple.css">
 
@@ -124,9 +138,20 @@
 
 <p>With frame 20, average overlap went from 67.6% to 93.1% when I used the fitted box. The encoder had kept enough information to place the ball pretty accurately. My PyTorch version was losing much of that accuracy when it predicted the motion.</p>
 
-<p><a id="counterexample">Try clip 2 with just the first four frames</a>. The KVAE does better there, 78.4% to 73.1%. And the fitted box has a big advantage in this simulation. I know the walls are straight and the ball travels in a straight line between bounces.</p>
+<p><a id="counterexample">Try clip 2 with just the first four frames</a>. The KVAE does better there, 78.4% to 73.1%. It beat the fitted box on <strong>210 of 1,000 clips</strong> with just the first four frames and <strong>29 of 1,000</strong> with frame 20. The fitted box has a big advantage in this simulation. I know the walls are straight and the ball travels in a straight line between bounces.</p>
 
-<p>I tried the same idea of looking back after a gap in the <a href="/thoughts/2022/kalman-filter-radar-tensoflow/#balloon">radar blackout experiment</a>. There, seeing the later readings can actually make the estimate worse.</p>
+<p>I tried looking back after a gap in <a href="/radar-study/">1,000 simulated balloon flights</a>. Using the later radar readings made 434 of those estimates worse.</p>
+
+<h2 id="check-the-scores">Check the scores</h2>
+
+<p><a href="/assets/data/kvae.csv">Download the scores for all 1,000 clips (CSV)</a>. Each row gives the mean overlap on frames 5–19 as a fraction from 0 to 1. Rows 1–4 are the replays above.</p>
+
+<p>From the root of the <a href="https://github.com/dltemple/dltemple.github.io">site repository</a>, run the <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/kvae-summary.py">Python check</a>.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python3 _scripts/kvae-summary.py
+</code></pre></div></div>
+
+<p>It recalculates the table and counts from the saved scores. For the four replays, it also checks the scores against the actual and predicted pixels. The other 996 clips have scores only.</p>
 
 
 
