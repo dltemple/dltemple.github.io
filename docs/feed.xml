@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://www.dwght.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.dwght.com/" rel="alternate" type="text/html" /><updated>2026-12-08T15:08:19+00:00</updated><id>https://www.dwght.com/feed.xml</id><title type="html">Dwight Temple</title><subtitle>Interactive simulations, research papers, essays, and photos by Dwight Temple, a machine learning engineer at Ramp.</subtitle><entry><title type="html">Tracking a bouncing ball with a KVAE</title><link href="https://www.dwght.com/kvae/" rel="alternate" type="text/html" title="Tracking a bouncing ball with a KVAE" /><published>2026-12-08T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/kvae</id><author><name></name></author><summary type="html"><![CDATA[Hide 15 frames of a bouncing ball. Compare a Kalman variational autoencoder with a model that knows how walls work.]]></summary></entry><entry><title type="html">Chaos in a double pendulum</title><link href="https://www.dwght.com/thoughts/2023/interactive-double-pendulum/" rel="alternate" type="text/html" title="Chaos in a double pendulum" /><published>2023-04-08T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2023/interactive-double-pendulum</id><author><name></name></author><summary type="html"><![CDATA[Release two double pendulums a tenth of a degree apart and see how long it takes for their paths to diverge.]]></summary></entry><entry><title type="html">Activation functions and their slopes</title><link href="https://www.dwght.com/thoughts/2023/activation-functions/" rel="alternate" type="text/html" title="Activation functions and their slopes" /><published>2023-04-04T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2023/activation-functions</id><author><name>Dwight Temple</name></author><category term="deep learning" /><category term="machine learning" /><category term="deep learning" /><category term="activation function" /><summary type="html"><![CDATA[Tune JaSIN, FINER, Snake, and HTAF alongside six familiar activations. See how the shape of each curve changes the gradient it passes backward.]]></summary></entry><entry><title type="html">Radar tracking with Kalman filters</title><link href="https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow/" rel="alternate" type="text/html" title="Radar tracking with Kalman filters" /><published>2022-09-25T01:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow</id><author><name></name></author><summary type="html"><![CDATA[Compare three ways to locate a beacon from distance readings. Then reconstruct a weather balloon’s flight through a radar blackout.]]></summary></entry><entry><title type="html">Why I paid for MacroFactor</title><link href="https://www.dwght.com/thoughts/2022/macro-factor-is-the-best/" rel="alternate" type="text/html" title="Why I paid for MacroFactor" /><published>2022-09-23T01:00:00+00:00</published><updated>2022-09-23T01:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2022/macro-factor-is-the-best</id><content type="html" xml:base="https://www.dwght.com/thoughts/2022/macro-factor-is-the-best/"><![CDATA[<p>If there’s one thing people know about me, it’s that I’m frugal to the point of being <em>slightly</em> off-putting.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://www.dwght.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.dwght.com/" rel="alternate" type="text/html" /><updated>2026-12-08T15:16:34+00:00</updated><id>https://www.dwght.com/feed.xml</id><title type="html">Dwight Temple</title><subtitle>Interactive simulations, research papers, essays, and photos by Dwight Temple, a machine learning engineer at Ramp.</subtitle><entry><title type="html">Tracking a bouncing ball with a KVAE</title><link href="https://www.dwght.com/kvae/" rel="alternate" type="text/html" title="Tracking a bouncing ball with a KVAE" /><published>2026-12-08T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/kvae</id><author><name></name></author><summary type="html"><![CDATA[Hide 15 frames of a bouncing ball. Compare a Kalman variational autoencoder with a model that knows how walls work.]]></summary></entry><entry><title type="html">Chaos in a double pendulum</title><link href="https://www.dwght.com/thoughts/2023/interactive-double-pendulum/" rel="alternate" type="text/html" title="Chaos in a double pendulum" /><published>2023-04-08T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2023/interactive-double-pendulum</id><author><name></name></author><summary type="html"><![CDATA[Release two double pendulums a tenth of a degree apart and see how long it takes for their paths to diverge.]]></summary></entry><entry><title type="html">Activation functions and their slopes</title><link href="https://www.dwght.com/thoughts/2023/activation-functions/" rel="alternate" type="text/html" title="Activation functions and their slopes" /><published>2023-04-04T00:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2023/activation-functions</id><author><name>Dwight Temple</name></author><category term="deep learning" /><category term="machine learning" /><category term="deep learning" /><category term="activation function" /><summary type="html"><![CDATA[Tune JaSIN, FINER, Snake, and HTAF alongside six familiar activations. See how the shape of each curve changes the gradient it passes backward.]]></summary></entry><entry><title type="html">Radar tracking with Kalman filters</title><link href="https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow/" rel="alternate" type="text/html" title="Radar tracking with Kalman filters" /><published>2022-09-25T01:00:00+00:00</published><updated>2026-12-08T00:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2022/kalman-filter-radar-tensoflow</id><author><name></name></author><summary type="html"><![CDATA[Compare three ways to locate a beacon from distance readings. Then reconstruct a weather balloon’s flight through a radar blackout.]]></summary></entry><entry><title type="html">Why I paid for MacroFactor</title><link href="https://www.dwght.com/thoughts/2022/macro-factor-is-the-best/" rel="alternate" type="text/html" title="Why I paid for MacroFactor" /><published>2022-09-23T01:00:00+00:00</published><updated>2022-09-23T01:00:00+00:00</updated><id>https://www.dwght.com/thoughts/2022/macro-factor-is-the-best</id><content type="html" xml:base="https://www.dwght.com/thoughts/2022/macro-factor-is-the-best/"><![CDATA[<p>If there’s one thing people know about me, it’s that I’m frugal to the point of being <em>slightly</em> off-putting.</p>
 
 <p>Appetizers, clothes I don’t need, random gadgets, and just about anything anyone deems a “must-have” completely pass me by.</p>
 
@@ -8,11 +8,11 @@
 
 <p>I’m especially skeptical of paid fitness apps. Too many prey on people’s insecurities. They promise faster and better results and, to be honest, deliver pretty lackluster ones.</p>
 
-<h2 id="enter-stronger-by-science">Enter <a href="https://www.strongerbyscience.com/">Stronger By Science</a></h2>
+<h2 id="stronger-by-science">Stronger by Science</h2>
 
-<p><a href="http://gregnuckols.com/">Greg Nuckols</a> and <a href="https://www.strongerbyscience.com/coaching/eric-trexler/">Eric Trexler</a>, two guest co-hosts of a <a href="https://www.strongerbyscience.com/podcast/">globally distributed podcast</a>, had their own frustrations with fitness apps. They helped put together a team to build one.</p>
+<p>Greg Nuckols and Eric Trexler, two guest co-hosts of a <a href="https://www.strongerbyscience.com/podcast/">globally distributed podcast</a>, had their own frustrations with fitness apps. They helped put together a team to build one.</p>
 
-<p>A year after <a href="https://www.strongerbyscience.com/macrofactor/">MacroFactor</a> launched, and after listening to well over 200 episodes of their podcast, I finally paid for it to see what all the hubbub was about.</p>
+<p>A year after <a href="https://macrofactor.com/macrofactor/">MacroFactor</a> launched, and after listening to well over 200 episodes of their podcast, I finally paid for it to see what all the hubbub was about.</p>
 
 <p>Working in machine learning and data science, I can’t help but be a little overly scrupulous about the math behind an app like this. Greg and Eric are smart guys, and they’re every bit as scrupulous.</p>
 
@@ -25,21 +25,6 @@
 <p>Even if I log every workout, how do I account for all the fidgeting, wiggling, and moving around I do the rest of the day? The energy you spend doing that stuff is called non-exercise activity thermogenesis (NEAT).</p>
 
 <p>MacroFactor works backward from how much you eat and how your weight changes over time. I’m obsessed.</p>
-
-<details>
-<summary>The math behind one way to smooth a weight trend</summary>
-
-<p>When I first tried the app, I suspected it used some form of exponential smoothing. Here’s how I’d do it on paper with Holt’s method. I don’t know the app’s exact formula.</p>
-
-<p>Let <i>y</i> be the weight on the scale, <i>S</i> the smoothed weight, and <i>b</i> the estimated change per day. For day <i>t</i>, the two updates are</p>
-
-<p>S<sub>t</sub> = αy<sub>t</sub> + (1 − α)(S<sub>t−1</sub> + b<sub>t−1</sub>)<br />
-b<sub>t</sub> = γ(S<sub>t</sub> − S<sub>t−1</sub>) + (1 − γ)b<sub>t−1</sub></p>
-
-<p>Both α and γ range from 0 to 1. A larger α gives today’s weigh-in more say in the weight estimate. A larger γ gives the latest change in smoothed weight more say in the estimated daily trend.</p>
-
-<p>With four daily weigh-ins, you could start at the fourth weight and average the first three daily changes to estimate the trend. That gives S<sub>4</sub> = y<sub>4</sub> and b<sub>4</sub> = (y<sub>4</sub> − y<sub>1</sub>) / 3. The updates start on day five.</p>
-</details>
 
 <h2 id="what-happens-when-my-weight-changes">What happens when my weight changes?</h2>
 
@@ -56,6 +41,27 @@ b<sub>t</sub> = γ(S<sub>t</sub> − S<sub>t−1</sub>) + (1 − γ)b<sub>t−1<
 <p>Suppose your weight has been holding steady. One night, you have most of a bottle of soy sauce (please don’t do this), retain a bunch of water, and wake up five pounds heavier. Apply that same arithmetic to a single weigh-in and you’ve apparently eaten 17,500 calories over maintenance. A couple of days later, the water comes off and you’re back where you started.</p>
 
 <p>That’s where the <a href="https://help.macrofactorapp.com/en/articles/21-weight-trend">weight trend</a> comes in. A single high weigh-in nudges the trend up a little. A few weeks of higher weigh-ins can move it a lot.</p>
+
+<details class="weight-math" open="">
+<summary>How much should one weigh-in count?</summary>
+
+<p>Say I’ve been holding steady at 180 lb and I wake up at 185 lb. If I give today’s reading 20% of the weight, my estimate goes up by a pound. If I keep weighing in at 185, I want the estimate to catch up.</p>
+
+<p>Here’s how I’d do that in a spreadsheet with <a href="https://otexts.com/fpp3/holt.html">Holt’s method</a>. I don’t know MacroFactor’s exact formula.</p>
+
+<p>On day <var>t</var>, <var>y</var> is my scale weight, <var>S</var> is my smoothed weight, and <var>b</var> is my estimated change in pounds per day. The subscript <var>t</var> − 1 means yesterday.</p>
+
+<dl>
+  <dt>Smoothed weight</dt>
+  <dd><span>S<sub>t</sub> = αy<sub>t</sub></span> <span>+ (1 − α)(S<sub>t−1</sub> + b<sub>t−1</sub>)</span></dd>
+  <dt>Daily change</dt>
+  <dd><span>b<sub>t</sub> = γ(S<sub>t</sub> − S<sub>t−1</sub>)</span> <span>+ (1 − γ)b<sub>t−1</sub></span></dd>
+</dl>
+
+<p>Both α and γ range from 0 to 1. I used α = 0.2 above. A larger α makes the weight estimate respond faster to today’s reading. A larger γ makes the daily change respond faster to the latest change in smoothed weight.</p>
+
+<p>I’d start with four daily weigh-ins. I’d set the initial weight to the fourth reading and the daily change to the difference between the fourth and first readings divided by three. Then I’d use the two equations starting on day five.</p>
+</details>
 
 <h2 id="why-does-it-matter">Why does it matter?</h2>
 

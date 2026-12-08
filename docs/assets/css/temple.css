@@ -328,11 +328,11 @@ main:has(.interactive) {
 .interactive > h2 {
   margin-bottom: 14px;
 }
-.interactive > details {
+article > details {
   margin-block: 32px;
   border-block: 1px solid var(--line);
 }
-.interactive > details summary {
+article > details summary {
   padding: 16px 0;
   color: var(--accent);
   cursor: pointer;
@@ -426,4 +426,30 @@ main:has(.interactive) {
   .email span {
     display: none;
   }
+}
+
+.weight-math dl {
+  padding: clamp(12px, 3vw, 24px);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.weight-math dt {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.weight-math dd {
+  margin: 4px 0 0;
+  font:
+    italic clamp(1.1rem, 3vw, 1.4rem) / 1.65 Georgia,
+    serif;
+}
+.weight-math dd + dt {
+  margin-top: 16px;
+}
+.weight-math dd span {
+  display: inline-block;
+}
+.weight-math sub {
+  font-size: 0.72em;
 }

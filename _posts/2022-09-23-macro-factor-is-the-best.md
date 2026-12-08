@@ -16,11 +16,11 @@ I’ve been a fitness and diet junkie for as long as I can remember. I’m the g
 
 I’m especially skeptical of paid fitness apps. Too many prey on people’s insecurities. They promise faster and better results and, to be honest, deliver pretty lackluster ones.
 
-## Enter [Stronger By Science](https://www.strongerbyscience.com/)
+## Stronger by Science
 
-[Greg Nuckols](http://gregnuckols.com/) and [Eric Trexler](https://www.strongerbyscience.com/coaching/eric-trexler/), two guest co-hosts of a [globally distributed podcast](https://www.strongerbyscience.com/podcast/), had their own frustrations with fitness apps. They helped put together a team to build one.
+Greg Nuckols and Eric Trexler, two guest co-hosts of a [globally distributed podcast](https://www.strongerbyscience.com/podcast/), had their own frustrations with fitness apps. They helped put together a team to build one.
 
-A year after [MacroFactor](https://www.strongerbyscience.com/macrofactor/) launched, and after listening to well over 200 episodes of their podcast, I finally paid for it to see what all the hubbub was about.
+A year after [MacroFactor](https://macrofactor.com/macrofactor/) launched, and after listening to well over 200 episodes of their podcast, I finally paid for it to see what all the hubbub was about.
 
 Working in machine learning and data science, I can’t help but be a little overly scrupulous about the math behind an app like this. Greg and Eric are smart guys, and they’re every bit as scrupulous.
 
@@ -33,21 +33,6 @@ Put your age, weight, sex, body composition, and best guess at your activity lev
 Even if I log every workout, how do I account for all the fidgeting, wiggling, and moving around I do the rest of the day? The energy you spend doing that stuff is called non-exercise activity thermogenesis (NEAT).
 
 MacroFactor works backward from how much you eat and how your weight changes over time. I’m obsessed.
-
-<details>
-<summary>The math behind one way to smooth a weight trend</summary>
-
-<p>When I first tried the app, I suspected it used some form of exponential smoothing. Here’s how I’d do it on paper with Holt’s method. I don’t know the app’s exact formula.</p>
-
-<p>Let <i>y</i> be the weight on the scale, <i>S</i> the smoothed weight, and <i>b</i> the estimated change per day. For day <i>t</i>, the two updates are</p>
-
-<p>S<sub>t</sub> = αy<sub>t</sub> + (1 − α)(S<sub>t−1</sub> + b<sub>t−1</sub>)<br />
-b<sub>t</sub> = γ(S<sub>t</sub> − S<sub>t−1</sub>) + (1 − γ)b<sub>t−1</sub></p>
-
-<p>Both α and γ range from 0 to 1. A larger α gives today’s weigh-in more say in the weight estimate. A larger γ gives the latest change in smoothed weight more say in the estimated daily trend.</p>
-
-<p>With four daily weigh-ins, you could start at the fourth weight and average the first three daily changes to estimate the trend. That gives S<sub>4</sub> = y<sub>4</sub> and b<sub>4</sub> = (y<sub>4</sub> − y<sub>1</sub>) / 3. The updates start on day five.</p>
-</details>
 
 ## What happens when my weight changes?
 
@@ -64,6 +49,27 @@ Also, there’s the soy sauce problem.
 Suppose your weight has been holding steady. One night, you have most of a bottle of soy sauce (please don’t do this), retain a bunch of water, and wake up five pounds heavier. Apply that same arithmetic to a single weigh-in and you’ve apparently eaten 17,500 calories over maintenance. A couple of days later, the water comes off and you’re back where you started.
 
 That’s where the [weight trend](https://help.macrofactorapp.com/en/articles/21-weight-trend) comes in. A single high weigh-in nudges the trend up a little. A few weeks of higher weigh-ins can move it a lot.
+
+<details class="weight-math" open>
+<summary>How much should one weigh-in count?</summary>
+
+<p>Say I’ve been holding steady at 180 lb and I wake up at 185 lb. If I give today’s reading 20% of the weight, my estimate goes up by a pound. If I keep weighing in at 185, I want the estimate to catch up.</p>
+
+<p>Here’s how I’d do that in a spreadsheet with <a href="https://otexts.com/fpp3/holt.html">Holt’s method</a>. I don’t know MacroFactor’s exact formula.</p>
+
+<p>On day <var>t</var>, <var>y</var> is my scale weight, <var>S</var> is my smoothed weight, and <var>b</var> is my estimated change in pounds per day. The subscript <var>t</var> − 1 means yesterday.</p>
+
+<dl>
+  <dt>Smoothed weight</dt>
+  <dd><span>S<sub>t</sub> = αy<sub>t</sub></span> <span>+ (1 − α)(S<sub>t−1</sub> + b<sub>t−1</sub>)</span></dd>
+  <dt>Daily change</dt>
+  <dd><span>b<sub>t</sub> = γ(S<sub>t</sub> − S<sub>t−1</sub>)</span> <span>+ (1 − γ)b<sub>t−1</sub></span></dd>
+</dl>
+
+<p>Both α and γ range from 0 to 1. I used α = 0.2 above. A larger α makes the weight estimate respond faster to today’s reading. A larger γ makes the daily change respond faster to the latest change in smoothed weight.</p>
+
+<p>I’d start with four daily weigh-ins. I’d set the initial weight to the fourth reading and the daily change to the difference between the fourth and first readings divided by three. Then I’d use the two equations starting on day five.</p>
+</details>
 
 ## Why does it matter?
 
