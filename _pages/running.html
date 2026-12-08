@@ -2,7 +2,7 @@
 layout: default
 title: Running
 permalink: /running/
-description: Explore Dwight Temple’s running mileage, predict his next three miles, and replay two runs on the same hills.
+description: Explore Dwight Temple’s mileage, compare running pace across weather and cities, predict his next three miles, and replay two runs on the same hills.
 demo: running
 ---
 {% assign log = site.data.running %}
@@ -12,7 +12,7 @@ demo: running
     <h1 id="running-title">Running</h1>
   </div>
   {% assign runs = 0 %}
-  <p class="run-links"><a href="#run-game">Guess my pace ↓</a> <a href="#run-race">Race my past self ↓</a></p>
+  <p class="run-links"><a href="#run-weather">Weather &amp; location ↓</a> <a href="#run-game">Guess my pace ↓</a> <a href="#run-race">Race my past self ↓</a></p>
   {% assign meters = 0 %}
   {% for row in log.months %}
     {% assign runs = runs | plus: row.runs %}
@@ -75,7 +75,7 @@ demo: running
       Average pace is total time divided by total distance. Strava’s time column doesn’t say how it counts pauses, so I keep pace and time separate by
       year.
     </p>
-    <p>For the experiments below, I use elapsed time, including pauses. I interpolate between watch readings at each distance marker.</p>
+    <p>For the pace game and race replay, I use elapsed time, including pauses. I interpolate between watch readings at each distance marker.</p>
   </details>
 </section>
 <script type="application/json" id="run-data">
@@ -87,5 +87,6 @@ demo: running
 <script type="application/json" id="experiment-data">
   {{ site.data.run_experiments | jsonify }}
 </script>
+{% include run-weather.html %}
 {% include run-game.html %}
 {% include run-race.html %}
