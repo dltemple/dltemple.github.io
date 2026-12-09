@@ -17,6 +17,7 @@ permalink: /
       <a class="email" href="mailto:{{ site.email }}"><span aria-hidden="true">✉︎</span> Email me</a>
       <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>
       <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://www.instagram.com/dtemp93/">Instagram <span aria-hidden="true">↗</span></a>
       <a href="https://x.com/dwight_temple_" aria-label="Dwight Temple on X">X <span aria-hidden="true">↗</span></a>
     </div>
   </div>
