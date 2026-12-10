@@ -1,5 +1,5 @@
-// `draw` runs at each new frame. `glide` runs on every screen refresh with the share of the trip that's done.
-export function createPlayback(button, millisecondsPerFrame, draw, glide) {
+// `pace` is milliseconds per frame, or a function that returns it. `draw` runs at each new frame. `glide` runs on every screen refresh with the share of the trip that's done.
+export function createPlayback(button, pace, draw, glide) {
   let request = null;
   let previous;
 
@@ -13,6 +13,7 @@ export function createPlayback(button, millisecondsPerFrame, draw, glide) {
   function toggle(start, end) {
     if (request !== null) return pause();
     button.textContent = "Pause";
+    const millisecondsPerFrame = typeof pace === "function" ? pace() : pace;
     const began = performance.now();
     previous = start;
     draw(start);

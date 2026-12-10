@@ -16,14 +16,23 @@ const view = createOrbitView(globe, {
 });
 const slider = get("orbit-time");
 const play = get("orbit-play");
-const playback = createPlayback(play, 40, show, (share, start, end) => {
-  const [from, to] = [flight.frames[start].t, flight.frames[end].t];
-  view.draw(flight, slider.valueAsNumber, from + share * (to - from));
-});
+// Fly slower up close, where the ground rushes by.
+const playback = createPlayback(
+  play,
+  () => (riding() ? 110 : 40),
+  show,
+  (share, start, end) => {
+    const [from, to] = [flight.frames[start].t, flight.frames[end].t];
+    view.draw(flight, slider.valueAsNumber, from + share * (to - from));
+  }
+);
 const chart = get("orbit-errors");
 const errors = get("orbit-error").querySelectorAll("b");
 const events = get("orbit-events");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const riding = () => angle.value === "ride";
+// Open just before the reading that follows the gap. Up close, open on the first burn.
+const opening = () => (riding() ? firstBurn : previewEnd);
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const km = (n) => number.format(n >= 100 ? Math.round(n) : n) + " km";
 const list = new Intl.ListFormat("en-US");
@@ -46,6 +55,7 @@ let flight;
 let earlier;
 let frame;
 let previewEnd;
+let firstBurn;
 let chartWidth;
 let chartHeight;
 
@@ -172,7 +182,7 @@ function saveLink() {
   url.searchParams.delete("stations");
   url.searchParams.delete("view");
   if (on.length) url.searchParams.set("stations", on.join("_"));
-  if (angle.value === "ride") url.searchParams.set("view", "ride");
+  if (riding()) url.searchParams.set("view", "ride");
   history.replaceState(null, "", url);
 }
 
@@ -213,13 +223,14 @@ function update(change) {
   flight.frames = flight.frames.flatMap((f) => (f.observation ? [{ ...f, before: true, estimate: f.prior, error: f.priorError }, f] : [f]));
   slider.max = flight.frames.length - 1;
   previewEnd = readings.length ? flight.frames.indexOf(readings[0]) - 1 : flight.frames.length - 1;
+  firstBurn = flight.frames.findIndex((f) => f.t === (flight.events[0]?.t ?? 1800) + 120);
   const landmarks = flight.events.map((event) => [event.name, flight.frames.findIndex((f) => f.t === event.t), event.label]);
   if (readings.length) landmarks.push(["Before", previewEnd, "Before the reading"], ["After", previewEnd + 1, "After the reading"]);
   events.replaceChildren();
   for (const mark of landmarks.sort((a, b) => a[1] - b[1])) landmark(...mark);
 
   const position = frame && flight.frames.findIndex((f) => f.t === frame.t && (!f.observation || !!f.before === !!frame.before));
-  jump(position ?? previewEnd);
+  jump(position ?? opening());
 }
 
 const preset = query.get("maneuver");
@@ -238,8 +249,12 @@ maneuver.onchange = () => {
 mainSensor.onchange = () => update("Changing the main sensor");
 get("orbit-noise").onchange = () => update("Changing the noise");
 angle.onchange = () => {
+  const untouched = slider.valueAsNumber === previewEnd;
   view.setView(angle.value, maneuver.value);
   saveLink();
+  if (!riding() || !untouched) return;
+  jump(opening());
+  if (!reducedMotion.matches) playback.toggle(opening() - 30, opening());
 };
 for (const [id, factor] of [
   ["orbit-closer", 1.35],
@@ -284,7 +299,7 @@ new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) playback.pause();
   else if (preview && !document.hidden) {
     preview = false;
-    if (slider.valueAsNumber === previewEnd) playback.toggle(Math.max(0, previewEnd - 90), previewEnd);
+    if (slider.valueAsNumber === opening()) playback.toggle(Math.max(0, opening() - (riding() ? 30 : 90)), opening());
   }
 }).observe(get("orbit-console"));
 reducedMotion.addEventListener("change", () => {
