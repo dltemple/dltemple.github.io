@@ -201,7 +201,7 @@ function update(change) {
   const misses = readings.map((f) => km(f.priorError)).join(" → ");
   get("orbit-recovery").textContent = readings.length
     ? `Just before the reading${readings.length > 1 ? "s" : ""} at ${times} min, the tracker missed by ${misses}.`
-    : "No sensor sees the satellite after it burns.";
+    : "No sensor sees the satellite" + (flight.events.length ? " after it burns." : ".");
 
   // Give the prediction and correction separate stops at the same instant.
   flight.frames = flight.frames.flatMap((f) => (f.observation ? [{ ...f, before: true, estimate: f.prior, error: f.priorError }, f] : [f]));
