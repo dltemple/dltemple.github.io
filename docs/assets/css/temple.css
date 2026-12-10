@@ -192,10 +192,11 @@ figure {
 .gallery img {
   display: block;
   width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
+  height: auto;
 }
 .print img {
+  aspect-ratio: 4/5;
+  object-fit: cover;
   object-position: center 65%;
 }
 figcaption {
@@ -255,18 +256,27 @@ time,
   font-weight: 400;
   color: var(--accent);
 }
+/* Each row fills the width, and every photo in it ends up the same height. */
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px 20px;
+  --height: 240px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 14px;
   font-size: 1rem;
+}
+.gallery div {
+  flex: calc(var(--ratio) * 10) 1 calc(var(--ratio) * var(--height));
 }
 .gallery img {
   margin-bottom: 8px;
-  aspect-ratio: 1;
+  aspect-ratio: var(--ratio);
 }
 .gallery a {
   scroll-margin-top: 20px;
+}
+.gallery a + a {
+  display: block;
+  color: var(--accent);
 }
 article {
   max-width: 740px;
@@ -411,8 +421,8 @@ article > details summary {
     grid-column: 1/-1;
   }
   .gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px 14px;
+    --height: 220px;
+    gap: 24px 12px;
   }
 }
 @media (max-width: 360px) {

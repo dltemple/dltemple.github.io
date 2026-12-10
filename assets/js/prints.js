@@ -7,7 +7,7 @@ function move(step) {
   photos[current].hidden = true;
   current = (current + step + photos.length) % photos.length;
   photos[current].hidden = false;
-  caption.textContent = photos[current].querySelector("img").dataset.caption;
+  caption.textContent = photos[current].dataset.caption;
 }
 
 controls.firstElementChild.onclick = () => move(-1);

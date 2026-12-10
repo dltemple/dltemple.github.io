@@ -9,20 +9,22 @@
     </title>
     <meta name="description" content="Compare a Kalman filter with a smoother over 1,000 simulated radar blackouts. Pick any trial and follow the balloon through the missing readings.">
     <link rel="canonical" href="https://www.dwght.com/radar-study/">
-
-      <meta property="og:site_name" content="Dwight Temple">
-      <meta property="og:type" content="article">
-      <meta property="og:url" content="https://www.dwght.com/radar-study/">
-      <meta property="og:title" content="When do later readings make tracking worse?">
-      <meta property="og:description" content="Compare a Kalman filter with a smoother over 1,000 simulated radar blackouts. Pick any trial and follow the balloon through the missing readings.">
-      <meta property="og:image" content="https://www.dwght.com/assets/share/radar-study.png">
-      <meta property="og:image:width" content="1200">
-      <meta property="og:image:height" content="630">
-      <meta property="og:image:alt" content="Each dot shows the error on one simulated balloon flight. Smoothing made 434 of 1,000 tracks worse.">
-      <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:creator" content="@dwight_temple_">
-      <meta name="twitter:image" content="https://www.dwght.com/assets/share/radar-study.png">
-      <meta name="twitter:image:alt" content="Each dot shows the error on one simulated balloon flight. Smoothing made 434 of 1,000 tracks worse.">
+    <meta property="og:site_name" content="Dwight Temple">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.dwght.com/radar-study/">
+    <meta property="og:title" content="When do later readings make tracking worse?">
+    <meta property="og:description" content="Compare a Kalman filter with a smoother over 1,000 simulated radar blackouts. Pick any trial and follow the balloon through the missing readings.">
+    <meta property="og:image" content="https://www.dwght.com/assets/share/radar-study.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Each dot shows the error on one simulated balloon flight. Smoothing made 434 of 1,000 tracks worse.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@dwight_temple_">
+    <meta name="twitter:image" content="https://www.dwght.com/assets/share/radar-study.png">
+    <meta name="twitter:image:alt" content="Each dot shows the error on one simulated balloon flight. Smoothing made 434 of 1,000 tracks worse.">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
     <link rel="stylesheet" href="/assets/css/temple.css">
 
@@ -62,10 +64,10 @@
     <main id="main"><link rel="stylesheet" href="/assets/css/radar-study.css">
 <script type="module" src="/assets/js/radar-study.js"></script>
 <article class="interactive">
-  <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a></div>
+  <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a><time datetime="2026-12-08">December 8, 2026</time></div>
   <h1>When do later readings make tracking worse?</h1>
   <p>
-    I hid 11 radar readings while a <a href="/thoughts/2022/kalman-filter-radar-tensoflow/#balloon">simulated balloon</a> turned around. The
+    I hid 11 radar readings while a <a href="/kalman-filter/#balloon">simulated balloon</a> turned around. The
     <b>Kalman filter</b> estimates distance as the readings arrive. The <b>smoother</b> revises that estimate afterward. I flew the same path 1,000
     times, changing only the noise.
   </p>
@@ -172,7 +174,7 @@
   <p>
     <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/radar-core.mjs">Simulation and scoring</a> ·
     <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/radar-study.mjs">Runner</a> ·
-    <a href="/thoughts/2022/kalman-filter-radar-tensoflow/#balloon">Original experiment and assumptions</a>
+    <a href="/kalman-filter/#balloon">Original experiment and assumptions</a>
   </p>
 </article>
 </main>

@@ -16,7 +16,7 @@ subprocess.run(
 )
 root = Path("_site")
 docs = Path("docs")
-files = {root / name for name in ("CNAME", "LICENSE", "robots.txt", "feed.xml")}
+files = {root / name for name in ("CNAME", "LICENSE", "robots.txt", "feed.xml", "sitemap.xml")}
 files.update((root / "assets/fonts").glob("*"))
 files.update((root / "assets/js").glob("*.js"))
 files.update((root / "assets/js").glob("*.mjs"))
@@ -26,9 +26,11 @@ class Links(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag == "meta" and ("property", "og:image") in attrs:
             attrs = [("src", urlsplit(dict(attrs)["content"]).path)]
-        for key, value in attrs:
-            if key not in ("href", "src") or not value:
-                continue
+        links = [(key, value) for key, value in attrs if key in ("href", "src") and value]
+        for copy in (dict(attrs).get("srcset") or "").split(","):
+            if copy.strip():
+                links.append(("src", copy.split()[0]))
+        for key, value in links:
             url = urlsplit(urljoin("/" + page.relative_to(root).as_posix(), value))
             if url.scheme or url.netloc:
                 continue

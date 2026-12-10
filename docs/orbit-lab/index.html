@@ -7,22 +7,24 @@
       Tracking a satellite through a burn ·
       Dwight Temple
     </title>
-    <meta name="description" content="Fly a simulated satellite through a transfer, a plane change, a sustained climb, or a phasing loop. Hide ten readings and watch the tracker catch up.">
+    <meta name="description" content="Fly a simulated satellite through a rendezvous, a plane change, or a transfer. Add ground stations and watch how fast the tracker catches up.">
     <link rel="canonical" href="https://www.dwght.com/orbit-lab/">
-
-      <meta property="og:site_name" content="Dwight Temple">
-      <meta property="og:type" content="article">
-      <meta property="og:url" content="https://www.dwght.com/orbit-lab/">
-      <meta property="og:title" content="Tracking a satellite through a burn">
-      <meta property="og:description" content="Fly a simulated satellite through a transfer, a plane change, a sustained climb, or a phasing loop. Hide ten readings and watch the tracker catch up.">
-      <meta property="og:image" content="https://www.dwght.com/assets/share/orbit-lab.png">
-      <meta property="og:image:width" content="1200">
-      <meta property="og:image:height" content="630">
-      <meta property="og:image:alt" content="A simulated satellite changes orbital plane. The tracker follows the original orbit until it gets another reading.">
-      <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:creator" content="@dwight_temple_">
-      <meta name="twitter:image" content="https://www.dwght.com/assets/share/orbit-lab.png">
-      <meta name="twitter:image:alt" content="A simulated satellite changes orbital plane. The tracker follows the original orbit until it gets another reading.">
+    <meta property="og:site_name" content="Dwight Temple">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.dwght.com/orbit-lab/">
+    <meta property="og:title" content="Tracking a satellite through a burn">
+    <meta property="og:description" content="Fly a simulated satellite through a rendezvous, a plane change, or a transfer. Add ground stations and watch how fast the tracker catches up.">
+    <meta property="og:image" content="https://www.dwght.com/assets/share/orbit-lab.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A simulated satellite changes orbital plane. The tracker follows the original orbit until it gets another reading.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@dwight_temple_">
+    <meta name="twitter:image" content="https://www.dwght.com/assets/share/orbit-lab.png">
+    <meta name="twitter:image:alt" content="A simulated satellite changes orbital plane. The tracker follows the original orbit until it gets another reading.">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
     <link rel="stylesheet" href="/assets/css/temple.css">
 
@@ -64,7 +66,7 @@
 <script type="module" src="/assets/js/orbit-lab.js"></script>
 
 <article class="interactive orbit-lab">
-  <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a></div>
+  <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a><time datetime="2026-12-08">December 8, 2026</time></div>
   <h1>Tracking a satellite through a burn</h1>
   <p>
     I hid ten position readings while a simulated satellite changed orbits. The tracker had no idea the engine had fired. How many readings does it
@@ -79,6 +81,7 @@
           <option value="plane">Plane change</option>
           <option value="climb">Sustained climb</option>
           <option value="phase">Phasing loop</option>
+          <option value="rendezvous">Rendezvous</option>
           <option value="coast">Coast</option>
         </select>
       </label>
@@ -93,7 +96,14 @@
       </label>
     </div>
     <div class="orbit-sensors">
-      <label><input type="checkbox" id="orbit-gap" checked> Hide 10 readings</label>
+      <label
+        >Main sensor
+        <select id="orbit-main">
+          <option value="gap">Misses 10 readings</option>
+          <option value="always">Never misses</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
       <label
         >Noise
         <select id="orbit-noise">
@@ -104,6 +114,10 @@
         </select>
       </label>
     </div>
+    <div class="orbit-ground">
+      <span id="orbit-ground-label">Ground stations</span>
+      <div id="orbit-stations" role="group" aria-labelledby="orbit-ground-label"></div>
+    </div>
     <div class="orbit-stage">
       <canvas
         id="orbit-view"
@@ -112,8 +126,8 @@
         aria-label="Satellite orbits around Earth. Drag or use arrow keys to rotate."
         aria-describedby="orbit-description"
       ></canvas>
-      <small class="orbit-drag" aria-hidden="true">Drag to rotate</small>
-      <div class="orbit-legend"><span>● Satellite</span><span>◇ Tracker</span><span>▪ Original orbit</span></div>
+      <small class="orbit-drag" aria-hidden="true">Drag to rotate. Tap Earth to add a station.</small>
+      <div class="orbit-legend"><span>● Satellite</span><span>◇ Tracker</span><span>▪ Original orbit</span><span class="orbit-target">● Target</span><span>▲ Station</span></div>
       <div class="orbit-transport">
         <button id="orbit-play" type="button">Play</button>
         <input id="orbit-time" type="range" aria-label="Time into flight" aria-describedby="orbit-error orbit-status" min="0">
@@ -125,11 +139,13 @@
       <div id="orbit-error">
         <div><span>Tracker error</span><b></b></div>
         <div><span>Original orbit error</span><b></b></div>
+        <div class="orbit-target"><span>Distance to target</span><b></b></div>
       </div>
       <p id="orbit-status"></p>
       <div id="orbit-events" role="group" aria-label="Jump to a moment in this flight"></div>
       <h2>Position error (km)</h2>
       <canvas id="orbit-errors" role="img" aria-label="Position errors on a logarithmic scale. Use the time slider to inspect the values."></canvas>
+      <p id="orbit-average" aria-live="polite"></p>
       <p id="orbit-recovery"></p>
     </div>
   </section>
@@ -150,6 +166,32 @@
     the tracker’s error comes from noise in the readings.
   </p>
 
+  <h2>Adding ground stations</h2>
+  <p>
+    A real sensor only sees a satellite while it’s above the horizon. Turn on a station, or tap Earth to put one anywhere. The faint line on the chart
+    is the error before your last change.
+  </p>
+  <p>
+    In the two-burn transfer, the tracker is off by 85 km on average. <a href="?maneuver=hohmann&amp;stations=exmouth">Exmouth, in Western Australia</a>,
+    gets a reading two minutes after the first burn and brings that down to 7 km. <a href="?maneuver=hohmann&amp;stations=maui">Maui</a> barely changes it.
+    By the time the satellite gets there, the main sensor is back.
+  </p>
+  <p>
+    Then turn the main sensor off. Maui alone gets 18 of the 90 readings. I tried 200 sets of random noise, and the average error usually landed
+    somewhere between 140 and 920 km. All eight stations together get every reading and keep it near 6 km.
+  </p>
+
+  <h2>Meeting another satellite</h2>
+  <p>
+    The <a href="?maneuver=rendezvous">rendezvous</a> takes three burns. The satellite climbs, tilts its orbit by 30° at the top, and brakes next to the
+    target just under four hours after it left. It’s slowest at the top, so it’s cheaper to turn there. That burn changes its velocity by 2.3 km/s.
+    Tilting the starting orbit by the same angle would take 3.5.
+  </p>
+  <p>
+    After the last burn, the two satellites are in the same place and moving together. With 5 km of noise, one reading can’t tell me which of them I’m
+    looking at.
+  </p>
+
   <details>
     <summary>How the simulator and tracker work</summary>
     <p>
@@ -158,9 +200,16 @@
       separate.
     </p>
     <p>
-      The tracker gets a 3D position every four minutes, with independent Gaussian noise on each axis. The menu sets its standard deviation. With the
-      gap on, the last reading is at minute 20 and the next at 64. The same random draws are used on every flight. The original orbit just continues
-      under gravity.
+      The main sensor gives the tracker a 3D position every four minutes, with independent Gaussian noise on each axis. The menu sets its standard
+      deviation. When it misses ten readings, the last one is at minute 20 and the next at 64. The original orbit just continues under gravity.
+    </p>
+    <p>
+      A ground station gets a reading on the same schedule whenever the satellite is at least 10° above its horizon. Every sensor has the same amount of
+      noise, with its own random draws, and those stay the same on every flight. The tracker averages readings that arrive together. The stations are in
+      real places, but I made up what they can measure.
+    </p>
+    <p>
+      For the rendezvous, I placed the target so that it reaches the meeting point at the same time as the satellite. Its orbit is 4,125 km up.
     </p>
     <p>
       The tracker also predicts under gravity. At each reading it adds a fraction of the position discrepancy to its prediction. It adjusts velocity
@@ -169,8 +218,8 @@
     </p>
     <p>
       The markers dim behind Earth. A ring marks each burn. The faint green path shows where the satellite will go. Drag the globe or use the arrow
-      keys to rotate it. The time slider stops twice at each reading, just before and just after the update. In the chart, the shaded band covers the
-      missing readings and errors of 1 km or less share the bottom line. Earth’s lighting and starting longitude are illustrative.
+      keys to rotate it. The time slider stops twice at each reading, just before and just after the update. In the chart, the shaded bands cover
+      times with no readings and errors of 1 km or less share the bottom line. The markers for stations turn with Earth. Earth’s lighting and starting longitude are illustrative.
     </p>
     <p>
       Earth imagery from
@@ -181,7 +230,7 @@
   </details>
   <p>
     <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/maneuvers.mjs">Flight and tracker code</a> ·
-    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/maneuvers.mjs">Check all five flights</a>
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/maneuvers.mjs">Check all six flights</a>
   </p>
   <h2>What would you measure next?</h2>
   <p>

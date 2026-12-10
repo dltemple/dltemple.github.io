@@ -176,11 +176,6 @@
   }
   function chooseSet() {
     runs = sets[get("set").value];
-    get("board").hidden = get("scores").hidden = !runs.length;
-    if (!runs.length) {
-      get("progress").textContent = "Waiting for the first run after the model freeze.";
-      return;
-    }
     next();
     scorecard();
   }
@@ -230,7 +225,9 @@
     training.length +
     " runs. The constant guess is their average for miles 4–6. The original test uses the next " +
     sets.test.length +
-    " runs. I had already seen these results when I designed the hills model. I froze the models on Dec 8. Later runs get a separate score as I import them.";
+    " runs. I had already seen these results when I designed the hills model. I froze the models on Dec 8." +
+    (sets.future.length ? " Later runs get a separate score." : "");
+  get("set").hidden = !sets.future.length;
   chooseSet();
   root.querySelector(".experiment").hidden = false;
 })();

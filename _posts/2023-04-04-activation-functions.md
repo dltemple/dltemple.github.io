@@ -1,4 +1,7 @@
 ---
+preview:
+  image: activation-functions.png
+  alt: Two activation functions plotted on the same grid.
 layout: post
 last_modified_at: 2026-12-08
 title: Activation functions and their slopes

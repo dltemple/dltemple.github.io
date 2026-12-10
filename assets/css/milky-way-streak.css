@@ -1,0 +1,288 @@
+.night {
+  --silver: #cfdbf3;
+  --gold: #ffbe60;
+  --mint: #77f8de;
+  --coral: #ff8f80;
+  --rule: #34435b;
+  --pad: clamp(14px, 2.4vw, 24px);
+  color-scheme: dark;
+  background: #071326;
+  border-color: #071326;
+  color: #f2f7ff;
+  accent-color: var(--mint);
+  line-height: 1.45;
+  overflow: hidden;
+}
+.night :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 1px;
+}
+.night p {
+  max-width: none;
+  margin: 0;
+}
+.night canvas {
+  display: block;
+  width: 100%;
+}
+.night button {
+  background: #142641;
+  color: #f2f7ff;
+  border-color: #667791;
+}
+.night button:hover {
+  border-color: var(--mint);
+}
+.night button[aria-pressed="true"],
+.night .night-go {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #071326;
+  font-weight: 600;
+}
+.night-panel {
+  display: grid;
+  gap: 14px;
+  padding: var(--pad);
+  background: #101f35;
+}
+.night-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.night-readout {
+  font-size: 1.06rem;
+  min-height: 1.5em;
+}
+.night-readout b {
+  color: var(--mint);
+}
+.night-readout b.bad {
+  color: var(--coral);
+}
+.night-setting {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  color: var(--silver);
+  font-size: 0.94rem;
+}
+.night-setting output {
+  color: #f2f7ff;
+  font-weight: 600;
+}
+.night-setting input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+}
+.night-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: var(--silver);
+  font-size: 0.86rem;
+}
+.night-key span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--key, var(--gold));
+}
+.night-key .ring::before {
+  background: none;
+  border: 2px solid var(--key, var(--mint));
+}
+.night-key .line::before {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  vertical-align: 3px;
+}
+
+/* A window onto the 6,000 by 4,000 photo. --x, --y, --w and --h pick the part to show. */
+.sky {
+  --x: 0;
+  --y: 0;
+  --w: 6000;
+  --h: 4000;
+  --left: 0;
+  --top: 0;
+  --wide: 6000;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--w) / var(--h);
+  background: #071326;
+}
+.sky :is(img, svg) {
+  position: absolute;
+  width: calc(100% * var(--wide) / var(--w));
+  max-width: none;
+  height: auto;
+  left: calc(100% * (var(--left) - var(--x)) / var(--w));
+  top: calc(100% * (var(--top) - var(--y)) / var(--h));
+}
+.sky canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.streak-photo {
+  margin: 28px 0 0;
+  border-radius: 14px;
+}
+.streak-photo svg {
+  aspect-ratio: 6000 / 4000;
+  fill: none;
+  stroke: #ffbe60;
+  stroke-width: 2px;
+}
+.streak-photo path {
+  vector-effect: non-scaling-stroke;
+}
+.streak-photo ~ :is(h2, p) {
+  max-width: 740px;
+  margin-inline: auto;
+}
+.streak-caption {
+  display: block;
+  margin: 10px 0 40px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#line-strip {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(1.7);
+}
+#line-chart {
+  height: 170px;
+}
+#line-second {
+  margin-left: calc(11.54% - 8px);
+  width: calc(76.92% + 16px);
+}
+#aim-sky {
+  cursor: grab;
+}
+#aim-sky canvas {
+  touch-action: none;
+  outline-offset: -3px;
+}
+#aim-sky:active {
+  cursor: grabbing;
+}
+#aim-sky img,
+#overhead-sky img {
+  filter: brightness(0.72);
+}
+#planet-sky {
+  --x: 1500;
+  --y: 300;
+  --w: 3300;
+  --h: 1600;
+}
+#planet-chart,
+#overhead-chart {
+  height: 150px;
+}
+#low-sky {
+  --x: 3600;
+  --y: 2450;
+  --w: 2400;
+  --h: 1500;
+  --left: 3600;
+  --top: 2450;
+  --wide: 2400;
+}
+#low-sky img {
+  filter: brightness(1.5);
+}
+.night-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.night-fill {
+  position: relative;
+  min-height: 310px;
+}
+.night-fill canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.scrub {
+  padding: 0 4px 0 28px;
+}
+.scrub input {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+}
+#where-map {
+  height: auto;
+  aspect-ratio: 1.45;
+  cursor: crosshair;
+}
+#where-sky {
+  --x: 1150;
+  --y: 60;
+  --w: 1250;
+  --h: 862;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 8px 28px;
+  justify-content: space-between;
+  margin: 28px 0;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.second-line {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  filter: brightness(1.6);
+}
+
+@media (max-width: 760px) {
+  .night-readout {
+    min-height: 3em;
+  }
+  .streak-photo {
+    --x: 700;
+    --w: 3800;
+    margin-inline: -8px;
+  }
+  .night {
+    margin-inline: -8px;
+  }
+  #aim-sky,
+  #overhead-sky {
+    --x: 900;
+    --w: 4600;
+  }
+  .night-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -9,20 +9,22 @@
     </title>
     <meta name="description" content="Hide 15 frames of a bouncing ball. Compare a Kalman variational autoencoder with a model that knows how walls work.">
     <link rel="canonical" href="https://www.dwght.com/kvae/">
-
-      <meta property="og:site_name" content="Dwight Temple">
-      <meta property="og:type" content="article">
-      <meta property="og:url" content="https://www.dwght.com/kvae/">
-      <meta property="og:title" content="Tracking a bouncing ball with a KVAE">
-      <meta property="og:description" content="Hide 15 frames of a bouncing ball. Compare a Kalman variational autoencoder with a model that knows how walls work.">
-      <meta property="og:image" content="https://www.dwght.com/assets/share/kvae.png">
-      <meta property="og:image:width" content="1200">
-      <meta property="og:image:height" content="630">
-      <meta property="og:image:alt" content="A KVAE and a fitted box reconstruct frame 13 of a bouncing ball. The fitted box matches the ball exactly.">
-      <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:creator" content="@dwight_temple_">
-      <meta name="twitter:image" content="https://www.dwght.com/assets/share/kvae.png">
-      <meta name="twitter:image:alt" content="A KVAE and a fitted box reconstruct frame 13 of a bouncing ball. The fitted box matches the ball exactly.">
+    <meta property="og:site_name" content="Dwight Temple">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.dwght.com/kvae/">
+    <meta property="og:title" content="Tracking a bouncing ball with a KVAE">
+    <meta property="og:description" content="Hide 15 frames of a bouncing ball. Compare a Kalman variational autoencoder with a model that knows how walls work.">
+    <meta property="og:image" content="https://www.dwght.com/assets/share/kvae.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A KVAE and a fitted box reconstruct frame 13 of a bouncing ball. The fitted box matches the ball exactly.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@dwight_temple_">
+    <meta name="twitter:image" content="https://www.dwght.com/assets/share/kvae.png">
+    <meta name="twitter:image:alt" content="A KVAE and a fitted box reconstruct frame 13 of a bouncing ball. The fitted box matches the ball exactly.">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
     <link rel="stylesheet" href="/assets/css/temple.css">
 
@@ -76,14 +78,12 @@
 
   </div>
   <h1>Tracking a bouncing ball with a KVAE</h1>
-  <p><strong>Marco Fraccaro, Simon Kamronn, Ulrich Paquet, and Ole Winther</strong> introduced the Kalman variational autoencoder (KVAE) in 2017. Their bouncing-ball experiment shows how the model separates two questions. Where’s the ball in this image? Where will it go next?</p>
+  <p>I hid 15 frames of a bouncing ball and had two models work out where it went. One is the Kalman variational autoencoder (KVAE), which <strong>Marco Fraccaro, Simon Kamronn, Ulrich Paquet, and Ole Winther</strong> introduced in 2017. The other just knows how walls work. Watch frame 13 of clip 4. Then uncheck “Show the models frame 20.”</p>
 
 <div id="original-kvae" class="kvae-credit">
   <a href="https://papers.nips.cc/paper_files/paper/2017/hash/7b7a53e239400a13bd6be6c91c4f6c4e-Abstract.html"><cite>A Disentangled Recognition and Nonlinear Dynamics Model for Unsupervised Learning</cite></a> · NeurIPS 2017<br />
   Fraccaro and Kamronn contributed equally and released the <a href="https://github.com/simonkamronn/kvae">TensorFlow code</a>. <a href="https://sites.google.com/view/kvae">Watch the authors’ videos ↗</a>
 </div>
-
-<p>I rebuilt their model in PyTorch. When it lost the ball after a bounce, their design let me change how I predicted the motion and keep the part that reads and draws the images. Watch frame 13 of clip 4. Then uncheck “Show the models frame 20.”</p>
 
 <section class="experiment replay" id="replay" aria-label="Bouncing ball replay" hidden="">
   <div class="replay-options">
@@ -115,6 +115,8 @@
 </script>
 
 <h2 id="what-i-changed">What I changed</h2>
+
+<p>Their bouncing-ball experiment separates two questions. Where’s the ball in this image? Where will it go next? I rebuilt their model in PyTorch. When it lost the ball after a bounce, their design let me change how I predicted the motion and keep the part that reads and draws the images.</p>
 
 <p>In my PyTorch version, the encoder reduces a 32 × 32 image to two numbers. Could I still tell where the ball was from those two numbers?</p>
 
@@ -165,23 +167,30 @@
       <ul class="entries">
 
   <li>
-    <a href="/thoughts/2023/interactive-double-pendulum/"
-      ><time datetime="2023-04-08">Apr 2023</time>
-      <span>Chaos in a double pendulum</span><b aria-hidden="true">→</b>
+    <a href="/milky-way-streak/"
+      ><time datetime="2026-12-10">Dec 2026</time>
+      <span>What flew through my photo?</span><b aria-hidden="true">→</b>
     </a>
   </li>
 
   <li>
-    <a href="/thoughts/2023/activation-functions/"
-      ><time datetime="2023-04-04">Apr 2023</time>
-      <span>Activation functions and their slopes</span><b aria-hidden="true">→</b>
+    <a href="/transaction-transformer/"
+      ><time datetime="2026-12-08">Dec 2026</time>
+      <span>A Transformer for card fraud</span><b aria-hidden="true">→</b>
     </a>
   </li>
 
   <li>
-    <a href="/thoughts/2022/kalman-filter-radar-tensoflow/"
-      ><time datetime="2022-09-25">Sep 2022</time>
-      <span>Radar tracking with Kalman filters</span><b aria-hidden="true">→</b>
+    <a href="/radar-study/"
+      ><time datetime="2026-12-08">Dec 2026</time>
+      <span>When do later readings make tracking worse?</span><b aria-hidden="true">→</b>
+    </a>
+  </li>
+
+  <li>
+    <a href="/orbit-lab/"
+      ><time datetime="2026-12-08">Dec 2026</time>
+      <span>Tracking a satellite through a burn</span><b aria-hidden="true">→</b>
     </a>
   </li>
 

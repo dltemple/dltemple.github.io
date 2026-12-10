@@ -1,4 +1,7 @@
 ---
+preview:
+  image: experiments.png
+  alt: A satellite orbiting Earth above small pictures of three other experiments.
 layout: default
 title: Experiments
 permalink: /experiments/
@@ -12,6 +15,7 @@ examples:
 
 <link rel="stylesheet" href="/assets/css/notebook.css" />
 <h1>Experiments</h1>
+{% include lead.html eager=true %}
 <p><a href="#models">Models&nbsp;↓</a> · <a href="#tracking">Satellites&nbsp;↓</a> · <a href="#runs">Running&nbsp;↓</a></p>
 <section id="models">
   <h2>Models and motion</h2>
@@ -36,7 +40,7 @@ examples:
 <ul class="notebook" role="list">
   <li>
     <a href="/cv/#night-sky">
-      <img src="/assets/photos/astro1.webp" alt="" width="112" height="112" loading="lazy" />
+      {% include photo.liquid id="astro1" alt="" sizes="168px" %}
       <div>
         <h3>Star or satellite? <span aria-hidden="true">→</span></h3>
         <p>Leave the shutter open. Now move the camera with the stars and see what streaks.</p>

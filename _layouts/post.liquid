@@ -17,7 +17,7 @@ layout: default
   <h1>{{ page.title | escape }}</h1>
   {{ content }}
   {% if page.demo %}
-    {% assign related = site.posts | where_exp: 'post', 'post.demo and post.url != page.url' %}
+    {% assign related = site.posts | where_exp: 'post', 'post.url != page.url' | slice: 0, 4 %}
     <aside>
       <h2>More to try</h2>
       {% include writing.html posts=related %}

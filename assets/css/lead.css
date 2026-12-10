@@ -1,0 +1,71 @@
+.lead {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 2.15;
+  margin-bottom: 64px;
+  border-radius: 14px;
+  background: #071326;
+  color: white;
+  text-decoration: none;
+}
+.lead-photo {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 3 / 2;
+}
+.lead-photo :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lead path {
+  fill: none;
+  stroke: #ffbe60;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.lead-text {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 90px clamp(18px, 4vw, 40px) clamp(18px, 3vw, 30px);
+  background: linear-gradient(transparent, #071326e6 55%);
+}
+.lead h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+.lead p {
+  max-width: 60ch;
+  margin: 8px 0 12px;
+  color: #cfdbf3;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.lead b {
+  font-weight: 400;
+  color: #77f8de;
+}
+.lead:hover b {
+  text-decoration: underline;
+}
+.lead:focus-visible {
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .lead {
+    aspect-ratio: auto;
+    margin-bottom: 40px;
+  }
+  .lead-photo {
+    position: relative;
+    width: 170%;
+    left: -22%;
+  }
+  .lead-text {
+    position: relative;
+    margin-top: -30%;
+    padding-top: 80px;
+  }
+}

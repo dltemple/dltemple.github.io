@@ -2,6 +2,7 @@
   --silver: #cfdbf3;
   --gold: #ffbe60;
   --mint: #77f8de;
+  --violet: #c58bff;
   --rule: #34435b;
   --panel: #101f35;
   --pad: clamp(14px, 2vw, 22px);
@@ -13,7 +14,7 @@
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(355px, 1fr);
-  grid-template-areas: "select sensor" "stage panel";
+  grid-template-areas: "select sensor" "ground ground" "stage panel";
 }
 .orbit-console :focus-visible {
   outline: 2px solid var(--mint);
@@ -38,24 +39,42 @@
 .orbit-sensors {
   grid-area: sensor;
 }
+.orbit-ground {
+  grid-area: ground;
+  display: flex;
+  align-items: baseline;
+  gap: 8px 14px;
+  padding: 10px var(--pad);
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule);
+  color: var(--silver);
+  font-size: 0.85rem;
+}
+.orbit-ground > span {
+  flex: none;
+}
+#orbit-stations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#orbit-stations button {
+  min-height: 36px;
+  padding: 4px 11px;
+  border-radius: 18px;
+}
+#orbit-stations button[aria-pressed="true"] {
+  background: #f2f7ff;
+  border-color: #f2f7ff;
+  color: #071326;
+}
+.orbit-console:not(.has-target) .orbit-target {
+  display: none;
+}
 .orbit-console label {
   color: var(--silver);
   font-size: 0.85rem;
   min-width: 0;
-}
-.orbit-sensors label:first-child {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 0.94rem;
-}
-.orbit-sensors input {
-  width: 1.2rem;
-  height: 1.2rem;
-  margin: 0;
-  cursor: pointer;
 }
 .orbit-console :is(select, button) {
   background-color: #142641;
@@ -118,6 +137,9 @@
 .orbit-legend span:nth-child(2) {
   color: var(--gold);
 }
+.orbit-target {
+  color: var(--violet);
+}
 .orbit-transport {
   margin-block: 16px;
 }
@@ -150,7 +172,7 @@
 }
 #orbit-error {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   gap: 10px;
   font-size: 0.875rem;
   color: var(--silver);
@@ -162,11 +184,18 @@
   display: block;
   font-size: clamp(1.25rem, 2.2vw, 1.65rem);
   letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.has-target #orbit-error b {
+  font-size: 1.2rem;
 }
 #orbit-status,
 #orbit-recovery {
   color: var(--silver);
   font-size: 0.86rem;
+}
+#orbit-average {
+  min-height: 4.4em;
 }
 #orbit-status {
   margin-top: -9px;
@@ -204,7 +233,7 @@
 @media (max-width: 850px) {
   .orbit-console:not([hidden]) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "select" "stage" "sensor" "panel";
+    grid-template-areas: "select" "stage" "ground" "sensor" "panel";
   }
   #orbit-view {
     height: auto;
@@ -222,19 +251,12 @@
   .orbit-panel {
     border-left: 0;
   }
-  .orbit-sensors {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    padding-block: 8px;
+  .orbit-ground {
+    flex-direction: column;
+    border-top: 1px solid var(--rule);
   }
-  .orbit-sensors label:last-child {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .orbit-sensors select {
-    margin-top: 0;
-    width: auto;
+  #orbit-stations button {
+    min-height: 40px;
   }
 }
 @media (max-width: 390px) {
