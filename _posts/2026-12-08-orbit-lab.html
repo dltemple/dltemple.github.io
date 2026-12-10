@@ -3,22 +3,26 @@ layout: default
 feed:
   excerpt_only: true
 preview:
-  image: orbit-lab.png
-  alt: A simulated satellite changes orbital plane. The tracker follows the original orbit until it gets another reading.
+  image: orbit-lab.jpg
+  alt: A gold satellite with two solar wings fires its engine high above Earth.
 permalink: /orbit-lab/
 title: Tracking a satellite through a burn
 description: Fly a simulated satellite through a rendezvous, a plane change, or a transfer. Add ground stations and watch how fast the tracker catches up.
 ---
-<link rel="stylesheet" href="/assets/css/orbit-lab.css">
-<link rel="preload" as="image" href="/assets/img/blue-marble.jpg">
+
+<link rel="stylesheet" href="/assets/css/orbit-lab.css" />
+<link rel="preload" as="image" href="/assets/orbit/ground-1024.webp" />
+<link rel="preload" as="image" href="/assets/orbit/clouds-1024.webp" />
 <script type="module" src="/assets/js/orbit-lab.js"></script>
 
 <article class="interactive orbit-lab">
-  <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a><time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%B %-d, %Y' }}</time></div>
+  <div class="post-meta">
+    <a href="/experiments/#tracking">← Experiments</a><time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+  </div>
   <h1>{{ page.title }}</h1>
   <p>
     I hid ten position readings while a simulated satellite changed orbits. The tracker had no idea the engine had fired. How many readings does it
-    take to catch up?
+    take to catch up? Set the view to <a href="?maneuver=hohmann&amp;view=ride">Ride along</a> to fly beside it.
   </p>
   <section class="experiment orbit-console" id="orbit-console" aria-label="Orbit simulator" hidden>
     <div class="orbit-selects">
@@ -37,6 +41,7 @@ description: Fly a simulated satellite through a rendezvous, a plane change, or 
         >View
         <select id="orbit-angle">
           <option value="oblique">Oblique</option>
+          <option value="ride">Ride along</option>
           <option value="overhead">Overhead</option>
           <option value="side">Edge on</option>
           <option value="custom" hidden>Rotated</option>
@@ -74,11 +79,17 @@ description: Fly a simulated satellite through a rendezvous, a plane change, or 
         aria-label="Satellite orbits around Earth. Drag or use arrow keys to rotate."
         aria-describedby="orbit-description"
       ></canvas>
-      <small class="orbit-drag" aria-hidden="true">Drag to rotate. Tap Earth to add a station.</small>
-      <div class="orbit-legend"><span>● Satellite</span><span>◇ Tracker</span><span>▪ Original orbit</span><span class="orbit-target">● Target</span><span>▲ Station</span></div>
+      <small class="orbit-drag" aria-hidden="true">Drag to look around. Tap Earth to add a station.</small>
+      <div class="orbit-zoom" role="group" aria-label="Zoom">
+        <button id="orbit-closer" type="button" aria-label="Move closer">+</button>
+        <button id="orbit-farther" type="button" aria-label="Move away">−</button>
+      </div>
+      <div class="orbit-legend">
+        <span>○ Satellite</span><span>◇ Tracker</span><span>▫ Original orbit</span><span class="orbit-target">○ Target</span><span>▲ Station</span>
+      </div>
       <div class="orbit-transport">
         <button id="orbit-play" type="button">Play</button>
-        <input id="orbit-time" type="range" aria-label="Time into flight" aria-describedby="orbit-error orbit-status" min="0">
+        <input id="orbit-time" type="range" aria-label="Time into flight" aria-describedby="orbit-error orbit-status" min="0" />
         <span id="orbit-minute" aria-hidden="true"></span>
       </div>
     </div>
@@ -120,9 +131,10 @@ description: Fly a simulated satellite through a rendezvous, a plane change, or 
     is the error before your last change.
   </p>
   <p>
-    In the two-burn transfer, the tracker is off by 85 km on average. <a href="?maneuver=hohmann&amp;stations=exmouth">Exmouth, in Western Australia</a>,
-    gets a reading two minutes after the first burn and brings that down to 7 km. <a href="?maneuver=hohmann&amp;stations=maui">Maui</a> barely changes it.
-    By the time the satellite gets there, the main sensor is back.
+    In the two-burn transfer, the tracker is off by 85 km on average.
+    <a href="?maneuver=hohmann&amp;stations=exmouth">Exmouth, in Western Australia</a>, gets a reading two minutes after the first burn and brings
+    that down to 7 km. <a href="?maneuver=hohmann&amp;stations=maui">Maui</a> barely changes it. By the time the satellite gets there, the main sensor
+    is back.
   </p>
   <p>
     Then turn the main sensor off. Maui alone gets 18 of the 90 readings. I tried 200 sets of random noise, and the average error usually landed
@@ -131,13 +143,23 @@ description: Fly a simulated satellite through a rendezvous, a plane change, or 
 
   <h2>Meeting another satellite</h2>
   <p>
-    The <a href="?maneuver=rendezvous">rendezvous</a> takes three burns. The satellite climbs, tilts its orbit by 30° at the top, and brakes next to the
-    target just under four hours after it left. It’s slowest at the top, so it’s cheaper to turn there. That burn changes its velocity by 2.3 km/s.
-    Tilting the starting orbit by the same angle would take 3.5.
+    The <a href="?maneuver=rendezvous">rendezvous</a> takes three burns. The satellite climbs, tilts its orbit by 30° at the top, and brakes next to
+    the target just under four hours after it left. It’s slowest at the top, so it’s cheaper to turn there. That burn changes its velocity by 2.3
+    km/s. Tilting the starting orbit by the same angle would take 3.5.
   </p>
   <p>
-    After the last burn, the two satellites are in the same place and moving together. With 5 km of noise, one reading can’t tell me which of them I’m
-    looking at.
+    After the last burn, the two satellites are in the same place and moving together. <a href="?maneuver=rendezvous&amp;view=ride">Ride along</a> and
+    jump to Meet to see them both. With 5 km of noise, one reading can’t tell me which of them I’m looking at.
+  </p>
+
+  <h2>What’s real in the picture?</h2>
+  <p>
+    The flight starts at 7:38 p.m. in Hawaii on September 22, 2019, when I took <a href="/milky-way-streak/">my photo of the Milky Way</a>. The Sun,
+    the stars, and Earth are where they were that minute. The clouds are from that day, too. Two weather satellites photographed them. The swirl off
+    Japan is Typhoon Tapah.
+  </p>
+  <p>
+    I made up the two satellites in the simulation. They’re life-size when you ride along. In the other views, they’re about 100,000 times too big.
   </p>
 
   <details>
@@ -152,33 +174,40 @@ description: Fly a simulated satellite through a rendezvous, a plane change, or 
       deviation. When it misses ten readings, the last one is at minute 20 and the next at 64. The original orbit just continues under gravity.
     </p>
     <p>
-      A ground station gets a reading on the same schedule whenever the satellite is at least 10° above its horizon. Every sensor has the same amount of
-      noise, with its own random draws, and those stay the same on every flight. The tracker averages readings that arrive together. The stations are in
-      real places, but I made up what they can measure.
+      A ground station gets a reading on the same schedule whenever the satellite is at least 10° above its horizon. Every sensor has the same amount
+      of noise, with its own random draws, and those stay the same on every flight. The tracker averages readings that arrive together. The stations
+      are in real places, but I made up what they can measure.
     </p>
-    <p>
-      For the rendezvous, I placed the target so that it reaches the meeting point at the same time as the satellite. Its orbit is 4,125 km up.
-    </p>
+    <p>For the rendezvous, I placed the target so that it reaches the meeting point at the same time as the satellite. Its orbit is 4,125 km up.</p>
     <p>
       The tracker also predicts under gravity. At each reading it adds a fraction of the position discrepancy to its prediction. It adjusts velocity
       by a fraction of that discrepancy divided by the time since the last reading. For large discrepancies it trusts the observation more. This is a
       hand-tuned alpha-beta filter. It sees neither the burns nor the future path you see on the globe.
     </p>
     <p>
-      The markers dim behind Earth. A ring marks each burn. The faint green path shows where the satellite will go. Drag the globe or use the arrow
-      keys to rotate it. The time slider stops twice at each reading, just before and just after the update. In the chart, the shaded bands cover
-      times with no readings and errors of 1 km or less share the bottom line. The markers for stations turn with Earth. Earth’s lighting and starting longitude are illustrative.
+      The markers dim behind Earth. A ring spreads out from each burn. The faint green path shows where the satellite will go. Drag or use the arrow
+      keys to look around, and press + or − to move closer. The time slider stops twice at each reading, just before and just after the update. In the
+      chart, the shaded bands cover times with no readings and errors of 1 km or less share the bottom line.
     </p>
     <p>
-      Earth imagery from
-      <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/"
-        >NASA Earth Observatory’s Blue Marble, July 2004</a
-      >.
+      To draw Earth, your graphics card follows each line of sight through the air and adds up the sunlight it scatters. That makes the thin blue edge
+      and the red sunsets. The clouds turn with Earth but don’t drift. Neither weather satellite could see the North Pole that day, so I filled it in
+      with clouds from farther south. I treat each burn as instant and leave the flame on for a few minutes so you can see it. When the two satellites
+      meet, I draw the target 18 meters to the side. Without a graphics card, you’ll see a simpler globe.
+    </p>
+    <p>
+      The ground is
+      <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">NASA’s Blue Marble for September</a>,
+      the clouds are Suomi NPP and NOAA-20 images from
+      <a href="https://worldview.earthdata.nasa.gov/?l=VIIRS_SNPP_CorrectedReflectance_TrueColor&amp;t=2019-09-22">NASA Worldview</a>, and the city
+      lights are from <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps">2016</a>. The stars come from the Yale Bright
+      Star Catalog. The Milky Way is <a href="https://svs.gsfc.nasa.gov/4851">NASA’s Deep Star Maps</a>, which uses data from ESA’s Gaia spacecraft.
     </p>
   </details>
   <p>
     <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/maneuvers.mjs">Flight and tracker code</a> ·
-    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/maneuvers.mjs">Check all six flights</a>
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/maneuvers.mjs">Check all six flights</a> ·
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/orbit-shaders.mjs">How Earth is drawn</a>
   </p>
   <h2>What would you measure next?</h2>
   <p>

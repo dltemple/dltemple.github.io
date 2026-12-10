@@ -20,6 +20,7 @@ files = {root / name for name in ("CNAME", "LICENSE", "robots.txt", "feed.xml", 
 files.update((root / "assets/fonts").glob("*"))
 files.update((root / "assets/js").glob("*.js"))
 files.update((root / "assets/js").glob("*.mjs"))
+files.update((root / "assets/orbit").glob("*"))
 
 
 class Links(HTMLParser):

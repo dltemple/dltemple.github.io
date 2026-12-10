@@ -1,140 +1,233 @@
 import { EARTH_RADIUS, groundPosition, meridian } from "./maneuvers.mjs";
+import { createFlat } from "./orbit-flat.mjs";
+import { createScene } from "./orbit-scene.mjs";
+import { blend, cross, dot, unit } from "./vectors.mjs";
 
 const tau = Math.PI * 2;
 const radians = Math.PI / 180;
-const mint = "#77f8de";
-const amber = "#ffbe60";
-const silver = "#cfdbf3";
-const violet = "#c58bff";
+const meter = 1 / (1000 * EARTH_RADIUS);
+const span = 15.6; // the satellite's width, in meters
+const colors = { mint: "#77f8de", amber: "#ffbe60", silver: "#cfdbf3", violet: "#c58bff" };
+const light = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
+const smooth = (n) => clamp(n, 0, 1) ** 2 * (3 - 2 * clamp(n, 0, 1));
 
-function createEarth(redraw) {
-  const surface = document.createElement("canvas");
-  const context = surface.getContext("2d");
-  const image = new Image();
-  let map, globe, source, light, haze, elevation, offset;
-  image.onload = () => {
-    surface.width = image.naturalWidth;
-    surface.height = image.naturalHeight;
-    context.drawImage(image, 0, 0);
-    map = context.getImageData(0, 0, surface.width, surface.height);
-    redraw();
-  };
-  image.src = new URL("../img/blue-marble.jpg", import.meta.url).href;
-
-  // Invert the orthographic projection once. Earth's rotation then shifts only longitude.
-  function prepare(size, tilt) {
-    elevation = tilt;
-    surface.width = surface.height = size;
-    globe = context.createImageData(size, size);
-    source = new Int32Array(size * size).fill(-1);
-    light = new Float32Array(size * size);
-    haze = new Float32Array(size * size);
-    const sin = Math.sin(tilt);
-    const cos = Math.cos(tilt);
-    for (let i = 0; i < source.length; i++) {
-      const x = (2 * (i % size) + 1) / size - 1;
-      const y = 1 - (2 * Math.floor(i / size) + 1) / size;
-      const depth = 1 - x * x - y * y;
-      if (depth <= 0) continue;
-      const z = Math.sqrt(depth);
-      const latitude = Math.asin(y * cos + z * sin);
-      const longitude = Math.atan2(x, z * cos - y * sin);
-      const u = Math.floor((0.5 + longitude / tau) * map.width) % map.width;
-      const v = Math.min(map.height - 1, Math.floor((0.5 - latitude / Math.PI) * map.height));
-      source[i] = v * map.width + u;
-      const daylight = Math.max(0, -0.58 * x + 0.42 * y + 0.69 * z);
-      light[i] = 0.11 + 1.12 * Math.sqrt(daylight);
-      haze[i] = light[i] * (0.32 + 1.6 * (1 - z) ** 3);
-      globe.data[4 * i + 3] = 255;
-    }
-    offset = null;
+function createPainter(canvas, redraw) {
+  try {
+    const scene = createScene(canvas, redraw);
+    if (scene) return scene;
+  } catch (error) {
+    console.warn(error);
   }
-
-  return function drawEarth(ctx, radius, tilt, angle, time, density) {
-    const glow = ctx.createRadialGradient(0, 0, radius * 0.98, 0, 0, radius * 1.15);
-    glow.addColorStop(0, "#153359");
-    glow.addColorStop(0.12, "#68c8ff");
-    glow.addColorStop(0.21, "#318fff45");
-    glow.addColorStop(1, "#318fff00");
-    ctx.fillStyle = glow;
-    ctx.fillRect(-1.15 * radius, -1.15 * radius, 2.3 * radius, 2.3 * radius);
-    if (!map) return;
-    const size = Math.min(512, Math.ceil(2 * radius * density));
-    if (globe?.width !== size || elevation !== tilt) prepare(size, tilt);
-    const turns = (angle + meridian(time)) / tau - 0.25;
-    const shift = Math.floor((turns - Math.floor(turns)) * map.width);
-    if (offset !== shift) {
-      offset = shift;
-      for (let i = 0; i < source.length; i++) {
-        const pixel = source[i];
-        if (pixel < 0) continue;
-        const wrap = (pixel % map.width) + offset >= map.width ? map.width : 0;
-        const j = (pixel + offset - wrap) * 4;
-        globe.data[4 * i] = 4 + map.data[j] * light[i] + 24 * haze[i];
-        globe.data[4 * i + 1] = 12 + map.data[j + 1] * light[i] + 76 * haze[i];
-        globe.data[4 * i + 2] = 27 + map.data[j + 2] * light[i] + 130 * haze[i];
-      }
-      context.putImageData(globe, 0, 0);
-    }
-    ctx.drawImage(surface, -radius, -radius, 2 * radius, 2 * radius);
-  };
+  // A canvas that has tried WebGL can't switch to 2D, so start over with a new one.
+  const fresh = canvas.cloneNode();
+  canvas.replaceWith(fresh);
+  return createFlat(fresh, redraw);
 }
 
 // onRotate runs after a drag. onPick gets a station that was clicked, or the latitude and longitude of a bare spot.
-export function createOrbitView(canvas, { onRotate, onPick }) {
-  const ctx = canvas.getContext("2d", { alpha: false });
-  const earth = createEarth(render);
-  let simulation, index, laps, positions, radius, width, height, density;
+// onFlat runs if this device can only draw the simple globe, which has no ride-along view.
+export function createOrbitView(canvas, { onRotate, onPick, onFlat }) {
+  const ctx = canvas.getContext("2d");
+  const backdrop = document.createElement("canvas");
+  backdrop.setAttribute("aria-hidden", "true");
+  canvas.before(backdrop);
+  let painter = createPainter(backdrop, redraw);
+  let flight, lines, courses, laps, time, index, gliding, width, height, density, camera, request;
   let markers = [];
+  const touches = new Map();
+  let riding = false;
   let angle = 20 * radians;
   let tilt = 53 * radians;
+  let zoom = 1;
+  // Where the camera sits when it rides along: to the side of the satellite's path, and above the horizon.
+  let yaw, dip;
 
-  // Turn the sky toward the viewer. The result is still in kilometers.
-  function face([x, y, z]) {
-    const near = x * Math.sin(angle) - y * Math.cos(angle);
-    return {
-      x: x * Math.cos(angle) + y * Math.sin(angle),
-      y: near * Math.sin(tilt) - z * Math.cos(tilt),
-      back: near * Math.cos(tilt) + z * Math.sin(tilt) < 0,
-    };
-  }
+  if (painter.flat) onFlat();
+  backdrop.addEventListener("webglcontextlost", () => {
+    const fresh = backdrop.cloneNode();
+    screen().replaceWith(fresh);
+    painter = createFlat(fresh, redraw);
+    riding = false;
+    onFlat();
+    resize();
+  });
 
-  function project() {
-    const { frames } = simulation;
-    positions = {
-      truth: frames.map((f) => face(f.truth)),
-      estimate: frames.map((f) => face(f.estimate)),
-      baseline: frames.map((f) => face(f.baseline)),
-      target: frames[0].target ? frames.map((f) => face(f.target)) : [],
-    };
-    const paths = Object.values(positions);
-    const reach = (axis) => Math.max(EARTH_RADIUS, ...paths.flatMap((path) => path.map((p) => Math.abs(p[axis]))));
-    const scale = Math.min((width / 2 - 14) / reach("x"), (height / 2 - 14) / reach("y"));
-    radius = EARTH_RADIUS * scale;
-    for (const path of paths) {
-      for (const p of path) {
-        p.x *= scale;
-        p.y *= scale;
-        p.hidden = p.back && Math.hypot(p.x, p.y) < radius;
-      }
-    }
-    // Draw one lap of each circular orbit so the dashes stay distinct.
-    const lap = (key) => {
-      const turn = (f) => f[key].reduce((sum, n, i) => sum + n * frames[0][key][i], 0);
-      const half = frames.findIndex((f) => turn(f) < 0);
-      const end = frames.findIndex((f, i) => i > half && turn(f) > 0);
-      const full = frames.findIndex((f, i) => i > end && turn(f) < turn(frames[i - 1]));
-      return full < 0 ? frames.length - 1 : full;
-    };
-    laps = { baseline: lap("baseline"), target: positions.target.length ? lap("target") : 0 };
-  }
+  const screen = () => canvas.previousSibling;
 
-  function placeStations(time) {
-    markers = simulation.stations.map((station) => {
-      const p = face(groundPosition(station, time));
-      const scale = radius / EARTH_RADIUS;
-      return { station, x: p.x * scale, y: p.y * scale, hidden: p.back };
+  function redraw() {
+    request ??= requestAnimationFrame((now) => {
+      request = undefined;
+      keepUp(now);
+      render();
     });
+  }
+
+  // While things move, draw fewer pixels if the graphics can't keep up. A still picture always gets them all.
+  let [share, pace, last] = [1, 16, 0];
+  function keepUp(now) {
+    const gap = now - last;
+    last = now;
+    const moving = gliding || touches.size > 0;
+    if (moving && gap < 250) pace += (gap - pace) / 20;
+    if (pace > 34 && share > 0.4) [share, pace] = [0.7 * share, 16];
+    const size = [width, height].map((n) => Math.round(n * density * (moving ? share : 1)));
+    if (screen().width !== size[0]) [screen().width, screen().height] = size;
+  }
+
+  // Keep positions in Earth radii, with the time beside each one.
+  function load(data) {
+    flight = data;
+    const { frames } = data;
+    const line = (key) => frames.map((f) => [...f[key].map((n) => n / EARTH_RADIUS), f.t]);
+    lines = { truth: line("truth"), estimate: line("estimate"), baseline: line("baseline") };
+    if (frames[0].target) lines.target = line("target");
+    // Which way each satellite is heading. Skip over frames at the same instant, just before and after a reading.
+    const course = (points) =>
+      points.map(([, , , t], k) => {
+        let [a, b] = [k, k];
+        while (a > 0 && points[a][3] === t) a--;
+        while (b < points.length - 1 && points[b][3] === t) b++;
+        return unit(blend([1, points[b]], [-1, points[a]]));
+      });
+    courses = { truth: course(lines.truth), target: lines.target && course(lines.target) };
+    // Draw one lap of each circular orbit so the dashes stay distinct.
+    const lap = (points) => {
+      const turn = points.map((p) => dot(p, points[0]));
+      const half = turn.findIndex((n) => n < 0);
+      const end = turn.findIndex((n, i) => i > half && n > 0);
+      const full = turn.findIndex((n, i) => i > end && n < turn[i - 1]);
+      return full < 0 ? points : points.slice(0, full + 1);
+    };
+    laps = { baseline: lap(lines.baseline), target: lines.target && lap(lines.target) };
+  }
+
+  // The frame to show. During playback, also how far along we are to the next one.
+  function locate() {
+    const { frames } = flight;
+    if (!gliding) return [index, 0];
+    const i = clamp(
+      frames.findLastIndex((f) => f.t <= time),
+      0,
+      frames.length - 2
+    );
+    return [i, clamp((time - frames[i].t) / (frames[i + 1].t - frames[i].t || 1), 0, 1)];
+  }
+
+  function wideCamera() {
+    const [ca, sa, ct, st] = [Math.cos(angle), Math.sin(angle), Math.cos(tilt), Math.sin(tilt)];
+    const out = [sa * ct, -ca * ct, st];
+    const right = [ca, sa, 0];
+    const up = [-sa * st, ca * st, ct];
+    const tangent = painter.flat ? 0.004 : 0.25;
+    const lens = [(tangent * width) / height, tangent];
+    const margin = Math.min(30, 0.07 * Math.min(width, height));
+    const room = [lens[0] * (1 - (2 * margin) / width), lens[1] * (1 - (2 * margin) / height)];
+    // Find the closest spot that fits Earth and every path, and slide sideways to center them.
+    const everything = [...Object.values(lines).flat(), right, up, blend([-1, right]), blend([-1, up])];
+    const fits = [right, up].map((axis, k) => {
+      let [high, low] = [-Infinity, Infinity];
+      for (const p of everything) {
+        const [across, near] = [dot(p, axis), room[k] * dot(p, out)];
+        high = Math.max(high, across + near);
+        low = Math.min(low, across - near);
+      }
+      return { back: (high - low) / (2 * room[k]), slide: (high + low) / 2 };
+    });
+    const back = Math.max(1.15, Math.max(...fits.map((fit) => fit.back)) / zoom);
+    const eye = blend([back, out], [fits[0].slide / zoom, right], [fits[1].slide / zoom, up]);
+    return { eye, right, up, forward: blend([-1, out]), lens };
+  }
+
+  // `beside` is the way to a second satellite, in meters, when there's one close enough to share the picture.
+  function rideCamera(home, { front, side, up: away }, beside) {
+    const down = Math.acos(1 / Math.hypot(...home)) + dip;
+    const forward = blend([Math.cos(down) * Math.cos(yaw), front], [Math.cos(down) * Math.sin(yaw), side], [-Math.sin(down), away]);
+    const right = unit(cross(forward, away));
+    const up = cross(right, forward);
+    const tangent = width < 500 ? 0.42 : 0.364;
+    const far = clamp((beside ? 44 : 24) / zoom, 11, 90);
+    const from = beside ? blend([far, forward], [-0.5, beside]) : blend([far, forward], [-0.06 * far, up]);
+    return { eye: blend([1, home], [-meter, from]), right, up, forward, lens: [(tangent * width) / height, tangent], from };
+  }
+
+  // The part of the path on this side of Earth. Up close, earlier laps would run right past the camera.
+  function stretch(i) {
+    const home = unit(lines.truth[i].slice(0, 3));
+    const gone = (p) => dot(p, home) < -0.6 * Math.hypot(...p.slice(0, 3));
+    const after = lines.truth.findIndex((p, k) => k > i && gone(p));
+    return [lines.truth.findLastIndex((p, k) => k < i && gone(p)) + 1, after < 0 ? lines.truth.length : after];
+  }
+
+  // The local directions at a point on the orbit: along the path, across it, and away from Earth.
+  function directions(key, i, share, home) {
+    const ahead = blend([1 - share, courses[key][i]], [share, courses[key][Math.min(i + 1, courses[key].length - 1)]]);
+    const up = unit(home);
+    const side = unit(cross(up, ahead));
+    return { front: cross(side, up), side, up };
+  }
+
+  // Point the engine for each burn a few minutes early, and swing back afterward.
+  function attitude({ front, up }) {
+    let forward = front;
+    for (const { t, kick } of flight.events) {
+      const turned = kick ? smooth((time - t + 420) / 300) * (1 - smooth((time - t - 360) / 300)) : 0;
+      if (turned) forward = unit(blend([1 - turned, front], [turned, unit(kick)], [2 * turned * (1 - turned), up]));
+    }
+    const top = unit(blend([1, up], [-dot(up, forward), forward]));
+    return [forward, cross(top, forward), top];
+  }
+
+  function burning() {
+    const event = flight.events.findLast((burn) => burn.t <= time);
+    if (event?.acceleration) return 0.8;
+    return event?.kick ? 1 - smooth((time - event.t - 180) / 180) : 0;
+  }
+
+  function project(p) {
+    const from = blend([1, p], [-1, camera.eye]);
+    const ahead = dot(from, camera.forward);
+    const far = Math.hypot(...from);
+    const along = -dot(camera.eye, from) / far;
+    return {
+      x: (width / 2) * (1 + dot(from, camera.right) / (ahead * camera.lens[0])),
+      y: (height / 2) * (1 - dot(from, camera.up) / (ahead * camera.lens[1])),
+      ahead,
+      hidden: ahead < 0 || (along > 0 && along < far && dot(camera.eye, camera.eye) - along ** 2 < 1),
+    };
+  }
+
+  function marker({ x, y, hidden, ahead }, color, shape, size, label) {
+    if (ahead < 0 || x < -20 || y < -20 || x > width + 20 || y > height + 20) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.globalAlpha = hidden ? 0.45 : 1;
+    ctx.beginPath();
+    if (shape === "circle") ctx.arc(0, 0, size, 0, tau);
+    else {
+      if (shape === "diamond") ctx.rotate(Math.PI / 4);
+      ctx.rect(-size, -size, 2 * size, 2 * size);
+    }
+    ctx.strokeStyle = "#020814b0";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    if (label) {
+      if (shape === "diamond") ctx.rotate(-Math.PI / 4);
+      ctx.font = "13px dm-sans, sans-serif";
+      ctx.textBaseline = "middle";
+      ctx.textAlign = x > width - 130 ? "right" : "left";
+      const side = ctx.textAlign === "right" ? -1 : 1;
+      ctx.fillStyle = "#020814b8";
+      ctx.beginPath();
+      ctx.roundRect(side * (size + 7), -12, side * (ctx.measureText(label).width + 14), 24, 6);
+      ctx.fill();
+      ctx.fillStyle = color;
+      ctx.fillText(label, side * (size + 14), 1);
+    }
+    ctx.restore();
   }
 
   function drawStation({ station, x, y }) {
@@ -158,166 +251,219 @@ export function createOrbitView(canvas, { onRotate, onPick }) {
     ctx.globalAlpha = 1;
   }
 
-  function trail(path, start, end, color, weight, dash, back) {
-    ctx.beginPath();
-    const first = path[start];
-    ctx.moveTo(first.x, first.y);
-    for (let i = start + 1; i <= end; i++) {
-      const p = path[i];
-      if (p.back === back) ctx.lineTo(p.x, p.y);
-      else ctx.moveTo(p.x, p.y);
-    }
-    ctx.setLineDash(dash);
-    ctx.lineWidth = weight;
-    ctx.strokeStyle = color;
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  function marker(p, color, shape, size) {
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.beginPath();
-    if (shape === "circle") ctx.arc(0, 0, size, 0, tau);
-    else {
-      if (shape === "diamond") ctx.rotate(Math.PI / 4);
-      ctx.rect(-size, -size, 2 * size, 2 * size);
-    }
-    if (p.hidden) ctx.globalAlpha = 0.65;
-    ctx.strokeStyle = "#061325";
-    ctx.lineWidth = 4;
-    ctx.stroke();
-    if (shape !== "diamond" && !p.hidden) {
-      ctx.fillStyle = color;
-      ctx.fill();
-    } else {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
   function render() {
-    if (!simulation || !(width > 28 && height > 28)) return;
-    if (!positions) project();
-    ctx.setTransform(density, 0, 0, density, 0, 0);
-    ctx.fillStyle = "#071326";
-    ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = "#cfdbf370";
-    for (let i = 0; i < 135; i++) {
-      const size = i % 7 ? 1 : 1.5;
-      ctx.fillRect(((i * 0.618034) % 1) * width, ((i * i * 0.414214) % 1) * height, size, size);
-    }
-    ctx.translate(width / 2, height / 2);
-    ctx.lineJoin = "round";
-    const { truth, estimate, baseline, target } = positions;
-    const actual = truth[index];
-    const tracked = estimate[index];
-    const frame = simulation.frames[index];
-    placeStations(frame.t);
-    for (const back of [true, false]) {
-      if (!back) earth(ctx, radius, tilt, angle, frame.t, density);
-      for (const marker of markers) {
-        if (marker.hidden === back && frame.watching.includes(marker.station)) trail([marker, actual], 0, 1, "#ffffffc0", 1.2, [], actual.back);
-      }
-      if (!back) markers.filter((marker) => !marker.hidden).forEach(drawStation);
-      trail(truth, index, truth.length - 1, mint + "70", 1.5, [], back);
-      trail(baseline, 0, laps.baseline, silver + "c0", 1.5, [6, 5], back);
-      if (target.length) trail(target, 0, laps.target, violet + "b0", 1.5, [], back);
-      trail(truth, 0, index, mint, 2.4, [], back);
-      trail(estimate, Math.max(0, index - 30), index, amber, 1.8, [3, 3], back);
-    }
-    if (Math.hypot(actual.x - tracked.x, actual.y - tracked.y) > 12) {
-      trail([actual, tracked], 0, 1, amber, 1.5, [2, 3], tracked.back);
-    }
-    const size = width < 400 ? 3.6 : 4.6;
-    const burn = simulation.events.findLast((event) => event.t <= frame.t);
-    if (burn?.acceleration || (burn?.kick && frame.t < burn.t + 360)) {
-      const progress = burn.kick ? (frame.t - burn.t) / 360 : 0;
-      ctx.beginPath();
-      ctx.arc(actual.x, actual.y, size + 11 + 14 * progress, 0, tau);
-      ctx.strokeStyle = mint;
-      ctx.globalAlpha = (actual.hidden ? 0.5 : 0.9) * (1 - progress);
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    }
-    marker(baseline[index], silver, "square", size * 0.8);
-    if (target.length) marker(target[index], violet, "circle", size + 3);
-    marker(tracked, amber, "diamond", size + 2);
-    marker(actual, mint, "circle", size);
-  }
+    if (!flight || !(width > 28 && height > 28)) return;
+    const [i, share] = locate();
+    const here = (key) => blend([1 - share, lines[key][i]], [share, lines[key][share ? i + 1 : i]]);
+    const now = { truth: here("truth"), estimate: here("estimate"), baseline: here("baseline"), target: lines.target && here("target") };
+    const local = directions("truth", i, share, now.truth);
+    // Park the target beside the satellite once they meet. They would overlap otherwise.
+    const gap = now.target && blend([1 / meter, now.target], [-1 / meter, now.truth]);
+    const beside = gap && Math.hypot(...gap) < 3000 && blend([1, gap], [6, local.front], [-17, local.side], [2, local.up]);
+    camera = riding ? rideCamera(now.truth, local, beside || undefined) : wideCamera();
+    const burn = burning();
+    const axes = attitude(local);
 
-  function refresh() {
-    positions = null;
-    render();
+    // Stop each path exactly at the satellite, even between frames.
+    const [first, last] = riding ? stretch(i) : [0, lines.truth.length];
+    const through = [...lines.truth.slice(first, i + 1), [...now.truth, time], ...lines.truth.slice(i + 1, last)];
+    const recent = [...lines.estimate.slice(Math.max(0, i - 30), i + 1), [...now.estimate, time]];
+    const faint = riding ? 0.4 : 1;
+    const paths = [
+      { points: laps.baseline, tint: light(colors.silver), width: 1.5, past: 0.75 * faint, dash: [240, 0.28] },
+      { points: through, tint: light(colors.mint), width: 2.2, past: 1, future: 0.42 },
+      { points: recent, tint: light(colors.amber), width: 1.8, past: 1, dash: [120, 0.3] },
+    ];
+    if (laps.target) paths.splice(1, 0, { points: laps.target, tint: light(colors.violet), width: 1.5, past: 0.7 * faint });
+
+    const frame = flight.frames[i];
+    markers = flight.stations.map((station) => {
+      const place = groundPosition(station, time).map((n) => n / EARTH_RADIUS);
+      if (frame.watching.includes(station)) {
+        paths.push({
+          points: [
+            [...place, 0],
+            [...now.truth, 0],
+          ],
+          tint: [1, 1, 1],
+          width: 1.2,
+          past: 0.75,
+        });
+      }
+      return { station, ...project(place) };
+    });
+
+    const crafts = [];
+    const spots = Object.fromEntries(
+      Object.entries(now)
+        .filter(([, p]) => p)
+        .map(([key, p]) => [key, project(p)])
+    );
+    if (riding) {
+      crafts.push({ home: now.truth, from: camera.from, scale: 1, axes, burn });
+      if (beside) {
+        const axes = [local.front, cross(local.up, local.front), local.up];
+        crafts.unshift({ home: now.target, from: blend([1, camera.from], [1, beside]), scale: 1, axes });
+      }
+    } else {
+      const size = width < 500 ? 46 : 78;
+      const add = (key, pose, fire = 0) => {
+        const from = blend([1, now[key]], [-1, camera.eye]);
+        const scale = (size * 2 * camera.lens[1] * spots[key].ahead) / (span * height);
+        if (!spots[key].hidden) crafts.push({ home: now[key], from, scale, axes: pose, burn: fire, fill: 9 });
+      };
+      if (now.target) {
+        const { front, up } = directions("target", i, share, now.target);
+        add("target", [front, cross(up, front), up]);
+      }
+      add("truth", axes, burn);
+    }
+    painter.draw({ camera, time, density: screen().width / width, paths, crafts, steps: width < 500 ? 12 : 18 });
+
+    ctx.setTransform(density, 0, 0, density, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    markers.filter((spot) => !spot.hidden).forEach(drawStation);
+    const far = (key) => Math.hypot(...blend([1, now[key]], [-1, now.truth])) * EARTH_RADIUS;
+    const size = width < 500 ? 4 : 5;
+    const ring = width < 500 ? 15 : 20;
+    if (riding) {
+      const named = (key, name, color, shape) => {
+        if (far(key) > 1) marker(spots[key], color, shape, size + 1, `${name}, ${Math.round(far(key)).toLocaleString("en-US")} km away`);
+      };
+      named("baseline", "Original orbit", colors.silver, "square");
+      if (now.target) named("target", "Target", colors.violet, "circle");
+      named("estimate", "Tracker", colors.amber, "diamond");
+      return;
+    }
+    const event = flight.events.findLast((burn) => burn.t <= time);
+    if (event?.acceleration || (event?.kick && time < event.t + 360)) {
+      const progress = event.kick ? (time - event.t) / 360 : 0;
+      marker(
+        spots.truth,
+        colors.mint +
+          Math.round(255 * (1 - progress))
+            .toString(16)
+            .padStart(2, "0"),
+        "circle",
+        ring + 7 + 16 * progress
+      );
+    }
+    marker(spots.baseline, colors.silver, "square", size * 0.7);
+    if (now.target) marker(spots.target, colors.violet, "circle", ring);
+    marker(spots.truth, colors.mint, "circle", ring);
+    marker(spots.estimate, colors.amber, "diamond", size + 1);
   }
 
   function resize() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     density = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(width * density);
-    canvas.height = Math.round(height * density);
-    refresh();
+    for (const layer of [canvas, screen()]) {
+      layer.width = Math.round(width * density);
+      layer.height = Math.round(height * density);
+    }
+    render();
   }
 
   function rotate(horizontal, vertical) {
-    angle += radians * horizontal;
-    tilt = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, tilt + radians * vertical));
-    refresh();
-    onRotate?.();
+    if (riding) {
+      yaw -= radians * horizontal;
+      dip = clamp(dip + radians * vertical, -80 * radians, 60 * radians);
+    } else {
+      angle += radians * horizontal;
+      tilt = clamp(tilt + radians * vertical, -Math.PI / 2, Math.PI / 2);
+      onRotate?.();
+    }
+    redraw();
+  }
+
+  function enlarge(factor) {
+    zoom = clamp(zoom * factor, riding ? 0.3 : 0.7, riding ? 2.2 : 7);
+    redraw();
   }
 
   function pick({ offsetX, offsetY }) {
-    const x = offsetX - width / 2;
-    const y = offsetY - height / 2;
-    const gap = (marker) => Math.hypot(marker.x - x, marker.y - y);
-    const closest = markers.filter((marker) => !marker.hidden).sort((a, b) => gap(a) - gap(b))[0];
+    const gap = (spot) => Math.hypot(spot.x - offsetX, spot.y - offsetY);
+    const closest = markers.filter((spot) => !spot.hidden).sort((a, b) => gap(a) - gap(b))[0];
     if (closest && gap(closest) < 18) return onPick(closest.station);
-    const depth = 1 - (x * x + y * y) / radius ** 2;
-    if (depth <= 0) return;
-    const z = Math.sqrt(depth);
-    const up = -y / radius;
-    const east = Math.atan2(x / radius, z * Math.cos(tilt) - up * Math.sin(tilt)) + angle - Math.PI / 2 + meridian(simulation.frames[index].t);
-    const latitude = Math.asin(up * Math.cos(tilt) + z * Math.sin(tilt)) / radians;
-    onPick({ latitude, longitude: ((((east / radians + 180) % 360) + 360) % 360) - 180 });
+    const { eye, right, up, forward, lens } = camera;
+    const ray = unit(blend([1, forward], [((2 * offsetX) / width - 1) * lens[0], right], [(1 - (2 * offsetY) / height) * lens[1], up]));
+    const along = dot(eye, ray);
+    const inside = 1 - dot(eye, eye) + along ** 2;
+    if (inside <= 0 || along > 0) return;
+    const ground = blend([1, eye], [-along - Math.sqrt(inside), ray]);
+    const longitude = (Math.atan2(ground[1], ground[0]) + meridian(time)) / radians;
+    onPick({ latitude: Math.asin(clamp(ground[2], -1, 1)) / radians, longitude: ((((longitude + 180) % 360) + 360) % 360) - 180 });
   }
 
-  let drag;
+  // One finger or the mouse turns the view. Two fingers, or a trackpad pinch, move closer.
   let press;
+  const spread = () => {
+    const [a, b] = [...touches.values()];
+    return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  };
   canvas.addEventListener("pointerdown", (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
-    drag = press = event;
+    touches.set(event.pointerId, event);
+    press = touches.size === 1 ? event : null;
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    const last = touches.get(event.pointerId);
+    if (!last) return;
+    if (touches.size === 1) {
+      rotate((180 * (last.clientX - event.clientX)) / width, (180 * (event.clientY - last.clientY)) / height);
+      touches.set(event.pointerId, event);
+    } else if (touches.size === 2) {
+      const before = spread();
+      touches.set(event.pointerId, event);
+      enlarge(spread() / before);
+    }
   });
   canvas.addEventListener("pointerup", (event) => {
     if (press && Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) < 6) pick(event);
     press = null;
   });
-  canvas.addEventListener("pointermove", (event) => {
-    if (event.pointerId !== drag?.pointerId || !canvas.hasPointerCapture(event.pointerId)) return;
-    rotate((180 * (drag.clientX - event.clientX)) / width, (180 * (event.clientY - drag.clientY)) / height);
-    drag = event;
-  });
+  for (const type of ["pointerup", "pointercancel"]) {
+    canvas.addEventListener(type, (event) => {
+      touches.delete(event.pointerId);
+      redraw();
+    });
+  }
+  canvas.addEventListener(
+    "wheel",
+    (event) => {
+      if (!event.ctrlKey && !event.metaKey) return;
+      event.preventDefault();
+      enlarge(Math.exp(-event.deltaY / 150));
+    },
+    { passive: false }
+  );
   new ResizeObserver(resize).observe(canvas);
   resize();
 
   return {
-    draw(data, frameIndex) {
-      if (simulation !== data) positions = null;
-      simulation = data;
-      index = frameIndex;
-      render();
+    // Pass a time during playback to draw the moments between frames.
+    draw(data, frame, at) {
+      if (flight !== data) load(data);
+      index = frame;
+      gliding = at !== undefined;
+      time = at ?? data.frames[frame].t;
+      redraw();
     },
     setView(name, preset) {
-      const oblique = { plane: [80, 17], rendezvous: [48, 24] }[preset] ?? [20, 53];
-      const [longitude, elevation] = { oblique, overhead: [0, 90], side: [0, 0] }[name];
-      angle = longitude * radians;
-      tilt = elevation * radians;
-      refresh();
+      riding = name === "ride";
+      zoom = 1;
+      if (riding) [yaw, dip] = [-38 * radians, 7 * radians];
+      else {
+        const oblique = { plane: [80, 17], rendezvous: [48, 24] }[preset] ?? [20, 53];
+        const [longitude, elevation] = { oblique, overhead: [0, 90], side: [0, 0] }[name];
+        angle = longitude * radians;
+        tilt = elevation * radians;
+      }
+      redraw();
     },
     rotate,
+    enlarge,
   };
 }
