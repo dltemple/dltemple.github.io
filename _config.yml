@@ -6,10 +6,13 @@ baseurl: ""
 email: dltemple93@gmail.com
 permalink: /thoughts/:year/:title/
 plugins: [jekyll-feed]
+feed:
+  posts_limit: 50
+# To count visits, create a free site at goatcounter.com and put its code here.
+goatcounter:
 include: [_pages]
 exclude:
   - _posts/2023-02-11-megaman-rl.md
-  - assets/pdf/temple_resume_v3.pdf
   - docs
   - vendor
   - node_modules

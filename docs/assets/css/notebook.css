@@ -89,39 +89,125 @@ main {
 }
 .features {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 5%;
-  align-items: center;
-  margin-bottom: 54px;
+  margin-bottom: 64px;
 }
 .features h2 {
   margin: 0;
 }
-.txn-feature {
-  border-block: 1px solid var(--line);
-  padding: 24px 0;
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.ramp-lead {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: clamp(24px, 4.5vw, 52px);
+  border-radius: 14px;
+  background: #22231f;
+  color: #fffaf1;
 }
-.txn-feature h2 {
-  font-size: clamp(2.15rem, 3.3vw, 2.8rem);
+.ramp-lead h3 {
+  margin: 0 0 18px;
+  font: 400 clamp(2.7rem, 5.4vw, 4.4rem) / 1 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
-.txn-feature h2 a,
+.ramp-lead h3 a {
+  text-decoration: none;
+}
+.ramp-lead h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+.ramp-lead h3 a:hover {
+  color: inherit;
+}
+.ramp-lead h3 a:focus-visible {
+  outline: none;
+}
+.ramp-lead h3 a:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.ramp-lead > div > p {
+  margin: 0 0 12px;
+  color: #dcd8cc;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.ramp-lead > div > b {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 400;
+  color: #ffb885;
+}
+.ramp-lead:hover > div > b {
+  text-decoration: underline;
+}
+.ramp-lead .receipt {
+  color: var(--ink);
+  box-shadow: 5px 6px 0 #00000040;
+}
 .mileage a {
   text-decoration: none;
 }
-.txn-feature p {
-  font-size: 1rem;
-  max-width: 46ch;
-  margin: 12px 0 0;
+.globe {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #071326;
+  color: white;
+  text-decoration: none;
 }
-.txn-feature > a {
+.globe img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.75;
+  object-fit: cover;
+  object-position: bottom;
+}
+.globe div {
+  padding: 4px clamp(18px, 3vw, 30px) 22px;
+}
+.globe h2 {
+  font-size: clamp(1.65rem, 3vw, 2rem);
+}
+.globe span,
+.globe:hover {
+  color: #77f8de;
+}
+.globe p {
+  margin: 8px 0 0;
+  color: #cfdbf3;
   font-size: 1rem;
-  color: var(--accent);
-  margin-top: 16px;
-  align-self: start;
+  line-height: 1.45;
+}
+.index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5%;
+  margin: 0 0 64px;
+  padding: 0;
+  list-style: none;
+}
+.index li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.index a {
+  text-decoration: none;
+}
+.index small {
+  color: var(--muted);
+  white-space: nowrap;
 }
 .mileage {
   background: #103f40;
@@ -236,37 +322,40 @@ main {
   .contact span {
     display: none;
   }
+  .ramp-lead,
+  .features,
+  .index {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 40px;
+  }
+  .ramp-lead {
+    gap: 28px;
+    margin-bottom: 24px;
+  }
   .features {
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin-bottom: 38px;
-  }
-  .txn-feature {
-    border-bottom: 0;
-    padding: 20px 0 24px;
-  }
-  .txn-feature p + p {
-    display: none;
+    gap: 24px;
   }
   .mileage-bars a {
     font-size: clamp(0.69rem, 3.4vw, 0.82rem);
   }
 }
-.work-notes,
+.work-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 24px 5%;
+  margin: 28px 0 64px;
+  padding: 0;
+  list-style: none;
+}
 .contact-sheet {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 3vw, 36px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 .work-notes a {
   display: flex;
   flex-direction: column;
-  padding: 20px 0;
+  padding-top: 20px;
   border-top: 2px solid var(--teal);
-  height: 100%;
   text-decoration: none;
 }
 .work-notes span {
@@ -293,19 +382,13 @@ main {
 .contact-sheet img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1.55;
   object-fit: cover;
   margin-bottom: 8px;
   border-radius: 6px;
 }
 @media (max-width: 700px) {
-  .work-notes {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .work-notes p {
-    margin: 8px 0;
-  }
   .contact-sheet {
     gap: 8px;
   }

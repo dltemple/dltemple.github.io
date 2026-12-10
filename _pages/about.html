@@ -1,0 +1,106 @@
+---
+layout: default
+title: Dwight Temple
+preview:
+  image: dwight-temple.png
+  alt: Dwight Temple on the black sand beach in Vík, Iceland.
+permalink: /
+---
+
+<link rel="stylesheet" href="/assets/css/notebook.css" />
+<section class="intro">
+  <h1>Dwight <i>Temple</i></h1>
+  <div class="bio">
+    <p>I’m a staff machine learning engineer at <a href="#ramp-work">Ramp</a>. I train models and build the systems they run on.</p>
+    <p>
+      At ExoAnalytic, I used a camera to <a href="/publications/">track satellites</a>. These days I point one at
+      <a href="/milky-way-streak/">the Milky Way</a>. <a href="/cv/">More about me&nbsp;→</a>
+    </p>
+    <div class="contact">
+      <a class="email" href="mailto:{{ site.email }}"><span aria-hidden="true">✉︎</span> Email me</a>
+      <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://www.instagram.com/dtemp93/">Instagram <span aria-hidden="true">↗</span></a>
+      <a href="https://x.com/dwight_temple_" aria-label="Dwight Temple on X">X <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="prints">
+    <figure>
+      {% for photo in site.data.photos limit:5 %}
+      {% assign id = photo[0] %}{% assign alt = photo[2] %}
+      <a class="print" data-caption="{{ photo[1] }}" aria-label="See {{ photo[1] }} in Photos" href="/photos/#{{ id }}" {% unless forloop.first %}hidden{% endunless %}>
+        {% include photo.liquid id=id alt=alt eager=forloop.first sizes="220px" %}
+      </a>
+      {% endfor %}
+      <figcaption>
+        <span aria-live="polite">{{ site.data.photos.first[1] }}</span>
+        <div hidden><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section>
+  <div class="section-title">
+    <h2 id="ramp-work">My work at Ramp</h2>
+    <a href="/blog/">All writing <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="ramp-lead">
+    <div>
+      <h3><a href="/transaction-transformer/">A Transformer at checkout</a></h3>
+      <p>
+        Does a $1,400 laptop look odd on your card? We trained a model to predict your next purchase. Adding recent transaction history improved our
+        fraud model’s average precision by 12%.
+      </p>
+      <p>Our first launch took too long at checkout. We rolled it back. More than half the time went into predicting the merchant.</p>
+      <b aria-hidden="true">Compare the three models&nbsp;→</b>
+    </div>
+    {% include receipt.html %}
+  </div>
+  <ul class="work-notes" role="list">
+    {% for article in site.data.ramp %} {% unless article.study %}
+    <li>
+      <a href="{{ article.url }}">
+        <h3>{{ article.subject }} <span aria-hidden="true">↗</span></h3>
+        <p>{{ article.note }}</p>
+        <small>{{ article.date | date: '%b %Y' }}{% if article.coauthor %} · With {{ article.coauthor }}{% endif %}</small>
+      </a>
+    </li>
+    {% endunless %} {% endfor %}
+  </ul>
+</section>
+<div class="features">
+  {% include mileage.html %}
+  <a class="globe" href="/orbit-lab/?maneuver=rendezvous">
+    <img src="/assets/img/orbit-lab.webp" width="900" height="600" loading="lazy" alt="" />
+    <div>
+      <h2>Tracking a satellite through a burn <span aria-hidden="true">→</span></h2>
+      <p>Fly a rendezvous, add ground stations, and watch how fast the tracker catches up.</p>
+    </div>
+  </a>
+</div>
+{% include lead.html %}
+<section>
+  <div class="section-title">
+    <h2>Everything else</h2>
+    <a href="/experiments/">All experiments <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="index" role="list">
+    {% for post in site.posts %} {% unless post.url == '/milky-way-streak/' or post.url == '/transaction-transformer/' or post.url == '/orbit-lab/' %}
+    <li><a href="{{ post.url }}">{{ post.short_title | default: post.title | escape }}</a> <small>{{ post.date | date: '%Y' }}</small></li>
+    {% endunless %} {% endfor %}
+    <li><a href="/publications/">Three papers on satellites and debris</a> <small>2017–2019</small></li>
+  </ul>
+</section>
+<section>
+  <div class="section-title">
+    <h2>Outside work</h2>
+    <a href="/photos/">All photos <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="contact-sheet">
+    {% for photo in site.data.photos %} {% if photo[0] == "volcano1" or photo[0] == "waterfall_long_exposure" or photo[0] == "yosemite" %} {% assign
+    id = photo[0] %}{% assign alt = photo[2] %}
+    <a href="/photos/#{{ id }}">{% include photo.liquid id=id alt=alt sizes="(max-width: 760px) 50vw, 330px" %}<span>{{ photo[1] }}</span></a>
+    {% endif %} {% endfor %}
+  </div>
+</section>
+<script src="/assets/js/prints.js" defer></script>

@@ -1,13 +1,17 @@
-import { simulate } from "./maneuvers.mjs";
+import { STATIONS, simulate } from "./maneuvers.mjs";
 import { createOrbitView } from "./orbit-view.mjs";
 import { createPlayback } from "./playback.mjs";
 
 const get = (id) => document.getElementById(id);
 const maneuver = get("maneuver");
+const mainSensor = get("orbit-main");
 const angle = get("orbit-angle");
 const globe = get("orbit-view");
-const view = createOrbitView(globe, () => {
-  angle.value = "custom";
+const view = createOrbitView(globe, {
+  onRotate: () => {
+    angle.value = "custom";
+  },
+  onPick: (spot) => toggleStation(spot.name ? spot : buildStation(spot)),
 });
 const slider = get("orbit-time");
 const play = get("orbit-play");
@@ -18,15 +22,24 @@ const events = get("orbit-events");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const km = (n) => number.format(n >= 100 ? Math.round(n) : n) + " km";
+const list = new Intl.ListFormat("en-US");
+const slug = (name) => name.toLowerCase().replaceAll(" ", "-");
+const query = new URLSearchParams(location.search);
+const requested = (query.get("stations") ?? "").split("_");
+const stations = STATIONS.map((place, i) => ({ ...place, seed: i + 1, on: requested.includes(slug(place.name)) }));
+let seeds = stations.length;
 const flights = {
   hohmann:
     "The first burn puts the satellite on an ellipse. At the far end, a second burn makes the orbit circular again, 7,178 km up. This is a Hohmann transfer.",
   plane: "One burn tilts the orbit by 28°. The altitude stays the same. Try the edge-on view.",
   climb: "The engine pushes in the direction of travel for two hours. Watch the tracker keep adjusting as the satellite climbs.",
   phase: "The satellite takes one longer lap. It rejoins its original orbit 83° behind where it would have been.",
+  rendezvous:
+    "The satellite climbs to meet another one on a higher, tilted orbit. It tilts at the top, where it’s moving slowest, then brakes to match its speed.",
   coast: "The satellite stays on its starting orbit. Any drift in the estimate comes from noise in the readings.",
 };
 let flight;
+let earlier;
 let frame;
 let previewEnd;
 let chartWidth;
@@ -38,11 +51,8 @@ function drawChart() {
   const x = (t) => 40 + ((chartWidth - 52) * t) / flight.frames.at(-1).t;
   const y = (error) => chartHeight - 24 - (Math.log10(Math.max(1, error)) * (chartHeight - 28)) / 4.5;
   ctx.clearRect(0, 0, chartWidth, chartHeight);
-  if (flight.blackout) {
-    const [start, last] = flight.blackout;
-    ctx.fillStyle = "#eebf6420";
-    ctx.fillRect(x(start), 0, x(last + flight.cadence) - x(start), y(1));
-  }
+  ctx.fillStyle = "#eebf6420";
+  for (const [from, to] of flight.gaps) ctx.fillRect(x(from), 0, x(to) - x(from), y(1));
   ctx.font = "12px dm-sans, sans-serif";
   ctx.fillStyle = "#bac8dd";
   ctx.textAlign = "right";
@@ -56,17 +66,22 @@ function drawChart() {
   ctx.textAlign = "center";
   for (const minute of [0, 180, 360]) ctx.fillText(minute === 180 ? "180 min" : minute, x(60 * minute), chartHeight - 4);
   ctx.fillRect(x(frame.t), 0, 1, y(1));
-  for (const [field, color, dash] of [
-    ["baselineError", "#cfdbf3", [4, 3]],
-    ["error", "#ffbe60", []],
-  ]) {
+  function line(frames, field, color, dash = []) {
     ctx.strokeStyle = color;
     ctx.setLineDash(dash);
     ctx.lineWidth = 1.4;
     ctx.lineJoin = "round";
     ctx.beginPath();
-    for (const point of flight.frames) ctx.lineTo(x(point.t), y(point[field]));
+    for (const point of frames) ctx.lineTo(x(point.t), y(point[field]));
     ctx.stroke();
+  }
+  if (earlier) line(earlier.frames, "error", "#ffbe6066");
+  for (const [field, color, dash] of [
+    ["baselineError", "#cfdbf3", [4, 3]],
+    ...(frame.target ? [["targetDistance", "#c58bff"]] : []),
+    ["error", "#ffbe60"],
+  ]) {
+    line(flight.frames, field, color, dash);
     ctx.beginPath();
     ctx.arc(x(frame.t), y(frame[field]), 4, 0, 2 * Math.PI);
     ctx.fillStyle = color;
@@ -82,14 +97,15 @@ function show(index) {
   const minute = frame.t / 60 + " min";
   let status = "Between readings";
   if (frame.t === 0) status = "Start";
-  if (flight.blackout && frame.t >= flight.blackout[0] && frame.t < flight.blackout[1] + flight.cadence) status = "Readings hidden";
-  if (frame.observation) status = frame.before ? "Before reading" : "After reading";
+  if (flight.gaps.some(([from, to]) => frame.t >= from && frame.t < to)) status = "No readings";
+  if (frame.observation) status = (frame.before ? "Before " : "After ") + (frame.readings > 1 ? frame.readings + " readings" : "reading");
   const burn = flight.events.find((event) => frame.t === event.t);
   if (burn) status = burn.label;
   slider.setAttribute("aria-valuetext", minute + ", " + status);
   get("orbit-minute").textContent = minute;
   errors[0].textContent = km(frame.error);
   errors[1].textContent = km(frame.baselineError);
+  errors[2].textContent = frame.target ? km(frame.targetDistance) : "";
   const speed = burn?.kick ? "Δv " + number.format(Math.round(1000 * burn.deltaV)) + " m/s" : frame.speed.toFixed(2) + " km/s";
   get("orbit-status").textContent = status + " · " + km(frame.altitude) + " high · " + speed;
   for (const button of events.children) button.setAttribute("aria-pressed", Number(button.value) === index);
@@ -111,45 +127,105 @@ function landmark(label, index, description) {
   events.append(button);
 }
 
-function update() {
+function showStations() {
+  const list = get("orbit-stations");
+  list.replaceChildren(
+    ...stations.map((station) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = station.name;
+      button.setAttribute("aria-pressed", station.on);
+      button.onclick = () => {
+        const place = stations.indexOf(station);
+        toggleStation(station);
+        list.children[Math.min(place, stations.length - 1)].focus();
+      };
+      return button;
+    })
+  );
+}
+
+function buildStation({ latitude, longitude }) {
+  const side = (n, positive, negative) => Math.round(Math.abs(n)) + "° " + (n < 0 ? negative : positive);
+  seeds += 1;
+  const station = { name: side(latitude, "N", "S") + ", " + side(longitude, "E", "W"), latitude, longitude, seed: seeds, on: false, placed: true };
+  stations.push(station);
+  return station;
+}
+
+function toggleStation(station) {
+  station.on = !station.on;
+  if (station.placed && !station.on) stations.splice(stations.indexOf(station), 1);
+  showStations();
+  saveLink();
+  update((station.on ? "Adding " : "Removing ") + station.name);
+}
+
+function saveLink() {
+  const url = new URL(location.href);
+  const on = stations.filter((station) => station.on && !station.placed).map((station) => slug(station.name));
+  url.searchParams.set("maneuver", maneuver.value);
+  url.searchParams.delete("stations");
+  if (on.length) url.searchParams.set("stations", on.join("_"));
+  history.replaceState(null, "", url);
+}
+
+// Pass what changed to compare the new flight with the one before it.
+function update(change) {
   const preset = maneuver.value;
   if (angle.value === "oblique" && !frame) view.setView(angle.value, preset);
-  flight = simulate({ preset, blackout: get("orbit-gap").checked, noise: Number(get("orbit-noise").value) });
+  earlier = change ? flight : null;
+  flight = simulate({
+    preset,
+    mainSensor: mainSensor.value,
+    noise: Number(get("orbit-noise").value),
+    stations: stations.filter((station) => station.on),
+  });
+  flight.stations = stations;
   get("orbit-description").textContent = flights[preset];
-  const firstBurn = flight.events[0]?.t ?? 0;
-  const readings = flight.frames.filter((f) => f.observation && f.t > (flight.blackout?.[1] ?? firstBurn)).slice(0, 3);
-  const [first, second, third] = readings.map((f) => f.t / 60);
+  get("orbit-console").classList.toggle("has-target", !!flight.frames[0].target);
+
+  const average = km(flight.average);
+  const moved = earlier && km(earlier.average) !== average;
+  const verb = earlier && flight.average < earlier.average ? "cut" : "raised";
+  let summary = `On average, the tracker is off by ${average}.`;
+  if (earlier)
+    summary = moved
+      ? `${change} ${verb} the average tracker error from ${km(earlier.average)} to ${average}.`
+      : `${change} left the average tracker error at ${average}.`;
+  get("orbit-average").textContent = `${summary} It gets a reading ${flight.seen} out of ${flight.chances} times.`;
+
+  const since = flight.events[0]?.t ?? flight.gaps[0]?.[0] ?? 0;
+  const readings = flight.frames.filter((f) => f.observation && f.t > since).slice(0, 3);
+  const times = list.format(readings.map((f) => String(f.t / 60)));
   const misses = readings.map((f) => km(f.priorError)).join(" → ");
-  get("orbit-recovery").textContent = `Just before the readings at ${first}, ${second}, and ${third} min, the tracker missed by ${misses}.`;
+  get("orbit-recovery").textContent = readings.length
+    ? `Just before the reading${readings.length > 1 ? "s" : ""} at ${times} min, the tracker missed by ${misses}.`
+    : "No sensor sees the satellite after it burns.";
 
   // Give the prediction and correction separate stops at the same instant.
   flight.frames = flight.frames.flatMap((f) => (f.observation ? [{ ...f, before: true, estimate: f.prior, error: f.priorError }, f] : [f]));
   slider.max = flight.frames.length - 1;
+  previewEnd = readings.length ? flight.frames.indexOf(readings[0]) - 1 : flight.frames.length - 1;
+  const landmarks = flight.events.map((event) => [event.name, flight.frames.findIndex((f) => f.t === event.t), event.label]);
+  if (readings.length) landmarks.push(["Before", previewEnd, "Before the reading"], ["After", previewEnd + 1, "After the reading"]);
   events.replaceChildren();
-  const [start, end] = flight.events;
-  const atBurn = (event) => flight.frames.findIndex((f) => f.t === event.t);
-  previewEnd = flight.frames.indexOf(readings[0]) - 1;
-  if (start) landmark(preset === "climb" ? "Thrust" : "Burn 1", atBurn(start), start.label);
-  landmark("Before", previewEnd, "Before the reading");
-  landmark("After", previewEnd + 1, "After the reading");
-  if (end) landmark(preset === "climb" ? "Cutoff" : "Burn 2", atBurn(end), end.label);
+  for (const mark of landmarks.sort((a, b) => a[1] - b[1])) landmark(...mark);
 
   const position = frame && flight.frames.findIndex((f) => f.t === frame.t && (!f.observation || !!f.before === !!frame.before));
   jump(position ?? previewEnd);
 }
 
-const preset = new URLSearchParams(location.search).get("maneuver");
+const preset = query.get("maneuver");
 if (Object.hasOwn(flights, preset)) maneuver.value = preset;
 
 maneuver.onchange = () => {
   frame = null;
   update();
-  const url = new URL(location.href);
-  url.searchParams.set("maneuver", maneuver.value);
-  history.replaceState(null, "", url);
+  saveLink();
 };
-get("orbit-gap").onchange = update;
-get("orbit-noise").onchange = update;
+mainSensor.onchange = () => update("Changing the main sensor");
+get("orbit-noise").onchange = () => update("Changing the noise");
 angle.onchange = () => view.setView(angle.value, maneuver.value);
 globe.onkeydown = (event) => {
   const arrows = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] };
@@ -170,6 +246,7 @@ chart.onclick = (event) => {
 };
 
 get("orbit-console").hidden = false;
+showStations();
 update();
 new ResizeObserver(() => {
   chartWidth = chart.clientWidth;

@@ -1,15 +1,18 @@
 ---
+preview:
+  image: papers.png
+  alt: Detections of a satellite and a debris plume, with and without tracking.
 layout: default
 title: Papers
 permalink: /publications/
-description: Explore my three AMOS conference papers, try a satellite maneuver, and compare orbit predictions against Sentinel-3 measurements.
+description: Explore the telescope images and orbit plots from my three AMOS conference papers.
 ---
 
 <link rel="stylesheet" href="/assets/css/research.css" />
 <script src="/assets/js/research.js" defer></script>
 <div class="research">
   <h1>Papers</h1>
-  <p>At ExoAnalytic, I spent a lot of time looking at satellites that were only a few pixels wide. Pick a paper to explore the images and orbit plots I published. You can also <a href="#tracking">try my satellite and radar experiments&nbsp;↓</a>.</p>
+  <p>At ExoAnalytic, I spent a lot of time looking at satellites that were only a few pixels wide. Pick a paper to explore the images and orbit plots I published. You can also <a href="/experiments/#tracking">try my satellite and radar experiments&nbsp;→</a>.</p>
   <section aria-label="AMOS conference papers">
     <nav class="paper-list" aria-label="Choose an AMOS conference paper">
       {% for paper in site.data.amos %}
@@ -38,7 +41,6 @@ description: Explore my three AMOS conference papers, try a satellite maneuver, 
       </article>
     {% endfor %}
   </section>
-  {% include tracking.html %}
   <section>
     <h2>Where I went from here</h2>
     <p>In 2020, <i>The Journal of the Astronautical Sciences</i> published my <a href="https://doi.org/10.1007/s40295-020-00237-w">paper on detecting debris plumes</a>.</p>

@@ -1,4 +1,7 @@
 ---
+preview:
+  image: double-pendulum.png
+  alt: Two double pendulums that started a tenth of a degree apart.
 layout: post
 last_modified_at: 2026-12-08
 demo: double_pendulum

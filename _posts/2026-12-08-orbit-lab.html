@@ -1,0 +1,189 @@
+---
+layout: default
+feed:
+  excerpt_only: true
+preview:
+  image: orbit-lab.png
+  alt: A simulated satellite changes orbital plane. The tracker follows the original orbit until it gets another reading.
+permalink: /orbit-lab/
+title: Tracking a satellite through a burn
+description: Fly a simulated satellite through a rendezvous, a plane change, or a transfer. Add ground stations and watch how fast the tracker catches up.
+---
+<link rel="stylesheet" href="/assets/css/orbit-lab.css">
+<link rel="preload" as="image" href="/assets/img/blue-marble.jpg">
+<script type="module" src="/assets/js/orbit-lab.js"></script>
+
+<article class="interactive orbit-lab">
+  <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a><time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%B %-d, %Y' }}</time></div>
+  <h1>{{ page.title }}</h1>
+  <p>
+    I hid ten position readings while a simulated satellite changed orbits. The tracker had no idea the engine had fired. How many readings does it
+    take to catch up?
+  </p>
+  <section class="experiment orbit-console" id="orbit-console" aria-label="Orbit simulator" hidden>
+    <div class="orbit-selects">
+      <label
+        >Maneuver
+        <select id="maneuver">
+          <option value="hohmann">Two-burn transfer</option>
+          <option value="plane">Plane change</option>
+          <option value="climb">Sustained climb</option>
+          <option value="phase">Phasing loop</option>
+          <option value="rendezvous">Rendezvous</option>
+          <option value="coast">Coast</option>
+        </select>
+      </label>
+      <label
+        >View
+        <select id="orbit-angle">
+          <option value="oblique">Oblique</option>
+          <option value="overhead">Overhead</option>
+          <option value="side">Edge on</option>
+          <option value="custom" hidden>Rotated</option>
+        </select>
+      </label>
+    </div>
+    <div class="orbit-sensors">
+      <label
+        >Main sensor
+        <select id="orbit-main">
+          <option value="gap">Misses 10 readings</option>
+          <option value="always">Never misses</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
+      <label
+        >Noise
+        <select id="orbit-noise">
+          <option value="0">None</option>
+          <option value="1">1 km</option>
+          <option value="5" selected>5 km</option>
+          <option value="20">20 km</option>
+        </select>
+      </label>
+    </div>
+    <div class="orbit-ground">
+      <span id="orbit-ground-label">Ground stations</span>
+      <div id="orbit-stations" role="group" aria-labelledby="orbit-ground-label"></div>
+    </div>
+    <div class="orbit-stage">
+      <canvas
+        id="orbit-view"
+        role="img"
+        tabindex="0"
+        aria-label="Satellite orbits around Earth. Drag or use arrow keys to rotate."
+        aria-describedby="orbit-description"
+      ></canvas>
+      <small class="orbit-drag" aria-hidden="true">Drag to rotate. Tap Earth to add a station.</small>
+      <div class="orbit-legend"><span>● Satellite</span><span>◇ Tracker</span><span>▪ Original orbit</span><span class="orbit-target">● Target</span><span>▲ Station</span></div>
+      <div class="orbit-transport">
+        <button id="orbit-play" type="button">Play</button>
+        <input id="orbit-time" type="range" aria-label="Time into flight" aria-describedby="orbit-error orbit-status" min="0">
+        <span id="orbit-minute" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="orbit-panel">
+      <p id="orbit-description"></p>
+      <div id="orbit-error">
+        <div><span>Tracker error</span><b></b></div>
+        <div><span>Original orbit error</span><b></b></div>
+        <div class="orbit-target"><span>Distance to target</span><b></b></div>
+      </div>
+      <p id="orbit-status"></p>
+      <div id="orbit-events" role="group" aria-label="Jump to a moment in this flight"></div>
+      <h2>Position error (km)</h2>
+      <canvas id="orbit-errors" role="img" aria-label="Position errors on a logarithmic scale. Use the time slider to inspect the values."></canvas>
+      <p id="orbit-average" aria-live="polite"></p>
+      <p id="orbit-recovery"></p>
+    </div>
+  </section>
+  <noscript>Turn on JavaScript to fly each orbit.</noscript>
+
+  <h2>Why does the error grow again?</h2>
+  <p>
+    Try the two-burn transfer with the gap and 5 km of noise. At minute 64, just before the next reading, the tracker is 2,070 km off. Just after it,
+    the error is under 8 km. Four minutes later, it’s off by 311 km again.
+  </p>
+  <p>
+    The reading tells me where the satellite is. I still have to figure out how fast it’s moving and in which direction. By the third reading after
+    the gap, the tracker’s prediction is off by about 27 km.
+  </p>
+  <p>
+    Try <a href="?maneuver=phase">the phasing loop</a>. The satellite comes back to its original orbit, 83° behind where it would’ve been. Then try
+    <a href="?maneuver=coast">coasting</a>. I gave the tracker a perfect starting orbit. On that flight, the original orbit stays exactly right. All
+    the tracker’s error comes from noise in the readings.
+  </p>
+
+  <h2>Adding ground stations</h2>
+  <p>
+    A real sensor only sees a satellite while it’s above the horizon. Turn on a station, or tap Earth to put one anywhere. The faint line on the chart
+    is the error before your last change.
+  </p>
+  <p>
+    In the two-burn transfer, the tracker is off by 85 km on average. <a href="?maneuver=hohmann&amp;stations=exmouth">Exmouth, in Western Australia</a>,
+    gets a reading two minutes after the first burn and brings that down to 7 km. <a href="?maneuver=hohmann&amp;stations=maui">Maui</a> barely changes it.
+    By the time the satellite gets there, the main sensor is back.
+  </p>
+  <p>
+    Then turn the main sensor off. Maui alone gets 18 of the 90 readings. I tried 200 sets of random noise, and the average error usually landed
+    somewhere between 140 and 920 km. All eight stations together get every reading and keep it near 6 km.
+  </p>
+
+  <h2>Meeting another satellite</h2>
+  <p>
+    The <a href="?maneuver=rendezvous">rendezvous</a> takes three burns. The satellite climbs, tilts its orbit by 30° at the top, and brakes next to the
+    target just under four hours after it left. It’s slowest at the top, so it’s cheaper to turn there. That burn changes its velocity by 2.3 km/s.
+    Tilting the starting orbit by the same angle would take 3.5.
+  </p>
+  <p>
+    After the last burn, the two satellites are in the same place and moving together. With 5 km of noise, one reading can’t tell me which of them I’m
+    looking at.
+  </p>
+
+  <details>
+    <summary>How the simulator and tracker work</summary>
+    <p>
+      Both start on the same circular orbit, 2,129 km above Earth. I use point-mass gravity and integrate in 30-second steps. Impulsive burns change
+      velocity instantly. During the sustained climb, thrust acts along the velocity for two hours. I chose large maneuvers so you can see the paths
+      separate.
+    </p>
+    <p>
+      The main sensor gives the tracker a 3D position every four minutes, with independent Gaussian noise on each axis. The menu sets its standard
+      deviation. When it misses ten readings, the last one is at minute 20 and the next at 64. The original orbit just continues under gravity.
+    </p>
+    <p>
+      A ground station gets a reading on the same schedule whenever the satellite is at least 10° above its horizon. Every sensor has the same amount of
+      noise, with its own random draws, and those stay the same on every flight. The tracker averages readings that arrive together. The stations are in
+      real places, but I made up what they can measure.
+    </p>
+    <p>
+      For the rendezvous, I placed the target so that it reaches the meeting point at the same time as the satellite. Its orbit is 4,125 km up.
+    </p>
+    <p>
+      The tracker also predicts under gravity. At each reading it adds a fraction of the position discrepancy to its prediction. It adjusts velocity
+      by a fraction of that discrepancy divided by the time since the last reading. For large discrepancies it trusts the observation more. This is a
+      hand-tuned alpha-beta filter. It sees neither the burns nor the future path you see on the globe.
+    </p>
+    <p>
+      The markers dim behind Earth. A ring marks each burn. The faint green path shows where the satellite will go. Drag the globe or use the arrow
+      keys to rotate it. The time slider stops twice at each reading, just before and just after the update. In the chart, the shaded bands cover
+      times with no readings and errors of 1 km or less share the bottom line. The markers for stations turn with Earth. Earth’s lighting and starting longitude are illustrative.
+    </p>
+    <p>
+      Earth imagery from
+      <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/"
+        >NASA Earth Observatory’s Blue Marble, July 2004</a
+      >.
+    </p>
+  </details>
+  <p>
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/maneuvers.mjs">Flight and tracker code</a> ·
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/maneuvers.mjs">Check all six flights</a>
+  </p>
+  <h2>What would you measure next?</h2>
+  <p>
+    Here I gave the tracker each new position on schedule. In <a href="/one-more-look/">another experiment</a>, I let it choose the instrument and
+    which passes to spend a reading on. For the <a href="/lsq-iod/">LSQ_IOD study</a>, I tested forecasts against archived measurements of two
+    Sentinel satellites.
+  </p>
+</article>

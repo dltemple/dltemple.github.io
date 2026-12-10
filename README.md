@@ -10,18 +10,20 @@ Run `python3 _scripts/snapshot.py` to build the site, check page links, and refr
 
 ## Editing
 
-- `_pages/about.md` contains the introduction. The homepage decision in `_includes/orbit-choice.html` uses test orbit 31 from the observation budget study.
-- Add articles to `_posts`. A post with `demo: name` loads `assets/css/name.css` and `assets/js/name.js`. To feature it, add a matching entry to `_pages/experiments.html` and a thumbnail in `assets/img/name.webp`.
+- `_pages/about.html` is the homepage. `_includes/lead.html` is the large photo card there and on the Experiments page.
+- Add articles and experiments to `_posts`. They show up in Writing, the homepage list, the RSS feed, and the sitemap. A post with `demo: name` loads `assets/css/name.css` and `assets/js/name.js`. To feature it, add a matching entry to `_pages/experiments.html` and a thumbnail in `assets/img/name.webp`.
 - `_data/clips.json` holds four simulated video replays for the KVAE article.
-- The first five photos in `_data/photos.yml` appear on the homepage. WebP previews are in `assets/photos` and originals in `assets/img`.
-- `_includes/tracking.html` features the satellite and radar studies on the Experiments and Papers pages.
+- The first five photos in `_data/photos.yml` appear on the homepage. To add one, list it there and run `python3 _scripts/photos.py` with the folder that has the originals. It makes three sizes in `assets/photos` and leaves out camera and location data.
+- To keep an old address working, add a page in `_pages/moved`.
+- `_includes/tracking.html` features the satellite and radar studies on the Experiments page.
 - For a link preview, set `preview.image` and `preview.alt` in the page’s front matter. Put the 1200 × 630 image in `assets/share`.
 
 ## Reproduce the experiments
 
-The orbit and radar runners use the same simulations as the site. The other two recompute statistics from saved model outputs.
+The orbit and radar runners use the same simulations as the site. The photo runner repeats the satellite search from saved measurements. The other two recompute statistics from saved model outputs.
 
 ```sh
+node _scripts/milky-way-streak.mjs
 node _scripts/maneuvers.mjs
 node _scripts/radar-study.mjs
 node _scripts/one-more-look.mjs

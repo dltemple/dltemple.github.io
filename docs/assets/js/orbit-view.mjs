@@ -1,11 +1,11 @@
-import { EARTH_RADIUS } from "./maneuvers.mjs";
+import { EARTH_RADIUS, groundPosition, meridian } from "./maneuvers.mjs";
 
 const tau = Math.PI * 2;
 const radians = Math.PI / 180;
 const mint = "#77f8de";
 const amber = "#ffbe60";
 const silver = "#cfdbf3";
-const siderealDay = 86164;
+const violet = "#c58bff";
 
 function createEarth(redraw) {
   const surface = document.createElement("canvas");
@@ -61,7 +61,7 @@ function createEarth(redraw) {
     if (!map) return;
     const size = Math.min(512, Math.ceil(2 * radius * density));
     if (globe?.width !== size || elevation !== tilt) prepare(size, tilt);
-    const turns = (angle + 7 * radians) / tau - time / siderealDay;
+    const turns = (angle + meridian(time)) / tau - 0.25;
     const shift = Math.floor((turns - Math.floor(turns)) * map.width);
     if (offset !== shift) {
       offset = shift;
@@ -80,48 +80,82 @@ function createEarth(redraw) {
   };
 }
 
-export function createOrbitView(canvas, onRotate) {
+// onRotate runs after a drag. onPick gets a station that was clicked, or the latitude and longitude of a bare spot.
+export function createOrbitView(canvas, { onRotate, onPick }) {
   const ctx = canvas.getContext("2d", { alpha: false });
   const earth = createEarth(render);
-  let simulation, index, lap, positions, radius, width, height, density;
+  let simulation, index, laps, positions, radius, width, height, density;
+  let markers = [];
   let angle = 20 * radians;
   let tilt = 53 * radians;
 
+  // Turn the sky toward the viewer. The result is still in kilometers.
+  function face([x, y, z]) {
+    const near = x * Math.sin(angle) - y * Math.cos(angle);
+    return {
+      x: x * Math.cos(angle) + y * Math.sin(angle),
+      y: near * Math.sin(tilt) - z * Math.cos(tilt),
+      back: near * Math.cos(tilt) + z * Math.sin(tilt) < 0,
+    };
+  }
+
   function project() {
-    const sin = Math.sin(angle);
-    const cos = Math.cos(angle);
-    const up = Math.sin(tilt);
-    const front = Math.cos(tilt);
-    let maxX = EARTH_RADIUS;
-    let maxY = EARTH_RADIUS;
-
-    function point([x, y, z]) {
-      const near = x * sin - y * cos;
-      const right = x * cos + y * sin;
-      const down = near * up - z * front;
-      maxX = Math.max(maxX, Math.abs(right));
-      maxY = Math.max(maxY, Math.abs(down));
-      return { x: right, y: down, back: near * front + z * up < 0 };
-    }
-
     const { frames } = simulation;
     positions = {
-      truth: frames.map((f) => point(f.truth)),
-      estimate: frames.map((f) => point(f.estimate)),
-      baseline: frames.map((f) => point(f.baseline)),
+      truth: frames.map((f) => face(f.truth)),
+      estimate: frames.map((f) => face(f.estimate)),
+      baseline: frames.map((f) => face(f.baseline)),
+      target: frames[0].target ? frames.map((f) => face(f.target)) : [],
     };
-    // Draw only the first lap of the circular baseline so the dashes stay distinct.
-    const period = (tau * Math.hypot(...frames[0].baseline)) / frames[0].speed;
-    lap = frames.findIndex((frame) => frame.t >= period);
-    const scale = Math.min((width / 2 - 14) / maxX, (height / 2 - 14) / maxY);
+    const paths = Object.values(positions);
+    const reach = (axis) => Math.max(EARTH_RADIUS, ...paths.flatMap((path) => path.map((p) => Math.abs(p[axis]))));
+    const scale = Math.min((width / 2 - 14) / reach("x"), (height / 2 - 14) / reach("y"));
     radius = EARTH_RADIUS * scale;
-    for (const path of Object.values(positions)) {
+    for (const path of paths) {
       for (const p of path) {
         p.x *= scale;
         p.y *= scale;
         p.hidden = p.back && Math.hypot(p.x, p.y) < radius;
       }
     }
+    // Draw one lap of each circular orbit so the dashes stay distinct.
+    const lap = (key) => {
+      const turn = (f) => f[key].reduce((sum, n, i) => sum + n * frames[0][key][i], 0);
+      const half = frames.findIndex((f) => turn(f) < 0);
+      const end = frames.findIndex((f, i) => i > half && turn(f) > 0);
+      const full = frames.findIndex((f, i) => i > end && turn(f) < turn(frames[i - 1]));
+      return full < 0 ? frames.length - 1 : full;
+    };
+    laps = { baseline: lap("baseline"), target: positions.target.length ? lap("target") : 0 };
+  }
+
+  function placeStations(time) {
+    markers = simulation.stations.map((station) => {
+      const p = face(groundPosition(station, time));
+      const scale = radius / EARTH_RADIUS;
+      return { station, x: p.x * scale, y: p.y * scale, hidden: p.back };
+    });
+  }
+
+  function drawStation({ station, x, y }) {
+    const size = width < 400 ? 4.5 : 5.5;
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 1.2);
+    ctx.lineTo(x + size, y + size * 0.7);
+    ctx.lineTo(x - size, y + size * 0.7);
+    ctx.closePath();
+    ctx.strokeStyle = "#061325";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 1.5;
+    ctx.globalAlpha = station.on ? 1 : 0.6;
+    ctx.stroke();
+    if (station.on) {
+      ctx.fillStyle = "white";
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
   }
 
   function trail(path, start, end, color, weight, dash, back) {
@@ -177,14 +211,20 @@ export function createOrbitView(canvas, onRotate) {
     }
     ctx.translate(width / 2, height / 2);
     ctx.lineJoin = "round";
-    const { truth, estimate, baseline } = positions;
+    const { truth, estimate, baseline, target } = positions;
     const actual = truth[index];
     const tracked = estimate[index];
     const frame = simulation.frames[index];
+    placeStations(frame.t);
     for (const back of [true, false]) {
       if (!back) earth(ctx, radius, tilt, angle, frame.t, density);
+      for (const marker of markers) {
+        if (marker.hidden === back && frame.watching.includes(marker.station)) trail([marker, actual], 0, 1, "#ffffffc0", 1.2, [], actual.back);
+      }
+      if (!back) markers.filter((marker) => !marker.hidden).forEach(drawStation);
       trail(truth, index, truth.length - 1, mint + "70", 1.5, [], back);
-      trail(baseline, 0, lap, silver + "c0", 1.5, [6, 5], back);
+      trail(baseline, 0, laps.baseline, silver + "c0", 1.5, [6, 5], back);
+      if (target.length) trail(target, 0, laps.target, violet + "b0", 1.5, [], back);
       trail(truth, 0, index, mint, 2.4, [], back);
       trail(estimate, Math.max(0, index - 30), index, amber, 1.8, [3, 3], back);
     }
@@ -204,6 +244,7 @@ export function createOrbitView(canvas, onRotate) {
       ctx.globalAlpha = 1;
     }
     marker(baseline[index], silver, "square", size * 0.8);
+    if (target.length) marker(target[index], violet, "circle", size + 3);
     marker(tracked, amber, "diamond", size + 2);
     marker(actual, mint, "circle", size);
   }
@@ -229,11 +270,31 @@ export function createOrbitView(canvas, onRotate) {
     onRotate?.();
   }
 
+  function pick({ offsetX, offsetY }) {
+    const x = offsetX - width / 2;
+    const y = offsetY - height / 2;
+    const gap = (marker) => Math.hypot(marker.x - x, marker.y - y);
+    const closest = markers.filter((marker) => !marker.hidden).sort((a, b) => gap(a) - gap(b))[0];
+    if (closest && gap(closest) < 18) return onPick(closest.station);
+    const depth = 1 - (x * x + y * y) / radius ** 2;
+    if (depth <= 0) return;
+    const z = Math.sqrt(depth);
+    const up = -y / radius;
+    const east = Math.atan2(x / radius, z * Math.cos(tilt) - up * Math.sin(tilt)) + angle - Math.PI / 2 + meridian(simulation.frames[index].t);
+    const latitude = Math.asin(up * Math.cos(tilt) + z * Math.sin(tilt)) / radians;
+    onPick({ latitude, longitude: ((((east / radians + 180) % 360) + 360) % 360) - 180 });
+  }
+
   let drag;
+  let press;
   canvas.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
-    drag = event;
+    drag = press = event;
+  });
+  canvas.addEventListener("pointerup", (event) => {
+    if (press && Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) < 6) pick(event);
+    press = null;
   });
   canvas.addEventListener("pointermove", (event) => {
     if (event.pointerId !== drag?.pointerId || !canvas.hasPointerCapture(event.pointerId)) return;
@@ -251,7 +312,7 @@ export function createOrbitView(canvas, onRotate) {
       render();
     },
     setView(name, preset) {
-      const oblique = preset === "plane" ? [80, 17] : [20, 53];
+      const oblique = { plane: [80, 17], rendezvous: [48, 24] }[preset] ?? [20, 53];
       const [longitude, elevation] = { oblique, overhead: [0, 90], side: [0, 0] }[name];
       angle = longitude * radians;
       tilt = elevation * radians;
