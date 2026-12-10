@@ -34,6 +34,13 @@ function program(gl, vertex, fragment) {
   return { made, uniforms };
 }
 
+// Unpack a map in the background. Handing the graphics card a plain image would freeze the page while a large one unpacks.
+async function unpack(url) {
+  const response = await fetch(url);
+  if (!response.ok) return null;
+  return createImageBitmap(await response.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" });
+}
+
 // The share of sunlight that crosses the air, for every height and Sun angle. It never changes, so work it out once.
 function sunlightTable() {
   const { AIR } = shaders;
@@ -86,17 +93,20 @@ export function createScene(canvas, redraw) {
   ].map((pair) => program(gl, ...pair));
 
   const units = { uGround: 0, uClouds: 1, uLights: 2, uGalaxy: 3, uAir: 4 };
+  const spare = 5;
   const anisotropic = gl.getExtension("EXT_texture_filter_anisotropic");
   const limit = navigator.connection?.saveData ? 2048 : gl.getParameter(gl.MAX_TEXTURE_SIZE);
 
-  function texture(name, wrap) {
-    gl.activeTexture(gl.TEXTURE0 + units[name]);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  function texture(unit, wrap) {
+    const made = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, made);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    return made;
   }
-  texture("uAir", gl.CLAMP_TO_EDGE);
+  texture(units.uAir, gl.CLAMP_TO_EDGE);
   const [width, height, table] = sunlightTable();
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, width, height, 0, gl.RGBA, gl.FLOAT, table);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
@@ -109,7 +119,7 @@ export function createScene(canvas, redraw) {
     uGalaxy: { file: "milky-way", kind: [gl.SRGB8_ALPHA8, gl.RGBA], sizes: [4096] },
   };
   for (const [name, map] of Object.entries(maps)) {
-    texture(name, gl.REPEAT);
+    map.texture = texture(units[name], gl.REPEAT);
     gl.texImage2D(gl.TEXTURE_2D, 0, map.kind[0], 1, 1, 0, map.kind[1], gl.UNSIGNED_BYTE, new Uint8Array(4));
     map.size = map.wanted = 0;
   }
@@ -122,16 +132,31 @@ export function createScene(canvas, redraw) {
     const size = map.sizes.find((size) => size >= detail || size === most);
     if (size <= map.wanted) return;
     map.wanted = size;
-    const image = new Image();
-    image.src = new URL(`../orbit/${map.file}-${size}.webp`, import.meta.url).href;
-    await image.decode().catch(() => null);
-    if (!image.naturalWidth || size < map.size || gl.isContextLost()) return;
-    map.size = size;
-    gl.activeTexture(gl.TEXTURE0 + units[name]);
-    gl.texImage2D(gl.TEXTURE_2D, 0, ...map.kind, gl.UNSIGNED_BYTE, image);
+    const image = await unpack(new URL(`../orbit/${map.file}-${size}.webp`, import.meta.url)).catch(() => null);
+    if (!image || gl.isContextLost()) return;
+
+    // Copy it to the graphics card in strips, two per picture. All at once would freeze the page.
+    const sharper = texture(spare, gl.REPEAT);
+    gl.texStorage2D(gl.TEXTURE_2D, Math.log2(image.width) + 1, map.kind[0], image.width, image.height);
+    const rows = 128;
+    for (let top = 0; top < image.height; top += rows) {
+      if (top % 256 === 0) await new Promise(requestAnimationFrame);
+      gl.activeTexture(gl.TEXTURE0 + spare);
+      gl.bindTexture(gl.TEXTURE_2D, sharper);
+      gl.pixelStorei(gl.UNPACK_SKIP_ROWS, top);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, top, image.width, rows, map.kind[1], gl.UNSIGNED_BYTE, image);
+      gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0);
+    }
+    image.close();
+    if (size < map.size) return gl.deleteTexture(sharper);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     if (anisotropic) gl.texParameterf(gl.TEXTURE_2D, anisotropic.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    gl.deleteTexture(map.texture);
+    gl.activeTexture(gl.TEXTURE0 + units[name]);
+    gl.bindTexture(gl.TEXTURE_2D, sharper);
+    map.texture = sharper;
+    map.size = size;
     redraw();
   }
 
