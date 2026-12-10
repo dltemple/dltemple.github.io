@@ -12,10 +12,14 @@ const view = createOrbitView(globe, {
     angle.value = "custom";
   },
   onPick: (spot) => toggleStation(spot.name ? spot : buildStation(spot)),
+  onFlat: () => angle.querySelector("[value=ride]").remove(),
 });
 const slider = get("orbit-time");
 const play = get("orbit-play");
-const playback = createPlayback(play, 40, show);
+const playback = createPlayback(play, 40, show, (share, start, end) => {
+  const [from, to] = [flight.frames[start].t, flight.frames[end].t];
+  view.draw(flight, slider.valueAsNumber, from + share * (to - from));
+});
 const chart = get("orbit-errors");
 const errors = get("orbit-error").querySelectorAll("b");
 const events = get("orbit-events");
@@ -166,7 +170,9 @@ function saveLink() {
   const on = stations.filter((station) => station.on && !station.placed).map((station) => slug(station.name));
   url.searchParams.set("maneuver", maneuver.value);
   url.searchParams.delete("stations");
+  url.searchParams.delete("view");
   if (on.length) url.searchParams.set("stations", on.join("_"));
+  if (angle.value === "ride") url.searchParams.set("view", "ride");
   history.replaceState(null, "", url);
 }
 
@@ -219,6 +225,11 @@ function update(change) {
 const preset = query.get("maneuver");
 if (Object.hasOwn(flights, preset)) maneuver.value = preset;
 
+if (query.get("view") === "ride" && angle.querySelector("[value=ride]")) {
+  angle.value = "ride";
+  view.setView("ride");
+}
+
 maneuver.onchange = () => {
   frame = null;
   update();
@@ -226,8 +237,18 @@ maneuver.onchange = () => {
 };
 mainSensor.onchange = () => update("Changing the main sensor");
 get("orbit-noise").onchange = () => update("Changing the noise");
-angle.onchange = () => view.setView(angle.value, maneuver.value);
+angle.onchange = () => {
+  view.setView(angle.value, maneuver.value);
+  saveLink();
+};
+for (const [id, factor] of [
+  ["orbit-closer", 1.35],
+  ["orbit-farther", 1 / 1.35],
+])
+  get(id).onclick = () => view.enlarge(factor);
 globe.onkeydown = (event) => {
+  if (event.key === "+" || event.key === "=") return view.enlarge(1.2);
+  if (event.key === "-") return view.enlarge(1 / 1.2);
   const arrows = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] };
   if (!Object.hasOwn(arrows, event.key)) return;
   event.preventDefault();

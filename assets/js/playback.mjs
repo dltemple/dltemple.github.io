@@ -1,7 +1,10 @@
-export function createPlayback(button, millisecondsPerFrame, draw) {
+// `draw` runs at each new frame. `glide` runs on every screen refresh with the share of the trip that's done.
+export function createPlayback(button, millisecondsPerFrame, draw, glide) {
   let request = null;
+  let previous;
 
   function pause() {
+    if (request !== null && glide) draw(previous);
     cancelAnimationFrame(request);
     request = null;
     button.textContent = "Play";
@@ -11,12 +14,14 @@ export function createPlayback(button, millisecondsPerFrame, draw) {
     if (request !== null) return pause();
     button.textContent = "Pause";
     const began = performance.now();
-    let previous = start;
+    previous = start;
     draw(start);
     function tick(now) {
-      const index = Math.min(end, start + Math.floor(Math.max(0, now - began) / millisecondsPerFrame));
+      const exact = Math.min(end, start + Math.max(0, now - began) / millisecondsPerFrame);
+      const index = Math.floor(exact);
       if (index !== previous) draw(index);
       previous = index;
+      glide?.((exact - start) / (end - start), start, end);
       if (index === end) pause();
       else request = requestAnimationFrame(tick);
     }
