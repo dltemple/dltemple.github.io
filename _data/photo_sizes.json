@@ -19,6 +19,30 @@
     1600,
     1067
   ],
+  "raven": [
+    2048,
+    1364
+  ],
+  "frozen_lake": [
+    2048,
+    1364
+  ],
+  "mountain_road": [
+    2048,
+    1364
+  ],
+  "desert_sunrise": [
+    2048,
+    1367
+  ],
+  "moon_venus": [
+    2048,
+    1365
+  ],
+  "iceland_canyon": [
+    1365,
+    2048
+  ],
   "grundarfoss2": [
     2048,
     1365
@@ -35,17 +59,37 @@
     1365,
     2048
   ],
+  "iceland_waterfall": [
+    2048,
+    1365
+  ],
   "emma_cliff": [
     1365,
     2048
+  ],
+  "iceland_cliff": [
+    1365,
+    2048
+  ],
+  "iceland_beach": [
+    2048,
+    1365
+  ],
+  "iceland_town": [
+    2048,
+    1365
   ],
   "general_sherman": [
     1294,
     2048
   ],
+  "snowy_ridge": [
+    2048,
+    1364
+  ],
   "new_zealand_pano": [
-    320,
-    320
+    2048,
+    2048
   ],
   "astro1": [
     2048,
@@ -59,6 +103,14 @@
     2048,
     1365
   ],
+  "tall_waterfall": [
+    2048,
+    1366
+  ],
+  "ledge_waterfall": [
+    2048,
+    1365
+  ],
   "yosemite": [
     2048,
     811
@@ -68,6 +120,30 @@
     1365
   ],
   "emma_colorado": [
+    2048,
+    1365
+  ],
+  "banff_dock": [
+    2048,
+    1266
+  ],
+  "blue_ridge": [
+    2048,
+    1074
+  ],
+  "canyon_edge": [
+    1600,
+    1194
+  ],
+  "msu_night": [
+    2048,
+    1365
+  ],
+  "upside_down": [
+    2048,
+    1365
+  ],
+  "full_speed": [
     2048,
     1365
   ]

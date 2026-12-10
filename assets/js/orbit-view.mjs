@@ -35,6 +35,7 @@ export function createOrbitView(canvas, { onRotate, onPick, onFlat }) {
   let painter = createPainter(backdrop, redraw);
   let flight, lines, courses, laps, time, index, gliding, width, height, density, camera, request;
   let markers = [];
+  let labels = [];
   const touches = new Map();
   let riding = false;
   let angle = 20 * radians;
@@ -198,6 +199,7 @@ export function createOrbitView(canvas, { onRotate, onPick, onFlat }) {
   }
 
   function marker({ x, y, hidden, ahead }, color, shape, size, label) {
+    const top = y;
     if (ahead < 0 || x < -20 || y < -20 || x > width + 20 || y > height + 20) return;
     ctx.save();
     ctx.translate(x, y);
@@ -220,6 +222,10 @@ export function createOrbitView(canvas, { onRotate, onPick, onFlat }) {
       ctx.textBaseline = "middle";
       ctx.textAlign = x > width - 130 ? "right" : "left";
       const side = ctx.textAlign === "right" ? -1 : 1;
+      // Move a label down if it would cover another one.
+      while (labels.some((spot) => Math.abs(spot.x - x) < 190 && Math.abs(spot.y - y) < 26)) y += 13;
+      labels.push({ x, y });
+      ctx.translate(0, y - top);
       ctx.fillStyle = "#020814b8";
       ctx.beginPath();
       ctx.roundRect(side * (size + 7), -12, side * (ctx.measureText(label).width + 14), 24, 6);
@@ -322,6 +328,7 @@ export function createOrbitView(canvas, { onRotate, onPick, onFlat }) {
 
     ctx.setTransform(density, 0, 0, density, 0, 0);
     ctx.clearRect(0, 0, width, height);
+    labels = [];
     markers.filter((spot) => !spot.hidden).forEach(drawStation);
     const far = (key) => Math.hypot(...blend([1, now[key]], [-1, now.truth])) * EARTH_RADIUS;
     const size = width < 500 ? 4 : 5;

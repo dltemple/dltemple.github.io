@@ -5,7 +5,7 @@ preview:
 layout: default
 title: Photos
 permalink: /photos/
-description: The Milky Way, Iceland, Yosemite, and other places I’ve pointed a camera.
+description: The Milky Way, Iceland, Yosemite, a raven, and other places I’ve pointed a camera.
 ---
 
 <h1>Photos</h1>
@@ -18,7 +18,7 @@ description: The Milky Way, Iceland, Yosemite, and other places I’ve pointed a
   {% assign ratio = size[0] | times: 1.0 | divided_by: size[1] | round: 3 %}
   {% capture sizes %}(max-width: 760px) min(92vw, {{ ratio | times: 280 | round }}px), {{ ratio | times: 290 | round }}px{% endcapture %}
   <div style="--ratio: {{ ratio }}">
-    <a id="{{ photo[0] }}" href="/assets/photos/{{ photo[0] }}-2048.webp">
+    <a id="{{ photo[0] }}" href="/assets/photos/{{ photo[0] }}-3840.webp">
       {% include photo.liquid id=id alt=alt sizes=sizes %}
       {{ photo[1] }}
     </a>
