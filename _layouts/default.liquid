@@ -81,7 +81,7 @@
     </header>
     <main id="main">{{ content }}</main>
     <footer>
-      <span>© {{ site.posts.first.date | date: '%Y' }} Dwight Temple · <a href="/cv/">Background</a></span
+      <span>© {{ site.posts.first.date | date: '%Y' }} Dwight Temple · <a href="/cv/">Background</a>{% include family-link.html %}</span
       ><a href="mailto:{{ site.email }}">{{ site.email }}</a>
     </footer>
   </body>
