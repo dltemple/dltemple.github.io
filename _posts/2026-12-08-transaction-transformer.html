@@ -16,50 +16,23 @@ description: Compare three of Ramp’s card fraud models at the same flag count 
   <h1>Does this $1,400 charge look odd?</h1>
   <div class="transaction-lead">
     <div>
-      <p>
-        Depends on who’s buying the laptop. Say you buy laptops for everyone at work. I buy lunch, software, and the occasional Uber ride. The exact
-        same charge would look a lot stranger on my card.
-      </p>
-      <p>
-        At Ramp, we trained a small Transformer to predict the next purchase. It sees your recent transactions across your cards at one business.
-        XGBoost learns which surprises are worth flagging as fraud.
-      </p>
+      <p>It depends on who is making the purchase. If you are the person who buys laptops for everyone at work, this charge would look normal. I mostly buy lunch, software, and the occasional Uber ride, so the exact same charge would look very out of place on my card.</p>
+      <p>At Ramp, we trained a small Transformer to predict the next purchase given your recent transactions (across all of your cards at one business). The output of that model is then given to XGBoost, which learns which of the unexpected purchases are worth flagging as fraud.</p>
       <a href="#models">Compare the three models ↓</a>
     </div>
     {% include receipt.html %}
   </div>
   <h2 id="models">How much did the history help?</h2>
-  <p>
-    We changed two things at once. We gave larger purchases more weight in training, and we added the recent card history. To see how much each change
-    helped, we also trained a version with just the weighting change. Try cutting the number of transactions we flag in half.
-  </p>
+  <p>There were two changes made to the previous model. First, larger purchases are given more weight during training. Second, we added the recent card history. In order to determine how much each one contributed, we also trained a model with only the weighting change. Try reducing the number of flagged transactions by half to see the difference.</p>
   {% include flag-budget.html %}
-  <p>
-    At 50%, weighting alone picked up more fraud dollars but missed more fraudulent purchases than the old model. With the history, we improved on
-    both counts.
-  </p>
-  <p>
-    At 100%, weighting alone accounted for most of the gain in fraud dollars. Across thresholds, adding recent history improved
-    <b>average precision by 12%</b> relative to the weighted model. That comparison includes both the Transformer and the counts we computed directly
-    from the history.
-  </p>
+  <p>At 50%, the weighted model captures more fraud dollars than the old model, but it also misses more of the fraudulent purchases. Once the history is included, both of these metrics improve.</p>
+  <p>At 100%, most of the improvement in fraud dollars is a result of the weighting. Across all thresholds, including the recent history improved <b>average precision by 12%</b> relative to the weighted model. Note that this includes the Transformer as well as the counts that are computed directly from the history.</p>
   <h2>How do you train it before you know what’s fraud?</h2>
-  <p>
-    Fraud labels can take weeks to arrive. For pretraining, the next purchase is the answer. We also hid earlier purchases for the model to
-    reconstruct and swapped fields between purchases to see if it could pick out what didn’t belong.
-  </p>
-  <p>
-    We froze the Transformer after one pass through two years of transactions. Once we had fraud labels, we trained XGBoost on its outputs, the
-    counts, and our existing features. We used the same history definition in training and at checkout. A purchase only counted if it had happened
-    <em>and</em> reached us in time.
-  </p>
+  <p>One of the difficulties with fraud is that the labels can take weeks to arrive. Pretraining avoids this because the next purchase is the label. In addition to predicting the next purchase, the model had to reconstruct earlier purchases that were hidden and detect when fields had been swapped between purchases.</p>
+  <p>After one pass through two years of transactions, the weights of the Transformer are frozen. Once the fraud labels are available, XGBoost is trained on the outputs of the Transformer, the counts, and the features that we already had. It is important that the history is defined the same way in training and at checkout, so a purchase is only included if it had already happened <em>and</em> had reached us in time.</p>
   <h2>Why we rolled it back</h2>
-  <p>The first release roughly doubled the time it took to get a score. Some scores came back after the authorization deadline.</p>
-  <p>
-    We were padding every request to 32 purchases. Even for a single swipe, we’d score roughly 47,000 possible merchants 32 times. That took more than
-    half the model’s time. We removed the padding, moved a large lookup table out of Python’s garbage collector, and built small inputs directly in
-    NumPy.
-  </p>
+  <p>When we first deployed this model, it took roughly twice as long to return a score. There is a deadline for authorizing a card transaction, and some of our scores were coming back after it.</p>
+  <p>There were a few different reasons for this. The largest one was the padding, since every request was the size of 32 purchases. For a single swipe, the model was still scoring approximately 47,000 possible merchants for each of the 32 positions, and this accounted for more than half of its time. We removed the padding, moved a large lookup table out of the garbage collector in Python, and built the small inputs directly in NumPy.</p>
   <table class="latency">
     <caption>
       Time to run the card fraud models in production
@@ -89,14 +62,6 @@ description: Compare three of Ramp’s card fraud models at the same flag count 
       </tr>
     </tbody>
   </table>
-  <p>
-    Our decision thresholds depended on the exact score. We ran both builds on the same <b>80,149 live authorizations</b>. Every score matched bit for
-    bit. We shipped again less than a day after the rollback.
-  </p>
-  <p>
-    I built the flag-count slider from the rounded results in Figure 7 of
-    <a href="{{ article.url }}">the article Simon and I wrote for Ramp Builders</a>. At each flag count, I divided each result by the previous model’s
-    result at that same count.
-    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/flag-budget.js">Check the numbers and calculation ↗</a>
-  </p>
+  <p>The decision thresholds depend on the exact value of the score. For this reason, the new build had to produce the same scores as the old build. Both of them were run on the same <b>80,149 live authorizations</b>, and every score matched bit for bit. The model was deployed again less than a day after the rollback.</p>
+  <p>The slider is based on the rounded results in Figure 7 of <a href="{{ article.url }}">the article that Simon and I wrote for Ramp Builders</a>. For each flag count, the results are divided by the previous model’s result at that same count. <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/flag-budget.js">Check the numbers and calculation ↗</a></p>
 </article>

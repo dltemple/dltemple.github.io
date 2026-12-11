@@ -18,10 +18,7 @@ feed:
     <time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
   </div>
   <h1>{{ page.title }}</h1>
-  <p>
-    I took this picture of the Milky Way in Hawaii in September 2019. There’s a thin line near the top left. Something crossed the frame during the 20
-    seconds the shutter was open. The rest of the photo had enough in it to work out the day, the time, where I was standing, and what made the line.
-  </p>
+  <p>I took this picture of the Milky Way in Hawaii in September 2019. There’s a thin line near the top left. Something crossed the frame during the 20-second exposure. We used the stars to figure out exactly what that streak was.</p>
   <div class="sky streak-photo">
     {% include photo.liquid id="astro1" eager=true sizes="(max-width: 760px) 160vw, 1000px" alt="The Milky Way standing over a dark horizon. A thin,
     straight line crosses the stars near the top left." %}
@@ -34,7 +31,7 @@ feed:
   <p id="streak-failure" hidden>The measurements couldn’t load, so the interactive steps are missing. The text has all of the results.</p>
 
   <h2>The line itself</h2>
-  <p>I straightened the line out and measured how bright it is from one end to the other.</p>
+  <p>I warped the frame and then calculated brightness along its trajectory.</p>
   <section class="experiment night" aria-label="Brightness along the line" hidden>
     <img
       id="line-strip"
@@ -58,17 +55,10 @@ feed:
       <p class="night-readout" aria-live="polite"></p>
     </div>
   </section>
-  <p>
-    A meteor flares and fades in a second or two. A plane’s flashing lights would leave a row of dots. This line starts sharply, stays within about 7%
-    of the same brightness, and stops sharply. The object was already moving when the shutter opened and still moving when it closed. A satellite in
-    sunlight would look like that.
-  </p>
+  <p>A meteor flares and fades in a second or two while a plane’s flashing lights would leave a row of dots. This line starts sharply, stays about the same brightness, and stops sharply. The object was already moving when the shutter opened and was still moving when it closed. A satellite reflecting sunlight would look exactly like that.</p>
 
   <h2>Matching the stars</h2>
-  <p>
-    To look up a satellite, I need its direction in the sky, and the stars can give me that. Drag the star map until Scorpius and Sagittarius match
-    the photo.
-  </p>
+  <p>To find a satellite, I need to know its direction, and the stars tell us that (astrology??). You can drag the star map until Scorpius and Sagittarius match the photo.</p>
   <section class="experiment night" id="aim" aria-label="Match a star map to the photo" hidden>
     <div class="sky" id="aim-sky">
       {% include photo.liquid id="astro1" sizes="(max-width: 760px) 130vw, 1000px" alt="" %}
@@ -84,16 +74,10 @@ feed:
       <div class="night-buttons"><button type="button" class="night-go" id="aim-solve">Line it up for me</button></div>
     </div>
   </section>
-  <p>
-    I added fainter stars and allowed for lens distortion. In all, 552 stars from the catalog landed on a star in the photo, typically within 0.8 of a
-    pixel. That let me turn any pixel into a direction. The line covers 6.25° of sky.
-  </p>
+  <p>I added fainter stars and corrected for lens distortion. In all, 552 stars from the catalog landed on a star, typically within 0.8 of a pixel. That let me turn any pixel into a direction.</p>
 
   <h2>Finding the day</h2>
-  <p>
-    Two of the bright dots aren’t in the star catalog. They’re Jupiter and Saturn. Stars keep the same spacing from month to month, and planets move
-    among them. Change the date to see where the two planets would’ve been.
-  </p>
+  <p>Two of the bright dots aren’t in the star catalog because they’re Jupiter and Saturn. Stars keep the same spacing from month to month while planets move among them. Change the date to see where the two planets would’ve been.</p>
   <section class="experiment night" id="day" aria-label="Find the date from the planets" hidden>
     <div class="sky" id="planet-sky">
       {% include photo.liquid id="astro1" sizes="(max-width: 760px) 182vw, 1820px" alt="" %}
@@ -158,20 +142,11 @@ feed:
       </div>
     </div>
   </section>
-  <p>
-    Air bends starlight, so a star near the horizon looks higher than it is. The lower the star, the more it’s lifted. Each dot in the chart is a star
-    from my photo. With the wrong time or latitude, the dots miss the curve for real air. At 7:38 PM and 20.6° north, they follow it.
-  </p>
-  <p>
-    That’s the south end of Maui. Honolulu is at 21.3°, and Mauna Kea, on the Big Island, is at 19.8°. The air lifted the stars about three quarters as
-    much as it would at sea level. Thinner air bends light less, so I must’ve been somewhere high up.
-  </p>
+  <p>Air bends the light from stars, so a star near the horizon looks higher than it is. The lower the star, the more it’s lifted. Each dot in the chart is a star from the picture. With the wrong time or latitude, the dots miss the curve for real air. At 7:38 PM and 20.6° north, they follow it.</p>
+  <p>That’s from the south end of Maui. The air lifted the stars about three quarters as much as it would at sea level. Thinner air bends light less, so I must’ve been somewhere high up (I was at about 10k feet above sea level!).</p>
 
   <h2>Finding the satellite</h2>
-  <p>
-    Now I had a direction, a place, and a time. CelesTrak publishes satellite orbits, and the Internet Archive had saved copies from that month. I
-    worked out where 3,439 objects would’ve shown up in my photo.
-  </p>
+  <p>Now I had a direction, a place, and a time. CelesTrak publishes satellite orbits, and the Internet Archive had saved copies from that month. I figured out where 3,439 objects would’ve been in my photo.</p>
   <section class="experiment night" id="overhead" aria-label="Find the satellite" hidden>
     <div class="sky" id="overhead-sky">
       {% include photo.liquid id="astro1" sizes="(max-width: 760px) 130vw, 1000px" alt="" %}
@@ -197,10 +172,7 @@ feed:
       </div>
     </div>
   </section>
-  <p>
-    Within three minutes of my camera’s clock, nothing comes closer than 6.8°. Within three minutes of the time I got from the stars, one object
-    matches both ends of the line to within 0.05°. In the whole 50 minutes on the chart, the next closest misses by 1.1°.
-  </p>
+  <p>Within three minutes of my camera’s time, nothing comes closer than 6.8°. Within three minutes of the time from the stars, one object matches both ends of the line within 0.05°. In the whole 50 minutes on the chart, the next closest misses by 1.1°. I think we found a match!</p>
   <p>
     It’s listed as <b>SL-16 R/B, number 22220</b>. The match is tight enough to set my clock. The shutter opened at 7:38:47 PM, about a minute later
     than the stars suggested. The camera was almost 38 minutes fast.
@@ -232,28 +204,15 @@ feed:
       <div class="night-buttons" id="where-places"></div>
     </div>
   </section>
-  <p>
-    Only a thin strip puts the object on the line. It crosses the latitude from the stars just off the south coast of Maui, about ten miles from the
-    summit of Haleakalā. That latitude is only good to about 7 miles either way, and the thin air says I was high up. Haleakalā is the one place on the
-    strip that fits. There’s an observatory at the top, and there’s a telescope dome at the lower right of my photo.
-  </p>
+  <p>Only a thin strip puts the object on the line. It crosses the latitude from the stars just off the south coast of Maui, about ten miles from the summit of Haleakalā. Haleakalā is the one place on the strip that fits.</p>
 
   <h2>Looking for mistakes</h2>
-  <p>
-    Orbit data goes stale, so I ran the match with two sets, one from 6 days before the photo and one from 3 days after. Both put the object on the
-    line at the same second, off by 0.06° and 0.04°.
-  </p>
-  <p>
-    To see how often something lines up by chance, I ran the same search one, two, and three hours before and after. The closest anything came was
-    0.57°.
-  </p>
-  <p>A satellite only shows up if it’s in sunlight. The sun was 19° below my horizon, but the object was 843 km up and still lit.</p>
+  <p>Since orbital elements lose accuracy over time, I repeated the match with two different sets, one from 6 days before the photo and one from 3 days after. Both sets place the object on the line at the same second, with errors of 0.06° and 0.04°, respectively.</p>
+  <p>It is also possible for something to line up by chance. To check for this, I performed the same search one, two, and three hours before and after the photo, and the closest that anything came was 0.57°.</p>
+  <p>Additionally, a satellite is only visible if it is illuminated by the sun. The sun was 19° below my horizon, but the object was 843 km up and still in sunlight.</p>
 
   <h2>What it is</h2>
-  <p>
-    Object 22220 is the second stage of a Zenit‑2 rocket. It’s been circling since 1992, and nobody can steer it. In 2021, researchers ranked the 50
-    most concerning abandoned objects in low Earth orbit. This one came in second.
-  </p>
+  <p>Object 22220 is the second stage of a Zenit‑2 rocket that has been in orbit since 1992. It is dead debris at this point, so nobody can steer it. In 2021, researchers ranked the 50 most concerning derelict objects in low Earth orbit, and this one came in at number two.</p>
   <dl class="facts">
     <div>
       <dt>Launched</dt>
@@ -272,13 +231,10 @@ feed:
       <dd>2nd of 50</dd>
     </div>
   </dl>
-  <p>
-    Two days before I took the photo, a <a href="https://amostech.com/">conference on tracking things in space</a> had wrapped up on Maui. My
-    <a href="/publications/#amos-2019">paper on spotting debris in telescope images</a> was in it.
-  </p>
+  <p>As luck would have it, a <a href="https://amostech.com/">conference on tracking things in space</a> had wrapped up on Maui just two days before I took the photo, and my <a href="/publications/#amos-2019">paper on spotting debris in telescope images</a> was part of it!</p>
 
   <h2>What I still can’t explain</h2>
-  <p>There’s a second line near the horizon. It’s much fainter, and none of the 3,439 objects I checked fits it.</p>
+  <p>There is also a second line near the horizon. It is much fainter than the first, and none of the 3,439 objects that I checked fit it. Maybe this one is intentionally uncataloged.</p>
   <img
     class="second-line"
     src="/assets/img/milky-way-second.webp"
@@ -289,7 +245,7 @@ feed:
   />
 
   <h2>Check it yourself</h2>
-  <p>From the root of the site repository, run this to repeat the search from my saved measurements.</p>
+  <p>From the site repository, run this to repeat the search from my saved measurements.</p>
   <pre><code>node _scripts/milky-way-streak.mjs</code></pre>
   <p>
     <a id="streak-data" href="/assets/data/milky-way-streak.json" download>Download the measurements (JSON)</a> ·
@@ -298,27 +254,10 @@ feed:
   </p>
   <details>
     <summary>How I measured and matched everything</summary>
-    <p>
-      I found the stars in the full 6,000 × 4,000 photo and compared the angles between bright pairs with the angles in the catalog. That gave me a
-      first guess at the camera’s direction with no hints about where or when. I then fit its direction, focal length, lens distortion, and offset.
-      The 0.8 pixel miss is a root mean square over both axes.
-    </p>
-    <p>
-      For the time and latitude, I fit the camera again along with the point straight overhead and the strength of the air. The fit gives 20.56°
-      north, with a standard error of 0.10°, and 77% of sea-level bending. I started it from as far away as the equator and 35° north, and from as
-      much as an hour early, and it landed in the same place. The curves in the chart use Saemundsson’s refraction formula. I set the 10,000-foot
-      curve to 73% using the standard atmosphere. Stars give local time, so reading it as a clock assumes the longitude of Maui.
-    </p>
-    <p>
-      I predicted each object’s position with SGP4, the model these orbits are made for. My version matches the published test cases to about 10 cm.
-      The 3,439 objects are the active satellites, the brightest objects, and debris from a satellite destroyed in a 2009 collision, as CelesTrak
-      listed them in September 2019. Many old rocket stages and other debris aren’t on those lists. For each object, I combined the misses at the two
-      ends of the line as a root mean square.
-    </p>
-    <p>
-      The map gives each spot its best timing within six minutes. It puts Haleakalā and Mauna Kea at their real heights and everywhere else at sea
-      level. The strip is drawn for 3 km up.
-    </p>
+    <p>The first step is to detect the stars in the full-resolution photo (6,000 × 4,000 pixels) and compare the angles between pairs of bright stars to the angles in the catalog. This results in an initial estimate of where the camera was pointed without needing to know the location or the time. From there, I solve for the direction, focal length, lens distortion, and offset of the camera. The 0.8 pixel error is the root mean square over both axes.</p>
+    <p>To solve for the time and latitude, I repeat the camera fit and also solve for the point directly overhead (the zenith) and the strength of the atmospheric refraction. The result is a latitude of 20.56° north with a standard error of 0.10°, and a refraction of 77% of the sea-level value. The solution converges to the same place even when it is initialized as far away as the equator or 35° north, or up to an hour too early. The curves in the chart are from Saemundsson’s refraction formula, and the 10,000-foot curve is set to 73% based on the standard atmosphere. One caveat is that the stars only provide the local time, so converting it to a clock time requires assuming the longitude of Maui.</p>
+    <p>The position of each object is propagated using SGP4, which is the model that these orbital elements are intended for. My implementation agrees with the published test cases to about 10 cm. The 3,439 objects consist of the active satellites, the brightest objects, and the debris from a satellite that was destroyed in a 2009 collision, as listed by CelesTrak in September 2019. Keep in mind that many old rocket stages and other pieces of debris are not included in those lists. The error for each object is the root mean square of its distance from the two ends of the line.</p>
+    <p>For the map, each location uses the timing that fits it best (within six minutes). Haleakalā and Mauna Kea are at their true elevations, and everywhere else is at sea level.</p>
   </details>
   <details>
     <summary>Data and credits</summary>
