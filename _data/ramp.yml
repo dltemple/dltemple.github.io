@@ -3,7 +3,7 @@
   date: 2026-11-24
   subject: Catching invoice fraud
   coauthor: Harry Channing
-  note: The vendor’s name and the amount look right, but the bank account has changed. How do we catch that before the bill gets paid?
+  note: How can we catch fraudsters perpetrating sophisticated phishing attempts?
 - title: Putting a Transformer inside every card authorization
   url: https://builders.ramp.com/post/sequence-aware-card-fraud
   date: 2026-10-07
