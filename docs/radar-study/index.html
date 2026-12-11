@@ -66,11 +66,7 @@
 <article class="interactive">
   <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a><time datetime="2026-12-08">December 8, 2026</time></div>
   <h1>When do later readings make tracking worse?</h1>
-  <p>
-    I hid 11 radar readings while a <a href="/kalman-filter/#balloon">simulated balloon</a> turned around. The
-    <b>Kalman filter</b> estimates distance as the readings arrive. The <b>smoother</b> revises that estimate afterward. I flew the same path 1,000
-    times, changing only the noise.
-  </p>
+  <p>In this example, we are tracking a <a href="/kalman-filter/#balloon">simulated weather balloon</a> with a radar, and 11 of the readings go missing right as the balloon turns around. The <b>Kalman filter</b> estimates the range as each observation arrives. The <b>smoother</b> goes back over the entire track and revises those estimates using the later observations. Intuitively, more information should result in a better estimate of where the balloon was. To test this, I simulated the same path 1,000 times with different noise.</p>
   <section class="experiment radar-trials" aria-label="Compare 1,000 simulated flights" hidden>
     <div class="trial-settings">
       <label
@@ -139,37 +135,15 @@
   </section>
   <noscript>Enable JavaScript to inspect the individual trials.</noscript>
   <h2>Why the smoother missed the turn</h2>
-  <p>
-    Using later readings cut the overall error from <strong>16.3 to 13.4 m</strong>. It made <strong>434 trials worse</strong> and more than doubled
-    the error in 60 of those. I scored both estimates by root mean square error (RMSE) during the gap.
-  </p>
-  <p>
-    Trial 1 is my original example. During the gap, the filter keeps projecting the last velocity it estimated. The smoother sees the balloon coming
-    back and rounds off the peak. Its error across the gap is 22.1 m. The filter’s is 8.9 m.
-  </p>
-  <p>
-    I removed the turn and kept the same noise in every reading. At 40 seconds, the smoother now fell short by just 0.1 m on average, compared with
-    14.9 m at the peak of the turn. My model assumes independent changes in velocity. During the turn, the balloon slows steadily for ten seconds.
-  </p>
-  <p>
-    Even on the straight path, smoothing made 191 of the 1,000 trials worse. Try turning back again with 2 m of noise. This time smoothing improved
-    all 1,000 trials, though it still underestimated the peak by 6.2 m on average.
-  </p>
+  <p>Overall, smoothing decreased the root mean square error (RMSE) during the gap from <strong>16.3 m to 13.4 m</strong>. This is cool, but it is only part of the story. <strong>434 of the 1,000 trials</strong> actually got worse, and for 60 of those the error more than doubled.</p>
+  <p>Trial 1 is the example from my Kalman filter post. With no observations coming in, the filter continues to propagate the last velocity it estimated, for an RMSE of 8.9 m. The smoother has the benefit of knowing the balloon came back, and as a result it rounds off the peak, for an RMSE of 22.1 m.</p>
+  <p>To isolate the turn, I removed it and used the same noise draws. At 40 seconds, the smoother underestimated the range by 0.1 m on average, as opposed to 14.9 m at the peak of the turn. Our underlying model assumes that the changes in velocity are independent of each other. A balloon that is slowing down steadily for ten seconds does not satisfy that assumption.</p>
+  <p>Even with a straight path, 191 of the 1,000 trials got worse. On the other hand, with the turn and a more precise radar (2 m of noise), smoothing improved all 1,000 trials, although the peak is still underestimated by 6.2 m on average.</p>
   <h2>Run the comparison</h2>
-  <p>
-    I simulated one reading a second from 0 through 80 s. By default I hid seconds 35 through 45 and added Gaussian noise with a standard deviation of
-    14 m. I used that same noise level in the filter and set its acceleration uncertainty to 0.32 m/s². Each trial keeps its random draws when you
-    change a setting.
-  </p>
-  <p>
-    For the pooled error, I squared each range error across all missing seconds and all trials, averaged those squares, then took the square root. For
-    the counts, I compared the two errors within each trial.
-  </p>
-  <p>
-    The 43.4% estimate has a sampling error of about 1.6 percentage points (one standard error). That accounts for measurement noise on this one path.
-    A different turn or a gap elsewhere in the flight could change the result.
-  </p>
-  <p>From the root of the site repository, run the four comparisons with Node.js.</p>
+  <p>For this simulation, the radar takes one reading per second from 0 to 80 s, and by default, the readings from 35 through 45 s are hidden. The default observation noise is Gaussian with a standard deviation of 14 m, which is also what the filter is given. The acceleration uncertainty is 0.32 m/s². The random draws for each trial stay the same when you change a setting.</p>
+  <p>The overall error is pooled over all of the missing seconds in all of the trials. The counts compare the filter and smoother within each individual trial.</p>
+  <p>The estimate of 43.4% has a standard error of about 1.6 percentage points, which only accounts for the measurement noise on this one path. A different turn or a gap elsewhere in the flight could change the result.</p>
+  <p>To run the four comparisons, use Node.js from the root of the site repository.</p>
   <pre><code>node _scripts/radar-study.mjs</code></pre>
   <p>
     <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/radar-core.mjs">Simulation and scoring</a> ·
