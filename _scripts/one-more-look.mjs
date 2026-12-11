@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
 import { compare } from "../assets/js/observation-budget.mjs";
 
+// Each model's record has risk (estimated squared position error in km²), error (realized 3D miss in km), and burn (probability of a
+// maneuver), in the order of stop, same telescope, second telescope, and radar. The first three residuals are angular offsets from the
+// reference in arcseconds. The fourth is a signed range difference in meters. Test orbits use different altitude bands and stations from
+// training, and the target is one orbital period after the possible maneuver. Random allocation (uniform) is the square root of the
+// expected mean squared error at the same number of readings. Errors cover every pass, including ones where the model deferred a decision.
 const samples = JSON.parse(readFileSync(new URL("../assets/data/one-more-look.json", import.meta.url)));
 for (const [sample, groups] of Object.entries(samples)) {
   for (const model of ["bank", "gru", "transformer"]) {
