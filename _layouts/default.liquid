@@ -43,6 +43,13 @@
       <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
       <nav aria-label="Main">
         <a
+          href="/about/"
+          {% if page.url == '/about/' %}
+            aria-current="page"
+          {% endif %}
+          >About</a
+        >
+        <a
           href="/experiments/"
           {% if page.url == '/experiments/' %}
             aria-current="page"
@@ -81,7 +88,7 @@
     </header>
     <main id="main">{{ content }}</main>
     <footer>
-      <span>© {{ site.posts.first.date | date: '%Y' }} Dwight Temple · <a href="/cv/">Background</a>{% include family-link.html %}</span
+      <span>© {{ site.posts.first.date | date: '%Y' }} Dwight Temple · <a href="/about/">About me</a>{% include family-link.html %}</span
       ><a href="mailto:{{ site.email }}">{{ site.email }}</a>
     </footer>
   </body>
