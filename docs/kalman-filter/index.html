@@ -129,8 +129,8 @@
 
 <ul>
   <li>The <strong>Bayes grid</strong> assigns a probability to each square meter. It can keep both peaks.</li>
-  <li>The <strong>extended Kalman filter</strong> uses the slope of the range function at its current estimate. Right on the line, the slope in the north–south direction is zero.</li>
-  <li>The <strong>unscented Kalman filter</strong> evaluates range at five points around its estimate to account for curvature. Both Kalman filters fit a single Gaussian, which has only one peak.</li>
+  <li>The <strong>extended Kalman filter</strong> linearizes the range function at its current estimate. This is a problem on the line, since the slope in the north–south direction is zero.</li>
+  <li>The <strong>unscented Kalman filter</strong> evaluates the range at five points around its estimate in order to account for the curvature. Both of these filters represent the beacon with a single Gaussian, so there can only be one peak.</li>
 </ul>
 
 <p><strong>North</strong> is the probability that the beacon is north of the line. <strong>Error</strong> is the distance from the mean to the beacon (◇).</p>
@@ -205,43 +205,43 @@
 
 <p>With the readings from 35 through 45 s missing, the filter keeps projecting the velocity it estimated at 34 s. By the time the next reading comes in at 46 s, the balloon is on its way back.</p>
 
-<p>Turn on <strong>Smooth with later readings</strong>. At 14 m of radar noise, the smoother rounds off the peak. Error during the gap goes from <strong>8.9 m to 22.1 m</strong>. Turn the noise down to 2 m, and smoothing cuts the error from <strong>14.8 m to 6.5 m</strong>. Both runs use the same flight and the same random draws.</p>
+<p>Turn on <strong>Smooth with later readings</strong>. With 14 m of radar noise, the smoother rounds off the peak and the error during the gap increases from <strong>8.9 m to 22.1 m</strong>. With 2 m of noise, smoothing reduces the error from <strong>14.8 m to 6.5 m</strong>. The flight and the random draws are the same in both cases.</p>
 
-<p>I score range at 81 points in time, once a second. I separate the 70 with readings from the 11 without. For each group, I square the range errors, average them, and take the square root. That gives the root mean square error in meters.</p>
+<p>The range is scored once per second for a total of 81 points in time. Of those, 70 have readings and 11 do not, so I calculate the root mean square error (in meters) separately for each group.</p>
 
-<p>The filter’s estimate is what I’d have had at the time. The Rauch–Tung–Striebel smoother works backward from 80 s. It compares the revised range and velocity at each second with the filter’s prediction for that second. The correlation between successive states determines how much to revise the preceding estimate. <a href="https://doi.org/10.2514/3.3166">Original smoothing paper</a></p>
+<p>The filter’s estimate represents what was known at the time. The Rauch–Tung–Striebel smoother starts at 80 s and works backward. At each second, it compares the revised range and velocity to what the filter had predicted, and the correlation between successive states dictates how much the preceding estimate should be revised. <a href="https://doi.org/10.2514/3.3166">Original smoothing paper</a></p>
 
-<p>I tried the same idea on video by showing the model one frame after a bounce. <a href="/kvae/">KVAE replay</a></p>
+<p>I also tried the same idea on video by giving the model one frame after a bounce. <a href="/kvae/">KVAE replay</a></p>
 
 <h2 id="how-much-to-trust-each-reading">How much to trust each reading</h2>
 
-<p>Reset the controls and move <strong>Acceleration uncertainty</strong> all the way left. The estimated range keeps climbing for several seconds after the turn. Move it all the way right. The filter follows the turn sooner, but individual noisy readings pull it off course.</p>
+<p>One of the difficulties with effectively using a Kalman filter is the need to define the process noise and the observation noise. These parameters dictate how confident one is in the underlying system’s dynamics as well as the sensor’s noise characteristics. To see this, reset the controls and move <strong>Acceleration uncertainty</strong> all the way to the left. The estimated range continues to climb for several seconds after the turn. If you move it all the way to the right, the filter follows the turn sooner, but it also gets pulled off course by individual noisy readings.</p>
 
-<p>The radar measures range. I also estimate radial velocity, the rate at which that range changes. Each second, the filter uses the last velocity estimate to predict the next range. The reading minus the prediction is the <em>innovation</em>.</p>
+<p>We’re going to be using a radar that only measures range, but our state also includes the radial velocity (the rate at which the range is changing). Every second, the filter uses the previous velocity estimate to predict the next range. The difference between the observation and the prediction is called the innovation.</p>
 
-<p>Suppose I predict 200 m and the radar reads 180 m. The innovation is −20 m. With a <em>range gain</em> of ¼, I move the estimate 5 m toward the reading, to 195 m. A second gain tells me how much to adjust velocity.</p>
+<p>For example, let’s say that the predicted range is 200 m and the radar observes 180 m. The innovation is −20 m. With a range gain of ¼, the estimate moves 5 m toward the observation, which results in 195 m. There is a second gain that determines how much to adjust the velocity.</p>
 
-<p>The range gain is <strong>P / (P + R)</strong>, where <em>P</em> is the variance of the predicted range error and <em>R</em> is the variance of the radar error. When they’re equal, I split the difference. Allowing for more acceleration increases <em>P</em> and gives the new reading more weight.</p>
+<p>The range gain is <strong>P / (P + R)</strong>, where <em>P</em> is the variance of the predicted range error and <em>R</em> is the variance of the radar error. If they are equal, we end up halfway between the prediction and the observation. Allowing for more acceleration increases <em>P</em>, and as a result more weight is given to the new observation.</p>
 
 <details>
 <summary>How I simulated the flight</summary>
 
-<p>The balloon starts 100 m away. Its radial velocity is +3 m/s until 35 s, falls steadily to −3 m/s over the next 10 s, then stays there. I initialize the filter at 100 m and 0 m/s, with independent standard deviations of 15 m and 4 m/s.</p>
+<p>The balloon starts at a range of 100 m with a radial velocity of +3 m/s. At 35 s, the velocity begins to decrease steadily until it reaches −3 m/s at 45 s, and it stays there for the rest of the flight. The filter is initialized at 100 m and 0 m/s with independent standard deviations of 15 m and 4 m/s.</p>
 
-<p>I add independent Gaussian noise to the true range once per second. The radar noise slider changes its standard deviation and gives the new value to the filter. I use the true path to simulate readings and score predictions.</p>
+<p>Independent Gaussian noise is added to the true range once per second. The radar noise slider changes the standard deviation of that noise, and the filter is given the same value. The true path is only used to simulate the readings and to score the predictions.</p>
 
-<p>The filter assumes an independent, zero-mean acceleration each second. The acceleration slider sets its standard deviation on a logarithmic scale. Over a time step Δt, an acceleration error <i>a</i> changes range by <i>a</i>Δt²/2 and velocity by <i>a</i>Δt. The errors are correlated because both come from the same acceleration. Their covariance matrix is the process noise matrix <i>Q</i>. <a href="/assets/js/radar-core.mjs">Simulation code</a></p>
+<p>The filter assumes that the acceleration for each second is independent with a mean of zero, and the acceleration slider sets its standard deviation on a logarithmic scale. Over a time step Δt, an acceleration error <i>a</i> changes the range by <i>a</i>Δt²/2 and the velocity by <i>a</i>Δt. These errors are correlated since they both come from the same acceleration. Their covariance matrix is the process noise matrix <i>Q</i>. <a href="/assets/js/radar-core.mjs">Simulation code</a></p>
 </details>
 
 <h2 id="my-original-12-state-tracker">My original 12-state tracker</h2>
 
-<p>In 3D, range alone puts the balloon somewhere on a sphere. A radar that also measures azimuth and elevation can locate it on that sphere.</p>
+<p>In 3D, the range by itself only tells us that the balloon is somewhere on a sphere. A radar that also measures azimuth and elevation can locate it on that sphere. For radar tracking, we have excellent range information and noisy(er) azimuth and elevation measurements. As a result, we can be very confident in range, but are less confident in angular space. For optical tracking, we only have observations in azimuth and elevation, but no range information. As a result, we are very certain of position in angular space, but have high uncertainty in range.</p>
 
-<p>At 1 km, an elevation error of 0.0015 radians puts the balloon about 1.5 m off the line of sight. At 10 km, the same error costs 15 m. Converting independent range and angle measurements to Cartesian coordinates can introduce both bias and correlated errors. <a href="https://hal.science/hal-01081009">How to convert radar measurements</a></p>
+<p>An elevation error of 0.0015 radians is about 1.5 m at a distance of 1 km and 15 m at a distance of 10 km. We are also taking measurements in range and angles, yet our system state is in Cartesian coordinates. We’ve got to address this by converting between the two, but this can introduce both bias and correlated errors. Long story short, <a href="https://hal.science/hal-01081009">“A Robust Converted Measurement Kalman Filter for Target Tracking”</a> derives a method to account for these uncertainties in the coordinate conversion.</p>
 
-<p>My original model estimated position, velocity, acceleration, and jerk on each of three axes. Jerk is the rate of change of acceleration. I let the estimated jerk decay over time. <a href="https://doi.org/10.1109/7.624345">The jerk model</a></p>
+<p>My original application was a 12-state Kalman filter for the position, velocity, acceleration, and jerk of a 3D body. Jerk is the rate of change of acceleration, and the estimated jerk decays over time. <a href="https://doi.org/10.1109/7.624345">The jerk model</a></p>
 
-<p>I’d compare that tracker with one that estimates only position and velocity on each axis. I’d feed them identical 3D readings and score turns separately from steady drift. Otherwise, a long straight stretch could hide how badly I missed a turn.</p>
+<p>To find out if all of those states are needed, I would compare it to a tracker with only position and velocity on each axis, using the same 3D readings for both. The turns should be scored separately from the steady drift. Otherwise, a long straight section could hide how poorly the tracker does during a turn.</p>
 
 
 

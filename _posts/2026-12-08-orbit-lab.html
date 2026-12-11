@@ -21,8 +21,9 @@ description: Fly a simulated satellite through a rendezvous, a plane change, or 
   </div>
   <h1>{{ page.title }}</h1>
   <p>
-    I hid ten position readings while a simulated satellite changed orbits. The tracker had no idea the engine had fired. How many readings does it
-    take to catch up? Set the view to <a href="?maneuver=hohmann&amp;view=ride">Ride along</a> to fly beside it.
+    In this simulation, a satellite changes orbits while ten of its position readings are missing. The tracker has no knowledge of the maneuver. How
+    many readings does it need in order to catch up? If you set the view to <a href="?maneuver=hohmann&amp;view=ride">Ride along</a>, you can fly
+    beside it.
   </p>
   <section class="experiment orbit-console" id="orbit-console" aria-label="Orbit simulator" hidden>
     <div class="orbit-selects">
@@ -112,97 +113,106 @@ description: Fly a simulated satellite through a rendezvous, a plane change, or 
 
   <h2>Why does the error grow again?</h2>
   <p>
-    Try the two-burn transfer with the gap and 5 km of noise. At minute 64, just before the next reading, the tracker is 2,070 km off. Just after it,
-    the error is under 8 km. Four minutes later, it’s off by 311 km again.
+    Select the two-burn transfer with the gap and 5 km of noise. At minute 64, right before the next reading, the tracker is off by 2,070 km. Right
+    after the reading, the error is less than 8 km. This looks great until four minutes later, when it is off by 311 km again.
   </p>
   <p>
-    The reading tells me where the satellite is. I still have to figure out how fast it’s moving and in which direction. By the third reading after
-    the gap, the tracker’s prediction is off by about 27 km.
+    The reason for this is that a reading only contains the position of the satellite. The velocity (how fast it is moving and in which direction)
+    still has to be estimated. By the third reading after the gap, the prediction of the tracker is off by about 27 km.
   </p>
   <p>
-    Try <a href="?maneuver=phase">the phasing loop</a>. The satellite comes back to its original orbit, 83° behind where it would’ve been. Then try
-    <a href="?maneuver=coast">coasting</a>. I gave the tracker a perfect starting orbit. On that flight, the original orbit stays exactly right. All
-    the tracker’s error comes from noise in the readings.
+    In <a href="?maneuver=phase">the phasing loop</a>, the satellite returns to its original orbit, but it is 83° behind where it would have been. For
+    comparison, try <a href="?maneuver=coast">coasting</a>. The tracker is initialized with a perfect orbit, and since there are no maneuvers, the
+    original orbit is correct for the entire flight. As a result, all of the error in the tracker is from the noise in the readings.
   </p>
 
   <h2>Adding ground stations</h2>
   <p>
-    A real sensor only sees a satellite while it’s above the horizon. Turn on a station, or tap Earth to put one anywhere. The faint line on the chart
-    is the error before your last change.
+    In reality, a sensor can only observe a satellite when it is above the horizon. You can turn on one of the stations, or tap the Earth to place one
+    anywhere. The faint line on the chart is the error from before your last change.
   </p>
   <p>
-    In the two-burn transfer, the tracker is off by 85 km on average.
-    <a href="?maneuver=hohmann&amp;stations=exmouth">Exmouth, in Western Australia</a>, gets a reading two minutes after the first burn and brings
-    that down to 7 km. <a href="?maneuver=hohmann&amp;stations=maui">Maui</a> barely changes it. By the time the satellite gets there, the main sensor
-    is back.
+    For the two-burn transfer, the average error of the tracker is 85 km.
+    <a href="?maneuver=hohmann&amp;stations=exmouth">Exmouth, in Western Australia</a>, gets a reading two minutes after the first burn, which reduces
+    the average error to 7 km. <a href="?maneuver=hohmann&amp;stations=maui">Maui</a> barely makes a difference because the main sensor is already
+    back by the time the satellite gets there.
   </p>
   <p>
-    Then turn the main sensor off. Maui alone gets 18 of the 90 readings. I tried 200 sets of random noise, and the average error usually landed
-    somewhere between 140 and 920 km. All eight stations together get every reading and keep it near 6 km.
+    Next, turn the main sensor off. Maui by itself only gets 18 of the 90 readings. I repeated this with 200 different sets of random noise, and the
+    average error was usually between 140 and 920 km. With all eight stations, we get every reading and the error stays near 6 km.
   </p>
 
   <h2>Meeting another satellite</h2>
   <p>
-    The <a href="?maneuver=rendezvous">rendezvous</a> takes three burns. The satellite climbs, tilts its orbit by 30° at the top, and brakes next to
-    the target just under four hours after it left. It’s slowest at the top, so it’s cheaper to turn there. That burn changes its velocity by 2.3
-    km/s. Tilting the starting orbit by the same angle would take 3.5.
+    The <a href="?maneuver=rendezvous">rendezvous</a> requires three burns. The satellite climbs, tilts its orbit by 30° at the top, and brakes next
+    to the target just under four hours after it left. The tilt is performed at the top because that is where the satellite is moving the slowest, and
+    as a result it is cheaper. That burn changes the velocity by 2.3 km/s, as opposed to 3.5 km/s for tilting the starting orbit by the same angle.
   </p>
   <p>
-    After the last burn, the two satellites are in the same place and moving together. <a href="?maneuver=rendezvous&amp;view=ride">Ride along</a> and
-    jump to Meet to see them both. With 5 km of noise, one reading can’t tell me which of them I’m looking at.
+    After the last burn, both satellites are in the same place and moving together. To see both of them,
+    <a href="?maneuver=rendezvous&amp;view=ride">ride along</a> and jump to Meet. With 5 km of noise, a single reading is not enough to determine
+    which of the two satellites we are looking at.
   </p>
 
   <h2>What’s real in the picture?</h2>
   <p>
-    The flight starts at 7:38 p.m. in Hawaii on September 22, 2019, when I took <a href="/milky-way-streak/">my photo of the Milky Way</a>. The Sun,
-    the stars, and Earth are where they were that minute. The clouds are from that day, too. Two weather satellites photographed them. The swirl off
-    Japan is Typhoon Tapah.
+    The simulation starts at 7:38 p.m. in Hawaii on September 22, 2019, which is when I took
+    <a href="/milky-way-streak/">my photo of the Milky Way</a>. The Sun, the stars, and the Earth are in the same positions as they were at that
+    minute. Even the clouds are from that day, based on images from two weather satellites. The swirl off of Japan is Typhoon Tapah!
   </p>
   <p>
-    I made up the two satellites in the simulation. They’re life-size when you ride along. In the other views, they start out 70,000 to 300,000 times
-    too big so you can see them.
+    The two satellites in the simulation are made up. They are life-size when you ride along, but in the other views they start out 70,000 to 300,000
+    times too large. Otherwise, you would not be able to see them.
   </p>
 
   <details>
     <summary>How the simulator and tracker work</summary>
     <p>
-      Both start on the same circular orbit, 2,129 km above Earth. I use point-mass gravity and integrate in 30-second steps. Impulsive burns change
-      velocity instantly. During the sustained climb, thrust acts along the velocity for two hours. I chose large maneuvers so you can see the paths
-      separate.
+      The starting orbit is circular with an altitude of 2,129 km. The equations of motion only include point-mass gravity, and they are integrated
+      with a time step of 30 seconds. All of the burns are impulsive with the exception of the sustained climb, which applies thrust along the
+      velocity vector for two hours. The maneuvers are large in order to make the separation between the two paths visible.
     </p>
     <p>
-      The main sensor gives the tracker a 3D position every four minutes, with independent Gaussian noise on each axis. The menu sets its standard
-      deviation. When it misses ten readings, the last one is at minute 20 and the next at 64. The original orbit just continues under gravity.
+      The observations from the main sensor are 3D positions at intervals of four minutes. Each axis has independent Gaussian noise, and the standard
+      deviation is selected from the menu. For the case with ten missing readings, there are no observations between minute 20 and minute 64. The
+      original orbit is propagated using only gravity.
     </p>
     <p>
-      A ground station gets a reading on the same schedule whenever the satellite is at least 10° above its horizon. Every sensor has the same amount
-      of noise, with its own random draws, and those stay the same on every flight. The tracker averages readings that arrive together. The stations
-      are in real places, but I made up what they can measure.
-    </p>
-    <p>For the rendezvous, I placed the target so that it reaches the meeting point at the same time as the satellite. Its orbit is 4,125 km up.</p>
-    <p>
-      The tracker also predicts under gravity. At each reading it adds a fraction of the position discrepancy to its prediction. It adjusts velocity
-      by a fraction of that discrepancy divided by the time since the last reading. For large discrepancies it trusts the observation more. This is a
-      hand-tuned alpha-beta filter. It sees neither the burns nor the future path you see on the globe.
+      In addition to the main sensor, there are ground stations that take readings on the same schedule. A station can only observe the satellite if
+      it is at least 10° above the horizon, which is why the location matters so much. The noise level is the same for every sensor, but the random
+      draws are separate and they are repeated for every flight. When two or more sensors have a reading at the same time, the tracker averages them.
+      These are all real places, although I made up the capabilities of the stations.
     </p>
     <p>
-      The markers dim behind Earth. A ring spreads out from each burn. The faint green path shows where the satellite will go. Drag or use the arrow
-      keys to look around, and press + or − to move closer. The time slider stops twice at each reading, just before and just after the update. In the
-      chart, the shaded bands cover times with no readings and errors of 1 km or less share the bottom line.
+      The target for the rendezvous has its own orbit at 4,125 km. Its starting position was chosen so that both satellites arrive at the meeting
+      point at the same time.
     </p>
     <p>
-      To draw Earth, your graphics card follows each line of sight through the air and adds up the sunlight it scatters. That makes the thin blue edge
-      and the red sunsets. The clouds turn with Earth but don’t drift. Neither weather satellite could see the North Pole that day, so I filled it in
-      with clouds from farther south. I treat each burn as instant and leave the flame on for a few minutes so you can see it. When the two satellites
-      meet, I draw the target 18 meters to the side. Without a graphics card, you’ll see a simpler globe.
+      The tracker is an alpha-beta filter that I tuned by hand. Similar to a Kalman filter, it makes a prediction (using gravity) and then corrects it
+      with the reading. The position is corrected by a fraction of the discrepancy, and the velocity is corrected by a fraction of the discrepancy
+      divided by the time since the last reading. For large discrepancies, the filter relies more on the observation. Neither the burns nor the future
+      path on the globe are known to the tracker.
     </p>
     <p>
-      The ground is
-      <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">NASA’s Blue Marble for September</a>,
-      the clouds are Suomi NPP and NOAA-20 images from
+      Objects that are behind the Earth are dimmed, a ring expands from the location of each burn, and the faint green path is where the satellite
+      will go. The view can be rotated by dragging or with the arrow keys, and + and − control the distance. The time slider stops at each reading
+      twice in order to show the error before and after the update. The shaded regions of the chart do not have any readings. All errors of 1 km or
+      less are plotted on the bottom line.
+    </p>
+    <p>
+      The graphics card computes the scattering of sunlight along each line of sight through the atmosphere, which produces the thin blue edge and the
+      red sunsets. The clouds rotate with the Earth but do not drift. Neither weather satellite could see the North Pole on that day, so it is filled
+      in with clouds from farther south. The burns are instantaneous, but the flame is left on for a few minutes in order to be visible. The target is
+      drawn 18 meters to the side when the two satellites meet. A simpler globe is displayed if there is no graphics card.
+    </p>
+    <p>
+      The ground is from
+      <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">NASA’s Blue Marble for September</a>.
+      The clouds are Suomi NPP and NOAA-20 images from
       <a href="https://worldview.earthdata.nasa.gov/?l=VIIRS_SNPP_CorrectedReflectance_TrueColor&amp;t=2019-09-22">NASA Worldview</a>, and the city
-      lights are from <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps">2016</a>. The stars come from the Yale Bright
-      Star Catalog. The Milky Way is <a href="https://svs.gsfc.nasa.gov/4851">NASA’s Deep Star Maps</a>, which uses data from ESA’s Gaia spacecraft.
+      lights are from <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps">2016</a>. The stars are from the Yale Bright Star
+      Catalog, and the Milky Way is from <a href="https://svs.gsfc.nasa.gov/4851">NASA’s Deep Star Maps</a>, which uses data from ESA’s Gaia
+      spacecraft.
     </p>
   </details>
   <p>
@@ -212,8 +222,8 @@ description: Fly a simulated satellite through a rendezvous, a plane change, or 
   </p>
   <h2>What would you measure next?</h2>
   <p>
-    Here I gave the tracker each new position on schedule. In <a href="/one-more-look/">another experiment</a>, I let it choose the instrument and
-    which passes to spend a reading on. For the <a href="/lsq-iod/">LSQ_IOD study</a>, I tested forecasts against archived measurements of two
-    Sentinel satellites.
+    The tracker in this simulation is given each new position on a schedule. In <a href="/one-more-look/">another experiment</a>, the model selects
+    the instrument and which of the passes to observe. For the <a href="/lsq-iod/">LSQ_IOD study</a>, the forecasts are compared to archived
+    measurements of two Sentinel satellites.
   </p>
 </article>

@@ -67,11 +67,7 @@
     <main id="main"><article class="interactive">
   <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a><time datetime="2026-12-08">December 8, 2026</time><span>LSQ_IOD</span></div>
   <h1>Which part of an orbit should I correct?</h1>
-  <p>
-    I tried to predict where Sentinel-3B would be one orbit later. My neural network made the forecast worse. On nine new dates, I used ridge
-    regression to correct only the satellite’s distance from Earth’s center. The radial error was <strong>35.7 cm</strong> with physics alone and
-    <strong>13.3 cm</strong> with the correction. The 3D error fell just <strong>4%</strong>.
-  </p>
+  <p>In this experiment, we are predicting where the Sentinel-3B satellite will be one orbit later. There are two different models for correcting the physics-based forecast, a neural network and a ridge regression. The neural network made the forecast worse. The ridge regression is only used to correct the distance from the center of the Earth, and on nine new dates the radial error decreased from <strong>35.7 cm</strong> with physics alone to <strong>13.3 cm</strong> with the correction. The overall 3D error only decreased by <strong>4%</strong>.</p>
 
   <section class="experiment lsq" aria-label="Compare forecast errors" hidden>
     <div class="lsq-settings">
@@ -121,41 +117,20 @@
   <p id="lsq-failure" hidden>The comparison couldn’t load. You can <a href="/assets/data/lsq-iod.csv" download>download the daily errors</a>.</p>
 
   <h2>How I picked the wrong model</h2>
-  <p>
-    My original <a href="https://github.com/dltemple/LSQ_IOD/tree/dc68a143c0b3984bba01e85677caee578aac155f/src">LSQ_IOD code</a> estimates an orbit
-    from angles and refines it with least squares. For these later offline experiments, I fit an orbit to an hour of archived navigation positions and
-    withheld the next orbit’s worth of readings. Could the errors in that first hour tell me how far off I’d be a revolution later?
-  </p>
-  <p>
-    I trained both models on Sentinel-3A over the first three days of each month from January through June 2019. In July the neural network had the
-    lowest 3D error, 0.57 m. I picked it and used August to calibrate its uncertainty. Sentinel-3B was new to both models.
-  </p>
-  <p>
-    On six test days in September and November, it raised 3D error from 1.16 to 1.55 m on 3A and from 1.06 to 1.68 m on 3B. On 3B it cut radial error
-    from 34 to 13 cm, but nearly doubled the error along the flight path.
-  </p>
+  <p>My original <a href="https://github.com/dltemple/LSQ_IOD/tree/dc68a143c0b3984bba01e85677caee578aac155f/src">LSQ_IOD code</a> estimates an orbit using angles-only observations and then refines it with least squares. For these later (offline) experiments, the observations are archived navigation positions. An orbit is fit to one hour of these positions, and the following orbit is held out. If the errors in that first hour contain some information about the dynamics that we are missing, we might be able to predict how far off the forecast will be one revolution later.</p>
+  <p>Both models are trained on Sentinel-3A using the first three days of each month from January through June of 2019. July is used to select a model, and August is used to calibrate its uncertainty. The neural network had the lowest 3D error in July (0.57 m), so it was selected. None of the data from Sentinel-3B is used for training, which means that it is new to both models.</p>
+  <p>The test set consists of six days in September and November. The neural network increased the 3D error from 1.16 m to 1.55 m for 3A, and from 1.06 m to 1.68 m for 3B. The radial error for 3B did decrease (from 34 cm to 13 cm), but the error along the flight path nearly doubled.</p>
 
   <h2>What if I kept just the radial correction?</h2>
-  <p>
-    I reused the trained models and let them adjust the forecast only toward or away from Earth’s center. I tested that idea on the first three days
-    of February, June, and October 2020. Ridge had the lowest radial error on both satellites. On 3A it fell from 33.4 to 12.1 cm. Most of the
-    remaining error was along the flight path.
-  </p>
-  <p>
-    These comparisons use navigation positions processed after the flights. I also checked the forecasts against independent ground-based laser
-    measurements. Ridge increased the range error by 7 mm on 3A and reduced it by 7 mm on 3B. The laser measures distance along the station’s line of
-    sight, so it can’t isolate the radial improvement.
-  </p>
-  <p>
-    I also built two simulations. You can <a href="/orbit-lab/">watch a tracker catch up after a maneuver</a> or
-    <a href="/one-more-look/">choose which satellite gets another observation</a>.
-  </p>
+  <p>As a result, the next step was to only allow the models to adjust the forecast in the radial direction, i.e., toward or away from the center of the Earth. The trained models are the same as before. For this test, I used the first three days of February, June, and October of 2020. Ridge regression had the lowest radial error for both satellites, and for 3A it decreased from 33.4 cm to 12.1 cm. The majority of the remaining error is along the flight path.</p>
+  <p>All of these comparisons use navigation positions that were processed after the flights. The forecasts can also be compared to an independent source, which is laser ranging from the ground. The ridge correction increased the range error by 7 mm for 3A and reduced it by 7 mm for 3B. Since the laser only measures the distance along the line of sight of the station, it is not able to isolate the radial component.</p>
+  <p>If you are interested in more of this, I also built two simulations where you can <a href="/orbit-lab/">watch a tracker catch up after a maneuver</a> or <a href="/one-more-look/">choose which satellite gets another observation</a>.</p>
 
   <h2>Check the numbers</h2>
   <p><a id="lsq-download" href="/assets/data/lsq-iod.csv" download>Download daily error sums and counts (CSV)</a></p>
   <details>
     <summary>Recalculate the 2020 radial error</summary>
-    <p>From the download folder, run this command. It prints the pooled error in centimeters for each satellite and model.</p>
+    <p>Run this command from the folder with the download. It will print the pooled error (in centimeters) for each satellite and model.</p>
     <pre><code>awk -F, '/^2020/ {
   k = $2 " " $3
   n[k] += $4
@@ -164,19 +139,9 @@
 END {
   for (k in n) printf "%s %.1f cm\n", k, 100 * sqrt(s[k] / n[k])
 }' lsq-iod.csv</code></pre>
-    <p>
-      Each row gives sums of squared errors in m². For 3D, add the three axis sums. Pool the sums across days, divide by the total forecast count,
-      then take the square root. Laser range has its own count of normal points, each a group of returns. Points from the same session are correlated.
-      Dates are UTC, by forecast target or laser transmission.
-    </p>
-    <p>
-      There were 140 forecasts per satellite in 2019. Gaps in the February navigation data left 209 on 3A and 207 on 3B in 2020. Resampling the nine
-      2020 dates in pairs across models gave 95% intervals of 60–68% on 3A and 58–67% on 3B for the reduction in radial error with ridge.
-    </p>
-    <p>
-      The CSV lets you reproduce the scores in the comparison above. Repeating the forecasts would also require the offline study code and model
-      weights, which are outside the original public release.
-    </p>
+    <p>Each row contains the sums of the squared errors in m². The 3D error is calculated by adding the sums for the three axes, pooling them across all of the days, dividing by the total number of forecasts, and taking the square root. The laser range has a separate count, which is the number of normal points (each one is a group of returns). Note that the points from the same session are correlated. All of the dates are in UTC and refer to either the forecast target or the laser transmission.</p>
+    <p>There were 140 forecasts for each satellite in 2019. For 2020, there were 209 on 3A and 207 on 3B due to gaps in the February navigation data. To estimate the uncertainty, I resampled the nine dates from 2020 (paired across the models). The resulting 95% intervals for the reduction in radial error with ridge are 60–68% for 3A and 58–67% for 3B.</p>
+    <p>The scores in the comparison above can be reproduced from the CSV. Reproducing the forecasts themselves would also require the code and the model weights from the offline study, which are not part of the original public release.</p>
   </details>
 
   <details>

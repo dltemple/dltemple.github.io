@@ -28,9 +28,9 @@ Working in machine learning and data science, I can’t help but be a little ove
 
 Total daily energy expenditure (TDEE) sounds simple and is awfully easy to get wrong.
 
-Put your age, weight, sex, body composition, and best guess at your activity level into a few online calculators. Say the estimates come back anywhere from 1,750 to 2,500 calories a day to maintain your weight. What am I supposed to do with a range that wide?
+On many online calculators, you can get a range of estimates by parametrizing your age, weight, sex, body composition, and activity level. You’ll quickly discover that these estimates vary wildly from (for example) 1,750 to 2,500 calories per day required for weight maintenance. Of course, that range is unwieldy and can create confusion about how much and what to consume for optimal body-composition results.
 
-Even if I log every workout, how do I account for all the fidgeting, wiggling, and moving around I do the rest of the day? The energy you spend doing that stuff is called non-exercise activity thermogenesis (NEAT).
+To complicate the picture further, non-exercise activity thermogenesis (NEAT), basically how much fidgeting and wiggling and non-planned output you perform, can range from 200 to 1,000 calories per day.
 
 MacroFactor works backward from how much you eat and how your weight changes over time. I’m obsessed.
 
@@ -46,9 +46,9 @@ Because it’s **COOL** and it’s **PRETTY**.
 
 Also, there’s the soy sauce problem.
 
-Suppose your weight has been holding steady. One night, you have most of a bottle of soy sauce (please don’t do this), retain a bunch of water, and wake up five pounds heavier. Apply that same arithmetic to a single weigh-in and you’ve apparently eaten 17,500 calories over maintenance. A couple of days later, the water comes off and you’re back where you started.
+You’re targeting weight maintenance, and you’ve been holding steady, but one night you decide to have most of a bottle of soy sauce (please don’t do this). Because of physiological necessity to balance your blood-ion and intracellular ratios, you retain significantly more water. As a result, your weight increases 5 pounds overnight.
 
-That’s where the [weight trend](https://help.macrofactorapp.com/en/articles/21-weight-trend) comes in. A single high weigh-in nudges the trend up a little. A few weeks of higher weigh-ins can move it a lot.
+This is the beauty in using some exponential smoothing method. There is a time-weighted decay factor that “remembers” and “forgets” recent and foregone events (fluctuations in weight). The app won’t see a 5-pound overnight gain and assume you were in a 17,500 (5 × 3,500) calorie surplus and gained that much body tissue. Most likely, your weight will adjust down to baseline over the course of two days as your body sheds the excess water. The smoothing model captures the [weight trend](https://help.macrofactorapp.com/en/articles/21-weight-trend); as a result, your TDEE estimate remains on track for the maintenance calories you’ve been consuming.
 
 <details class="weight-math" open>
 <summary>How much should one weigh-in count?</summary>
