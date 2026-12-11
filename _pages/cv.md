@@ -33,7 +33,7 @@ Here’s an easier case to picture. Say I point my camera at a geostationary sat
 
 I earned a master’s in business analytics at the University of Alabama in Huntsville and went on to work on fraud at Apple. One of my projects there cut the time it took us to notice an error in a decision system from about four hours to under five minutes.
 
-At Ramp, I work on [the models and the systems that run them](/#ramp-work). I’ve trained a transformer on purchase histories and worked on fitting twice as much training data in memory. Lately I’ve been building benchmarks to see whether coding agents can fix real bugs.
+At Ramp, I work on [the models and the systems that run them](/#ramp-work). I’ve trained a transformer on purchase histories. Lately I’ve been building benchmarks to see whether coding agents can fix real bugs.
 
 I’m still interested in tracking things you can only see occasionally. In one [experiment](/kvae/), I hid a stretch of video that includes a bounce, then tried to reconstruct where the ball went.
 
