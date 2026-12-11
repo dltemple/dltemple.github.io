@@ -7,10 +7,10 @@ title: Experiments
 permalink: /experiments/
 description: Try Dwight Temple’s interactive experiments with machine learning, satellite tracking, physics, and running.
 examples:
-  kvae: I hid 15 frames. How well can two different models reconstruct a bounce?
-  double_pendulum: Change the starting angle by 0.1° and watch the two paths diverge.
-  activation-functions: Pick two of ten functions and compare the gradients they pass back.
-  radar: Move a third station to tell two possible beacon locations apart.
+  kvae: Compare model performance at tracking through obstruction
+  double_pendulum: Play with the starting angle and watch the divergence
+  activation-functions: Pick a function and check the gradients
+  radar: How does station location affect tracking accuracy?
 ---
 
 <link rel="stylesheet" href="/assets/css/notebook.css" />
@@ -34,7 +34,7 @@ examples:
       {% endif %}
     {% endfor %}
   </ul>
-  <p><a href="/transaction-transformer/">Does this $1,400 charge look odd?&nbsp;→</a> Choose how many purchases to flag and compare three models at that cutoff.</p>
+  <p><a href="/transaction-transformer/">Does this $1,400 charge look odd?&nbsp;→</a></p>
 </section>
 {% include tracking.html %}
 <ul class="notebook" role="list">
@@ -43,7 +43,7 @@ examples:
       {% include photo.liquid id="astro1" alt="" sizes="168px" %}
       <div>
         <h3>Star or satellite? <span aria-hidden="true">→</span></h3>
-        <p>Leave the shutter open. Now move the camera with the stars and see what streaks.</p>
+        <p>Long exposures reveal a lot</p>
       </div>
     </a>
   </li>
