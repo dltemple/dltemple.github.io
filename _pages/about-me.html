@@ -1,0 +1,210 @@
+---
+layout: default
+title: About me
+permalink: /about/
+preview:
+  image: about.jpg
+  alt: I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar. Dwight, looking straight at the camera without smiling.
+description: I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar.
+---
+
+{% assign log = site.data.running %} {% assign this_year = log.through | date: '%Y' %} {% assign years = '' | split: ',' %} {% for pair in
+site.data.running_history %}{% assign years = years | push: pair[0] %}{% endfor %} {% assign years = years | push: this_year | uniq | sort %} {%
+assign all_runs = 0 %} {% assign all_meters = 0 %} {% assign all_seconds = 0 %}
+
+<link rel="stylesheet" href="/assets/css/timeline.css" />
+<link rel="stylesheet" href="/assets/css/about.css" />
+<script defer src="/assets/js/about.js"></script>
+<article class="about">
+  <section class="opening">
+    <h1>I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar.</h1>
+    <figure>
+      {% include photo.liquid id="headshot_2024" eager=true sizes="(max-width: 760px) 90vw, 400px" alt="Dwight in a navy T-shirt, looking straight at
+      the camera without smiling" %}
+      <figcaption>Me, not lying.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band teal">
+    <h2>I’m not the fastest runner,</h2>
+    <div class="years">
+      {% for year in years %} {% assign months = site.data.running_history[year] %} {% if year == this_year %}{% assign months = log.months %}{% endif
+      %} {% assign runs = 0 %} {% assign meters = 0 %} {% assign seconds = 0 %} {% for month in months %} {% assign runs = runs | plus: month.runs %}
+      {% assign meters = meters | plus: month.meters %} {% assign seconds = seconds | plus: month.seconds %} {% endfor %} {% assign all_runs =
+      all_runs | plus: runs %} {% assign all_meters = all_meters | plus: meters %} {% assign all_seconds = all_seconds | plus: seconds %} {% assign
+      miles = meters | divided_by: 1609.344 %} {% assign pace = seconds | divided_by: miles | round %} {% assign rest = pace | modulo: 60 %} {% assign
+      parts = miles | round: 1 | append: '' | split: '.' %}
+      <a href="/running/?year={{ year }}" data-runs="{{ runs }}">
+        <b>{{ year }}</b>
+        <span class="dots" aria-hidden="true"></span>
+        <small
+          >{{ runs }} runs · {% if miles >= 1000 %}{{ parts[0] | slice: 0 }},{% endif %}{{ parts[0] | slice: -3, 3 }}.{{ parts[1] }} miles · {{ pace |
+          divided_by: 60 }}:{% if rest < 10 %}0{% endif %}{{ rest }} a mile</small
+        >
+      </a>
+      {% endfor %}
+    </div>
+    {% assign all_miles = all_meters | divided_by: 1609.344 | round %}
+    <p>
+      Every dot is a run. That’s {{ all_runs | divided_by: 1000 }},{{ all_runs | slice: -3, 3 }} of them, {{ all_miles | divided_by: 1000 }},{{
+      all_miles | slice: -3, 3 }} miles, and about {{ all_seconds | divided_by: 86400.0 | round }} full days of running since {{ years.first }}.
+    </p>
+  </section>
+
+  <section class="split">
+    <h2>nor the most proficient machine learning engineer I’ve ever met.</h2>
+    <div class="evidence">
+      <a class="slip" href="/transaction-transformer/">
+        <span>Card fraud Transformer, median run time</span>
+        <dl>
+          <div>
+            <dt>First launch</dt>
+            <dd>145 ms</dd>
+          </div>
+          <div class="stamp"><dt>Too slow. Rolled back.</dt></div>
+          <div>
+            <dt>Less than a day later</dt>
+            <dd>65 ms</dd>
+          </div>
+          <div>
+            <dt>A week later</dt>
+            <dd>54 ms</dd>
+          </div>
+        </dl>
+        <b>What went wrong&nbsp;→</b>
+      </a>
+      <a class="quote" href="https://www.anthropic.com/claude-fable-and-mythos-5-1">
+        <span>Anthropic quoted me anyway&nbsp;↗</span>
+        <q>For anything research, greenfield or long-horizon, I would absolutely use Claude Fable 5.1 as the orchestrator.</q>
+      </a>
+    </div>
+  </section>
+
+  <section class="band rust records">
+    <h2>I’m not breaking any records.</h2>
+    <div class="odometer" role="img" aria-label="999.8 miles in 2025">
+      <span class="reel thousands"><i>&nbsp;</i><i>1</i></span
+      ><span class="comma">,</span><span class="reel"><i>9</i><i>0</i></span
+      ><span class="reel"><i>9</i><i>0</i></span
+      ><span class="reel"><i>9</i><i>0</i></span
+      ><span class="point">.</span><span class="reel tenths"><i>8</i><i>9</i><i>0</i></span>
+    </div>
+    <p><a href="/running/?year=2025">Miles I ran in 2025</a></p>
+    <button type="button" hidden>Run 0.2 more</button>
+    <p class="verdict" role="status"></p>
+  </section>
+
+  <section class="full sky" id="night-sky">
+    <div class="sky-photo">
+      {% include photo.liquid id="astro1" sizes="(max-width: 760px) 130vh, 100vw" alt="The Milky Way over a dark horizon. A gold bracket marks a thin
+      line near the top left." %}
+      <svg viewBox="0 0 6000 4000" aria-hidden="true"><path d="M1690 290 1650 273 1449 752 1489 769" /></svg>
+    </div>
+    <div>
+      <h2>My astrophotography shots aren’t published.</h2>
+      <p>There’s a dead rocket flying through this one. <a href="/milky-way-streak/">See how I figured it out&nbsp;→</a></p>
+    </div>
+  </section>
+
+  <section class="papers">
+    <h2>I don’t have thousands of citations</h2>
+    <p>These are the actual names of my papers. <a href="/publications/">See them&nbsp;→</a></p>
+    <ul role="list">
+      <li>
+        <a href="/publications/#amos-2019"
+          ><strong>CATARACTS</strong
+          ><span
+            ><b>C</b>onditionally <b>A</b>ugmented <b>T</b>emporal <b>A</b>nomaly <b>R</b>easoner <b>A</b>nd <b>C</b>onvolutional <b>T</b>racking
+            <b>S</b>ystem</span
+          ></a
+        >
+      </li>
+      <li>
+        <a href="/publications/#amos-2018"
+          ><strong>SHAM NNEWS</strong
+          ><span
+            ><b>S</b>ynthetic <b>H</b>eterogeneous <b>A</b>nomaly and <b>M</b>aneuver - <b>N</b>eural <b>N</b>etwork <b>E</b>vent <b>W</b>innowing
+            <b>S</b>ystem</span
+          ></a
+        >
+      </li>
+      <li>
+        <a href="/publications/#amos-2017"
+          ><strong>NEURAL</strong
+          ><span><b>N</b>etwork <b>E</b>nabled - <b>U</b>nresolved <b>R</b>esidual <b>A</b>nalysis and <b>L</b>earning</span></a
+        >
+      </li>
+    </ul>
+  </section>
+
+  <section class="full campus">
+    {% include photo.liquid id="msu_night" sizes="100vw" alt="A Mississippi State building lit up at the end of a brick path at night" %}
+    <div>
+      <h2>and I most certainly don’t have prestigious degrees.</h2>
+      <p>Aerospace engineering at Mississippi State, where I was in the marching band. Then business analytics at Alabama in Huntsville.</p>
+    </div>
+  </section>
+
+  <section class="full volcano">
+    {% include photo.liquid id="volcano1" sizes="100vw" alt="Orange lava and smoke rising from a dark lava field" %}
+    <div>
+      <h2>I won’t blow you away with anything about me.</h2>
+      <p>This volcano might, though. <a href="/photos/">More photos&nbsp;→</a></p>
+    </div>
+  </section>
+
+  <section class="turn">
+    <h2>However</h2>
+    <p>I have my hands and my heart in a lot of distinct areas.</p>
+  </section>
+
+  <section class="day">
+    <p>
+      If you caught me on any one day, I’d most likely be programming machine learning algorithms, <a href="/running/">running</a> or lifting weights,
+      walking my dog, listening to an <a href="/thoughts/2022/podcasts-ruined-my-life/">off‑beat podcast</a>, or finding something niche over which to
+      obsess.
+    </p>
+    <figure>
+      {% include photo.liquid id="full_speed" sizes="(max-width: 760px) 90vw, 1000px" alt="An Australian shepherd sprinting past a stone wall" %}
+      <figcaption>We don’t really walk.</figcaption>
+    </figure>
+  </section>
+
+  <section class="closing">
+    <p>
+      With that comes imposter-like feelings in nearly everything I do, but one thing that can’t be faked is my fervency, honesty, and
+      stick‑to‑it‑iveness.
+    </p>
+    <div class="contact">
+      <a class="email" href="mailto:{{ site.email }}"><span aria-hidden="true">✉︎</span> Email me</a>
+      <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <details>
+    <summary>The résumé version</summary>
+    <dl class="timeline">
+      <div>
+        <dt>Now</dt>
+        <dd><b>Ramp</b> Staff machine learning engineer</dd>
+      </div>
+      <div>
+        <dt>From 2020</dt>
+        <dd><b>Apple</b> Machine learning engineer, then senior machine learning engineer</dd>
+      </div>
+      <div>
+        <dt>2016–2020</dt>
+        <dd><b>ExoAnalytic Solutions</b> Systems engineer, then artificial intelligence engineer</dd>
+      </div>
+      <div>
+        <dt>2020</dt>
+        <dd><b>University of Alabama in Huntsville</b> Master’s in business analytics</dd>
+      </div>
+      <div>
+        <dt>2016</dt>
+        <dd><b>Mississippi State University</b> Bachelor’s in aerospace engineering</dd>
+      </div>
+    </dl>
+  </details>
+</article>
