@@ -6,7 +6,6 @@
 <section id="run-weather" aria-labelledby="weather-title">
   <h2 id="weather-title">How does my pace vary with the weather?</h2>
   {% assign weather = site.data.run_weather %}
-  <p>I matched hourly weather to {{ weather.matched }} of {{ weather.eligible }} outdoor runs from January 2026 through {{ weather.through | date: "%b %-d, %Y" }}.</p>
   <noscript>Enable JavaScript to explore the weather comparisons.</noscript>
   <div class="experiment" hidden>
     <div class="weather-controls">
