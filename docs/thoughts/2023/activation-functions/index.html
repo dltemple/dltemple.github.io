@@ -78,7 +78,7 @@
 
   </div>
   <h1>Activation functions and their slopes</h1>
-  <p>Suppose I’m training a network to take a pixel’s coordinates and predict its color. To draw fine stripes, the color has to change quickly over a short distance. Both JaSIN and FINER let me do that. But at <i>x</i> = 3 with these settings, JaSIN cuts the gradient to zero and FINER multiplies it by about 2.56.</p>
+  <p>Let’s say that we are training a neural network to predict the color of a pixel given its coordinates. In order to draw fine stripes, the output has to change quickly over a short distance. JaSIN and FINER are two activation functions that can do this. However, at <i>x</i> = 3 with these settings, the gradient through JaSIN is zero, while FINER multiplies it by about 2.56.</p>
 
 <div class="experiment activations" hidden="">
   <div class="activation-controls">
@@ -121,27 +121,27 @@
 
 <h2 id="reading-the-slope-plot">Reading the slope plot</h2>
 
-<p>A neuron takes a weighted sum <i>x</i> and outputs <i>f(x)</i>. During backpropagation, I multiply the gradient of the loss at the output by <i>f′(x)</i> to get the gradient at the input. That’s the chain rule. The slope plot shows the multiplier at each input.</p>
+<p>A neuron takes a weighted sum <i>x</i> and outputs <i>f(x)</i>. During backpropagation, the gradient of the loss at the output is multiplied by <i>f′(x)</i> in order to get the gradient at the input. This is just the chain rule. The slope plot shows what that multiplier is for each input.</p>
 
-<p><a data-first="JaSIN" data-second="FINER" data-input="3">JaSIN and FINER</a> behave differently as you move away from zero. JaSIN fits all its triangular waves into a fixed interval. Double the cycle count and each segment gets twice as steep. Outside that interval, the slope is zero. FINER’s waves get closer together farther from zero. The output stays between −1 and 1, but the slope oscillates over a wider range.</p>
+<p><a data-first="JaSIN" data-second="FINER" data-input="3">JaSIN and FINER</a> behave very differently away from zero. All of the triangular waves in JaSIN are contained within a fixed interval, and the slope is zero outside of it. If the number of cycles is doubled, each segment becomes twice as steep. For FINER, the waves get closer together as the input moves away from zero. The output is always between −1 and 1, but the slope oscillates over a wider and wider range.</p>
 
-<p>To see what a parameter does, I’d pick the same function in both menus and adjust one slider. That leaves the original curve on the plot for comparison.</p>
+<p>To understand what a parameter does, select the same function in both menus and adjust only one of the sliders. The original curve will remain on the plot as a reference.</p>
 
-<p><a data-first="Snake" data-second="Swish" data-input="0.39">Compare Snake and Swish near 0.4</a>. Raise Snake’s scale <i>a</i>. The oscillation it adds to a straight line gets smaller and repeats more often. Even as the output gets closer to a straight line, the slope still varies from 0 to 2. Snake never slopes downward.</p>
+<p><a data-first="Snake" data-second="Swish" data-input="0.39">Compare Snake and Swish near 0.4</a> and increase the scale <i>a</i> for Snake. Snake is a straight line with an oscillation added to it, and as <em>a</em> increases, the oscillation becomes smaller and more frequent. The output looks more and more like a straight line, yet the slope still varies from 0 to 2. It never becomes negative.</p>
 
-<p><a data-first="HTAF" data-second="Sigmoid" data-input="0">HTAF and sigmoid</a> both output 0.5 at zero. HTAF applies a sigmoid to a scaled tanh. At the default gain of 6, its slope there is 2.25, nine times sigmoid’s. Raising the gain makes the transition steeper. Move out to 3 and almost none of the gradient gets through.</p>
+<p><a data-first="HTAF" data-second="Sigmoid" data-input="0">HTAF and sigmoid</a> both have an output of 0.5 at zero. HTAF is a sigmoid applied to a scaled tanh, and with the default gain of 6, its slope at zero is 2.25 (nine times larger than the sigmoid). A larger gain results in a steeper transition. On the other hand, almost none of the gradient makes it through at an input of 3.</p>
 
 <h2 id="which-inputs-does-the-neuron-actually-see">Which inputs does the neuron actually see?</h2>
 
-<p>For a hidden layer, I’d plot the distribution of <i>x</i> across examples before choosing between two curves. A tanh unit that usually sees inputs near zero behaves quite differently from one that usually sees inputs near 4.</p>
+<p>For a hidden layer, it is a good idea to plot the distribution of <i>x</i> across your examples before choosing an activation function. A tanh unit that usually has inputs near zero will behave very differently than one that usually has inputs near 4.</p>
 
-<p>Take an incoming gradient of 2. At zero, I get 2 back through tanh and 0.5 through sigmoid. <a data-first="Tanh" data-second="Sigmoid" data-input="3">At 3, sigmoid passes back more than tanh</a>. I get about 0.020 through tanh and 0.090 through sigmoid. Both curves flatten as the input grows, but tanh flattens faster.</p>
+<p>For example, let’s use an incoming gradient of 2. At an input of zero, the gradient is 2 after tanh and 0.5 after sigmoid. <a data-first="Tanh" data-second="Sigmoid" data-input="3">At 3, sigmoid passes back more than tanh</a>, with approximately 0.090 for sigmoid and 0.020 for tanh. Both of these curves flatten out as the input increases, but tanh does so much faster.</p>
 
-<p>For ReLU, I’d check how often each unit sees a positive input. <a data-first="ReLU" data-second="Leaky ReLU" data-input="-2">Compare ReLU and leaky ReLU at −2</a>. ReLU’s output and slope are both zero for any negative input. That example contributes no gradient through the unit. Leaky ReLU keeps a slope of 0.01. At zero, both curves have a corner. I’ve marked the slopes on either side with open circles. The derivative is undefined there, so the training code has to choose a value.</p>
+<p>For ReLU, it is important to check how often each unit has a positive input. <a data-first="ReLU" data-second="Leaky ReLU" data-input="-2">Compare ReLU and leaky ReLU at −2</a>. For any negative input, the output and the slope of ReLU are both zero, so that example does not contribute any gradient through the unit. Leaky ReLU addresses this by having a slope of 0.01. Both of these have a corner at zero where the derivative is undefined, so the training code has to choose a value. The slopes on either side are marked with open circles.</p>
 
-<p><a data-first="ELU" data-second="Swish" data-input="-2">ELU and Swish at −2</a> both give negative outputs, but their slopes have opposite signs. ELU increases as the input increases. Swish reaches a minimum near −1.28. To the left of that minimum, it reverses the sign of the gradient.</p>
+<p><a data-first="ELU" data-second="Swish" data-input="-2">ELU and Swish at −2</a> both have negative outputs, but their slopes have opposite signs. ELU is always increasing. Swish has a minimum near −1.28, and to the left of it, the sign of the gradient is reversed.</p>
 
-<p>At the output layer, I’d look at the loss and the activation together. In binary classification, sigmoid turns a score into a probability. With binary cross-entropy, the gradient of the loss with respect to that score simplifies to <em>predicted probability − target</em>. A confidently wrong prediction can still produce a large gradient where the sigmoid curve looks flat.</p>
+<p>The activation for the output layer should be chosen along with the loss function. For binary classification, we use a sigmoid to convert a score into a probability. If the loss is binary cross-entropy, then the gradient of the loss with respect to the score is just predicted probability − target. This is useful because a prediction that is confidently wrong can still have a large gradient, even in the region where the sigmoid is flat.</p>
 
 <details class="activation-formulas">
   <summary>Formulas and original papers</summary>
