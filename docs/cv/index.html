@@ -7,13 +7,13 @@
       About me ·
       Dwight Temple
     </title>
-    <meta name="description" content="Where I’ve worked, what I studied, and what I do when I’m not working.">
+    <meta name="description" content="I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar.">
     <link rel="canonical" href="https://www.dwght.com/cv/">
     <meta property="og:site_name" content="Dwight Temple">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.dwght.com/cv/">
     <meta property="og:title" content="About me">
-    <meta property="og:description" content="Where I’ve worked, what I studied, and what I do when I’m not working.">
+    <meta property="og:description" content="I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar.">
     <meta property="og:image" content="https://www.dwght.com/assets/share/dwight-temple.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -61,76 +61,298 @@
         >
       </nav>
     </header>
-    <main id="main"><link rel="stylesheet" href="/assets/css/timeline.css" />
+    <main id="main">
 
-<h1 id="a-little-more-about-me">A little more about me</h1>
+<link rel="stylesheet" href="/assets/css/timeline.css" />
+<link rel="stylesheet" href="/assets/css/about.css" />
+<script defer src="/assets/js/about.js"></script>
+<article class="about">
+  <section class="opening">
+    <h1>I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar.</h1>
+    <figure>
+      <img
+  src="/assets/photos/headshot_2024-1200.webp"
+  srcset="/assets/photos/headshot_2024-640.webp 427w, /assets/photos/headshot_2024-1200.webp 800w, /assets/photos/headshot_2024-2048.webp 1367w"
+  sizes="(max-width: 760px) 90vw, 400px"
+  width="1367"
+  height="2048"
+  alt="Dwight in a navy T-shirt, looking straight at
+      the camera without smiling"
 
-<dl class="timeline">
-  <div><dt>Now</dt><dd><b>Ramp</b> Staff machine learning engineer</dd></div>
-  <div><dt>From 2020</dt><dd><b>Apple</b> Machine learning engineer, then senior machine learning engineer</dd></div>
-  <div><dt>2016–2020</dt><dd><b>ExoAnalytic Solutions</b> Systems engineer, then artificial intelligence engineer</dd></div>
-  <div><dt>2020</dt><dd><b>University of Alabama in Huntsville</b> Master’s in business analytics</dd></div>
-  <div><dt>2016</dt><dd><b>Mississippi State University</b> Bachelor’s in aerospace engineering</dd></div>
-</dl>
+>
 
-<p>I studied aerospace engineering at Mississippi State and played in the Famous Maroon Marching Band. I still play guitar. I’d like to play the saxophone more.</p>
+      <figcaption>Me, not lying.</figcaption>
+    </figure>
+  </section>
 
-<p>At ExoAnalytic, I designed a setup to photograph satellites in low Earth orbit with an off-the-shelf DSLR and estimate their orbits from the images. I also trained a neural network to pick out <a href="/publications/">debris plumes in telescope images</a>. I still like taking pictures of the Milky Way. <a href="/milky-way-streak/">A satellite flew through one of them</a>.</p>
+  <section class="band teal">
+    <h2>I’m not the fastest runner,</h2>
+    <div class="years">
 
-<p>I wrote <a href="https://github.com/dltemple/LSQ_IOD">LSQ_IOD</a> to estimate an orbit from angles. I went back to the problem with <a href="/lsq-iod/">archived Sentinel-3 data</a> to see how far off I’d be one orbit later.</p>
+      <a href="/running/?year=2020" data-runs="140">
+        <b>2020</b>
+        <span class="dots" aria-hidden="true"></span>
+        <small
+          >140 runs · 1,153.8 miles · 7:13 a mile</small
+        >
+      </a>
 
-<h2 id="night-sky">Star or satellite?</h2>
+      <a href="/running/?year=2021" data-runs="131">
+        <b>2021</b>
+        <span class="dots" aria-hidden="true"></span>
+        <small
+          >131 runs · 1,012.3 miles · 7:12 a mile</small
+        >
+      </a>
 
-<p>Here’s an easier case to picture. Say I point my camera at a geostationary satellite. It stays in the same spot in the sky from where I’m standing. What happens if I leave the shutter open?</p>
+      <a href="/running/?year=2022" data-runs="124">
+        <b>2022</b>
+        <span class="dots" aria-hidden="true"></span>
+        <small
+          >124 runs · 888.6 miles · 7:35 a mile</small
+        >
+      </a>
 
-<link rel="stylesheet" href="/assets/css/exposure.css" />
+      <a href="/running/?year=2023" data-runs="166">
+        <b>2023</b>
+        <span class="dots" aria-hidden="true"></span>
+        <small
+          >166 runs · 1,515.6 miles · 7:23 a mile</small
+        >
+      </a>
 
-<script defer="" src="/assets/js/exposure.js"></script>
+      <a href="/running/?year=2024" data-runs="156">
+        <b>2024</b>
+        <span class="dots" aria-hidden="true"></span>
+        <small
+          >156 runs · 1,389.9 miles · 7:43 a mile</small
+        >
+      </a>
 
-<section class="experiment exposure" aria-label="Simulated night-sky exposure" hidden="">
-  <div class="exposure-controls">
-    <label for="sky-mount">Camera</label>
-    <select id="sky-mount">
-      <option value="fixed">Fixed tripod</option>
-      <option value="tracking">Star-tracking mount</option>
-    </select>
-    <label for="sky-seconds">Exposure</label>
-    <input type="range" id="sky-seconds" min="1" max="60" value="20" />
-    <span class="exposure-time" aria-hidden="true"></span>
-  </div>
-  <div class="exposure-sky">
-    <canvas role="img" aria-label="Simulated exposure" aria-describedby="sky-result"></canvas>
-    <span aria-hidden="true">Satellite</span>
-  </div>
-  <p id="sky-result" aria-live="polite"></p>
-  <p>
-    This simulated view spans 1° near the celestial equator. As Earth turns, stars drift about 15 arcseconds per second. An ideal geostationary
-    satellite stays over one spot on Earth. Brightness and colors are illustrative.
-  </p>
-</section>
-<noscript>On a fixed tripod, stars trail past a geostationary satellite. When the camera follows the stars, the satellite leaves a trail.</noscript>
+      <a href="/running/?year=2025" data-runs="138">
+        <b>2025</b>
+        <span class="dots" aria-hidden="true"></span>
+        <small
+          >138 runs · 999.8 miles · 7:41 a mile</small
+        >
+      </a>
 
-<h2 id="what-i-work-on-now">What I work on now</h2>
+      <a href="/running/?year=2026" data-runs="168">
+        <b>2026</b>
+        <span class="dots" aria-hidden="true"></span>
+        <small
+          >168 runs · 1,204.7 miles · 6:54 a mile</small
+        >
+      </a>
 
-<p>I earned a master’s in business analytics at the University of Alabama in Huntsville and went on to work on fraud at Apple. One of my projects there cut the time it took us to notice an error in a decision system from about four hours to under five minutes.</p>
+    </div>
 
-<p>At Ramp, I work on <a href="/#ramp-work">the models and the systems that run them</a>. I’ve trained a transformer on purchase histories. Lately I’ve been building benchmarks to see whether coding agents can fix real bugs.</p>
+    <p>
+      Every dot is a run. That’s 1,023 of them, 8,165 miles, and about 42 full days of running since 2020.
+    </p>
+  </section>
 
-<p>I’m still interested in tracking things you can only see occasionally. In one <a href="/kvae/">experiment</a>, I hid a stretch of video that includes a bounce, then tried to reconstruct where the ball went.</p>
+  <section class="split">
+    <h2>nor the most proficient machine learning engineer I’ve ever met.</h2>
+    <div class="evidence">
+      <a class="slip" href="/transaction-transformer/">
+        <span>Card fraud Transformer, median run time</span>
+        <dl>
+          <div>
+            <dt>First launch</dt>
+            <dd>145 ms</dd>
+          </div>
+          <div class="stamp"><dt>Too slow. Rolled back.</dt></div>
+          <div>
+            <dt>Less than a day later</dt>
+            <dd>65 ms</dd>
+          </div>
+          <div>
+            <dt>A week later</dt>
+            <dd>54 ms</dd>
+          </div>
+        </dl>
+        <b>What went wrong&nbsp;→</b>
+      </a>
+      <a class="quote" href="https://www.anthropic.com/claude-fable-and-mythos-5-1">
+        <span>Anthropic quoted me anyway&nbsp;↗</span>
+        <q>For anything research, greenfield or long-horizon, I would absolutely use Claude Fable 5.1 as the orchestrator.</q>
+      </a>
+    </div>
+  </section>
 
-<h2 id="on-any-given-day">On any given day</h2>
+  <section class="band rust records">
+    <h2>I’m not breaking any records.</h2>
+    <div class="odometer" role="img" aria-label="999.8 miles in 2025">
+      <span class="reel thousands"><i>&nbsp;</i><i>1</i></span
+      ><span class="comma">,</span><span class="reel"><i>9</i><i>0</i></span
+      ><span class="reel"><i>9</i><i>0</i></span
+      ><span class="reel"><i>9</i><i>0</i></span
+      ><span class="point">.</span><span class="reel tenths"><i>8</i><i>9</i><i>0</i></span>
+    </div>
+    <p><a href="/running/?year=2025">Miles I ran in 2025</a></p>
+    <button type="button" hidden>Run 0.2 more</button>
+    <p class="verdict" role="status"></p>
+  </section>
 
-<p>I’m probably <a href="/running/">running</a>, lifting weights, walking my dog, or finding something niche to obsess over. I also cycle, build furniture, and do a lot of my own home improvement work.</p>
+  <section class="full sky" id="night-sky">
+    <div class="sky-photo">
+      <img
+  src="/assets/photos/astro1-1200.webp"
+  srcset="/assets/photos/astro1-640.webp 640w, /assets/photos/astro1-1200.webp 1200w, /assets/photos/astro1-2048.webp 2048w"
+  sizes="(max-width: 760px) 130vh, 100vw"
+  width="2048"
+  height="1365"
+  alt="The Milky Way over a dark horizon. A gold bracket marks a thin
+      line near the top left."
 
-<p>My <a href="/running/?year=2025">2025 runs</a> add up to 999.8 miles. That’s less than a lap of a track short of 1,000. Strava shows two decimal places per run. Add up 138 of those and I can’t even tell you which side of 1,000 I landed on.</p>
+    loading="lazy"
 
-<p>Here’s how I described my listening habits in <a href="/thoughts/2022/podcasts-ruined-my-life/">Podcasts ruined my life</a>.</p>
+>
 
-<blockquote>
-  <p>Walking the dog, going to the mailbox, stumbling down the hall to the kitchen? At least one headphone in, piping someone’s melodious voice into your skull.</p>
-</blockquote>
+      <svg viewBox="0 0 6000 4000" aria-hidden="true"><path d="M1690 290 1650 273 1449 752 1489 769" /></svg>
+    </div>
+    <div>
+      <h2>My astrophotography shots aren’t published.</h2>
+      <p>There’s a dead rocket flying through this one. <a href="/milky-way-streak/">See how I figured it out&nbsp;→</a></p>
+    </div>
+  </section>
 
-<p><a href="/photos/">Photos</a> · <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn</a> · <a href="mailto:dltemple93@gmail.com">Email me</a></p>
+  <section class="papers">
+    <h2>I don’t have thousands of citations</h2>
+    <p>These are the actual names of my papers. <a href="/publications/">See them&nbsp;→</a></p>
+    <ul role="list">
+      <li>
+        <a href="/publications/#amos-2019"
+          ><strong>CATARACTS</strong
+          ><span
+            ><b>C</b>onditionally <b>A</b>ugmented <b>T</b>emporal <b>A</b>nomaly <b>R</b>easoner <b>A</b>nd <b>C</b>onvolutional <b>T</b>racking
+            <b>S</b>ystem</span
+          ></a
+        >
+      </li>
+      <li>
+        <a href="/publications/#amos-2018"
+          ><strong>SHAM NNEWS</strong
+          ><span
+            ><b>S</b>ynthetic <b>H</b>eterogeneous <b>A</b>nomaly and <b>M</b>aneuver - <b>N</b>eural <b>N</b>etwork <b>E</b>vent <b>W</b>innowing
+            <b>S</b>ystem</span
+          ></a
+        >
+      </li>
+      <li>
+        <a href="/publications/#amos-2017"
+          ><strong>NEURAL</strong
+          ><span><b>N</b>etwork <b>E</b>nabled - <b>U</b>nresolved <b>R</b>esidual <b>A</b>nalysis and <b>L</b>earning</span></a
+        >
+      </li>
+    </ul>
+  </section>
+
+  <section class="full campus">
+    <img
+  src="/assets/photos/msu_night-1200.webp"
+  srcset="/assets/photos/msu_night-640.webp 640w, /assets/photos/msu_night-1200.webp 1200w, /assets/photos/msu_night-2048.webp 2048w"
+  sizes="100vw"
+  width="2048"
+  height="1365"
+  alt="A Mississippi State building lit up at the end of a brick path at night"
+
+    loading="lazy"
+
+>
+
+    <div>
+      <h2>and I most certainly don’t have prestigious degrees.</h2>
+      <p>Aerospace engineering at Mississippi State, where I was in the marching band. Then business analytics at Alabama in Huntsville.</p>
+    </div>
+  </section>
+
+  <section class="full volcano">
+    <img
+  src="/assets/photos/volcano1-1200.webp"
+  srcset="/assets/photos/volcano1-640.webp 640w, /assets/photos/volcano1-1200.webp 1200w, /assets/photos/volcano1-2048.webp 2048w"
+  sizes="100vw"
+  width="2048"
+  height="1365"
+  alt="Orange lava and smoke rising from a dark lava field"
+
+    loading="lazy"
+
+>
+
+    <div>
+      <h2>I won’t blow you away with anything about me.</h2>
+      <p>This volcano might, though. <a href="/photos/">More photos&nbsp;→</a></p>
+    </div>
+  </section>
+
+  <section class="turn">
+    <h2>However</h2>
+    <p>I have my hands and my heart in a lot of distinct areas.</p>
+  </section>
+
+  <section class="day">
+    <p>
+      If you caught me on any one day, I’d most likely be programming machine learning algorithms, <a href="/running/">running</a> or lifting weights,
+      walking my dog, listening to an <a href="/thoughts/2022/podcasts-ruined-my-life/">off‑beat podcast</a>, or finding something niche over which to
+      obsess.
+    </p>
+    <figure>
+      <img
+  src="/assets/photos/full_speed-1200.webp"
+  srcset="/assets/photos/full_speed-640.webp 640w, /assets/photos/full_speed-1200.webp 1200w, /assets/photos/full_speed-2048.webp 2048w"
+  sizes="(max-width: 760px) 90vw, 1000px"
+  width="2048"
+  height="1365"
+  alt="An Australian shepherd sprinting past a stone wall"
+
+    loading="lazy"
+
+>
+
+      <figcaption>We don’t really walk.</figcaption>
+    </figure>
+  </section>
+
+  <section class="closing">
+    <p>
+      With that comes imposter-like feelings in nearly everything I do, but one thing that can’t be faked is my fervency, honesty, and
+      stick‑to‑it‑iveness.
+    </p>
+    <div class="contact">
+      <a class="email" href="mailto:dltemple93@gmail.com"><span aria-hidden="true">✉︎</span> Email me</a>
+      <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <details>
+    <summary>The résumé version</summary>
+    <dl class="timeline">
+      <div>
+        <dt>Now</dt>
+        <dd><b>Ramp</b> Staff machine learning engineer</dd>
+      </div>
+      <div>
+        <dt>From 2020</dt>
+        <dd><b>Apple</b> Machine learning engineer, then senior machine learning engineer</dd>
+      </div>
+      <div>
+        <dt>2016–2020</dt>
+        <dd><b>ExoAnalytic Solutions</b> Systems engineer, then artificial intelligence engineer</dd>
+      </div>
+      <div>
+        <dt>2020</dt>
+        <dd><b>University of Alabama in Huntsville</b> Master’s in business analytics</dd>
+      </div>
+      <div>
+        <dt>2016</dt>
+        <dd><b>Mississippi State University</b> Bachelor’s in aerospace engineering</dd>
+      </div>
+    </dl>
+  </details>
+</article>
 </main>
     <footer>
       <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span

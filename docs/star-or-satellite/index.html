@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Star or satellite? ·
+      Dwight Temple
+    </title>
+    <meta name="description" content="Leave the shutter open on a simulated camera and see whether the stars or the satellite leave a streak.">
+    <link rel="canonical" href="https://www.dwght.com/star-or-satellite/">
+    <meta property="og:site_name" content="Dwight Temple">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.dwght.com/star-or-satellite/">
+    <meta property="og:title" content="Star or satellite?">
+    <meta property="og:description" content="Leave the shutter open on a simulated camera and see whether the stars or the satellite leave a streak.">
+    <meta property="og:image" content="https://www.dwght.com/assets/share/dwight-temple.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dwight Temple on the black sand beach in Vík, Iceland.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@dwight_temple_">
+    <meta name="twitter:image" content="https://www.dwght.com/assets/share/dwight-temple.png">
+    <meta name="twitter:image:alt" content="Dwight Temple on the black sand beach in Vík, Iceland.">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    <link rel="stylesheet" href="/assets/css/temple.css">
+
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <nav aria-label="Main">
+        <a
+          href="/experiments/"
+
+          >Experiments</a
+        >
+        <a
+          href="/blog/"
+
+          >Writing</a
+        >
+        <a
+          href="/publications/"
+
+          >Papers</a
+        >
+        <a
+          href="/running/"
+
+          >Running</a
+        >
+        <a
+          href="/photos/"
+
+          >Photos</a
+        >
+      </nav>
+    </header>
+    <main id="main"><article class="interactive">
+  <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a></div>
+  <h1>Star or satellite?</h1>
+  <p>
+    Say I point my camera at a geostationary satellite. It stays in the same spot in the sky from where I’m standing. What happens if I leave the
+    shutter open?
+  </p>
+  <link rel="stylesheet" href="/assets/css/exposure.css" />
+<script defer src="/assets/js/exposure.js"></script>
+<section class="experiment exposure" aria-label="Simulated night-sky exposure" hidden>
+  <div class="exposure-controls">
+    <label for="sky-mount">Camera</label>
+    <select id="sky-mount">
+      <option value="fixed">Fixed tripod</option>
+      <option value="tracking">Star-tracking mount</option>
+    </select>
+    <label for="sky-seconds">Exposure</label>
+    <input type="range" id="sky-seconds" min="1" max="60" value="20" />
+    <span class="exposure-time" aria-hidden="true"></span>
+  </div>
+  <div class="exposure-sky">
+    <canvas role="img" aria-label="Simulated exposure" aria-describedby="sky-result"></canvas>
+    <span aria-hidden="true">Satellite</span>
+  </div>
+  <p id="sky-result" aria-live="polite"></p>
+  <p>
+    This simulated view spans 1° near the celestial equator. As Earth turns, stars drift about 15 arcseconds per second. An ideal geostationary
+    satellite stays over one spot on Earth. Brightness and colors are illustrative.
+  </p>
+</section>
+<noscript>On a fixed tripod, stars trail past a geostationary satellite. When the camera follows the stars, the satellite leaves a trail.</noscript>
+
+</article>
+</main>
+    <footer>
+      <span>© 2026 Dwight Temple · <a href="/cv/">Background</a></span
+      ><a href="mailto:dltemple93@gmail.com">dltemple93@gmail.com</a>
+    </footer>
+  </body>
+</html>
