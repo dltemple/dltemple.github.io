@@ -145,6 +145,18 @@ p {
   font-size: 1rem;
   flex-wrap: wrap;
 }
+.honest {
+  display: block;
+  max-width: 33ch;
+  margin-top: 26px;
+  font: italic 1.85rem/1.15 var(--display);
+  text-decoration: none;
+  text-wrap: balance;
+}
+.honest span {
+  color: var(--accent);
+  white-space: nowrap;
+}
 .contact span,
 .gallery span {
   color: var(--accent);
