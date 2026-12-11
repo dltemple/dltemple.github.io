@@ -66,10 +66,7 @@
 <article class="interactive">
   <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a><time datetime="2026-12-08">December 8, 2026</time></div>
   <h1>Is this orbit worth another look?</h1>
-  <p>
-    I simulated the same satellite twice. In one run it changed course. In the other, the telescope gave me one bad reading. I made the first five
-    readings identical. What would you ask for next?
-  </p>
+  <p>In this example, we are tracking a satellite that may have performed a maneuver. The first simulation has a maneuver, and the second one has a single bad reading from the telescope instead. The first five readings are identical for both of them, so we need another observation in order to tell them apart. What would you ask for next?</p>
 
   <section id="sighting" class="experiment sighting" aria-label="Choose an observation" hidden>
     <div class="sighting-lead">
@@ -111,16 +108,10 @@
   </section>
   <p id="look-unavailable" hidden>The replays couldn’t load. <a href="#look-data">Try the download.</a></p>
   <noscript>Turn on JavaScript to try a sighting or change the budget.</noscript>
-  <p>
-    I picked orbit 31 because my model chose the radar. In the run where the satellite maneuvered, that reading made the forecast worse. One orbit
-    later, the predicted position was 24.5 km off. It was 12.4 km off if I stopped after the fifth sighting. Either telescope got within 4.1 km.
-  </p>
+  <p>Orbit 31 was selected because my model chose the radar, and for the simulation with the maneuver, that reading made the forecast worse. One orbit later, the predicted position was off by 24.5 km. If we had stopped after the fifth observation, the error would have been 12.4 km. With either of the telescopes, it would have been within 4.1 km.</p>
 
   <h2>What if I can only check half the passes?</h2>
-  <p>
-    I ran 256 orbits three ways. For each orbit I simulated a maneuver, a bad reading, and an uneventful pass. That gave me 768 chances to take
-    another reading. Say I can only take 384. Do I pick the forecasts I’m most uncertain about or the ones I expect to improve the most?
-  </p>
+  <p>The same approach can be applied to a larger number of satellites. The data set consists of 256 low Earth orbits that are propagated using two-body dynamics. Each orbit is simulated three times (a maneuver, a bad reading, and an uneventful pass) with the same observation schedule and the same noise, for a total of 768 passes. The budget only allows for another reading on 384 of them. There are two different rules for allocating those readings: rank the passes by the uncertainty of the forecast, or rank them by how much the forecast is expected to improve.</p>
   <section id="look-budget" class="experiment sighting" aria-label="Allocate extra readings" hidden>
     <div class="budget-controls">
       <label
@@ -177,30 +168,14 @@
       <p id="look-decisions" aria-live="polite"></p>
     </details>
   </section>
-  <p>
-    On my first two draws of 256 orbits, the Bayesian filter did slightly better when I ranked passes by expected improvement. I kept the models and
-    both rules fixed and generated 256 more orbits.
-  </p>
-  <p>
-    At half the budget, the filter’s root mean square error was <b>23.71 km</b> when I ranked passes by expected improvement, <b>23.58 km</b> by
-    uncertainty, and <b>31.57 km</b> at random. The 95% interval for the advantage of expected improvement ran from a 0.40 km loss to a 0.29 km gain.
-  </p>
-  <p>I’d rank by uncertainty here. With that rule and the same budget, the Transformer came in at 23.70 km and the GRU at 24.53 km.</p>
+  <p>On the first two sets of 256 orbits, ranking by expected improvement had a slightly lower error with the Bayesian filter. In order to test this, a third set of 256 orbits was generated. The models and both of the rules are the same as before.</p>
+  <p>With a budget of 384 readings, the filter has a root mean square error of <b>23.71 km</b> with expected improvement, <b>23.58 km</b> with uncertainty, and <b>31.57 km</b> with random selection. The 95% interval for the advantage of expected improvement (from resampling entire orbits 2,000 times) ranges from a loss of 0.40 km to a gain of 0.29 km.</p>
+  <p>As a result, I would rank the passes by uncertainty for this problem. The Transformer (23.70 km) and the GRU (24.53 km) can also be compared using the same rule and the same budget.</p>
 
   <h2>What the models knew</h2>
-  <p>
-    I gave each model a reference orbit and the time of a possible maneuver. I fit a trajectory for each of the three explanations. The Bayesian
-    filter knows how often I simulated each case and roughly how noisy the readings are. I trained a GRU and a Transformer to weigh the same three
-    trajectories.
-  </p>
-  <p>
-    In every comparison, even when I picked passes at random, the model chose the instrument. It had to make that choice before it saw the new reading
-    or the true path. The paired example at the top uses the Bayesian filter on the fresh test orbits.
-  </p>
-  <p>
-    In this simulation a telescope reading and a radar reading cost the same. I have every pass in front of me when I allocate that budget. Weather,
-    competing requests, and the order passes arrive in would change that decision.
-  </p>
+  <p>There are three different models for weighting the explanations: a Bayesian filter, a GRU, and a Transformer. All of them are given a reference orbit and the time of a possible maneuver, and a trajectory is fit for each of the explanations. The GRU and the Transformer are trained to weight those trajectories. The Bayesian filter is not trained, but it is given how often each case was simulated and approximately how noisy the readings are.</p>
+  <p>The models are also used to select the instrument, i.e., the same telescope, a second telescope, or a radar. This applies to all of the comparisons, including the one where the passes are selected at random. The new reading and the true path are not available at that point. The example at the top of the page is from the Bayesian filter on the third set of orbits.</p>
+  <p>This is a simulation, so a few things are easier than they would be in real life. A telescope reading costs the same as a radar reading, and we know about every pass ahead of time when we allocate the budget. With real sensors, we’d also have to account for the weather, competing requests, and the order that the passes arrive in.</p>
 
   <h2>Run the budget comparison</h2>
   <p>
@@ -208,39 +183,13 @@
     <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/observation-budget.mjs">Allocation and scoring</a> ·
     <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/one-more-look.mjs">Runner</a>
   </p>
-  <p>From the site repository, run this to recompute the scores and interval from the saved forecasts.</p>
+  <p>The scores and the interval can be recomputed from the saved forecasts by running this from the site repository.</p>
   <pre><code>node _scripts/one-more-look.mjs</code></pre>
   <details>
     <summary>How I chose and scored each reading</summary>
-    <p>
-      I simulated low Earth orbits with two-body dynamics. Each group shares the same orbit, observation schedule, and noise across all three cases.
-      The test uses different altitude bands and station locations from training. The forecast target is one orbital period after the possible
-      maneuver.
-    </p>
-    <p>
-      In each model’s record, <code>risk</code> is the estimated squared position error in km², <code>error</code> is the realized 3D miss in km, and
-      <code>burn</code> is the maneuver probability. The order is stop, same telescope, second telescope, radar. The first three residuals are angular
-      offsets from the reference in arcseconds. The fourth is a signed range difference in meters.
-    </p>
-    <p>
-      For each offer I average the trace of the forecast covariance over plausible readings using five-point Gaussian quadrature per measured
-      coordinate. The planner updates the odds with the likelihood of each hypothetical reading. The neural models recompute their weights when the
-      actual reading arrives.
-    </p>
-    <p>
-      Every rule picks the instrument with the lowest expected squared error. The first ranks passes by the expected drop from the current error
-      estimate. The second ranks by that current estimate alone. Tied passes within an orbit stay together. If a pair won’t fit, I take the next pass
-      that will.
-    </p>
-    <p>
-      The chart shows root mean square error across all 768 passes, including ones where the model deferred a decision. For random allocation I take
-      the square root of expected mean squared error at the same reading count. The interval compares the two ranking rules at half budget. I resample
-      whole orbits in pairs across rules 2,000 times and rerank each time.
-    </p>
-    <p>
-      The draw seeds are 71, 91771, and 20261208. I trained each neural model once. The download includes model outputs for all three draws.
-      Regenerating those outputs also requires the simulator and trained weights.
-    </p>
+    <p>The value of each option is the trace of the forecast covariance averaged over the plausible readings. This is computed with five-point Gaussian quadrature for each measured coordinate, where the odds are updated using the likelihood of each hypothetical reading. The weights of the neural models are recomputed when the actual reading arrives.</p>
+    <p>The instrument with the lowest expected squared error is selected for all of the rules. The first rule ranks the passes by the expected decrease in the current error estimate, and the second rule ranks them by the current error estimate alone. Tied passes within an orbit are kept together. If a pair does not fit within the budget, the next pass that fits is selected instead.</p>
+    <p>The random seeds for the three draws are 71, 91771, and 20261208, and each neural model was only trained once. The download includes the model outputs for all three draws. In order to regenerate those outputs, you would also need the simulator and the trained weights.</p>
   </details>
   <p><a href="/orbit-lab/">Follow a maneuver through a blackout →</a> · <a href="/lsq-iod/">Compare forecasts on two real satellites →</a></p>
 </article>
