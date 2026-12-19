@@ -63,7 +63,7 @@ These scores are from right before and right after each change.
 
 ## After
 
-All 20 pages score 100 on phones and on desktop, on the finished build and again on the live site. Accessibility, best practices, and SEO are still 100. Each score is the median of three runs, and nothing moves while the pages load.
+All 20 pages score 100 on phones and on desktop, on the finished build and again on the live site. Before, 9 of them did on phones and 5 on desktop, and the lowest score was 76. Accessibility, best practices, and SEO are still 100. Each score is the median of three runs, and nothing moves while the pages load.
 
 Google's own [PageSpeed Insights](https://pagespeed.web.dev) agrees. I ran it once on phones and once on desktop for 19 of the pages, and all 38 reports show 100 in all four categories. The night-sky page does the most math, so I ran that one five times. Its median is 100 on both, with a low of 98 on phones and 99 on desktop. Google's test machines vary in speed, so a page can drop a point or two from one run to the next.
 
