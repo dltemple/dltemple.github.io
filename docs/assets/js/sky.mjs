@@ -7,7 +7,10 @@ const DAY = 86400;
 export const SUMMIT = { latitude: 20.708, longitude: -156.257, height: 3.05 };
 export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export const apart = (a, b) => Math.acos(Math.min(1, Math.max(-1, dot(a, b)))) / radians;
-const normalize = (v) => v.map((n) => n / Math.hypot(...v));
+function normalize([x, y, z]) {
+  const length = Math.hypot(x, y, z);
+  return [x / length, y / length, z / length];
+}
 const mix = (a, b, t) => a.map((n, i) => n + (b[i] - n) * t);
 
 export function unit(ra, dec) {
@@ -30,7 +33,7 @@ function observer(place, date) {
   return [out * up[0], out * up[1], (out - normal * 0.00669438) * up[2]];
 }
 
-const turned = (turn, v) => [dot(turn.slice(0, 3), v), dot(turn.slice(3, 6), v), dot(turn.slice(6, 9), v)];
+const turned = (turn, [x, y, z]) => [0, 3, 6].map((i) => turn[i] * x + turn[i + 1] * y + turn[i + 2] * z);
 
 // Radial distortion, plus two terms for a lens that sits slightly off center or tilted.
 function distort(lens, x, y) {
@@ -136,17 +139,18 @@ function nudge({ turn, lens, air }, step) {
 export function fitAir(camera, stars, zenith) {
   const steps = [1e-5, 1e-5, 1e-5, 1, 1e-4, 1e-4, 1, 1, 1e-4, 1e-4, 0.01];
   let fit = { ...camera, air: 0.75 };
-  const predict = (f) => stars.flatMap((star) => project(f, bend(star.direction, zenith, f.air)));
+  const bent = (air) => stars.map((star) => bend(star.direction, zenith, air));
+  const predict = (f, directions) => directions.flatMap((direction) => project(f, direction));
   const seen = stars.flatMap((star) => star.spot);
-  let spots = predict(fit);
+  let directions = bent(fit.air);
+  let spots = predict(fit, directions);
   for (let round = 0; round < 4; round++) {
     const columns = steps.map((size, i) => {
-      const moved = predict(
-        nudge(
-          fit,
-          steps.map((_, j) => (i === j ? size : 0))
-        )
+      const next = nudge(
+        fit,
+        steps.map((_, j) => (i === j ? size : 0))
       );
+      const moved = predict(next, next.air === fit.air ? directions : bent(next.air));
       return moved.map((n, k) => n - spots[k]);
     });
     const gap = seen.map((n, k) => n - spots[k]);
@@ -159,7 +163,8 @@ export function fitAir(camera, stars, zenith) {
       fit,
       answer.map((n, i) => n * steps[i])
     );
-    spots = predict(fit);
+    directions = bent(fit.air);
+    spots = predict(fit, directions);
   }
   const square = seen.reduce((total, n, k) => total + (n - spots[k]) ** 2, 0);
   const lifted = stars.map(({ direction, spot }) => {
@@ -189,7 +194,8 @@ export function readTraffic(data) {
   const tracks = objects.map(([name, id, first, path]) => {
     const spots = [];
     for (let i = 0; i < path.length; i += 2) spots.push([path[i], path[i + 1]]);
-    return { name, id, start: first * step, spots, sky: spots.map((spot) => unproject(data.camera, spot)) };
+    const start = first * step;
+    return { name, id, start, end: start + (spots.length - 1) * step, spots, sky: spots.map((spot) => unproject(data.camera, spot)) };
   });
   const at = (track, list, seconds) => {
     const k = (seconds - track.start) / step;
@@ -199,6 +205,7 @@ export function readTraffic(data) {
   // Where each object would have been drawn if the shutter opened this many seconds into the hour.
   function during(seconds) {
     return tracks.flatMap((track) => {
+      if (seconds < track.start || seconds + EXPOSURE >= track.end) return [];
       const from = at(track, track.spots, seconds);
       const to = at(track, track.spots, seconds + EXPOSURE);
       if (!from || !to) return [];
