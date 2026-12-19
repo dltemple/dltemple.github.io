@@ -55,9 +55,16 @@ These scores are from right before and right after each change.
 5. **The three main fonts load right away.** Some paragraphs still wrapped differently until the fonts arrived. "One more look" on a phone: 96 to 100.
 6. **The night-sky math runs in short steps.** It checks 226 objects in orbit for every second of 50 minutes, which blocked a slow phone for about 0.3 seconds. The results are the same. On a phone: 96 to 100.
 7. **Phones get a smaller lead photo on Experiments**, 74 KB instead of 144 KB, and it's still sharp enough for the screen. The first four photos in the gallery load right away.
+8. **The night-sky page does less math.** On Google's slower test machines, it still dropped as low as 91 on phones. The star fit now reuses work it had already done, and the satellite search skips objects that aren't up yet. The results are the same to the last digit. Google's median for that page on a phone: 99 to 100.
+
+## What I tried and dropped
+
+- Running the night-sky math for 10 ms at a time, instead of a fixed number of steps. Lighthouse measured more blocking, 98 ms instead of 47 ms.
 
 ## After
 
-All 20 pages score 100 on phones and on desktop, in all three runs of each, and nothing moves while they load. Accessibility, best practices, and SEO are still 100. I measured the finished build on my laptop, with a 35 ms delay on every file to stand in for the trip to GitHub.
+All 20 pages score 100 on phones and on desktop, on the finished build and again on the live site. Accessibility, best practices, and SEO are still 100. Each score is the median of three runs, and nothing moves while the pages load.
 
-The 40 screenshots and 488 actions match the original in Chrome. The screenshots also match in Safari's engine and in Firefox.
+Google's own [PageSpeed Insights](https://pagespeed.web.dev) agrees. I ran it once on phones and once on desktop for 19 of the pages, and all 38 reports show 100 in all four categories. The night-sky page does the most math, so I ran that one five times. Its median is 100 on both, with a low of 98 on phones and 99 on desktop. Google's test machines vary in speed, so a page can drop a point or two from one run to the next.
+
+The 40 screenshots and 488 actions match the original in Chrome. The screenshots also match in Safari's engine and in Firefox. Nothing is masked, and there's nothing left to fix.
