@@ -33,7 +33,7 @@ demo: running
           <select id="year" aria-label="Running year">
             <option value="{{ year }}">{{ year }}</option>
           </select>
-          <button id="compare-years" hidden>All years</button>
+          <button id="compare-years">All years</button>
         </div>
         <div role="group" aria-label="Distance units">
           <button id="mi" aria-label="Miles" aria-pressed="true">mi</button>
@@ -41,8 +41,8 @@ demo: running
         </div>
       </div>
       <div class="run-total" aria-live="polite" aria-atomic="true">
-        <strong id="distance"></strong>
-        <span id="period"></span>
+        <strong id="distance">&nbsp;</strong>
+        <span id="period">&nbsp;</span>
       </div>
     </div>
     <div id="annual" hidden>
@@ -52,24 +52,27 @@ demo: running
     <div id="monthly">
       <div class="run-tools">
         <select id="metric" aria-label="Monthly metric">
-          <option value="distance">Distance</option>
-          <option value="pace">Pace</option>
-          <option value="climb">Climb</option>
-          <option value="average">Distance per run</option>
+          <option value="distance">Distance (mi)</option>
+          <option value="pace">Pace (min/mi)</option>
+          <option value="climb">Climb (ft/mi)</option>
+          <option value="average">Average (mi/run)</option>
         </select>
         <span id="run-hint">Select a month</span>
         <button id="run-year" hidden>Show year total</button>
       </div>
-      <div class="run-chart" role="group" aria-label="Select a month"></div>
+      <div class="run-chart" role="group" aria-label="Select a month"><button class="run-month"></button></div>
       <div class="run-caption">
         <span id="scale"></span>
-        <span id="partial"></span>
+        <span id="partial">{% assign tomorrow = log.through | date: '%s' | plus: 90000 | date: '%m' %}{% assign month = log.through | date: '%m' %}{% if tomorrow == month %}&nbsp;{% endif %}</span>
       </div>
-      <div class="run-stats" aria-live="polite" aria-atomic="true"></div>
+      <div class="run-stats" aria-live="polite" aria-atomic="true">
+        {% assign stats = 'logged runs,watch time,pace (min/mi),ft climbed (est.)' | split: ',' %}
+        {% for stat in stats %}<div><b>&nbsp;</b><small>{{ stat }}</small></div>{% endfor %}
+      </div>
     </div>
-    <p id="equivalent"></p>
+    <p id="equivalent">{{ meters | divided_by: 1609.344 | divided_by: runs | round: 1 }} mi per run · {{ meters | divided_by: 42195.0 | round: 1 }} marathons’ worth of distance</p>
   </div>
-  <small id="run-source"></small>
+  <small id="run-source">Watch timer and estimated elevation gain.</small>
   <details class="run-method">
     <summary>How I count a mile</summary>
     <p>For {{ year }}, I use my watch’s timer, which excludes pauses.</p>

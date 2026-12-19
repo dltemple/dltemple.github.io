@@ -20,9 +20,9 @@
       selected = i;
       render();
     };
-    location.append(button);
     return button;
   });
+  location.replaceChildren(...areas);
 
   const pace = (seconds) => {
     const n = Math.round(seconds);

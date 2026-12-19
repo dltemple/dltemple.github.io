@@ -97,7 +97,7 @@
           <select id="year" aria-label="Running year">
             <option value="2026">2026</option>
           </select>
-          <button id="compare-years" hidden>All years</button>
+          <button id="compare-years">All years</button>
         </div>
         <div role="group" aria-label="Distance units">
           <button id="mi" aria-label="Miles" aria-pressed="true">mi</button>
@@ -105,8 +105,8 @@
         </div>
       </div>
       <div class="run-total" aria-live="polite" aria-atomic="true">
-        <strong id="distance"></strong>
-        <span id="period"></span>
+        <strong id="distance">&nbsp;</strong>
+        <span id="period">&nbsp;</span>
       </div>
     </div>
     <div id="annual" hidden>
@@ -116,24 +116,27 @@
     <div id="monthly">
       <div class="run-tools">
         <select id="metric" aria-label="Monthly metric">
-          <option value="distance">Distance</option>
-          <option value="pace">Pace</option>
-          <option value="climb">Climb</option>
-          <option value="average">Distance per run</option>
+          <option value="distance">Distance (mi)</option>
+          <option value="pace">Pace (min/mi)</option>
+          <option value="climb">Climb (ft/mi)</option>
+          <option value="average">Average (mi/run)</option>
         </select>
         <span id="run-hint">Select a month</span>
         <button id="run-year" hidden>Show year total</button>
       </div>
-      <div class="run-chart" role="group" aria-label="Select a month"></div>
+      <div class="run-chart" role="group" aria-label="Select a month"><button class="run-month"></button></div>
       <div class="run-caption">
         <span id="scale"></span>
-        <span id="partial"></span>
+        <span id="partial">&nbsp;</span>
       </div>
-      <div class="run-stats" aria-live="polite" aria-atomic="true"></div>
+      <div class="run-stats" aria-live="polite" aria-atomic="true">
+
+        <div><b>&nbsp;</b><small>logged runs</small></div><div><b>&nbsp;</b><small>watch time</small></div><div><b>&nbsp;</b><small>pace (min/mi)</small></div><div><b>&nbsp;</b><small>ft climbed (est.)</small></div>
+      </div>
     </div>
-    <p id="equivalent"></p>
+    <p id="equivalent">7.2 mi per run · 45.9 marathons’ worth of distance</p>
   </div>
-  <small id="run-source"></small>
+  <small id="run-source">Watch timer and estimated elevation gain.</small>
   <details class="run-method">
     <summary>How I count a mile</summary>
     <p>For 2026, I use my watch’s timer, which excludes pauses.</p>
@@ -171,12 +174,14 @@
       </label>
       <p>Select an area. Each shows my average pace and conditions there.</p>
     </div>
-    <div id="weather-location" role="group" aria-label="Location"></div>
+    <div id="weather-location" role="group" aria-label="Location">
+      <button type="button"><b>All locations</b><span>0:00/mi · 00°F</span><small>167 runs</small></button><button type="button"><b>Boston metro</b><span>0:00/mi · 00°F</span><small>92 runs</small></button><button type="button"><b>Austin metro</b><span>0:00/mi · 00°F</span><small>58 runs</small></button><button type="button"><b>Other locations</b><span>0:00/mi · 00°F</span><small>17 runs</small></button>
+    </div>
     <div aria-live="polite" aria-atomic="true">
-      <h3 id="weather-contrast"></h3>
+      <h3 id="weather-contrast">When temperature is 10°F higher</h3>
       <div class="weather-estimates">
-        <div id="weather-raw"></div>
-        <div id="weather-adjusted"></div>
+        <div id="weather-raw"><b>Unadjusted</b><strong>+0.0 s/mi · slower</strong><span>95% interval +0.0 to +00.0</span><span>r = +0.00 · 000 runs</span></div>
+        <div id="weather-adjusted"><b>Adjusted</b><strong>+0.0 s/mi · slower</strong><span>95% interval +0.0 to +0.0</span><span>r = +0.00 · 000 runs</span></div>
       </div>
     </div>
     <table id="weather-chart">
@@ -185,15 +190,17 @@
       </caption>
       <thead>
         <tr>
-          <th scope="col" id="weather-axis"></th>
+          <th scope="col" id="weather-axis">Temp.</th>
           <td aria-hidden="true">
-            <div class="weather-scale"><span id="weather-fast"></span><span id="weather-slow"></span></div>
+            <div class="weather-scale"><span id="weather-fast">0:00</span><span id="weather-slow">0:00</span></div>
           </td>
           <th scope="col">min/mi</th>
           <th scope="col">Runs</th>
         </tr>
       </thead>
-      <tbody></tbody>
+      <tbody>
+        <tr><th scope="row">32.5°F</th><td aria-hidden="true"></td><td>0:00</td><td>28</td></tr><tr><th scope="row">45.7°F</th><td aria-hidden="true"></td><td>0:00</td><td>28</td></tr><tr><th scope="row">56.1°F</th><td aria-hidden="true"></td><td>0:00</td><td>28</td></tr><tr><th scope="row">63.3°F</th><td aria-hidden="true"></td><td>0:00</td><td>28</td></tr><tr><th scope="row">68.2°F</th><td aria-hidden="true"></td><td>0:00</td><td>28</td></tr><tr><th scope="row">75.1°F</th><td aria-hidden="true"></td><td>0:00</td><td>27</td></tr>
+      </tbody>
     </table>
     <details>
       <summary>How I compare runs</summary>
@@ -226,21 +233,24 @@
 
 <link rel="stylesheet" href="/assets/css/run-game.css" />
 <script defer src="/assets/js/run-game.js"></script>
+
 <section id="run-game" aria-labelledby="guess-title">
   <h2 id="guess-title">Can you predict my next three miles?</h2>
   <p>Guess my average pace for miles 4–6, including stops. For a second guess, take a look at the hills.</p>
   <noscript>Enable JavaScript to play.</noscript>
   <div class="experiment" hidden>
     <div class="guess-round">
-      <select id="guess-set" aria-label="Choose a set of runs">
+      <select id="guess-set" aria-label="Choose a set of runs" hidden>
         <option value="test">Original test</option>
         <option value="future">Future runs</option>
       </select>
-      <span id="guess-progress"></span>
+      <span id="guess-progress">Run 1 of 9</span>
     </div>
     <div id="guess-board">
-      <ol id="guess-splits" aria-label="Elapsed mile splits"></ol>
-      <p id="guess-caption"></p>
+      <ol id="guess-splits" aria-label="Elapsed mile splits">
+        <li><span>Mile 1</span><strong>?</strong></li><li><span>Mile 2</span><strong>?</strong></li><li><span>Mile 3</span><strong>?</strong></li><li><span>Mile 4</span><strong>?</strong></li><li><span>Mile 5</span><strong>?</strong></li><li><span>Mile 6</span><strong>?</strong></li>
+      </ol>
+      <p id="guess-caption">Opening average 0:00/mi.</p>
       <form id="guess-form">
         <label for="guess-pace">Your guess in min/mi (6:30 or 630)</label>
         <input id="guess-pace" type="text" placeholder="m:ss" inputmode="numeric" required autocomplete="off" />
@@ -289,30 +299,31 @@
 </section>
 
 <link rel="stylesheet" href="/assets/css/run-race.css" />
+
 <section id="run-race" aria-labelledby="race-title" hidden>
   <h2 id="race-title">Race my past self</h2>
-  <p id="race-note"></p>
+  <p id="race-note">Eight miles of the same route, starting 0.2 miles into each run. The clocks include stops. The profile shows November’s elevation relative to the start. Positions between checkpoints are estimates.</p>
   <div class="race-controls">
     <button id="race-play" type="button">Play</button>
     <input type="range" id="race-clock" min="0" step="1" value="0" aria-label="Elapsed race time" />
-    <span id="race-time"></span>
+    <span id="race-time">0:00 / 00:00</span>
   </div>
   <div class="race-course">
     <div class="race-lane">
-      <div><b></b><span></span></div>
+      <div><b>August</b><span>0.00 mi</span></div>
       <div class="race-track"></div>
     </div>
     <div class="race-lane">
-      <div><b></b><span></span></div>
+      <div><b>November</b><span>0.00 mi</span></div>
       <div class="race-track"></div>
     </div>
-    <div class="race-profile" hidden>
-      <small></small>
+    <div class="race-profile">
+      <small>Elevation relative to the start</small>
       <div class="race-hill" aria-hidden="true"><span></span><span></span></div>
     </div>
     <div class="race-axis"><span>0 mi</span><span></span></div>
   </div>
-  <p id="race-gap"></p>
+  <p id="race-gap">Tied at 0.00 mi.</p>
   <details>
     <summary>Compare mile splits</summary>
     <table>

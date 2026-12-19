@@ -377,6 +377,18 @@ article > details summary {
   accent-color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
+/* A demo holds its place until its script is ready, so the text below it doesn't jump. */
+:where(.experiment[hidden]) {
+  display: block;
+}
+.experiment[hidden] {
+  visibility: hidden;
+}
+@media (scripting: none) {
+  .experiment[hidden] {
+    display: none;
+  }
+}
 .experiment :is(button, select, input) {
   font: inherit;
   color: inherit;

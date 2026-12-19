@@ -154,6 +154,7 @@ async function loadExamples() {
     data = await response.json();
   } catch {
     get("look-unavailable").hidden = false;
+    for (const panel of document.querySelectorAll(".sighting[hidden]")) panel.style.display = "none";
     return;
   }
   showPairs(data.test);

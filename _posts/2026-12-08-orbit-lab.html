@@ -71,7 +71,10 @@ description: Fly a simulated satellite through a rendezvous, a plane change, or 
     </div>
     <div class="orbit-ground">
       <span id="orbit-ground-label">Ground stations</span>
-      <div id="orbit-stations" role="group" aria-labelledby="orbit-ground-label"></div>
+      <div id="orbit-stations" role="group" aria-labelledby="orbit-ground-label">
+        {% assign stations = 'Maui,New Mexico,Chile,Ascension,Kenya,Diego Garcia,Exmouth,Kwajalein' | split: ',' %}
+        {% for station in stations %}<button type="button">{{ station }}</button>{% endfor %}
+      </div>
     </div>
     <div class="orbit-stage">
       <canvas
@@ -92,22 +95,24 @@ description: Fly a simulated satellite through a rendezvous, a plane change, or 
       <div class="orbit-transport">
         <button id="orbit-play" type="button">Play</button>
         <input id="orbit-time" type="range" aria-label="Time into flight" aria-describedby="orbit-error orbit-status" min="0" />
-        <span id="orbit-minute" aria-hidden="true"></span>
+        <span id="orbit-minute" aria-hidden="true">0 min</span>
       </div>
     </div>
     <div class="orbit-panel">
-      <p id="orbit-description"></p>
+      <p id="orbit-description">The first burn puts the satellite on an ellipse. At the far end, a second burn makes the orbit circular again, 7,178 km up. This is a Hohmann transfer.</p>
       <div id="orbit-error">
-        <div><span>Tracker error</span><b></b></div>
-        <div><span>Original orbit error</span><b></b></div>
+        <div><span>Tracker error</span><b>337 km</b></div>
+        <div><span>Original orbit error</span><b>328 km</b></div>
         <div class="orbit-target"><span>Distance to target</span><b></b></div>
       </div>
-      <p id="orbit-status"></p>
-      <div id="orbit-events" role="group" aria-label="Jump to a moment in this flight"></div>
+      <p id="orbit-status">No readings · 2,255 km high · 7.50 km/s</p>
+      <div id="orbit-events" role="group" aria-label="Jump to a moment in this flight">
+        <button><small>30 min</small>Burn 1</button><button><small>64 min</small>Before</button><button><small>64 min</small>After</button><button><small>126 min</small>Burn 2</button>
+      </div>
       <h2>Position error (km)</h2>
       <canvas id="orbit-errors" role="img" aria-label="Position errors on a logarithmic scale. Use the time slider to inspect the values."></canvas>
-      <p id="orbit-average" aria-live="polite"></p>
-      <p id="orbit-recovery"></p>
+      <p id="orbit-average" aria-live="polite">On average, the tracker is off by 85.1 km. It gets a reading 80 out of 90 times.</p>
+      <p id="orbit-recovery">Just before the readings at 64, 68, and 72 min, the tracker missed by 2,070 km → 311 km → 27.4 km.</p>
     </div>
   </section>
   <noscript>Turn on JavaScript to fly each orbit.</noscript>

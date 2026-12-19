@@ -46,10 +46,10 @@ description: Compare a Kalman filter with a smoother over 1,000 simulated radar 
       <button type="button" id="flight-reset">Reset</button>
     </div>
     <div class="trial-summary" aria-live="polite" aria-atomic="true">
-      <span>Filter error <b id="pooled-filter"></b></span>
-      <span>Smoother error <b id="pooled-smoother"></b></span>
-      <span>Smoother worse <b id="trials-worse"></b></span>
-      <span>More than double <b id="trials-doubled"></b></span>
+      <span>Filter error <b id="pooled-filter">16.3 m</b></span>
+      <span>Smoother error <b id="pooled-smoother">13.4 m</b></span>
+      <span>Smoother worse <b id="trials-worse">434 / 1,000</b></span>
+      <span>More than double <b id="trials-doubled">60 / 1,000</b></span>
     </div>
     <div class="trial-plots">
       <div>
@@ -61,11 +61,11 @@ description: Compare a Kalman filter with a smoother over 1,000 simulated radar 
           aria-label="Filter error across, smoother error up, both in meters."
           aria-describedby="scatter-help"
         ></canvas>
-        <p id="trial-bias" aria-live="polite"></p>
+        <p id="trial-bias" aria-live="polite">At 40 s, the smoother underestimates the range by 14.9 m on average.</p>
       </div>
       <div>
         <h2><label for="trial-index">Trial</label> <input id="trial-index" type="number" inputmode="numeric" min="1" max="1000" value="1"></h2>
-        <p id="trial-result" aria-live="polite"></p>
+        <p id="trial-result" aria-live="polite">Gap RMSE · Filter 8.95 m · Smoother 22.06 m</p>
         <div class="trial-key" aria-hidden="true"><span>True range</span><span>Radar</span><span>Filter</span><span>Smoother</span></div>
         <canvas
           id="trial-path"
@@ -75,9 +75,9 @@ description: Compare a Kalman filter with a smoother over 1,000 simulated radar 
         <div class="trial-time">
           <button type="button" id="flight-play">Play</button>
           <input id="flight-second" type="range" min="0" max="80" value="40" aria-label="Time into flight" aria-describedby="trial-reading">
-          <span aria-hidden="true"></span>
+          <span aria-hidden="true">40 s</span>
         </div>
-        <p id="trial-reading"></p>
+        <p id="trial-reading">No reading · True range 212.5 m · Filter 208.6 m · Smoother 188.3 m</p>
       </div>
     </div>
   </section>

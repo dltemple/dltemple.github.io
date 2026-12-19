@@ -1,4 +1,4 @@
-.radar:not([hidden]) {
+.radar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 330px;
 }
@@ -147,7 +147,7 @@
   color: var(--smoother);
 }
 @media (max-width: 840px) {
-  .radar:not([hidden]) {
+  .radar {
     grid-template-columns: minmax(0, 1fr);
   }
   .radar-settings {

@@ -618,6 +618,7 @@ function showMap(data) {
     paintMap();
     paintSky();
   }
+  get("where-places").replaceChildren();
   for (const [name, spot] of Object.entries(PLACES)) {
     const button = document.createElement("button");
     button.type = "button";
@@ -663,6 +664,7 @@ function showSecond({ before, all }) {
     )}°</b> above the horizon.`;
     paint();
   };
+  get("second-orbits").replaceChildren();
   for (const [text, choice] of Object.entries(choices)) {
     const button = document.createElement("button");
     button.type = "button";
@@ -691,5 +693,6 @@ try {
   showSecond(second);
 } catch (error) {
   get("streak-failure").hidden = false;
+  for (const panel of document.querySelectorAll(".night[hidden]")) panel.style.display = "none";
   throw error;
 }

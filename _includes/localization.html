@@ -9,7 +9,7 @@
       <canvas role="img" aria-label="Location probability map. North is up. Brighter colors mark more likely locations."></canvas>
       <span class="station-c" aria-hidden="true">C</span>
     </div>
-    <div class="locator-status" aria-live="polite"></div>
+    <div class="locator-status" aria-live="polite">B reads 51.8 m. Mean (18.2, 0) m.</div>
   </div>
   <div class="locator-panel">
     <fieldset class="locator-steps">
@@ -22,15 +22,15 @@
     <fieldset class="locator-models">
       <legend>Choose a probability map</legend>
       <div aria-hidden="true"><span>Map</span><span>North</span><span>Error</span></div>
-      <label><input name="model" type="radio" value="grid" checked /><span>Bayes grid</span><span></span><span></span></label>
-      <label><input name="model" type="radio" value="ekf" /><span>Extended KF</span><span></span><span></span></label>
-      <label><input name="model" type="radio" value="ukf" /><span>Unscented KF</span><span></span><span></span></label>
+      <label><input name="model" type="radio" value="grid" checked /><span>Bayes grid</span><span>50.0%</span><span>39.1 m</span></label>
+      <label><input name="model" type="radio" value="ekf" /><span>Extended KF</span><span>50.0%</span><span>39.0 m</span></label>
+      <label><input name="model" type="radio" value="ukf" /><span>Unscented KF</span><span>50.0%</span><span>39.0 m</span></label>
     </fieldset>
-    <label for="stationY">Station C <span></span></label>
+    <label for="stationY">Station C <span>65 m north</span></label>
     <input id="stationY" type="range" min="-65" max="65" value="65" />
-    <label for="priorY">Initial guess <span></span></label>
+    <label for="priorY">Initial guess <span>On the line</span></label>
     <input id="priorY" type="range" min="-25" max="25" value="0" />
-    <label for="noise">Range uncertainty <span></span></label>
+    <label for="noise">Range uncertainty <span>3 m</span></label>
     <input id="noise" type="range" min="2" max="10" value="3" />
     <button type="button">Reset</button>
   </div>

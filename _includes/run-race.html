@@ -1,28 +1,29 @@
 <link rel="stylesheet" href="/assets/css/run-race.css" />
+{% assign race = site.data.run_experiments.race %}
 <section id="run-race" aria-labelledby="race-title" hidden>
   <h2 id="race-title">Race my past self</h2>
-  <p id="race-note"></p>
+  <p id="race-note">{{ race.note }} Positions between checkpoints are estimates.</p>
   <div class="race-controls">
     <button id="race-play" type="button">Play</button>
     <input type="range" id="race-clock" min="0" step="1" value="0" aria-label="Elapsed race time" />
-    <span id="race-time"></span>
+    <span id="race-time">0:00 / 00:00</span>
   </div>
   <div class="race-course">
     <div class="race-lane">
-      <div><b></b><span></span></div>
+      <div><b>{{ race.labels[0] }}</b><span>0.00 mi</span></div>
       <div class="race-track"></div>
     </div>
     <div class="race-lane">
-      <div><b></b><span></span></div>
+      <div><b>{{ race.labels[1] }}</b><span>0.00 mi</span></div>
       <div class="race-track"></div>
     </div>
-    <div class="race-profile" hidden>
-      <small></small>
+    <div class="race-profile"{% unless race.elevation %} hidden{% endunless %}>
+      <small>Elevation relative to the start</small>
       <div class="race-hill" aria-hidden="true"><span></span><span></span></div>
     </div>
     <div class="race-axis"><span>0 mi</span><span></span></div>
   </div>
-  <p id="race-gap"></p>
+  <p id="race-gap">Tied at 0.00 mi.</p>
   <details>
     <summary>Compare mile splits</summary>
     <table>

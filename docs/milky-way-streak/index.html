@@ -120,10 +120,10 @@
     <div class="night-panel">
       <div class="night-setting">
         <label for="line-second">Seconds into the exposure</label>
-        <output for="line-second"></output>
+        <output for="line-second">10.0 s</output>
       </div>
       <input type="range" id="line-second" min="0" max="20" step="0.2" value="10" />
-      <p class="night-readout" aria-live="polite"></p>
+      <p class="night-readout" aria-live="polite"><b>100%</b> of its usual brightness.</p>
     </div>
   </section>
   <p>A meteor flares and fades in a second or two while a plane’s flashing lights would leave a row of dots. This line starts sharply, stays about the same brightness, and stops sharply. The object was already moving when the shutter opened and was still moving when it closed. A satellite reflecting sunlight would look exactly like that.</p>
@@ -149,10 +149,10 @@
     <div class="night-panel">
       <div class="night-setting">
         <label for="aim-roll">Turn the map</label>
-        <output for="aim-roll"></output>
+        <output for="aim-roll">-18°</output>
         <input type="range" id="aim-roll" min="-40" max="40" step="1" />
       </div>
-      <p class="night-readout" aria-live="polite"></p>
+      <p class="night-readout" aria-live="polite"><b class="bad">2 of 74</b> bright stars line up.</p>
       <div class="night-buttons"><button type="button" class="night-go" id="aim-solve">Line it up for me</button></div>
     </div>
   </section>
@@ -186,7 +186,7 @@
         ></canvas>
         <div class="scrub"><input type="range" id="planet-day" aria-label="Evening in 2019" min="1" max="213" value="45" /></div>
       </div>
-      <p class="night-readout" aria-live="polite"></p>
+      <p class="night-readout" aria-live="polite"><strong>July 15, 2019.</strong> Jupiter misses its dot by <b class="bad">1.63°</b> and Saturn by <b class="bad">2.85°</b>.</p>
     </div>
   </section>
   <p>
@@ -220,15 +220,15 @@
       </div>
       <div class="night-setting">
         <label for="place-time">Time in Hawaii</label>
-        <output for="place-time"></output>
+        <output for="place-time">8:16 PM</output>
         <input type="range" id="place-time" min="0" max="90" value="76" />
       </div>
       <div class="night-setting">
         <label for="place-latitude">Latitude</label>
-        <output for="place-latitude"></output>
+        <output for="place-latitude">21.3° north</output>
         <input type="range" id="place-latitude" min="18" max="23" step="0.1" value="21.3" />
       </div>
-      <p class="night-readout" aria-live="polite"></p>
+      <p class="night-readout" aria-live="polite"><b class="bad">34 stars</b> in my photo would’ve been below the horizon. The typical star misses by <b class="bad">2.26 pixels</b>.</p>
       <div class="night-buttons">
         <button type="button" id="place-camera">Camera’s clock</button>
         <button type="button" class="night-go" id="place-best">Best fit</button>
@@ -269,7 +269,7 @@
         ></canvas>
         <div class="scrub"><input type="range" id="overhead-time" aria-label="Time the shutter opened" min="0" max="3030" /></div>
       </div>
-      <p class="night-readout" aria-live="polite"></p>
+      <p class="night-readout" aria-live="polite"><strong>8:16:38 PM.</strong> 16 objects in view. The closest, COSMOS 2251 DEB (36543), misses the line by <b class="bad">11°</b>.</p>
       <div class="night-buttons">
         <button type="button" id="overhead-camera">Camera’s clock</button>
         <button type="button" class="night-go" id="overhead-match">Closest match</button>
@@ -315,8 +315,10 @@
         <span class="line">Line in my photo</span><span class="line" style="--key: var(--mint)">Object 22220 from this spot</span
         ><span class="line" style="--key: var(--silver)">Latitude from the stars</span>
       </div>
-      <p class="night-readout" aria-live="polite"></p>
-      <div class="night-buttons" id="where-places"></div>
+      <p class="night-readout" aria-live="polite">From <strong>Honolulu</strong>, the object misses the line by <b class="bad">7.44°</b>.</p>
+      <div class="night-buttons" id="where-places">
+        <button type="button">Haleakalā</button><button type="button">Kīhei</button><button type="button">Mauna Kea</button><button type="button">Honolulu</button><button type="button">Līhuʻe</button>
+      </div>
     </div>
   </section>
   <p>Only a thin strip puts the object on the line. It crosses the latitude from the stars just off the south coast of Maui, about ten miles from the summit of Haleakalā. Haleakalā is the one place on the strip that fits.</p>
@@ -360,11 +362,13 @@
       <div class="night-key"><span style="--key: var(--mint)">Where the orbit puts it, one dot per second</span></div>
       <div class="night-setting">
         <label for="second-time">Seconds into the exposure</label>
-        <output for="second-time"></output>
+        <output for="second-time">10 s</output>
         <input type="range" id="second-time" min="0" max="20" step="1" value="10" />
       </div>
-      <p class="night-readout" aria-live="polite"></p>
-      <div class="night-buttons" id="second-orbits"></div>
+      <p class="night-readout" aria-live="polite">This orbit puts it <b>2,343 km</b> away and <b>6.4°</b> above the horizon.</p>
+      <div class="night-buttons" id="second-orbits">
+        <button type="button">All 49 sightings</button><button type="button">Only the 14 before the photo</button>
+      </div>
     </div>
   </section>
   <p>That orbit passes within 0.02° of both ends of the line. The rocket was about 2 seconds ahead of it. If I only use the 14 sightings from before the photo, the orbit misses by a quarter of a degree, which is half the width of the Moon.</p>
