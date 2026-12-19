@@ -240,9 +240,7 @@
 }
 .orbit-panel h2 {
   margin: 4px 0 -10px;
-  font:
-    600 0.94rem dm-sans,
-    sans-serif;
+  font: 600 0.94rem var(--text);
   letter-spacing: 0;
 }
 #orbit-errors {
