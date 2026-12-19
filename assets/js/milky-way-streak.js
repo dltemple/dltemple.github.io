@@ -11,6 +11,8 @@ const MONTHS = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const get = (id) => document.getElementById(id);
 const readout = (id) => get(id).closest(".night").querySelector(".night-readout");
+// Lets the page respond to taps and scrolling between long calculations.
+const breathe = () => new Promise((done) => setTimeout(done));
 const degrees = (n) => (n < 10 ? n.toFixed(2) : n.toFixed(0)) + "°";
 
 function surface(canvas, draw) {
@@ -459,11 +461,15 @@ function showAir(data) {
   update();
 }
 
-function showTraffic(data) {
+async function showTraffic(data) {
   const input = get("overhead-time");
   const traffic = astro.readTraffic(data);
   const nearest = (second) => traffic.during(second).reduce((best, object) => (object.miss < best.miss ? object : best), { miss: 180 });
-  const misses = Array.from({ length: traffic.length + 1 }, (_, second) => nearest(second).miss);
+  const misses = [];
+  for (let second = 0; second <= traffic.length; second++) {
+    if (second % 400 === 0) await breathe();
+    misses.push(nearest(second).miss);
+  }
   const secondOf = (date) => Math.round((date - traffic.from) * 86400);
   let objects = [];
   let best;
@@ -689,7 +695,10 @@ async function load(url) {
 try {
   const [data, second] = await Promise.all([load(get("streak-data").href), load(get("second-data").href)]);
   for (const panel of document.querySelectorAll(".night")) panel.hidden = false;
-  for (const show of [showBrightness, showStarMap, showPlanets, showAir, showTraffic, showMap]) show(data);
+  for (const show of [showBrightness, showStarMap, showPlanets, showAir, showTraffic, showMap]) {
+    await show(data);
+    await breathe();
+  }
   showSecond(second);
 } catch (error) {
   get("streak-failure").hidden = false;
