@@ -29,6 +29,11 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    {%- comment %} Every page uses these three above the fold. {% endcomment %}
+    {% assign fonts = 'dm-sans-latin-400-normal,dm-sans-latin-600-normal,instrument-serif-latin-400-normal' | split: ',' %}
+    {% for font in fonts %}
+      <link rel="preload" href="/assets/fonts/{{ font }}.woff2" as="font" type="font/woff2" crossorigin>
+    {% endfor %}
     <link rel="stylesheet" href="/assets/css/temple.css">
     {% if page.demo %}
       <link rel="stylesheet" href="/assets/css/{{ page.demo }}.css">
