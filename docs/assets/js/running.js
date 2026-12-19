@@ -109,7 +109,7 @@
     const minutes = Math.round(row.seconds / 60);
     showDistance(row);
     get("#period").textContent = selected >= 0 ? range(selected) : current ? "Jan 1 – " + endDate : String(year);
-    get("#run-source").textContent = current ? "Watch timer and estimated elevation gain." : "Distance, time, and elevation gain from Strava.";
+    get("#run-source").textContent = current ? "Watch time and estimated elevation gain, from Strava." : "Distance, time, and elevation gain from Strava.";
     const stats = [
       [row.runs, "logged runs"],
       [Math.floor(minutes / 60) + "h " + (minutes % 60) + "m", current ? "watch time" : "Strava time"],
