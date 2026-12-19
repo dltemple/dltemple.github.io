@@ -36,7 +36,7 @@ main:has(.research) {
   background: #e7efeb;
   border-color: var(--teal);
 }
-.paper:not([hidden]) {
+.paper {
   max-width: none;
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
@@ -45,6 +45,9 @@ main:has(.research) {
   grid-template-rows: min-content 1fr auto;
   align-items: start;
   scroll-margin-top: 116px;
+}
+.paper[hidden] {
+  display: none;
 }
 .paper h2 {
   grid-area: title;
@@ -143,7 +146,7 @@ main:has(.research) {
 .tracking-pair div + div span {
   background-position-y: bottom;
 }
-.frame-controls:not([hidden]),
+.frame-controls,
 .trace-controls {
   display: flex;
   align-items: center;
@@ -198,7 +201,7 @@ main:has(.research) {
   .paper-list small {
     font-size: 0.7rem;
   }
-  .paper:not([hidden]) {
+  .paper {
     grid-template-columns: 1fr;
     grid-template-areas: "title" "viewer" "story" "cite";
     gap: 0;
@@ -235,6 +238,18 @@ main:has(.research) {
   gap: 8px;
   margin-bottom: 14px;
   font-weight: 600;
+}
+/* These hold their place until the script is ready, so the figure below doesn't jump. */
+:is(.preview-controls, .frame-controls)[hidden] {
+  visibility: hidden;
+}
+@media (scripting: none) {
+  :is(.preview-controls, .frame-controls)[hidden] {
+    display: none;
+  }
+  .paper[hidden] {
+    display: grid;
+  }
 }
 .preview-controls button {
   min-width: 72px;

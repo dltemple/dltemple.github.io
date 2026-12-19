@@ -77,14 +77,12 @@
   document.querySelector(".trace-game").hidden = false;
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  function preview(figure, title, length, render) {
+  function preview(figure, length, render) {
     const view = figure.closest(".paper-view");
-    const toolbar = document.createElement("div");
-    toolbar.className = "preview-controls";
-    const button = document.createElement("button");
-    button.type = "button";
-    toolbar.append(title, button);
-    view.prepend(toolbar);
+    const toolbar = view.querySelector(".preview-controls");
+    const button = toolbar.querySelector("button");
+    const title = toolbar.firstChild.textContent;
+    toolbar.hidden = false;
 
     const note = view.querySelector("[aria-live]");
     let playing = !reducedMotion.matches;
@@ -147,13 +145,13 @@
     sync();
   }
 
-  preview(document.querySelector(".tracking-pair"), "Intelsat-29e", 18000, (progress) => {
+  preview(document.querySelector(".tracking-pair"), 18000, (progress) => {
     const index = Math.min(steps.length - 1, Math.floor(progress * steps.length));
     if (steps[index].getAttribute("aria-pressed") !== "true") showFrame(index);
   });
 
   const pairView = document.querySelector(".trace-pair");
-  preview(pairView, "Trace reveal", 2200, (progress) => {
+  preview(pairView, 2200, (progress) => {
     pairView.style.setProperty("--reveal", progress * 100 + "%");
   });
 
@@ -161,7 +159,7 @@
     const sample = document.querySelector("#gan-sample");
     if (!sample.oninput) return;
     const count = Number(sample.max);
-    preview(document.querySelector(".gan-picker"), "Generated samples", count * 480, (progress) => {
+    preview(document.querySelector(".gan-picker"), count * 480, (progress) => {
       const step = Math.min(count, 1 + Math.floor(progress * count));
       if (step === sample.valueAsNumber) return;
       sample.value = step;

@@ -21,9 +21,10 @@ description: Explore the telescope images and orbit plots from my three AMOS con
     </nav>
     {% for paper in site.data.amos %}
       {% assign pdf = '/assets/pdf/amos_' | append: paper.year | append: '_temple.pdf' %}
-      <article class="paper" id="amos-{{ paper.year }}" aria-labelledby="question-{{ paper.year }}">
+      <article class="paper" id="amos-{{ paper.year }}" aria-labelledby="question-{{ paper.year }}"{% unless forloop.first %} hidden{% endunless %}>
         <h2 id="question-{{ paper.year }}">{{ paper.question }}</h2>
         <div class="paper-view">
+          <div class="preview-controls" hidden>{{ paper.preview }}<button type="button">Pause</button></div>
           {% include {{ paper.viewer }} %}
           <div class="paper-credit">
             <a href="{{ pdf }}#page={{ paper.page }}">{{ paper.source }} · p. {{ paper.page }} ↗</a>

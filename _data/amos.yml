@@ -8,6 +8,7 @@
   source: Figures 12–13
   page: 7
   viewer: tracker-frames.html
+  preview: Intelsat-29e
 - year: 2018
   topic: Synthetic images
   question: How do you train on something you rarely see?
@@ -18,6 +19,7 @@
   source: Figure 7
   page: 5
   viewer: gan-samples.html
+  preview: Generated samples
 - year: 2017
   topic: Orbital maneuvers
   question: Can you tell from a few lines whether a satellite maneuvered?
@@ -28,3 +30,4 @@
   source: Traces and Table 1
   page: 6
   viewer: trace-pairs.html
+  preview: Trace reveal
