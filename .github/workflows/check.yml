@@ -1,0 +1,15 @@
+name: Check website
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7
+        with:
+          bundler-cache: true
+      - run: python3 _scripts/snapshot.py
+      - run: git diff --exit-code -- docs ':!docs/feed.xml'
+      - run: test -z "$(git ls-files --others --exclude-standard docs)"
