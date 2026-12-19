@@ -19,12 +19,14 @@
       </label>
       <p>Select an area. Each shows my average pace and conditions there.</p>
     </div>
-    <div id="weather-location" role="group" aria-label="Location"></div>
+    <div id="weather-location" role="group" aria-label="Location">
+      {% for group in weather.groups %}<button type="button"><b>{{ group.name }}</b><span>0:00/mi · 00°F</span><small>{{ group.n }} runs</small></button>{% endfor %}
+    </div>
     <div aria-live="polite" aria-atomic="true">
-      <h3 id="weather-contrast"></h3>
+      <h3 id="weather-contrast">When temperature is 10°F higher</h3>
       <div class="weather-estimates">
-        <div id="weather-raw"></div>
-        <div id="weather-adjusted"></div>
+        <div id="weather-raw"><b>Unadjusted</b><strong>+0.0 s/mi · slower</strong><span>95% interval +0.0 to +00.0</span><span>r = +0.00 · 000 runs</span></div>
+        <div id="weather-adjusted"><b>Adjusted</b><strong>+0.0 s/mi · slower</strong><span>95% interval +0.0 to +0.0</span><span>r = +0.00 · 000 runs</span></div>
       </div>
     </div>
     <table id="weather-chart">
@@ -33,15 +35,17 @@
       </caption>
       <thead>
         <tr>
-          <th scope="col" id="weather-axis"></th>
+          <th scope="col" id="weather-axis">Temp.</th>
           <td aria-hidden="true">
-            <div class="weather-scale"><span id="weather-fast"></span><span id="weather-slow"></span></div>
+            <div class="weather-scale"><span id="weather-fast">0:00</span><span id="weather-slow">0:00</span></div>
           </td>
           <th scope="col">min/mi</th>
           <th scope="col">Runs</th>
         </tr>
       </thead>
-      <tbody></tbody>
+      <tbody>
+        {% for bin in weather.groups[0].metrics.temp.bins %}<tr><th scope="row">{{ bin.x | round: 1 }}°F</th><td aria-hidden="true"></td><td>0:00</td><td>{{ bin.n }}</td></tr>{% endfor %}
+      </tbody>
     </table>
     <details>
       <summary>How I compare runs</summary>

@@ -107,8 +107,8 @@
     </div>
     <table>
       <caption>
-        <b id="lsq-caption"></b>
-        <span id="lsq-context"></span>
+        <b id="lsq-caption">Radial · Root mean square error (cm)</b>
+        <span id="lsq-context">207 forecasts · One orbit ahead</span>
       </caption>
       <thead>
         <tr>
@@ -118,8 +118,12 @@
           <th scope="col" aria-label="Physics plus GRU">+ GRU</th>
         </tr>
       </thead>
-      <tbody id="lsq-total" aria-live="polite" aria-atomic="true"></tbody>
-      <tbody id="lsq-days"></tbody>
+      <tbody id="lsq-total" aria-live="polite" aria-atomic="true">
+        <tr><th scope="row">All days</th><td></td><td></td><td></td></tr>
+      </tbody>
+      <tbody id="lsq-days">
+        <tr><th scope="row">&nbsp;</th><td></td><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td><td></td></tr>
+      </tbody>
     </table>
     <p>Shorter bars mean lower error. Ridge is a linear model. GRU is a recurrent neural network. Both add a correction to the physics forecast.</p>
   </section>

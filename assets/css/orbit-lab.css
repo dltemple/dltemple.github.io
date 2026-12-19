@@ -1,4 +1,4 @@
-.orbit-console:not([hidden]) {
+.orbit-console {
   --silver: #cfdbf3;
   --gold: #ffbe60;
   --mint: #77f8de;
@@ -251,7 +251,7 @@
 }
 /* Give the view more room than the text around it. */
 @media (min-width: 1100px) {
-  .orbit-console:not([hidden]) {
+  .orbit-console {
     --wide: min(1360px, 100vw - 64px);
     width: var(--wide);
     margin-left: calc(50% - var(--wide) / 2);
@@ -262,7 +262,7 @@
   }
 }
 @media (max-width: 850px) {
-  .orbit-console:not([hidden]) {
+  .orbit-console {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "select" "stage" "ground" "sensor" "panel";
   }
@@ -294,7 +294,7 @@
   }
 }
 @media (max-width: 600px) {
-  .orbit-console:not([hidden]) {
+  .orbit-console {
     margin-inline: calc(50% - 50vw);
     border-radius: 0;
   }

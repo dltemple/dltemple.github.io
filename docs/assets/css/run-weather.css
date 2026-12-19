@@ -11,7 +11,7 @@
   margin: 20px 0 12px;
   padding: clamp(14px, 4vw, 32px);
 }
-#run-weather [hidden] {
+#run-weather .experiment [hidden] {
   display: none;
 }
 .weather-controls,

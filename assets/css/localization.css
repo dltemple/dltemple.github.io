@@ -1,4 +1,4 @@
-.locator:not([hidden]) {
+.locator {
   display: grid;
   grid-template-columns: 1.23fr 1fr;
   scroll-margin-top: 16px;
@@ -169,7 +169,7 @@
   height: 28px;
 }
 @media (max-width: 860px) {
-  .locator:not([hidden]) {
+  .locator {
     grid-template-columns: 1fr;
   }
   .locator-map {

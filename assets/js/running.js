@@ -13,7 +13,6 @@
   const combined = { runs: 0, meters: 0 };
   if (firstYear < currentYear) {
     yearSelect.add(new Option("All years", "all"));
-    get("#compare-years").hidden = false;
   }
   for (let year = currentYear; year >= firstYear; year--) {
     const total = { runs: 0, meters: 0, seconds: 0, feet: 0, graded: 0 };
@@ -42,9 +41,9 @@
       selected = selected === i ? -1 : i;
       render();
     };
-    get(".run-chart").append(button);
     return button;
   });
+  get(".run-chart").replaceChildren(...buttons);
 
   const metersPerUnit = () => (unit === "mi" ? 1609.344 : 1000);
   function measures(row) {

@@ -1,4 +1,4 @@
-.pendulum:not([hidden]) {
+.pendulum {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   font-size: 0.94rem;
@@ -120,7 +120,7 @@
   padding: 8px 0;
 }
 @media (max-width: 760px) {
-  .pendulum:not([hidden]) {
+  .pendulum {
     grid-template-columns: 1fr;
   }
   .pendulum-stage,

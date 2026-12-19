@@ -7,8 +7,25 @@ main:has(#running) {
   font-variant-numeric: tabular-nums;
   --wash: #edf5f3;
 }
-#running [hidden] {
+#running [hidden]:not(#run-history) {
   display: none;
+}
+/* The text line shows until the chart is ready. It takes no space, and the chart already has its own. */
+#run-fallback {
+  position: absolute;
+}
+:is(#run-history, #run-race)[hidden] {
+  display: block;
+  visibility: hidden;
+}
+@media (scripting: none) {
+  #run-fallback {
+    position: static;
+  }
+  :is(#run-history, #run-race)[hidden],
+  #run-source {
+    display: none;
+  }
 }
 .run-heading,
 .run-tools,

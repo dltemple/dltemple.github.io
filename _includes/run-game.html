@@ -1,20 +1,23 @@
 <link rel="stylesheet" href="/assets/css/run-game.css" />
 <script defer src="/assets/js/run-game.js"></script>
+{% assign game = site.data.run_experiments.game %}
 <section id="run-game" aria-labelledby="guess-title">
   <h2 id="guess-title">Can you predict my next three miles?</h2>
   <p>Guess my average pace for miles 4–6, including stops. For a second guess, take a look at the hills.</p>
   <noscript>Enable JavaScript to play.</noscript>
   <div class="experiment" hidden>
     <div class="guess-round">
-      <select id="guess-set" aria-label="Choose a set of runs">
+      <select id="guess-set" aria-label="Choose a set of runs"{% if game.future.size == 0 %} hidden{% endif %}>
         <option value="test">Original test</option>
         <option value="future">Future runs</option>
       </select>
-      <span id="guess-progress"></span>
+      <span id="guess-progress">Run 1 of {{ game.test.size }}</span>
     </div>
     <div id="guess-board">
-      <ol id="guess-splits" aria-label="Elapsed mile splits"></ol>
-      <p id="guess-caption"></p>
+      <ol id="guess-splits" aria-label="Elapsed mile splits">
+        {% for mile in (1..6) %}<li><span>Mile {{ mile }}</span><strong>?</strong></li>{% endfor %}
+      </ol>
+      <p id="guess-caption">Opening average 0:00/mi.</p>
       <form id="guess-form">
         <label for="guess-pace">Your guess in min/mi (6:30 or 630)</label>
         <input id="guess-pace" type="text" placeholder="m:ss" inputmode="numeric" required autocomplete="off" />

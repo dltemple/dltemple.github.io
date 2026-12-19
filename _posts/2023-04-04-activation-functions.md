@@ -25,32 +25,32 @@ Let’s say that we are training a neural network to predict the color of a pixe
   <div class="activation-controls">
     <div class="activation-slot">
       <label class="activation-first"><select aria-label="First function, solid line"></select></label>
-      <label class="activation-parameter"><span></span><input type="range"><span></span></label>
+      <label class="activation-parameter"><span>Cycles n</span><input type="range"><span>2</span></label>
     </div>
     <div class="activation-slot">
       <label class="activation-second"><select aria-label="Second function, dashed line"></select></label>
-      <label class="activation-parameter"><span></span><input type="range"><span></span></label>
+      <label class="activation-parameter"><span>Scale ω</span><input type="range"><span>0.6</span></label>
     </div>
     <label class="activation-input" for="activation-x">
       Input <i>x</i>
       <input id="activation-x" type="range" min="-5" max="5" step="0.01" value="3" aria-label="Input x">
-      <span></span>
+      <span>3</span>
     </label>
   </div>
   <div class="activation-charts">
     <div>
       <div class="activation-metric">
         <strong>Output <i>f(x)</i></strong>
-        <span class="activation-first"></span>
-        <span class="activation-second"></span>
+        <span class="activation-first">0</span>
+        <span class="activation-second">0.7937</span>
       </div>
       <canvas aria-hidden="true"></canvas>
     </div>
     <div>
       <div class="activation-metric">
         <strong>Slope <i>f′(x)</i></strong>
-        <span class="activation-first"></span>
-        <span class="activation-second"></span>
+        <span class="activation-first">0</span>
+        <span class="activation-second">2.5551</span>
       </div>
       <canvas aria-hidden="true"></canvas>
     </div>

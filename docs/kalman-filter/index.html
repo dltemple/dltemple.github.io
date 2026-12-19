@@ -103,7 +103,7 @@
       <canvas role="img" aria-label="Location probability map. North is up. Brighter colors mark more likely locations."></canvas>
       <span class="station-c" aria-hidden="true">C</span>
     </div>
-    <div class="locator-status" aria-live="polite"></div>
+    <div class="locator-status" aria-live="polite">B reads 51.8 m. Mean (18.2, 0) m.</div>
   </div>
   <div class="locator-panel">
     <fieldset class="locator-steps">
@@ -116,15 +116,15 @@
     <fieldset class="locator-models">
       <legend>Choose a probability map</legend>
       <div aria-hidden="true"><span>Map</span><span>North</span><span>Error</span></div>
-      <label><input name="model" type="radio" value="grid" checked="" /><span>Bayes grid</span><span></span><span></span></label>
-      <label><input name="model" type="radio" value="ekf" /><span>Extended KF</span><span></span><span></span></label>
-      <label><input name="model" type="radio" value="ukf" /><span>Unscented KF</span><span></span><span></span></label>
+      <label><input name="model" type="radio" value="grid" checked="" /><span>Bayes grid</span><span>50.0%</span><span>39.1 m</span></label>
+      <label><input name="model" type="radio" value="ekf" /><span>Extended KF</span><span>50.0%</span><span>39.0 m</span></label>
+      <label><input name="model" type="radio" value="ukf" /><span>Unscented KF</span><span>50.0%</span><span>39.0 m</span></label>
     </fieldset>
-    <label for="stationY">Station C <span></span></label>
+    <label for="stationY">Station C <span>65 m north</span></label>
     <input id="stationY" type="range" min="-65" max="65" value="65" />
-    <label for="priorY">Initial guess <span></span></label>
+    <label for="priorY">Initial guess <span>On the line</span></label>
     <input id="priorY" type="range" min="-25" max="25" value="0" />
-    <label for="noise">Range uncertainty <span></span></label>
+    <label for="noise">Range uncertainty <span>3 m</span></label>
     <input id="noise" type="range" min="2" max="10" value="3" />
     <button type="button">Reset</button>
   </div>
@@ -178,18 +178,18 @@
       <span class="radar-smoothed">Smoother</span>
     </div>
     <canvas role="img" aria-label="Simulated range over time. The balloon moves away, turns during a wind shift from 35 to 45 seconds, then drifts back. Use the time slider to inspect each reading."></canvas>
-    <label class="radar-time" for="radar-second">Inspect time <span aria-hidden="true" id="radar-time-value"></span></label>
+    <label class="radar-time" for="radar-second">Inspect time <span aria-hidden="true" id="radar-time-value">45 s</span></label>
     <input type="range" id="radar-second" min="0" max="80" value="45" />
-    <div id="radar-step" aria-live="polite" aria-atomic="true"></div>
+    <div id="radar-step" aria-live="polite" aria-atomic="true">The filter predicts 216.7 m. Radar reads 195.8 m. A gain of 19.2% gives an estimate of 212.6 m. The true range is 205.0 m.</div>
   </div>
   <div class="radar-settings">
     <div>
-      <label for="radar-noise">Radar noise <span aria-hidden="true" id="radar-noise-value"></span></label>
+      <label for="radar-noise">Radar noise <span aria-hidden="true" id="radar-noise-value">14 m</span></label>
       <input type="range" id="radar-noise" min="2" max="25" value="14" aria-describedby="radar-noise-help" />
       <div id="radar-noise-help">I use this standard deviation to simulate the readings and to weight them in the filter.</div>
     </div>
     <div>
-      <label for="radar-accel">Acceleration uncertainty <span aria-hidden="true" id="radar-accel-value"></span></label>
+      <label for="radar-accel">Acceleration uncertainty <span aria-hidden="true" id="radar-accel-value">0.32 m/s²</span></label>
       <input type="range" id="radar-accel" min="-2" max="1" step="0.05" value="-0.5" aria-describedby="radar-accel-help" />
       <div id="radar-accel-help">Higher values let a new reading change the velocity estimate more.</div>
     </div>
@@ -200,9 +200,9 @@
           <tr><td></td><th scope="col">Observed</th><th scope="col" class="radar-gap">Gap</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Radar</th><td id="radar-raw-error"></td><td class="radar-gap">N/A</td></tr>
-          <tr class="radar-estimate"><th scope="row">Filter</th><td id="radar-filter-error"></td><td class="radar-gap" id="radar-filter-gap"></td></tr>
-          <tr class="radar-smoothed"><th scope="row">Smoother</th><td id="radar-smooth-error"></td><td class="radar-gap" id="radar-smooth-gap"></td></tr>
+          <tr><th scope="row">Radar</th><td id="radar-raw-error">13.9 m</td><td class="radar-gap">N/A</td></tr>
+          <tr class="radar-estimate"><th scope="row">Filter</th><td id="radar-filter-error">6.2 m</td><td class="radar-gap" id="radar-filter-gap"></td></tr>
+          <tr class="radar-smoothed"><th scope="row">Smoother</th><td id="radar-smooth-error">5.9 m</td><td class="radar-gap" id="radar-smooth-gap"></td></tr>
         </tbody>
       </table>
     </div>

@@ -63,5 +63,6 @@
     panel.addEventListener("change", () => render(records));
   } catch {
     document.getElementById("lsq-failure").hidden = false;
+    panel.style.display = "none";
   }
 })();

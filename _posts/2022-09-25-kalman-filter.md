@@ -62,18 +62,18 @@ I simulated a weather balloon drifting away from a radar station and then back t
       <span class="radar-smoothed">Smoother</span>
     </div>
     <canvas role="img" aria-label="Simulated range over time. The balloon moves away, turns during a wind shift from 35 to 45 seconds, then drifts back. Use the time slider to inspect each reading."></canvas>
-    <label class="radar-time" for="radar-second">Inspect time <span aria-hidden="true" id="radar-time-value"></span></label>
+    <label class="radar-time" for="radar-second">Inspect time <span aria-hidden="true" id="radar-time-value">45 s</span></label>
     <input type="range" id="radar-second" min="0" max="80" value="45">
-    <div id="radar-step" aria-live="polite" aria-atomic="true"></div>
+    <div id="radar-step" aria-live="polite" aria-atomic="true">The filter predicts 216.7 m. Radar reads 195.8 m. A gain of 19.2% gives an estimate of 212.6 m. The true range is 205.0 m.</div>
   </div>
   <div class="radar-settings">
     <div>
-      <label for="radar-noise">Radar noise <span aria-hidden="true" id="radar-noise-value"></span></label>
+      <label for="radar-noise">Radar noise <span aria-hidden="true" id="radar-noise-value">14 m</span></label>
       <input type="range" id="radar-noise" min="2" max="25" value="14" aria-describedby="radar-noise-help">
       <div id="radar-noise-help">I use this standard deviation to simulate the readings and to weight them in the filter.</div>
     </div>
     <div>
-      <label for="radar-accel">Acceleration uncertainty <span aria-hidden="true" id="radar-accel-value"></span></label>
+      <label for="radar-accel">Acceleration uncertainty <span aria-hidden="true" id="radar-accel-value">0.32 m/s²</span></label>
       <input type="range" id="radar-accel" min="-2" max="1" step="0.05" value="-0.5" aria-describedby="radar-accel-help">
       <div id="radar-accel-help">Higher values let a new reading change the velocity estimate more.</div>
     </div>
@@ -84,9 +84,9 @@ I simulated a weather balloon drifting away from a radar station and then back t
           <tr><td></td><th scope="col">Observed</th><th scope="col" class="radar-gap">Gap</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Radar</th><td id="radar-raw-error"></td><td class="radar-gap">N/A</td></tr>
-          <tr class="radar-estimate"><th scope="row">Filter</th><td id="radar-filter-error"></td><td class="radar-gap" id="radar-filter-gap"></td></tr>
-          <tr class="radar-smoothed"><th scope="row">Smoother</th><td id="radar-smooth-error"></td><td class="radar-gap" id="radar-smooth-gap"></td></tr>
+          <tr><th scope="row">Radar</th><td id="radar-raw-error">13.9 m</td><td class="radar-gap">N/A</td></tr>
+          <tr class="radar-estimate"><th scope="row">Filter</th><td id="radar-filter-error">6.2 m</td><td class="radar-gap" id="radar-filter-gap"></td></tr>
+          <tr class="radar-smoothed"><th scope="row">Smoother</th><td id="radar-smooth-error">5.9 m</td><td class="radar-gap" id="radar-smooth-gap"></td></tr>
         </tbody>
       </table>
     </div>

@@ -3,7 +3,7 @@
   margin-inline: auto;
   scroll-margin-top: 24px;
 }
-#run-game [hidden] {
+#run-game .experiment [hidden] {
   display: none;
 }
 #run-game h2 {

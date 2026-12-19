@@ -9,13 +9,13 @@
     </select>
     <label for="sky-seconds">Exposure</label>
     <input type="range" id="sky-seconds" min="1" max="60" value="20" />
-    <span class="exposure-time" aria-hidden="true"></span>
+    <span class="exposure-time" aria-hidden="true">20 s</span>
   </div>
   <div class="exposure-sky">
     <canvas role="img" aria-label="Simulated exposure" aria-describedby="sky-result"></canvas>
     <span aria-hidden="true">Satellite</span>
   </div>
-  <p id="sky-result" aria-live="polite"></p>
+  <p id="sky-result" aria-live="polite">The satellite stays sharp. The stars trail 300 arcseconds.</p>
   <p>
     This simulated view spans 1° near the celestial equator. As Earth turns, stars drift about 15 arcseconds per second. An ideal geostationary
     satellite stays over one spot on Earth. Brightness and colors are illustrative.
