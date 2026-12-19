@@ -54,9 +54,7 @@
   min-height: 44px;
   border: 1px solid #a7a397;
   border-radius: 7px;
-  font:
-    1rem dm-sans,
-    sans-serif;
+  font: 1rem var(--text);
   text-align: center;
 }
 .trial-plots p,

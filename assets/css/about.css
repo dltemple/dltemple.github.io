@@ -194,9 +194,7 @@ html {
   border-radius: 7px;
   background: #fdf9ee;
   color: #7d2a11;
-  font:
-    600 1.1rem/1.3 dm-sans,
-    sans-serif;
+  font: 600 1.1rem/1.3 var(--text);
   cursor: pointer;
 }
 .records button:hover {
