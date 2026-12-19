@@ -1,0 +1,101 @@
+---
+layout: default
+feed:
+  excerpt_only: true
+preview:
+  image: radar-study.png
+  alt: Each dot shows the error on one simulated balloon flight. Smoothing made 434 of 1,000 tracks worse.
+title: When do later readings make tracking worse?
+permalink: /radar-study/
+description: Compare a Kalman filter with a smoother over 1,000 simulated radar blackouts. Pick any trial and follow the balloon through the missing readings.
+---
+<link rel="stylesheet" href="/assets/css/radar-study.css">
+<script type="module" src="/assets/js/radar-study.js"></script>
+<article class="interactive">
+  <div class="post-meta"><a href="/experiments/#tracking">← Experiments</a><a href="/about/" rel="author">Dwight Temple</a><time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%B %-d, %Y' }}</time></div>
+  <h1>{{ page.title }}</h1>
+  <p>In this example, we are tracking a <a href="/kalman-filter/#balloon">simulated weather balloon</a> with a radar, and 11 of the readings go missing right as the balloon turns around. The <b>Kalman filter</b> estimates the range as each observation arrives. The <b>smoother</b> goes back over the entire track and revises those estimates using the later observations. Intuitively, more information should result in a better estimate of where the balloon was. To test this, I simulated the same path 1,000 times with different noise.</p>
+  <section class="experiment radar-trials" aria-label="Compare 1,000 simulated flights" hidden>
+    <div class="trial-settings">
+      <label
+        >Flight path
+        <select id="flight-path">
+          <option value="turn">Turn back</option>
+          <option value="straight">Fly straight</option>
+        </select>
+      </label>
+      <label
+        >Missing readings
+        <select id="flight-gap">
+          <option>3</option>
+          <option>7</option>
+          <option selected>11</option>
+          <option>21</option>
+          <option>31</option>
+        </select>
+      </label>
+      <label
+        >Radar noise
+        <select id="flight-noise">
+          <option value="2">2 m</option>
+          <option value="7">7 m</option>
+          <option value="14" selected>14 m</option>
+          <option value="25">25 m</option>
+        </select>
+      </label>
+      <button type="button" id="flight-reset">Reset</button>
+    </div>
+    <div class="trial-summary" aria-live="polite" aria-atomic="true">
+      <span>Filter error <b id="pooled-filter"></b></span>
+      <span>Smoother error <b id="pooled-smoother"></b></span>
+      <span>Smoother worse <b id="trials-worse"></b></span>
+      <span>More than double <b id="trials-doubled"></b></span>
+    </div>
+    <div class="trial-plots">
+      <div>
+        <h2>All 1,000 trials</h2>
+        <p id="scatter-help">Above the diagonal, smoothing hurt. Below it, smoothing helped. Tap a dot or enter a trial number to replay the turn.</p>
+        <canvas
+          id="trial-scatter"
+          role="img"
+          aria-label="Filter error across, smoother error up, both in meters."
+          aria-describedby="scatter-help"
+        ></canvas>
+        <p id="trial-bias" aria-live="polite"></p>
+      </div>
+      <div>
+        <h2><label for="trial-index">Trial</label> <input id="trial-index" type="number" inputmode="numeric" min="1" max="1000" value="1"></h2>
+        <p id="trial-result" aria-live="polite"></p>
+        <div class="trial-key" aria-hidden="true"><span>True range</span><span>Radar</span><span>Filter</span><span>Smoother</span></div>
+        <canvas
+          id="trial-path"
+          role="img"
+          aria-label="Range over time. Shading marks the gap. Use the time slider to inspect the readings and estimates."
+        ></canvas>
+        <div class="trial-time">
+          <button type="button" id="flight-play">Play</button>
+          <input id="flight-second" type="range" min="0" max="80" value="40" aria-label="Time into flight" aria-describedby="trial-reading">
+          <span aria-hidden="true"></span>
+        </div>
+        <p id="trial-reading"></p>
+      </div>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to inspect the individual trials.</noscript>
+  <h2>Why the smoother missed the turn</h2>
+  <p>Overall, smoothing decreased the root mean square error (RMSE) during the gap from <strong>16.3 m to 13.4 m</strong>. This is cool, but it is only part of the story. <strong>434 of the 1,000 trials</strong> actually got worse, and for 60 of those the error more than doubled.</p>
+  <p>Trial 1 is the example from my Kalman filter post. With no observations coming in, the filter continues to propagate the last velocity it estimated, for an RMSE of 8.9 m. The smoother has the benefit of knowing the balloon came back, and as a result it rounds off the peak, for an RMSE of 22.1 m.</p>
+  <p>To isolate the turn, I removed it and used the same noise draws. At 40 seconds, the smoother underestimated the range by 0.1 m on average, as opposed to 14.9 m at the peak of the turn. Our underlying model assumes that the changes in velocity are independent of each other. A balloon that is slowing down steadily for ten seconds does not satisfy that assumption.</p>
+  <p>Even with a straight path, 191 of the 1,000 trials got worse. On the other hand, with the turn and a more precise radar (2 m of noise), smoothing improved all 1,000 trials, although the peak is still underestimated by 6.2 m on average.</p>
+  <h2>Run the comparison</h2>
+  <p>For this simulation, the radar takes one reading per second from 0 to 80 s, and by default, the readings from 35 through 45 s are hidden. The default observation noise is Gaussian with a standard deviation of 14 m, which is also what the filter is given. The acceleration uncertainty is 0.32 m/s². The random draws for each trial stay the same when you change a setting.</p>
+  <p>The overall error is pooled over all of the missing seconds in all of the trials. The counts compare the filter and smoother within each individual trial.</p>
+  <p>The estimate of 43.4% has a standard error of about 1.6 percentage points, which only accounts for the measurement noise on this one path. A different turn or a gap elsewhere in the flight could change the result.</p>
+  <p>To run the four comparisons, use Node.js from the root of the site repository.</p>
+  <pre><code>node _scripts/radar-study.mjs</code></pre>
+  <p>
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/radar-core.mjs">Simulation and scoring</a> ·
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/radar-study.mjs">Runner</a> ·
+    <a href="/kalman-filter/#balloon">Original experiment and assumptions</a>
+  </p>
+</article>

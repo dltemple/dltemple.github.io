@@ -1,0 +1,42 @@
+<link rel="stylesheet" href="/assets/css/flag-budget.css" />
+<script defer src="/assets/js/flag-budget.js"></script>
+<section class="experiment flag-budget" aria-label="Compare card fraud models">
+  <div class="flag-setting">
+    <label for="flag-count">Transactions flagged</label>
+    <span>100% of the original count</span>
+    <input type="range" id="flag-count" min="5" max="150" step="5" value="100" hidden />
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <table>
+      <caption>
+        At each setting, all three models flag the same number of transactions. The previous model sets the scale for the bars. Percentages show the
+        change from that baseline.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th scope="col">Fraud dollars</th>
+          <th scope="col">Fraud count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Previous</th>
+          <td>Baseline</td>
+          <td>Baseline</td>
+        </tr>
+        <tr class="flag-weighted">
+          <th scope="row">Dollar weighting</th>
+          <td style="--ratio: 1.294">+29.4%</td>
+          <td style="--ratio: 1.032">+3.2%</td>
+        </tr>
+        <tr class="flag-history">
+          <th scope="row">Dollar weighting + recent history</th>
+          <td style="--ratio: 1.318">+31.8%</td>
+          <td style="--ratio: 1.061">+6.1%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Calculated from rounded results on past transactions. <a href="https://builders.ramp.com/post/sequence-aware-card-fraud">Ramp, Figure 7</a></p>
+</section>

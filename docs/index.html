@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+
+      Dwight Temple
+    </title>
+    <meta name="description" content="Interactive simulations, research papers, essays, and photos by Dwight Temple, a machine learning engineer at Ramp.">
+    <link rel="canonical" href="https://www.dwght.com/">
+    <meta property="og:site_name" content="Dwight Temple">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.dwght.com/">
+    <meta property="og:title" content="Dwight Temple">
+    <meta name="author" content="Dwight Temple">
+    <meta property="og:description" content="Interactive simulations, research papers, essays, and photos by Dwight Temple, a machine learning engineer at Ramp.">
+    <meta property="og:image" content="https://www.dwght.com/assets/share/dwight-temple.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dwight Temple on the black sand beach in Vík, Iceland.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@dwight_temple_">
+    <meta name="twitter:image" content="https://www.dwght.com/assets/share/dwight-temple.png">
+    <meta name="twitter:image:alt" content="Dwight Temple on the black sand beach in Vík, Iceland.">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    <link rel="stylesheet" href="/assets/css/temple.css">
+
+      <script async data-goatcounter="https://dwight.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <nav aria-label="Main">
+        <a
+          href="/about/"
+
+          >About</a
+        >
+        <a
+          href="/experiments/"
+
+          >Experiments</a
+        >
+        <a
+          href="/blog/"
+
+          >Writing</a
+        >
+        <a
+          href="/publications/"
+
+          >Papers</a
+        >
+        <a
+          href="/running/"
+
+          >Running</a
+        >
+        <a
+          href="/photos/"
+
+          >Photos</a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <link rel="stylesheet" href="/assets/css/notebook.css" />
+<section class="intro">
+  <h1>Dwight <i>Temple</i></h1>
+  <div class="bio">
+    <p class="claim">I find something niche and obsess over it until I figure it out, like <a href="/milky-way-streak/">what flew through this photo</a>.</p>
+    <p>I’m a staff machine learning engineer at <a href="#ramp-work">Ramp</a>. I helped build the model that checks every Ramp card purchase for fraud. Before that, I worked at Apple and tracked satellites at ExoAnalytic.</p>
+    <div class="contact">
+      <a class="email" href="mailto:dltemple93@gmail.com"><span aria-hidden="true">✉︎</span> Email me</a>
+      <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://www.instagram.com/dtemp93/">Instagram <span aria-hidden="true">↗</span></a>
+      <a href="https://x.com/dwight_temple_" aria-label="Dwight Temple on X">X <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <a class="finding" href="/milky-way-streak/">
+  <div class="shot">
+    <img
+      src="/assets/img/two-rockets-720.webp"
+      srcset="/assets/img/two-rockets-720.webp 720w, /assets/img/two-rockets-1080.webp 1080w"
+      sizes="(max-width: 760px) 90vw, 350px"
+      width="1080"
+      height="1631"
+      alt="The Milky Way over a dark horizon. A bracket marks a thin line near the top, and a circle marks a fainter one near the bottom."
+    />
+    <svg viewBox="900 60 2450 3700" aria-hidden="true">
+      <path d="M1690 290 1650 273 1449 752 1489 769" />
+      <circle cx="2126" cy="3462" r="95" />
+      <path d="M2060 3390 1790 3110" />
+    </svg>
+    <img class="close-up" src="/assets/img/milky-way-second.webp" width="990" height="750" alt="" />
+    <span style="left: 35%; top: 4%">Rocket stage, launched 1992</span>
+    <span style="left: 42%; bottom: 23%">Rocket stage, launched 2012</span>
+  </div>
+  <h2>What flew through my photo? <span aria-hidden="true">→</span></h2>
+  <p>Two dead rockets. The second one’s orbit wasn’t public.</p>
+</a>
+
+</section>
+<section>
+  <div class="section-title">
+    <h2 id="ramp-work">My work at Ramp</h2>
+    <a href="/blog/">All writing <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="ramp-lead">
+    <div>
+      <h3><a href="/transaction-transformer/">Why we rolled back our fraud model</a></h3>
+      <p>At the same number of flags, it caught 32% more fraud dollars. It also took too long to answer, so we pulled it, fixed it, and relaunched in less than a day.</p>
+      <b aria-hidden="true">See what went wrong&nbsp;→</b>
+    </div>
+    <div class="slip"><link rel="stylesheet" href="/assets/css/run-times.css" />
+<span>Card fraud Transformer, median run time</span>
+<dl>
+  <div>
+    <dt>First launch</dt>
+    <dd>145 ms</dd>
+  </div>
+  <div class="stamp"><dt>Too slow. Rolled back.</dt></div>
+  <div>
+    <dt>Less than a day later</dt>
+    <dd>65 ms</dd>
+  </div>
+  <div>
+    <dt>A week later</dt>
+    <dd>54 ms</dd>
+  </div>
+</dl>
+</div>
+  </div>
+  <ul class="work-notes" role="list">
+
+    <li>
+      <a href="https://ramp.com/blog/how-ramp-detects-invoice-fraud">
+        <h3>Catching invoice fraud <span aria-hidden="true">↗</span></h3>
+        <p>How can we catch fraudsters perpetrating sophisticated phishing attempts?</p>
+        <small>Nov 2026 · With Harry Channing</small>
+      </a>
+    </li>
+
+    <li>
+      <a href="https://www.anthropic.com/claude-fable-and-mythos-5-1">
+        <h3>Anthropic quoted me in the Claude Fable 5.1 launch <span aria-hidden="true">↗</span></h3>
+        <p>“For anything research, greenfield or long-horizon, I would absolutely use Claude Fable 5.1 as the orchestrator.”</p>
+        <small>Sep 2026</small>
+      </a>
+    </li>
+  </ul>
+</section>
+<div class="features">
+
+
+
+
+
+
+
+
+
+
+
+<section class="mileage">
+  <a class="mileage-heading" href="/running/?year=all">
+    <h2>Running</h2>
+    <span>All years →</span>
+  </a>
+  <p>
+    <strong>8,165 miles</strong> · 1,023 runs
+  </p>
+  <div class="mileage-bars" role="group" aria-label="Miles run by year">
+
+
+
+      <a
+        href="/running/?year=2020"
+        style="--height: 76.13%"
+        aria-label="2020, 1153.8 miles"
+        title="2020 · 1153.8 miles"
+      >
+        <span class="mileage-column"
+          ><span>1154</span><i></i
+        ></span>
+        <span>2020</span>
+      </a>
+
+
+
+      <a
+        href="/running/?year=2021"
+        style="--height: 66.79%"
+        aria-label="2021, 1012.3 miles"
+        title="2021 · 1012.3 miles"
+      >
+        <span class="mileage-column"
+          ><span>1012</span><i></i
+        ></span>
+        <span>2021</span>
+      </a>
+
+
+
+      <a
+        href="/running/?year=2022"
+        style="--height: 58.63%"
+        aria-label="2022, 888.6 miles"
+        title="2022 · 888.6 miles"
+      >
+        <span class="mileage-column"
+          ><span>889</span><i></i
+        ></span>
+        <span>2022</span>
+      </a>
+
+
+
+      <a
+        href="/running/?year=2023"
+        style="--height: 100.0%"
+        aria-label="2023, 1515.6 miles"
+        title="2023 · 1515.6 miles"
+      >
+        <span class="mileage-column"
+          ><span>1516</span><i></i
+        ></span>
+        <span>2023</span>
+      </a>
+
+
+
+      <a
+        href="/running/?year=2024"
+        style="--height: 91.71%"
+        aria-label="2024, 1389.9 miles"
+        title="2024 · 1389.9 miles"
+      >
+        <span class="mileage-column"
+          ><span>1390</span><i></i
+        ></span>
+        <span>2024</span>
+      </a>
+
+
+
+      <a
+        href="/running/?year=2025"
+        style="--height: 65.97%"
+        aria-label="2025, 999.8 miles"
+        title="2025 · 999.8 miles"
+      >
+        <span class="mileage-column"
+          ><span>1000</span><i></i
+        ></span>
+        <span>2025</span>
+      </a>
+
+
+
+      <a
+        href="/running/?year=2026"
+        style="--height: 79.49%"
+        aria-label="2026, 1204.7 miles"
+        title="2026 · 1204.7 miles"
+      >
+        <span class="mileage-column"
+          ><span>1205</span><i></i
+        ></span>
+        <span>2026</span>
+      </a>
+
+  </div>
+  <small>Whole miles by year · Through Dec 8, 2026</small>
+  <a class="weather-question" href="/running/#run-weather">Do I run slower in the heat? <span>→</span></a>
+</section>
+
+  <a class="globe" href="/orbit-lab/?maneuver=rendezvous">
+    <img src="/assets/img/orbit-lab.webp" width="900" height="600" loading="lazy" alt="" />
+    <div>
+      <h2>Tracking a satellite through a burn <span aria-hidden="true">→</span></h2>
+      <p>Use multiple ground sites to track maneuvers</p>
+    </div>
+  </a>
+</div>
+<a class="honest" href="/about/">I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar. <span>About me&nbsp;→</span></a>
+<section>
+  <div class="section-title">
+    <h2>Everything else</h2>
+    <a href="/experiments/">All experiments <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="index" role="list">
+
+    <li><a href="/radar-study/">When do later readings make tracking worse?</a> <small>2026</small></li>
+
+    <li><a href="/one-more-look/">Is this orbit worth another look?</a> <small>2026</small></li>
+
+    <li><a href="/lsq-iod/">Which part of an orbit should I correct?</a> <small>2026</small></li>
+
+    <li><a href="/kvae/">Tracking a bouncing ball with a KVAE</a> <small>2026</small></li>
+
+    <li><a href="/thoughts/2023/interactive-double-pendulum/">Chaos in a double pendulum</a> <small>2023</small></li>
+
+    <li><a href="/thoughts/2023/activation-functions/">Activation functions and their slopes</a> <small>2023</small></li>
+
+    <li><a href="/kalman-filter/">Radar tracking with Kalman filters</a> <small>2022</small></li>
+
+    <li><a href="/thoughts/2022/macro-factor-is-the-best/">Why I paid for MacroFactor</a> <small>2022</small></li>
+
+    <li><a href="/thoughts/2022/podcasts-ruined-my-life/">Podcasts ruined my life</a> <small>2022</small></li>
+
+    <li><a href="/publications/">Three papers on satellites and debris</a> <small>2017–2019</small></li>
+  </ul>
+</section>
+<section>
+  <div class="section-title">
+    <h2>Outside work</h2>
+    <a href="/photos/">All photos <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="contact-sheet">
+
+    <a href="/photos/#volcano1"><img
+  src="/assets/photos/volcano1-1200.webp"
+  srcset="/assets/photos/volcano1-640.webp 640w, /assets/photos/volcano1-1200.webp 1200w, /assets/photos/volcano1-2048.webp 2048w"
+  sizes="(max-width: 760px) 50vw, 330px"
+  width="2048"
+  height="1365"
+  alt="Orange lava and smoke rising from a dark lava field"
+
+    loading="lazy"
+
+>
+<span>Volcano</span></a>
+
+    <a href="/photos/#waterfall_long_exposure"><img
+  src="/assets/photos/waterfall_long_exposure-1200.webp"
+  srcset="/assets/photos/waterfall_long_exposure-640.webp 640w, /assets/photos/waterfall_long_exposure-1200.webp 1200w, /assets/photos/waterfall_long_exposure-2048.webp 2048w"
+  sizes="(max-width: 760px) 50vw, 330px"
+  width="2048"
+  height="1365"
+  alt="White water flowing over a rock shelf into a blue pool"
+
+    loading="lazy"
+
+>
+<span>Long exposure</span></a>
+
+    <a href="/photos/#yosemite"><img
+  src="/assets/photos/yosemite-1200.webp"
+  srcset="/assets/photos/yosemite-640.webp 640w, /assets/photos/yosemite-1200.webp 1200w, /assets/photos/yosemite-2048.webp 2048w"
+  sizes="(max-width: 760px) 50vw, 330px"
+  width="2048"
+  height="811"
+  alt="Granite cliffs rising above a green meadow"
+
+    loading="lazy"
+
+>
+<span>Yosemite Valley</span></a>
+
+  </div>
+</section>
+
+    </main>
+    <footer>
+      <span>© 2026 Dwight Temple · <a href="/about/">About me</a> · <a href="https://www.dwght.com/nest/" rel="nofollow" aria-label="Family page" title="Family page" style="padding: 12px 8px; text-decoration: none"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="vertical-align: -2px"><path d="M1.5 7.5 8 2l6.5 5.5M3.5 6v8h9V6M6.5 14v-4h3v4" /></svg></a></span
+      ><a href="mailto:dltemple93@gmail.com">dltemple93@gmail.com</a>
+    </footer>
+  </body>
+</html>

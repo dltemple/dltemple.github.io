@@ -1,0 +1,13 @@
+- title: "Invoice fraud prevention: How Ramp detects it and what AP teams can do"
+  url: https://ramp.com/blog/how-ramp-detects-invoice-fraud
+  date: 2026-11-24
+  subject: Catching invoice fraud
+  coauthor: Harry Channing
+  note: How can we catch fraudsters perpetrating sophisticated phishing attempts?
+- title: Putting a Transformer inside every card authorization
+  url: https://builders.ramp.com/post/sequence-aware-card-fraud
+  date: 2026-10-07
+  subject: Scoring card purchases at checkout
+  study: /transaction-transformer/
+  coauthor: Simon Miller
+  note: We ran two versions of our fraud model on 80,149 live authorizations. The faster version returned exactly the same score every time.

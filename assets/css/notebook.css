@@ -1,0 +1,450 @@
+#experiments {
+  scroll-margin-top: 24px;
+}
+.notebook {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  column-gap: 40px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.notebook li {
+  border-top: 1px solid var(--line);
+}
+.notebook a {
+  display: grid;
+  grid-template-columns: min(26%, 112px) 1fr;
+  gap: clamp(12px, 2vw, 22px);
+  align-items: center;
+  padding: 24px 0;
+  height: 100%;
+  text-decoration: none;
+}
+.notebook img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.notebook h3,
+.work-notes h3 {
+  font-weight: 600;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.notebook span {
+  color: var(--accent);
+}
+.notebook p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+main {
+  padding-top: 38px;
+}
+.intro {
+  grid-template-areas: "name print" "bio print";
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: auto 1fr;
+  row-gap: 0;
+  margin-bottom: 40px;
+}
+.intro h1 {
+  grid-area: name;
+  font-size: clamp(4.4rem, 7vw, 5.8rem);
+  margin: 6px 0 20px;
+}
+.intro .bio {
+  grid-area: bio;
+  align-self: start;
+}
+.intro p {
+  max-width: 52ch;
+  margin: 14px 0;
+}
+.intro .claim {
+  max-width: 33ch;
+  margin: 0 0 20px;
+  color: var(--ink);
+  font: 400 clamp(1.75rem, 2.9vw, 2.3rem) / 1.18 var(--display);
+  text-wrap: pretty;
+}
+.claim a {
+  text-decoration-thickness: 1px;
+}
+.finding {
+  grid-area: print;
+  text-decoration: none;
+}
+.shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #071326;
+}
+.shot > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shot svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: #ffbe60;
+  stroke-width: 2px;
+}
+.shot svg * {
+  vector-effect: non-scaling-stroke;
+}
+.shot > .close-up {
+  position: absolute;
+  left: 8%;
+  bottom: 17%;
+  width: 31%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid #ffbe60;
+  border-radius: 50%;
+  filter: brightness(1.7) contrast(1.15);
+}
+.shot span {
+  position: absolute;
+  color: #ffe2b5;
+  font-size: 0.86rem;
+  line-height: 1.3;
+  text-shadow: 0 1px 6px #000c;
+}
+.finding h2 {
+  margin: 14px 0 4px;
+  font-size: 1.8rem;
+}
+.finding h2 span {
+  color: var(--accent);
+}
+.finding p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.contact {
+  margin-top: 20px;
+}
+.features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5%;
+  margin-bottom: 64px;
+}
+.features h2 {
+  margin: 0;
+}
+.ramp-lead {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: clamp(24px, 4.5vw, 52px);
+  border-radius: 14px;
+  background: #22231f;
+  color: #fffaf1;
+}
+.ramp-lead h3 {
+  margin: 0 0 18px;
+  font: 400 clamp(2.7rem, 5.4vw, 4.4rem) / 1 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.ramp-lead h3 a {
+  text-decoration: none;
+}
+.ramp-lead h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+.ramp-lead h3 a:hover {
+  color: inherit;
+}
+.ramp-lead h3 a:focus-visible {
+  outline: none;
+}
+.ramp-lead h3 a:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.ramp-lead > div > p {
+  margin: 0 0 12px;
+  color: #dcd8cc;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.ramp-lead > div > b {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 400;
+  color: #ffb885;
+}
+.ramp-lead:hover > div > b {
+  text-decoration: underline;
+}
+.ramp-lead .slip {
+  border: 0;
+  box-shadow: 5px 6px 0 #00000040;
+  color: var(--ink);
+}
+.features + .honest {
+  margin: 0 0 76px;
+}
+.mileage a {
+  text-decoration: none;
+}
+.globe {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #071326;
+  color: white;
+  text-decoration: none;
+}
+.globe img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.75;
+  object-fit: cover;
+  object-position: bottom;
+}
+.globe div {
+  padding: 4px clamp(18px, 3vw, 30px) 22px;
+}
+.globe h2 {
+  font-size: clamp(1.65rem, 3vw, 2rem);
+}
+.globe span,
+.globe:hover {
+  color: #77f8de;
+}
+.globe p {
+  margin: 8px 0 0;
+  color: #cfdbf3;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5%;
+  margin: 0 0 64px;
+  padding: 0;
+  list-style: none;
+}
+.index li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.index a {
+  text-decoration: none;
+}
+.index small {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.mileage {
+  background: #103f40;
+  color: #fffaf1;
+  padding: 22px clamp(18px, 3vw, 32px) 16px;
+  border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.mileage a:hover,
+.mileage :focus-visible {
+  color: #ffcea9;
+  outline-color: #ffcea9;
+}
+.mileage-heading,
+.weather-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mileage-heading h2 {
+  font-size: 2.3rem;
+}
+.mileage-heading span {
+  font-size: 0.9rem;
+}
+.mileage p {
+  margin: 5px 0 0;
+  font-size: 1rem;
+}
+.mileage-bars {
+  display: flex;
+  gap: 4px;
+  margin: 24px 0 8px;
+}
+.mileage-bars a {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: clamp(0.71rem, 1.2vw, 0.83rem);
+  line-height: 1.6;
+}
+.mileage-column {
+  display: flex;
+  height: 69px;
+  align-items: center;
+  justify-content: end;
+  flex-direction: column;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #77b3ab;
+}
+.mileage-column i {
+  display: block;
+  flex: none;
+  height: var(--height);
+  width: min(76%, 38px);
+  background: #8fd5c5;
+  border-radius: 3px 3px 0 0;
+}
+.mileage-bars a:last-child i {
+  background: repeating-linear-gradient(135deg, #ffb885 0 5px, #e59064 5px 7px);
+}
+.mileage-bars a:is(:hover, :focus-visible) i {
+  background: #fffaf1;
+}
+.mileage small {
+  display: block;
+  color: #b8dbd7;
+  font-size: 0.8rem;
+}
+.weather-question {
+  margin-top: 12px;
+  border-top: 1px solid #457374;
+  padding-top: 12px;
+  font-size: 1rem;
+}
+@media (max-width: 760px) {
+  main {
+    padding-top: 16px;
+  }
+  .intro {
+    grid-template-areas: "name" "bio" "print";
+    grid-template-columns: 1fr;
+    margin-bottom: 44px;
+  }
+  .intro h1 {
+    margin-bottom: 14px;
+    font-size: clamp(3.2rem, 13vw, 5rem);
+  }
+  .intro p {
+    margin: 10px 0 0;
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+  .intro .claim {
+    margin-top: 6px;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .finding {
+    margin-top: 28px;
+  }
+  .contact {
+    gap: 15px;
+    margin-top: 16px;
+  }
+  .contact span {
+    display: none;
+  }
+  .ramp-lead,
+  .features,
+  .index {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 40px;
+  }
+  .ramp-lead {
+    gap: 28px;
+    margin-bottom: 24px;
+  }
+  .features {
+    gap: 24px;
+  }
+  .mileage-bars a {
+    font-size: clamp(0.69rem, 3.4vw, 0.82rem);
+  }
+}
+.work-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 24px 5%;
+  margin: 28px 0 64px;
+  padding: 0;
+  list-style: none;
+}
+.contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.work-notes a {
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  border-top: 2px solid var(--teal);
+  text-decoration: none;
+}
+.work-notes span {
+  color: var(--accent);
+}
+.work-notes p {
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.52;
+}
+.work-notes small {
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.contact-sheet {
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.contact-sheet a {
+  text-decoration: none;
+  font: italic 1.35rem/1.2 var(--display);
+}
+.contact-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  margin-bottom: 8px;
+  border-radius: 6px;
+}
+@media (max-width: 700px) {
+  .contact-sheet {
+    gap: 8px;
+  }
+  .contact-sheet img {
+    aspect-ratio: 0.86;
+  }
+  .contact-sheet a {
+    font-size: 1.15rem;
+  }
+}

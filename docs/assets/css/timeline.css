@@ -1,0 +1,21 @@
+.timeline {
+  max-width: 62ch;
+  margin: 0 0 36px;
+  border-top: 1px solid var(--line);
+}
+.timeline div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.timeline dt {
+  color: var(--muted);
+}
+.timeline dd {
+  margin: 0;
+}
+.timeline b {
+  display: block;
+}

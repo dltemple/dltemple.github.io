@@ -1,0 +1,92 @@
+---
+layout: default
+title: Dwight Temple
+preview:
+  image: dwight-temple.png
+  alt: Dwight Temple on the black sand beach in Vík, Iceland.
+permalink: /
+---
+
+<link rel="stylesheet" href="/assets/css/notebook.css" />
+<section class="intro">
+  <h1>Dwight <i>Temple</i></h1>
+  <div class="bio">
+    <p class="claim">I find something niche and obsess over it until I figure it out, like <a href="/milky-way-streak/">what flew through this photo</a>.</p>
+    <p>I’m a staff machine learning engineer at <a href="#ramp-work">Ramp</a>. I helped build the model that checks every Ramp card purchase for fraud. Before that, I worked at Apple and tracked satellites at ExoAnalytic.</p>
+    <div class="contact">
+      <a class="email" href="mailto:{{ site.email }}"><span aria-hidden="true">✉︎</span> Email me</a>
+      <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://www.instagram.com/dtemp93/">Instagram <span aria-hidden="true">↗</span></a>
+      <a href="https://x.com/dwight_temple_" aria-label="Dwight Temple on X">X <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  {% include finding.html %}
+</section>
+<section>
+  <div class="section-title">
+    <h2 id="ramp-work">My work at Ramp</h2>
+    <a href="/blog/">All writing <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="ramp-lead">
+    <div>
+      <h3><a href="/transaction-transformer/">Why we rolled back our fraud model</a></h3>
+      <p>At the same number of flags, it caught 32% more fraud dollars. It also took too long to answer, so we pulled it, fixed it, and relaunched in less than a day.</p>
+      <b aria-hidden="true">See what went wrong&nbsp;→</b>
+    </div>
+    <div class="slip">{% include run-times.html %}</div>
+  </div>
+  <ul class="work-notes" role="list">
+    {% for article in site.data.ramp %} {% unless article.study %}
+    <li>
+      <a href="{{ article.url }}">
+        <h3>{{ article.subject }} <span aria-hidden="true">↗</span></h3>
+        <p>{{ article.note }}</p>
+        <small>{{ article.date | date: '%b %Y' }}{% if article.coauthor %} · With {{ article.coauthor }}{% endif %}</small>
+      </a>
+    </li>
+    {% endunless %} {% endfor %}
+    <li>
+      <a href="https://www.anthropic.com/claude-fable-and-mythos-5-1">
+        <h3>Anthropic quoted me in the Claude Fable 5.1 launch <span aria-hidden="true">↗</span></h3>
+        <p>“For anything research, greenfield or long-horizon, I would absolutely use Claude Fable 5.1 as the orchestrator.”</p>
+        <small>Sep 2026</small>
+      </a>
+    </li>
+  </ul>
+</section>
+<div class="features">
+  {% include mileage.html %}
+  <a class="globe" href="/orbit-lab/?maneuver=rendezvous">
+    <img src="/assets/img/orbit-lab.webp" width="900" height="600" loading="lazy" alt="" />
+    <div>
+      <h2>Tracking a satellite through a burn <span aria-hidden="true">→</span></h2>
+      <p>Use multiple ground sites to track maneuvers</p>
+    </div>
+  </a>
+</div>
+<a class="honest" href="/about/">I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar. <span>About me&nbsp;→</span></a>
+<section>
+  <div class="section-title">
+    <h2>Everything else</h2>
+    <a href="/experiments/">All experiments <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="index" role="list">
+    {% for post in site.posts %} {% unless post.url == '/milky-way-streak/' or post.url == '/transaction-transformer/' or post.url == '/orbit-lab/' %}
+    <li><a href="{{ post.url }}">{{ post.short_title | default: post.title | escape }}</a> <small>{{ post.date | date: '%Y' }}</small></li>
+    {% endunless %} {% endfor %}
+    <li><a href="/publications/">Three papers on satellites and debris</a> <small>2017–2019</small></li>
+  </ul>
+</section>
+<section>
+  <div class="section-title">
+    <h2>Outside work</h2>
+    <a href="/photos/">All photos <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="contact-sheet">
+    {% for photo in site.data.photos %} {% if photo[0] == "volcano1" or photo[0] == "waterfall_long_exposure" or photo[0] == "yosemite" %} {% assign
+    id = photo[0] %}{% assign alt = photo[2] %}
+    <a href="/photos/#{{ id }}">{% include photo.liquid id=id alt=alt sizes="(max-width: 760px) 50vw, 330px" %}<span>{{ photo[1] }}</span></a>
+    {% endif %} {% endfor %}
+  </div>
+</section>

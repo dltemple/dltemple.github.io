@@ -1,0 +1,91 @@
+---
+preview:
+  image: running.png
+  alt: Miles I ran each year from 2020 through 2026.
+layout: default
+title: Running
+permalink: /running/
+description: Explore Dwight Temple’s mileage, compare running pace across weather and cities, predict his next three miles, and replay two runs on the same hills.
+demo: running
+---
+{% assign log = site.data.running %}
+{% assign year = log.through | date: '%Y' %}
+<section id="running" aria-labelledby="running-title">
+  <div class="run-heading">
+    <h1 id="running-title">Running</h1>
+    <nav class="run-links" aria-label="Running experiments">
+      <a href="#run-weather">Weather &amp; location <span aria-hidden="true">↓</span></a>
+      <a href="#run-game">Guess my pace <span aria-hidden="true">↓</span></a>
+      <a href="#run-race">Race my past self <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+  {% assign runs = 0 %}
+  {% assign meters = 0 %}
+  {% for row in log.months %}
+    {% assign runs = runs | plus: row.runs %}
+    {% assign meters = meters | plus: row.meters %}
+  {% endfor %}
+  <p id="run-fallback">{{ runs }} runs and {{ meters | divided_by: 1609.344 | round }} miles through {{ log.through | date: '%b %-d, %Y' }}.</p>
+  <div id="run-history" hidden>
+    <div class="run-summary">
+      <div class="run-controls">
+        <div role="group" aria-label="Year">
+          <select id="year" aria-label="Running year">
+            <option value="{{ year }}">{{ year }}</option>
+          </select>
+          <button id="compare-years" hidden>All years</button>
+        </div>
+        <div role="group" aria-label="Distance units">
+          <button id="mi" aria-label="Miles" aria-pressed="true">mi</button>
+          <button id="km" aria-label="Kilometers" aria-pressed="false">km</button>
+        </div>
+      </div>
+      <div class="run-total" aria-live="polite" aria-atomic="true">
+        <strong id="distance"></strong>
+        <span id="period"></span>
+      </div>
+    </div>
+    <div id="annual" hidden>
+      <p class="run-caption">Select a year to see its months.</p>
+      <div class="run-years" role="group" aria-label="Distance by year"></div>
+    </div>
+    <div id="monthly">
+      <div class="run-tools">
+        <select id="metric" aria-label="Monthly metric">
+          <option value="distance">Distance</option>
+          <option value="pace">Pace</option>
+          <option value="climb">Climb</option>
+          <option value="average">Distance per run</option>
+        </select>
+        <span id="run-hint">Select a month</span>
+        <button id="run-year" hidden>Show year total</button>
+      </div>
+      <div class="run-chart" role="group" aria-label="Select a month"></div>
+      <div class="run-caption">
+        <span id="scale"></span>
+        <span id="partial"></span>
+      </div>
+      <div class="run-stats" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p id="equivalent"></p>
+  </div>
+  <small id="run-source"></small>
+  <details class="run-method">
+    <summary>How I count a mile</summary>
+    <p>For {{ year }}, I use my watch’s timer, which excludes pauses.</p>
+    <p>For earlier years, I added up the runs in Strava’s activity list.</p>
+    <p>Average pace is total time divided by total distance.</p>
+  </details>
+</section>
+<script type="application/json" id="run-data">
+  {{ log | jsonify }}
+</script>
+<script type="application/json" id="past-runs">
+  {{ site.data.running_history | jsonify }}
+</script>
+<script type="application/json" id="experiment-data">
+  {{ site.data.run_experiments | jsonify }}
+</script>
+{% include run-weather.html %}
+{% include run-game.html %}
+{% include run-race.html %}

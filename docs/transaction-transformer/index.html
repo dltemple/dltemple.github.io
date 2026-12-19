@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      A Transformer for card fraud ·
+      Dwight Temple
+    </title>
+    <meta name="description" content="Compare three of Ramp’s card fraud models at the same flag count and see how we cut scoring latency after a rollback.">
+    <link rel="canonical" href="https://www.dwght.com/transaction-transformer/">
+    <meta property="og:site_name" content="Dwight Temple">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.dwght.com/transaction-transformer/">
+    <meta property="og:title" content="A Transformer for card fraud">
+    <meta name="author" content="Dwight Temple">
+    <meta property="og:description" content="Compare three of Ramp’s card fraud models at the same flag count and see how we cut scoring latency after a rollback.">
+    <meta property="og:image" content="https://www.dwght.com/assets/share/transaction-transformer.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The same $1,400 laptop looks more surprising on a card typically used for lunch and rideshares.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@dwight_temple_">
+    <meta name="twitter:image" content="https://www.dwght.com/assets/share/transaction-transformer.png">
+    <meta name="twitter:image:alt" content="The same $1,400 laptop looks more surprising on a card typically used for lunch and rideshares.">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    <link rel="stylesheet" href="/assets/css/temple.css">
+
+      <script async data-goatcounter="https://dwight.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <nav aria-label="Main">
+        <a
+          href="/about/"
+
+          >About</a
+        >
+        <a
+          href="/experiments/"
+
+          >Experiments</a
+        >
+        <a
+          href="/blog/"
+
+          >Writing</a
+        >
+        <a
+          href="/publications/"
+
+          >Papers</a
+        >
+        <a
+          href="/running/"
+
+          >Running</a
+        >
+        <a
+          href="/photos/"
+
+          >Photos</a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <link rel="stylesheet" href="/assets/css/transactions.css">
+
+<article class="transactions">
+  <div class="post-meta"><a href="/about/" rel="author">Dwight Temple</a><a class="article-source" href="https://builders.ramp.com/post/sequence-aware-card-fraud">With Simon Miller · Ramp Builders, Oct 2026 ↗</a></div>
+  <h1>Does this $1,400 charge look odd?</h1>
+  <div class="transaction-lead">
+    <div>
+      <p>It depends on who is making the purchase. If you are the person who buys laptops for everyone at work, this charge would look normal. I mostly buy lunch, software, and the occasional Uber ride, so the exact same charge would look very out of place on my card.</p>
+      <p>At Ramp, we trained a small Transformer to predict the next purchase given your recent transactions (across all of your cards at one business). The output of that model is then given to XGBoost, which learns which of the unexpected purchases are worth flagging as fraud.</p>
+      <a href="#models">Compare the three models ↓</a>
+    </div>
+    <link rel="stylesheet" href="/assets/css/receipt.css" />
+<aside class="receipt" aria-label="Example purchase">
+  <div>Electronics · Online <b>$1,400.00</b></div>
+  <p>How likely is this person’s next purchase?</p>
+  <dl>
+    <dt>Buys electronics regularly</dt>
+    <dd>1 in 25</dd>
+    <dt>Lunch, rideshares, software, subscriptions</dt>
+    <dd>1 in 830</dd>
+  </dl>
+  <small>Two made-up histories from our article. These odds refer to the purchase category.</small>
+</aside>
+
+  </div>
+  <h2 id="models">How much did the history help?</h2>
+  <p>There were two changes made to the previous model. First, larger purchases are given more weight during training. Second, we added the recent card history. In order to determine how much each one contributed, we also trained a model with only the weighting change. Try reducing the number of flagged transactions by half to see the difference.</p>
+  <link rel="stylesheet" href="/assets/css/flag-budget.css" />
+<script defer src="/assets/js/flag-budget.js"></script>
+<section class="experiment flag-budget" aria-label="Compare card fraud models">
+  <div class="flag-setting">
+    <label for="flag-count">Transactions flagged</label>
+    <span>100% of the original count</span>
+    <input type="range" id="flag-count" min="5" max="150" step="5" value="100" hidden />
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <table>
+      <caption>
+        At each setting, all three models flag the same number of transactions. The previous model sets the scale for the bars. Percentages show the
+        change from that baseline.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th scope="col">Fraud dollars</th>
+          <th scope="col">Fraud count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Previous</th>
+          <td>Baseline</td>
+          <td>Baseline</td>
+        </tr>
+        <tr class="flag-weighted">
+          <th scope="row">Dollar weighting</th>
+          <td style="--ratio: 1.294">+29.4%</td>
+          <td style="--ratio: 1.032">+3.2%</td>
+        </tr>
+        <tr class="flag-history">
+          <th scope="row">Dollar weighting + recent history</th>
+          <td style="--ratio: 1.318">+31.8%</td>
+          <td style="--ratio: 1.061">+6.1%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Calculated from rounded results on past transactions. <a href="https://builders.ramp.com/post/sequence-aware-card-fraud">Ramp, Figure 7</a></p>
+</section>
+
+  <p>At 50%, the weighted model captures more fraud dollars than the old model, but it also misses more of the fraudulent purchases. Once the history is included, both of these metrics improve.</p>
+  <p>At 100%, most of the improvement in fraud dollars is a result of the weighting. Across all thresholds, including the recent history improved <b>average precision by 12%</b> relative to the weighted model. Note that this includes the Transformer as well as the counts that are computed directly from the history.</p>
+  <h2>How do you train it before you know what’s fraud?</h2>
+  <p>One of the difficulties with fraud is that the labels can take weeks to arrive. Pretraining avoids this because the next purchase is the label. In addition to predicting the next purchase, the model had to reconstruct earlier purchases that were hidden and detect when fields had been swapped between purchases.</p>
+  <p>After one pass through two years of transactions, the weights of the Transformer are frozen. Once the fraud labels are available, XGBoost is trained on the outputs of the Transformer, the counts, and the features that we already had. It is important that the history is defined the same way in training and at checkout, so a purchase is only included if it had already happened <em>and</em> had reached us in time.</p>
+  <h2>Why we rolled it back</h2>
+  <p>When we first deployed this model, it took roughly twice as long to return a score. There is a deadline for authorizing a card transaction, and some of our scores were coming back after it.</p>
+  <p>There were a few different reasons for this. The largest one was the padding, since every request was the size of 32 purchases. For a single swipe, the model was still scoring approximately 47,000 possible merchants for each of the 32 positions, and this accounted for more than half of its time. We removed the padding, moved a large lookup table out of the garbage collector in Python, and built the small inputs directly in NumPy.</p>
+  <table class="latency">
+    <caption>
+      Time to run the card fraud models in production
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Build</th>
+        <th scope="col">Median</th>
+        <th scope="col">99th percentile</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">First launch</th>
+        <td>145 ms</td>
+        <td>180 ms</td>
+      </tr>
+      <tr>
+        <th scope="row">After the fix</th>
+        <td>65 ms</td>
+        <td>105 ms</td>
+      </tr>
+      <tr>
+        <th scope="row">A week later</th>
+        <td>54 ms</td>
+        <td>84 ms</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>The decision thresholds depend on the exact value of the score. For this reason, the new build had to produce the same scores as the old build. Both of them were run on the same <b>80,149 live authorizations</b>, and every score matched bit for bit. The model was deployed again less than a day after the rollback.</p>
+  <p>The slider is based on the rounded results in Figure 7 of <a href="https://builders.ramp.com/post/sequence-aware-card-fraud">the article that Simon and I wrote for Ramp Builders</a>. For each flag count, the results are divided by the previous model’s result at that same count. <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/flag-budget.js">Check the numbers and calculation ↗</a></p>
+</article>
+<aside class="byline" aria-label="About the author">
+  <img src="/assets/photos/headshot_2024-640.webp" width="72" height="72" alt="" loading="lazy" />
+  <div>
+    <p>I’m <b>Dwight Temple</b>, a staff machine learning engineer at Ramp. Before that, I worked at Apple and tracked satellites at ExoAnalytic.</p>
+    <p>
+      <a href="/about/">About me</a> · <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn</a> · <a href="https://x.com/dwight_temple_">X</a> ·
+      <a href="/feed.xml">RSS</a>
+    </p>
+  </div>
+</aside>
+
+    </main>
+    <footer>
+      <span>© 2026 Dwight Temple · <a href="/about/">About me</a></span
+      ><a href="mailto:dltemple93@gmail.com">dltemple93@gmail.com</a>
+    </footer>
+  </body>
+</html>

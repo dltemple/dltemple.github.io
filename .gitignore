@@ -1,0 +1,9 @@
+_site/
+.bundle/
+.jekyll-cache/
+.jekyll-metadata
+.DS_store
+node_modules/
+vendor/
+.idea/
+__pycache__/

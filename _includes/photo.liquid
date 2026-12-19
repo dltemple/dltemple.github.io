@@ -1,0 +1,20 @@
+{%- assign size = site.data.photo_sizes[include.id] -%}
+{%- assign longest = size[0] | at_least: size[1] -%}
+{%- assign lengths = '640,1200,2048' | split: ',' -%}
+{%- capture srcset -%}
+  {%- for length in lengths -%}
+    {%- assign wide = length | times: size[0] | divided_by: longest | at_most: size[0] -%}
+    /assets/photos/{{ include.id }}-{{ length }}.webp {{ wide }}w{% unless forloop.last %}, {% endunless %}
+  {%- endfor -%}
+{%- endcapture -%}
+<img
+  src="/assets/photos/{{ include.id }}-1200.webp"
+  srcset="{{ srcset }}"
+  sizes="{{ include.sizes }}"
+  width="{{ size[0] }}"
+  height="{{ size[1] }}"
+  alt="{{ include.alt | escape }}"
+  {% unless include.eager %}
+    loading="lazy"
+  {% endunless %}
+>

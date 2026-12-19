@@ -1,0 +1,61 @@
+.exposure {
+  max-width: 48rem;
+}
+.exposure-controls {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr 2.5em;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 1rem;
+}
+.exposure-controls input {
+  min-height: 44px;
+  width: 100%;
+  margin: 0;
+}
+.exposure-time {
+  text-align: right;
+}
+.exposure-sky {
+  position: relative;
+  background: radial-gradient(ellipse at 25% 105%, #253959, #101b35 55%, #070d1f);
+}
+.exposure canvas {
+  display: block;
+  width: 100%;
+  height: clamp(14rem, 38vw, 21rem);
+}
+.exposure-sky span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0.5rem 0 0 0.4rem;
+  color: #ffda91;
+  background: #101b35d9;
+  padding: 0 0.3rem;
+  font-size: 0.85rem;
+}
+.exposure p {
+  margin: 1rem;
+}
+.exposure p:last-child {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (max-width: 760px) {
+  .exposure-controls {
+    grid-template-columns: auto minmax(0, 1fr) 2.5em;
+  }
+  .exposure select {
+    grid-column: span 2;
+    min-width: 0;
+  }
+}
+@media (max-width: 390px) {
+  .exposure-controls :is(label, select) {
+    grid-column: 1 / -1;
+  }
+  .exposure-controls input {
+    grid-column: span 2;
+  }
+}

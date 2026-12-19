@@ -1,0 +1,67 @@
+---
+preview:
+  image: experiments.png
+  alt: A satellite orbiting Earth above small pictures of three other experiments.
+layout: default
+title: Experiments
+permalink: /experiments/
+description: Try Dwight Temple’s interactive experiments with machine learning, satellite tracking, physics, and running.
+examples:
+  kvae: Compare model performance at tracking through obstruction
+  double_pendulum: Play with the starting angle and watch the divergence
+  activation-functions: Pick a function and check the gradients
+  radar: How does station location affect tracking accuracy?
+---
+
+<link rel="stylesheet" href="/assets/css/notebook.css" />
+<h1>Experiments</h1>
+{% include lead.html eager=true %}
+<p><a href="#models">Models&nbsp;↓</a> · <a href="#tracking">Satellites&nbsp;↓</a> · <a href="#runs">Running&nbsp;↓</a></p>
+<section id="models">
+  <h2>Models and motion</h2>
+  <ul class="notebook" role="list">
+    {% for post in site.posts %}
+      {% if post.demo and page.examples[post.demo] %}
+        <li>
+          <a href="{{ post.url }}">
+            <img src="/assets/img/{{ post.demo }}.webp" alt="" width="112" height="112" loading="lazy" />
+            <div>
+              <h3>{{ post.short_title | default: post.title | escape }} <span aria-hidden="true">→</span></h3>
+              <p>{{ page.examples[post.demo] | escape }}</p>
+            </div>
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  <p><a href="/transaction-transformer/">Does this $1,400 charge look odd?&nbsp;→</a></p>
+</section>
+{% include tracking.html %}
+<ul class="notebook" role="list">
+  <li>
+    <a href="/star-or-satellite/">
+      {% include photo.liquid id="astro1" alt="" sizes="168px" %}
+      <div>
+        <h3>Star or satellite? <span aria-hidden="true">→</span></h3>
+        <p>Long exposures reveal a lot</p>
+      </div>
+    </a>
+  </li>
+</ul>
+<p><a href="/publications/">Explore the figures from my AMOS papers&nbsp;→</a></p>
+<section id="runs">
+  <h2>Running</h2>
+  <ul class="notebook" role="list">
+    <li>
+      <a href="/running/#run-game">
+        <span aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--teal);color:white;font:400 clamp(24px,5vw,44px) var(--display)">6:26?</span>
+        <div>
+          <h3>Can you predict my next three miles? <span aria-hidden="true">→</span></h3>
+          <p>See my opening splits, take a look at the hills, and try to beat four predictions.</p>
+        </div>
+      </a>
+    </li>
+  </ul>
+  <p><a href="/running/#run-weather">Do I run slower in the heat?&nbsp;→</a></p>
+  <p><a href="/running/#run-race">Race two of my runs on the same route&nbsp;→</a></p>
+</section>

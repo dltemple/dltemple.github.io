@@ -1,0 +1,59 @@
+.transactions {
+  max-width: 900px;
+  margin: auto;
+}
+.transactions h1 {
+  font-size: clamp(2.9rem, 6vw, 4.8rem);
+  margin: 18px 0 28px;
+}
+.transactions h2 {
+  max-width: 25ch;
+  scroll-margin-top: 20px;
+}
+.transactions a {
+  color: var(--accent);
+}
+.article-source,
+.transaction-lead a {
+  font-size: 0.95rem;
+}
+.transaction-lead {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.transaction-lead p:first-child {
+  margin: 0;
+}
+.latency {
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  width: min(100%, 620px);
+  font-size: 1rem;
+}
+.latency caption {
+  text-align: left;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.latency :is(td, th) {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.latency th:first-child {
+  text-align: left;
+}
+.latency tbody th {
+  font-weight: 400;
+}
+@media (max-width: 760px) {
+  .transaction-lead {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .latency {
+    font-size: 0.9rem;
+  }
+}

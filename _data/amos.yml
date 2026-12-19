@@ -1,0 +1,30 @@
+- year: 2019
+  topic: Debris plumes
+  question: Which detections hold up from one frame to the next?
+  method: I use YOLO to track anomalous events at geostationary orbit
+  result: Using feature-aided track correlation, we can eliminate 38% of spurious tracks
+  title: Conditionally Augmented Temporal Anomaly Reasoner And Convolutional Tracking System (CATARACTS)
+  authors: Dwight Temple
+  source: Figures 12–13
+  page: 7
+  viewer: tracker-frames.html
+- year: 2018
+  topic: Synthetic images
+  question: How do you train on something you rarely see?
+  method: When you don’t have enough data of anomalous events, we can use a GAN to bootstrap a classifier
+  result: Check out the latent embedding space!
+  title: Synthetic Heterogeneous Anomaly and Maneuver - Neural Network Event Winnowing System (SHAM NNEWS)
+  authors: Dwight Temple
+  source: Figure 7
+  page: 5
+  viewer: gan-samples.html
+- year: 2017
+  topic: Orbital maneuvers
+  question: Can you tell from a few lines whether a satellite maneuvered?
+  method: We used a CNN to recognize maneuvers from traces
+  result: We ran some ablations to find that the simplest of networks did the trick. 95%+ with two layers and only 50% with 4 or more layers.
+  title: Network Enabled - Unresolved Residual Analysis and Learning (NEURAL)
+  authors: Dwight Temple, Mark Poole, and Matt Camp
+  source: Traces and Table 1
+  page: 6
+  viewer: trace-pairs.html

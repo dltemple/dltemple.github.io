@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Tracking a satellite through a burn ·
+      Dwight Temple
+    </title>
+    <meta name="description" content="Fly a simulated satellite through a rendezvous, a plane change, or a transfer. Add ground stations and watch how fast the tracker catches up.">
+    <link rel="canonical" href="https://www.dwght.com/orbit-lab/">
+    <meta property="og:site_name" content="Dwight Temple">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.dwght.com/orbit-lab/">
+    <meta property="og:title" content="Tracking a satellite through a burn">
+    <meta name="author" content="Dwight Temple">
+    <meta property="og:description" content="Fly a simulated satellite through a rendezvous, a plane change, or a transfer. Add ground stations and watch how fast the tracker catches up.">
+    <meta property="og:image" content="https://www.dwght.com/assets/share/orbit-lab.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A gold satellite with two solar wings fires its engine high above Earth.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@dwight_temple_">
+    <meta name="twitter:image" content="https://www.dwght.com/assets/share/orbit-lab.jpg">
+    <meta name="twitter:image:alt" content="A gold satellite with two solar wings fires its engine high above Earth.">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
+    <link rel="stylesheet" href="/assets/css/temple.css">
+
+      <script async data-goatcounter="https://dwight.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <nav aria-label="Main">
+        <a
+          href="/about/"
+
+          >About</a
+        >
+        <a
+          href="/experiments/"
+
+          >Experiments</a
+        >
+        <a
+          href="/blog/"
+
+          >Writing</a
+        >
+        <a
+          href="/publications/"
+
+          >Papers</a
+        >
+        <a
+          href="/running/"
+
+          >Running</a
+        >
+        <a
+          href="/photos/"
+
+          >Photos</a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <link rel="stylesheet" href="/assets/css/orbit-lab.css" />
+<link rel="preload" as="fetch" crossorigin href="/assets/orbit/ground-1024.webp" />
+<link rel="preload" as="fetch" crossorigin href="/assets/orbit/clouds-1024.webp" />
+<script type="module" src="/assets/js/orbit-lab.js"></script>
+
+<article class="interactive orbit-lab">
+  <div class="post-meta">
+    <a href="/experiments/#tracking">← Experiments</a><a href="/about/" rel="author">Dwight Temple</a
+    ><time datetime="2026-12-08">December 8, 2026</time>
+  </div>
+  <h1>Tracking a satellite through a burn</h1>
+  <p>
+    In this simulation, a satellite changes orbits while ten of its position readings are missing. The tracker has no knowledge of the maneuver. How
+    many readings does it need in order to catch up? If you set the view to <a href="?maneuver=hohmann&amp;view=ride">Ride along</a>, you can fly
+    beside it.
+  </p>
+  <section class="experiment orbit-console" id="orbit-console" aria-label="Orbit simulator" hidden>
+    <div class="orbit-selects">
+      <label
+        >Maneuver
+        <select id="maneuver">
+          <option value="hohmann">Two-burn transfer</option>
+          <option value="plane">Plane change</option>
+          <option value="climb">Sustained climb</option>
+          <option value="phase">Phasing loop</option>
+          <option value="rendezvous">Rendezvous</option>
+          <option value="coast">Coast</option>
+        </select>
+      </label>
+      <label
+        >View
+        <select id="orbit-angle">
+          <option value="oblique">Oblique</option>
+          <option value="ride">Ride along</option>
+          <option value="overhead">Overhead</option>
+          <option value="side">Edge on</option>
+          <option value="custom" hidden>Rotated</option>
+        </select>
+      </label>
+    </div>
+    <div class="orbit-sensors">
+      <label
+        >Main sensor
+        <select id="orbit-main">
+          <option value="gap">Misses 10 readings</option>
+          <option value="always">Never misses</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
+      <label
+        >Noise
+        <select id="orbit-noise">
+          <option value="0">None</option>
+          <option value="1">1 km</option>
+          <option value="5" selected>5 km</option>
+          <option value="20">20 km</option>
+        </select>
+      </label>
+    </div>
+    <div class="orbit-ground">
+      <span id="orbit-ground-label">Ground stations</span>
+      <div id="orbit-stations" role="group" aria-labelledby="orbit-ground-label"></div>
+    </div>
+    <div class="orbit-stage">
+      <canvas
+        id="orbit-view"
+        role="img"
+        tabindex="0"
+        aria-label="Satellite orbits around Earth. Drag or use arrow keys to rotate."
+        aria-describedby="orbit-description"
+      ></canvas>
+      <small class="orbit-drag" aria-hidden="true">Drag to look around. Tap Earth to add a station.</small>
+      <div class="orbit-zoom" role="group" aria-label="Zoom">
+        <button id="orbit-closer" type="button" aria-label="Move closer">+</button>
+        <button id="orbit-farther" type="button" aria-label="Move away">−</button>
+      </div>
+      <div class="orbit-legend">
+        <span>○ Satellite</span><span>◇ Tracker</span><span>▫ Original orbit</span><span class="orbit-target">○ Target</span><span>▲ Station</span>
+      </div>
+      <div class="orbit-transport">
+        <button id="orbit-play" type="button">Play</button>
+        <input id="orbit-time" type="range" aria-label="Time into flight" aria-describedby="orbit-error orbit-status" min="0" />
+        <span id="orbit-minute" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="orbit-panel">
+      <p id="orbit-description"></p>
+      <div id="orbit-error">
+        <div><span>Tracker error</span><b></b></div>
+        <div><span>Original orbit error</span><b></b></div>
+        <div class="orbit-target"><span>Distance to target</span><b></b></div>
+      </div>
+      <p id="orbit-status"></p>
+      <div id="orbit-events" role="group" aria-label="Jump to a moment in this flight"></div>
+      <h2>Position error (km)</h2>
+      <canvas id="orbit-errors" role="img" aria-label="Position errors on a logarithmic scale. Use the time slider to inspect the values."></canvas>
+      <p id="orbit-average" aria-live="polite"></p>
+      <p id="orbit-recovery"></p>
+    </div>
+  </section>
+  <noscript>Turn on JavaScript to fly each orbit.</noscript>
+
+  <h2>Why does the error grow again?</h2>
+  <p>
+    Select the two-burn transfer with the gap and 5 km of noise. At minute 64, right before the next reading, the tracker is off by 2,070 km. Right
+    after the reading, the error is less than 8 km. This looks great until four minutes later, when it is off by 311 km again.
+  </p>
+  <p>
+    The reason for this is that a reading only contains the position of the satellite. The velocity (how fast it is moving and in which direction)
+    still has to be estimated. By the third reading after the gap, the prediction of the tracker is off by about 27 km.
+  </p>
+  <p>
+    In <a href="?maneuver=phase">the phasing loop</a>, the satellite returns to its original orbit, but it is 83° behind where it would have been. For
+    comparison, try <a href="?maneuver=coast">coasting</a>. The tracker is initialized with a perfect orbit, and since there are no maneuvers, the
+    original orbit is correct for the entire flight. As a result, all of the error in the tracker is from the noise in the readings.
+  </p>
+
+  <h2>Adding ground stations</h2>
+  <p>
+    In reality, a sensor can only observe a satellite when it is above the horizon. You can turn on one of the stations, or tap the Earth to place one
+    anywhere. The faint line on the chart is the error from before your last change.
+  </p>
+  <p>
+    For the two-burn transfer, the average error of the tracker is 85 km.
+    <a href="?maneuver=hohmann&amp;stations=exmouth">Exmouth, in Western Australia</a>, gets a reading two minutes after the first burn, which reduces
+    the average error to 7 km. <a href="?maneuver=hohmann&amp;stations=maui">Maui</a> barely makes a difference because the main sensor is already
+    back by the time the satellite gets there.
+  </p>
+  <p>
+    Next, turn the main sensor off. Maui by itself only gets 18 of the 90 readings. I repeated this with 200 different sets of random noise, and the
+    average error was usually between 140 and 920 km. With all eight stations, we get every reading and the error stays near 6 km.
+  </p>
+
+  <h2>Meeting another satellite</h2>
+  <p>
+    The <a href="?maneuver=rendezvous">rendezvous</a> requires three burns. The satellite climbs, tilts its orbit by 30° at the top, and brakes next
+    to the target just under four hours after it left. The tilt is performed at the top because that is where the satellite is moving the slowest, and
+    as a result it is cheaper. That burn changes the velocity by 2.3 km/s, as opposed to 3.5 km/s for tilting the starting orbit by the same angle.
+  </p>
+  <p>
+    After the last burn, both satellites are in the same place and moving together. To see both of them,
+    <a href="?maneuver=rendezvous&amp;view=ride">ride along</a> and jump to Meet. With 5 km of noise, a single reading is not enough to determine
+    which of the two satellites we are looking at.
+  </p>
+
+  <h2>What’s real in the picture?</h2>
+  <p>
+    The simulation starts at 7:38 p.m. in Hawaii on September 22, 2019, which is when I took
+    <a href="/milky-way-streak/">my photo of the Milky Way</a>. The Sun, the stars, and the Earth are in the same positions as they were at that
+    minute. Even the clouds are from that day, based on images from two weather satellites. The swirl off of Japan is Typhoon Tapah!
+  </p>
+  <p>
+    The two satellites in the simulation are made up. They are life-size when you ride along, but in the other views they start out 70,000 to 300,000
+    times too large. Otherwise, you would not be able to see them.
+  </p>
+
+  <details>
+    <summary>How the simulator and tracker work</summary>
+    <p>
+      The starting orbit is circular with an altitude of 2,129 km. The equations of motion only include point-mass gravity, and they are integrated
+      with a time step of 30 seconds. All of the burns are impulsive with the exception of the sustained climb, which applies thrust along the
+      velocity vector for two hours. The maneuvers are large in order to make the separation between the two paths visible.
+    </p>
+    <p>
+      The observations from the main sensor are 3D positions at intervals of four minutes. Each axis has independent Gaussian noise, and the standard
+      deviation is selected from the menu. For the case with ten missing readings, there are no observations between minute 20 and minute 64. The
+      original orbit is propagated using only gravity.
+    </p>
+    <p>
+      In addition to the main sensor, there are ground stations that take readings on the same schedule. A station can only observe the satellite if
+      it is at least 10° above the horizon, which is why the location matters so much. The noise level is the same for every sensor, but the random
+      draws are separate and they are repeated for every flight. When two or more sensors have a reading at the same time, the tracker averages them.
+      These are all real places, although I made up the capabilities of the stations.
+    </p>
+    <p>
+      The target for the rendezvous has its own orbit at 4,125 km. Its starting position was chosen so that both satellites arrive at the meeting
+      point at the same time.
+    </p>
+    <p>
+      The tracker is an alpha-beta filter that I tuned by hand. Similar to a Kalman filter, it makes a prediction (using gravity) and then corrects it
+      with the reading. The position is corrected by a fraction of the discrepancy, and the velocity is corrected by a fraction of the discrepancy
+      divided by the time since the last reading. For large discrepancies, the filter relies more on the observation. Neither the burns nor the future
+      path on the globe are known to the tracker.
+    </p>
+    <p>
+      Objects that are behind the Earth are dimmed, a ring expands from the location of each burn, and the faint green path is where the satellite
+      will go. The view can be rotated by dragging or with the arrow keys, and + and − control the distance. The time slider stops at each reading
+      twice in order to show the error before and after the update. The shaded regions of the chart do not have any readings. All errors of 1 km or
+      less are plotted on the bottom line.
+    </p>
+    <p>
+      The graphics card computes the scattering of sunlight along each line of sight through the atmosphere, which produces the thin blue edge and the
+      red sunsets. The clouds rotate with the Earth but do not drift. Neither weather satellite could see the North Pole on that day, so it is filled
+      in with clouds from farther south. The burns are instantaneous, but the flame is left on for a few minutes in order to be visible. The target is
+      drawn 18 meters to the side when the two satellites meet. A simpler globe is displayed if there is no graphics card.
+    </p>
+    <p>
+      The ground is from
+      <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">NASA’s Blue Marble for September</a>.
+      The clouds are Suomi NPP and NOAA-20 images from
+      <a href="https://worldview.earthdata.nasa.gov/?l=VIIRS_SNPP_CorrectedReflectance_TrueColor&amp;t=2019-09-22">NASA Worldview</a>, and the city
+      lights are from <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps">2016</a>. The stars are from the Yale Bright Star
+      Catalog, and the Milky Way is from <a href="https://svs.gsfc.nasa.gov/4851">NASA’s Deep Star Maps</a>, which uses data from ESA’s Gaia
+      spacecraft.
+    </p>
+  </details>
+  <p>
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/maneuvers.mjs">Flight and tracker code</a> ·
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/maneuvers.mjs">Check all six flights</a> ·
+    <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/orbit-shaders.mjs">How Earth is drawn</a>
+  </p>
+  <h2>What would you measure next?</h2>
+  <p>
+    The tracker in this simulation is given each new position on a schedule. In <a href="/one-more-look/">another experiment</a>, the model selects
+    the instrument and which of the passes to observe. For the <a href="/lsq-iod/">LSQ_IOD study</a>, the forecasts are compared to archived
+    measurements of two Sentinel satellites.
+  </p>
+</article>
+<aside class="byline" aria-label="About the author">
+  <img src="/assets/photos/headshot_2024-640.webp" width="72" height="72" alt="" loading="lazy" />
+  <div>
+    <p>I’m <b>Dwight Temple</b>, a staff machine learning engineer at Ramp. Before that, I worked at Apple and tracked satellites at ExoAnalytic.</p>
+    <p>
+      <a href="/about/">About me</a> · <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn</a> · <a href="https://x.com/dwight_temple_">X</a> ·
+      <a href="/feed.xml">RSS</a>
+    </p>
+  </div>
+</aside>
+
+    </main>
+    <footer>
+      <span>© 2026 Dwight Temple · <a href="/about/">About me</a></span
+      ><a href="mailto:dltemple93@gmail.com">dltemple93@gmail.com</a>
+    </footer>
+  </body>
+</html>

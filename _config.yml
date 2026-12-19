@@ -1,0 +1,22 @@
+timezone: UTC
+title: Dwight Temple
+author:
+  name: Dwight Temple
+description: Interactive simulations, research papers, essays, and photos by Dwight Temple, a machine learning engineer at Ramp.
+url: https://www.dwght.com
+baseurl: ""
+email: dltemple93@gmail.com
+permalink: /thoughts/:year/:title/
+plugins: [jekyll-feed]
+feed:
+  posts_limit: 50
+# Visits show up at dwight.goatcounter.com.
+goatcounter: dwight
+include: [_pages]
+exclude:
+  - docs
+  - vendor
+  - node_modules
+  - README.md
+  - Gemfile*
+  - package*.json

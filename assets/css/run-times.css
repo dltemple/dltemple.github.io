@@ -1,0 +1,31 @@
+.slip {
+  padding: 22px 26px 24px;
+  background: white;
+  border: 1px solid #e5e0d5;
+  box-shadow: 0 12px 30px #463d2820;
+  transform: rotate(-2deg);
+  font-size: 1rem;
+}
+.slip > span {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.slip dl {
+  margin: 12px 0 18px;
+}
+.slip dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-top: 1px dashed var(--line);
+}
+.slip dd {
+  margin: 0;
+  font-weight: 600;
+}
+.slip .stamp {
+  border-top: 0;
+  padding: 0 0 12px;
+  color: var(--accent);
+  font: italic 1.7rem/1 var(--display);
+}
