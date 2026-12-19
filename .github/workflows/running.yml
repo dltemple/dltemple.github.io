@@ -1,0 +1,42 @@
+name: Update running totals
+on:
+  schedule:
+    - cron: "10 2,14 * * *" # 9:10 AM and 9:10 PM Eastern, or 10:10 in summer
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: running-totals
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7
+        with:
+          bundler-cache: true
+      - name: Read Strava
+        run: python3 _scripts/running.py
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_TOKEN_KEY: ${{ secrets.STRAVA_TOKEN_KEY }}
+      # Strava can replace the saved key at any sign-in, so save it even if a later step fails.
+      - name: Save a new sign-in key
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet -- .github/strava-token.gpg && exit 0
+          git commit -m "Save Strava's new sign-in key" -- .github/strava-token.gpg
+          git push
+      - name: Publish new totals
+        run: |
+          git diff --quiet -- _data && exit 0
+          python3 _scripts/snapshot.py
+          git add _data docs
+          git commit -m "Update running totals"
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
