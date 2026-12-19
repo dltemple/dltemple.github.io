@@ -12,7 +12,7 @@ Run `python3 _scripts/snapshot.py` to build the site, check page links, and refr
 
 - `_pages/about.html` is the homepage. `_includes/finding.html` is the photo card at its top, and `_includes/lead.html` is the wide one on Experiments.
 - Every post ends with `_includes/byline.html`. A post's `share_title` replaces its title in browser tabs, link previews, and search results.
-- Add articles and experiments to `_posts`. They show up in Writing, the homepage list, the RSS feed, and the sitemap. A post with `demo: name` loads `assets/css/name.css` and `assets/js/name.js`. To feature it, add a matching entry to `_pages/experiments.html` and a thumbnail in `assets/img/name.webp`.
+- Add articles and experiments to `_posts`. They show up in Writing, the homepage list, the RSS feed, and the sitemap. A post with `demo: name` loads `assets/css/name.css` and `assets/js/name.js`. List any other stylesheets under `styles`, so they load before the page shows. To feature it, add a matching entry to `_pages/experiments.html` and a thumbnail in `assets/img/name.webp`.
 - `_data/clips.json` holds four simulated video replays for the KVAE article.
 - `_data/photos.yml` lists the photos. To add one, list it there and run `python3 _scripts/photos.py` with the folder that has the originals. It makes four sizes in `assets/photos` and leaves out camera and location data.
 - To keep an old address working, add a page in `_pages/moved`.

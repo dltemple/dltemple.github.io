@@ -34,6 +34,9 @@
       <link rel="stylesheet" href="/assets/css/{{ page.demo }}.css">
       <script defer src="/assets/js/{{ page.demo }}.js"></script>
     {% endif %}
+    {% for style in page.styles %}
+      <link rel="stylesheet" href="/assets/css/{{ style }}.css">
+    {% endfor %}
     {%- if site.goatcounter %}
       <script async data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     {% endif %}

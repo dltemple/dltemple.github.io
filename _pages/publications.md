@@ -6,9 +6,9 @@ layout: default
 title: Papers
 permalink: /publications/
 description: Explore the telescope images and orbit plots from my three AMOS conference papers.
+styles: [research, gan-samples]
 ---
 
-<link rel="stylesheet" href="/assets/css/research.css" />
 <script src="/assets/js/research.js" defer></script>
 <div class="research">
   <h1>Papers</h1>
