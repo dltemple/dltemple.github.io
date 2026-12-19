@@ -6,14 +6,13 @@ preview:
   image: about.jpg
   alt: I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar. Dwight, looking straight at the camera without smiling.
 description: I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar.
+styles: [timeline, about, run-times]
 ---
 
 {% assign log = site.data.running %} {% assign this_year = log.through | date: '%Y' %} {% assign years = '' | split: ',' %} {% for pair in
 site.data.running_history %}{% assign years = years | push: pair[0] %}{% endfor %} {% assign years = years | push: this_year | uniq | sort %} {%
 assign all_runs = 0 %} {% assign all_meters = 0 %} {% assign all_seconds = 0 %}
 
-<link rel="stylesheet" href="/assets/css/timeline.css" />
-<link rel="stylesheet" href="/assets/css/about.css" />
 <script defer src="/assets/js/about.js"></script>
 <article class="about">
   <section class="opening">

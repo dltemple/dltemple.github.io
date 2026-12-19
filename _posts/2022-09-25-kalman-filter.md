@@ -11,6 +11,7 @@ date: 2022-09-25 01:00:00
 description: Compare three ways to locate a beacon from distance readings. Then reconstruct a weather balloon’s flight through a radar blackout.
 feed:
   excerpt_only: true
+styles: [localization]
 ---
 
 I put a beacon 39 m north of the line between stations A and B. A beacon 39 m south would give me the same two distances. Watch where each filter puts it as you drag station C up and down. [Go to the weather balloon experiment](#balloon)

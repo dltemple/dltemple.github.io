@@ -29,6 +29,13 @@
     <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dwight Temple">
     <link rel="stylesheet" href="/assets/css/temple.css">
 
+
+      <link rel="stylesheet" href="/assets/css/transactions.css">
+
+      <link rel="stylesheet" href="/assets/css/receipt.css">
+
+      <link rel="stylesheet" href="/assets/css/flag-budget.css">
+
       <script async data-goatcounter="https://dwight.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 
   </head>
@@ -70,7 +77,6 @@
       </nav>
     </header>
     <main id="main">
-      <link rel="stylesheet" href="/assets/css/transactions.css">
 
 <article class="transactions">
   <div class="post-meta"><a href="/about/" rel="author">Dwight Temple</a><a class="article-source" href="https://builders.ramp.com/post/sequence-aware-card-fraud">With Simon Miller · Ramp Builders, Oct 2026 ↗</a></div>
@@ -81,8 +87,7 @@
       <p>At Ramp, we trained a small Transformer to predict the next purchase given your recent transactions (across all of your cards at one business). The output of that model is then given to XGBoost, which learns which of the unexpected purchases are worth flagging as fraud.</p>
       <a href="#models">Compare the three models ↓</a>
     </div>
-    <link rel="stylesheet" href="/assets/css/receipt.css" />
-<aside class="receipt" aria-label="Example purchase">
+    <aside class="receipt" aria-label="Example purchase">
   <div>Electronics · Online <b>$1,400.00</b></div>
   <p>How likely is this person’s next purchase?</p>
   <dl>
@@ -97,8 +102,7 @@
   </div>
   <h2 id="models">How much did the history help?</h2>
   <p>There were two changes made to the previous model. First, larger purchases are given more weight during training. Second, we added the recent card history. In order to determine how much each one contributed, we also trained a model with only the weighting change. Try reducing the number of flagged transactions by half to see the difference.</p>
-  <link rel="stylesheet" href="/assets/css/flag-budget.css" />
-<script defer src="/assets/js/flag-budget.js"></script>
+  <script defer src="/assets/js/flag-budget.js"></script>
 <section class="experiment flag-budget" aria-label="Compare card fraud models">
   <div class="flag-setting">
     <label for="flag-count">Transactions flagged</label>

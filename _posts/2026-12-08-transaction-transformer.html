@@ -8,8 +8,8 @@ preview:
 permalink: /transaction-transformer/
 title: A Transformer for card fraud
 description: Compare three of Ramp’s card fraud models at the same flag count and see how we cut scoring latency after a rollback.
+styles: [transactions, receipt, flag-budget]
 ---
-<link rel="stylesheet" href="/assets/css/transactions.css">
 {% assign article = site.data.ramp | where: 'study', page.url | first %}
 <article class="transactions">
   <div class="post-meta"><a href="/about/" rel="author">Dwight Temple</a><a class="article-source" href="{{ article.url }}">With {{ article.coauthor }} · Ramp Builders, {{ article.date | date: '%b %Y' }} ↗</a></div>
