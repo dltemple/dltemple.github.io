@@ -17,4 +17,7 @@
   {% unless include.eager %}
     loading="lazy"
   {% endunless %}
+  {% if include.first %}
+    fetchpriority="high"
+  {% endif %}
 >

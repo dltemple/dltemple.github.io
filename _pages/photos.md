@@ -19,7 +19,9 @@ description: The Milky Way, Iceland, Yosemite, a raven, and other places I’ve 
   {% capture sizes %}(max-width: 760px) min(92vw, {{ ratio | times: 280 | round }}px), {{ ratio | times: 290 | round }}px{% endcapture %}
   <div style="--ratio: {{ ratio }}">
     <a id="{{ photo[0] }}" href="/assets/photos/{{ photo[0] }}-3840.webp">
-      {% include photo.liquid id=id alt=alt sizes=sizes %}
+      {% assign eager = false %}
+      {% if forloop.index <= 4 %}{% assign eager = true %}{% endif %}
+      {% include photo.liquid id=id alt=alt sizes=sizes eager=eager first=forloop.first %}
       {{ photo[1] }}
     </a>
     {% if photo[0] == 'astro1' %}<a href="/milky-way-streak/">What flew through it? →</a>{% endif %}
