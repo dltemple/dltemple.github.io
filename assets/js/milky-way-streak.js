@@ -467,7 +467,7 @@ async function showTraffic(data) {
   const nearest = (second) => traffic.during(second).reduce((best, object) => (object.miss < best.miss ? object : best), { miss: 180 });
   const misses = [];
   for (let second = 0; second <= traffic.length; second++) {
-    if (second % 400 === 0) await breathe();
+    if (second % 100 === 0) await breathe();
     misses.push(nearest(second).miss);
   }
   const secondOf = (date) => Math.round((date - traffic.from) * 86400);
