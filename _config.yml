@@ -5,7 +5,7 @@ author:
 description: Interactive simulations, research papers, essays, and photos by Dwight Temple, a machine learning engineer at Ramp.
 url: https://www.dwght.com
 baseurl: ""
-email: dltemple93@gmail.com
+email: dwight@dwght.com
 permalink: /thoughts/:year/:title/
 plugins: [jekyll-feed]
 feed:
