@@ -1,5 +1,5 @@
 {
-  "through": "2026-12-22",
+  "through": "2026-12-23",
   "months": [
     {
       "runs": 11,
@@ -79,11 +79,11 @@
       "graded": 244499.61
     },
     {
-      "runs": 15,
-      "meters": 223139.4,
-      "seconds": 55151,
-      "feet": 7365,
-      "graded": 223139.4
+      "runs": 16,
+      "meters": 237164.2,
+      "seconds": 58781,
+      "feet": 7838,
+      "graded": 237164.2
     }
   ]
 }
