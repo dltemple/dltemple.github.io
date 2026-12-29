@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Marathon holdouts</title>
+  <style>
+    body {
+      max-width: 900px;
+      margin: 4vw auto;
+      padding: 0 18px;
+      background: #f5f8f7;
+      color: #183747;
+      font: 16px/1.55 system-ui;
+    }
+    table {
+      width: 100%;
+      background: white;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    div {
+      overflow: auto;
+    }
+    td,
+    th {
+      vertical-align: top;
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #dee6e4;
+    }
+    small {
+      display: block;
+    }
+    summary,
+    a {
+      color: #00695e;
+      cursor: pointer;
+    }
+    details p,
+    small {
+      color: #536371;
+    }
+    h2 {
+      margin-top: 2em;
+    }</style
+  ><link rel="stylesheet" href="/assets/css/seacoast.css" />
+  <a href="#index" target="_parent">← Runner profiles</a>
+  <h1>Do more races improve marathon estimates?</h1>
+  <p>
+    Each row holds out one marathon. Latest uses the most recent shorter race. Pooled takes the median marathon equivalent of the latest finish at
+    each distinct distance. Both use the club’s VDOT formula. Negative gaps mean the estimate was too fast.
+  </p>
+  <p>
+    Public club and GSRS results only, 2024–26. Requires at least two distances from 5K through half marathon strictly before race day. Excludes
+    flagged downhill events. The 90-day check overlaps the 180-day sample. These are selected records, not a complete history or a trained personal
+    forecast.
+  </p>
+  <h2>Prior 180 days</h2>
+  <p>7 marathons · Median absolute error: latest 5:18, pooled 3:41. Pooled closer in 3; ties: 0.</p>
+  <div>
+    <table>
+      <tr>
+        <th>Finish · open for source races</th>
+        <th>Actual</th>
+        <th>Latest</th>
+        <th>Pooled</th>
+      </tr>
+      <tr>
+        <td>
+          <details>
+            <summary>Anna Villanova · 2026-03-28</summary>
+            McKirdy Micro Marathon
+            <p>2026-03-01 · Mid Winter Classic · 1:05:05 → 3:01:20<br />2025-10-25 · Great Bay 5k · 18:39 → 2:58:33</p>
+          </details>
+        </td>
+        <td>2:57:29</td>
+        <td>3:01:20<small>+3:51</small></td>
+        <td>2:59:56<small>+2:27</small></td>
+      </tr>
+      <tr>
+        <td>
+          <details>
+            <summary>Christine Shaw · 2026-10-18</summary>
+            Baystate Marathon
+            <p>2026-08-20 · Saunders 10k · 39:28 → 3:02:12<br />2026-05-17 · Stratham 5k · 19:44 → 3:08:47</p>
+          </details>
+        </td>
+        <td>2:59:52</td>
+        <td>3:02:12<small>+2:20</small></td>
+        <td>3:05:30<small>+5:38</small></td>
+      </tr>
+      <tr>
+        <td>
+          <details>
+            <summary>Donovan Ingle · 2026-09-27</summary>
+            Berlin Marathon
+            <p>2026-06-13 · Market Square Day 10K (GSRS net) · 34:28 → 2:39:14<br />2026-04-11 · Reds 5 miler · 27:58 → 2:42:21</p>
+          </details>
+        </td>
+        <td>2:30:35</td>
+        <td>2:39:14<small>+8:39</small></td>
+        <td>2:40:48<small>+10:13</small></td>
+      </tr>
+      <tr>
+        <td>
+          <details>
+            <summary>Jenna Swain · 2026-12-12</summary>
+            The Marathon Project
+            <p>
+              2026-10-24 · Great Bay 5k · 17:47 → 2:50:22<br />2026-10-18 · Baystate Half Marathon · 1:22:35 → 2:52:28<br />2026-08-01 · Beach to
+              Beacon · 39:14 → 3:01:08<br />2026-07-04 · York 4 on the 4th · 25:04 → 3:03:51
+            </p>
+          </details>
+        </td>
+        <td>2:59:03</td>
+        <td>2:50:22<small>−8:41</small></td>
+        <td>2:56:48<small>−2:15</small></td>
+      </tr>
+      <tr>
+        <td>
+          <details>
+            <summary>Matt Sawyer · 2026-12-12</summary>
+            The Marathon Project
+            <p>
+              2026-10-24 · Great Bay 5k · 16:21 → 2:36:46<br />2026-09-20 · Lone Gull 10k · 34:17 → 2:38:23<br />2026-07-04 · York 4 on the 4th ·
+              22:57 → 2:48:24
+            </p>
+          </details>
+        </td>
+        <td>2:42:04</td>
+        <td>2:36:46<small>−5:18</small></td>
+        <td>2:38:23<small>−3:41</small></td>
+      </tr>
+      <tr>
+        <td>
+          <details>
+            <summary>Sherwin Parkhurst · 2026-04-26</summary>
+            London Marathon
+            <p>2026-03-01 · Mid Winter Classic · 55:01 → 2:33:41<br />2026-01-01 · Hangover Classic · 32:51 → 2:31:44</p>
+          </details>
+        </td>
+        <td>2:39:35</td>
+        <td>2:33:41<small>−5:54</small></td>
+        <td>2:32:42<small>−6:53</small></td>
+      </tr>
+      <tr>
+        <td>
+          <details>
+            <summary>Will Locandro · 2025-04-21</summary>
+            Boston Marathon
+            <p>2025-03-16 · Eastern States Half Marathon · 1:22:44 → 2:52:47<br />2025-01-01 · Hangover Classic · 18:02 → 2:52:44</p>
+          </details>
+        </td>
+        <td>2:55:42</td>
+        <td>2:52:47<small>−2:55</small></td>
+        <td>2:52:46<small>−2:56</small></td>
+      </tr>
+    </table>
+  </div>
+  <h2>Prior 90 days</h2>
+  <p>2 marathons · Median absolute error: latest 7:00, pooled 6:04. Pooled closer in 2; ties: 0.</p>
+  <div>
+    <table>
+      <tr>
+        <th>Finish · open for source races</th>
+        <th>Actual</th>
+        <th>Latest</th>
+        <th>Pooled</th>
+      </tr>
+      <tr>
+        <td>
+          <details>
+            <summary>Jenna Swain · 2026-12-12</summary>
+            The Marathon Project
+            <p>2026-10-24 · Great Bay 5k · 17:47 → 2:50:22<br />2026-10-18 · Baystate Half Marathon · 1:22:35 → 2:52:28</p>
+          </details>
+        </td>
+        <td>2:59:03</td>
+        <td>2:50:22<small>−8:41</small></td>
+        <td>2:51:25<small>−7:38</small></td>
+      </tr>
+      <tr>
+        <td>
+          <details>
+            <summary>Matt Sawyer · 2026-12-12</summary>
+            The Marathon Project
+            <p>2026-10-24 · Great Bay 5k · 16:21 → 2:36:46<br />2026-09-20 · Lone Gull 10k · 34:17 → 2:38:23</p>
+          </details>
+        </td>
+        <td>2:42:04</td>
+        <td>2:36:46<small>−5:18</small></td>
+        <td>2:37:34<small>−4:30</small></td>
+      </tr>
+    </table>
+  </div>
+</html>
