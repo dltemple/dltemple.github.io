@@ -1245,7 +1245,7 @@
       &lt;footer&gt;
         Public snapshot · Dec 28, 2026 ·
         &lt;a href=&quot;https://www.seacoasttrackclub.com/records/&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;109 club results (159 listings)&lt;/a&gt;
-        · 47 GSRS chip times ·
+        · 47 GSRS chip times · 8 runner-shared Strava efforts (may include splits) ·
         &lt;a href=&quot;https://www.seacoasttrackclub.com/paces/&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Seacoast VDOT&lt;/a&gt;
       &lt;/footer&gt;
     &lt;/main&gt;
@@ -1823,8 +1823,22 @@
       const club = JSON.parse($(&quot;data&quot;).textContent).map(([runner, distance, seconds, date, race, notes]) =&gt;
         point({ runner, distance, seconds, date, race, notes, kind: &quot;public&quot; })
       );
-      const results = club.concat(JSON.parse($(&quot;archive&quot;).textContent).map((r) =&gt; point({ ...r, kind: &quot;public&quot; })));
+      const sharedEfforts = [
+        [1609.344, 328, &quot;2026-11-28&quot;],
+        [3218.688, 689, &quot;2026-09-14&quot;],
+        [5000, 1077, &quot;2026-09-14&quot;],
+        [10000, 2202, &quot;2026-09-14&quot;],
+        [15000, 3385, &quot;2023-11-05&quot;],
+        [16093.44, 3629, &quot;2023-11-05&quot;],
+        [20000, 4503, &quot;2023-11-05&quot;],
+        [21097.5, 4753, &quot;2023-11-05&quot;],
+      ].map(([distance, seconds, date]) =&gt; point({ runner: &quot;Dwight Temple&quot;, distance, seconds, date, kind: &quot;effort&quot;, race: &quot;Run effort&quot; }));
+      const results = club.concat(
+        JSON.parse($(&quot;archive&quot;).textContent).map((r) =&gt; point({ ...r, kind: &quot;public&quot; })),
+        sharedEfforts
+      );
       function origin(r) {
+        if (sharedEfforts.includes(r)) return &quot;Strava · shared by runner&quot;;
         return r.source ? &quot;GSRS public&quot; : publicRace(r) ? &quot;Club&quot; : &quot;Private &quot; + r.kind;
       }
       function provenance(r) {

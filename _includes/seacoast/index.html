@@ -415,7 +415,7 @@
       <footer>
         Public snapshot · Dec 28, 2026 ·
         <a href="https://www.seacoasttrackclub.com/records/" target="_blank" rel="noreferrer">109 club results (159 listings)</a>
-        · 47 GSRS chip times ·
+        · 47 GSRS chip times · 8 runner-shared Strava efforts (may include splits) ·
         <a href="https://www.seacoasttrackclub.com/paces/" target="_blank" rel="noreferrer">Seacoast VDOT</a>
       </footer>
     </main>
@@ -993,8 +993,22 @@
       const club = JSON.parse($("data").textContent).map(([runner, distance, seconds, date, race, notes]) =>
         point({ runner, distance, seconds, date, race, notes, kind: "public" })
       );
-      const results = club.concat(JSON.parse($("archive").textContent).map((r) => point({ ...r, kind: "public" })));
+      const sharedEfforts = [
+        [1609.344, 328, "2026-11-28"],
+        [3218.688, 689, "2026-09-14"],
+        [5000, 1077, "2026-09-14"],
+        [10000, 2202, "2026-09-14"],
+        [15000, 3385, "2023-11-05"],
+        [16093.44, 3629, "2023-11-05"],
+        [20000, 4503, "2023-11-05"],
+        [21097.5, 4753, "2023-11-05"],
+      ].map(([distance, seconds, date]) => point({ runner: "Dwight Temple", distance, seconds, date, kind: "effort", race: "Run effort" }));
+      const results = club.concat(
+        JSON.parse($("archive").textContent).map((r) => point({ ...r, kind: "public" })),
+        sharedEfforts
+      );
       function origin(r) {
+        if (sharedEfforts.includes(r)) return "Strava · shared by runner";
         return r.source ? "GSRS public" : publicRace(r) ? "Club" : "Private " + r.kind;
       }
       function provenance(r) {
