@@ -358,6 +358,15 @@
           &gt;&lt;label&gt;Find a runner&lt;input id=&quot;search&quot; type=&quot;search&quot; /&gt;&lt;/label&gt;&lt;button data-go=&quot;compare&quot;&gt;See comparison →&lt;/button&gt;
         &lt;/div&gt;
         &lt;p id=&quot;legend&quot;&gt;&lt;/p&gt;
+        &lt;details&gt;
+          &lt;summary&gt;Load private Strava links&lt;/summary&gt;
+          &lt;p&gt;
+            Searches can return namesakes. For direct links, load a JSON object mapping exact runner names to Strava athlete IDs as strings. The file
+            stays in this tab until you reload.
+          &lt;/p&gt;
+          &lt;input type=&quot;file&quot; accept=&quot;.json&quot; id=&quot;athleteIds&quot; aria-label=&quot;Choose Strava links JSON&quot; /&gt;
+          &lt;p id=&quot;linkStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+        &lt;/details&gt;
         &lt;div class=&quot;scroll&quot;&gt;&lt;table id=&quot;matrix&quot;&gt;&lt;/table&gt;&lt;/div&gt;
       &lt;/section&gt;
       &lt;section id=&quot;compare&quot;&gt;
@@ -394,7 +403,31 @@
         el.replaceChildren(...values.map((v) =&gt; new Option(format(v), v)));
         el.value = values.includes(preferred) ? preferred : values[0];
       }
+      let stravaLink, setAthleteIds;
+      $(&quot;athleteIds&quot;).onchange = async (event) =&gt; {
+        const file = event.target.files[0];
+        if (!file) return;
+        try {
+          if (file.size &gt; 1048576) throw Error(&quot;Choose a file under 1 MiB.&quot;);
+          const data = JSON.parse(await file.text());
+          if (
+            !data ||
+            Array.isArray(data) ||
+            typeof data !== &quot;object&quot; ||
+            Object.values(data).some((id) =&gt; typeof id !== &quot;string&quot; || !/^[1-9]\d{0,14}$/.test(id))
+          ) {
+            throw Error(&quot;Use a JSON object with numeric athlete IDs in quotes.&quot;);
+          }
+          const ids = new Map(Object.entries(data));
+          setAthleteIds(ids);
+          matrix();
+          $(&quot;linkStatus&quot;).textContent = `${[...profiles.keys()].filter((name) =&gt; ids.has(name)).length} runners matched.`;
+        } catch (error) {
+          $(&quot;linkStatus&quot;).textContent = `Links unchanged. ${error.message}`;
+        }
+      };
       function refresh(snapshot) {
+        ({ stravaLink, setAthleteIds } = snapshot);
         ({ label, esc, expected, time, origin, openRunner, rows } = snapshot);
         distances = [1600, ...snapshot.events];
         const years = [...new Set(rows.map((r) =&gt; r.date.slice(0, 4)).filter(Boolean))].sort().reverse();
@@ -510,6 +543,7 @@
               ([n, p]) =&gt;
                 &quot;&lt;tr&gt;&lt;td&gt;&quot; +
                 button(n, esc(n)) +
+                `&lt;small&gt;${stravaLink(n).outerHTML}&lt;/small&gt;` +
                 &quot;&lt;/td&gt;&quot; +
                 cols
                   .map((d) =&gt; {
@@ -1098,6 +1132,7 @@
         &lt;div&gt;
           &lt;div id=&quot;period&quot; class=&quot;tag pub&quot;&gt;&lt;/div&gt;
           &lt;h1 id=&quot;name&quot;&gt;&lt;/h1&gt;
+          &lt;span id=&quot;athleteLink&quot;&gt;&lt;/span&gt;
         &lt;/div&gt;
         &lt;div class=&quot;row&quot; id=&quot;stats&quot;&gt;&lt;/div&gt;
       &lt;/div&gt;
@@ -1986,6 +2021,7 @@
           ix &lt; 0 ? &quot;&quot; : String(ix)
         );
         $(&quot;name&quot;).textContent = name;
+        $(&quot;athleteLink&quot;).replaceChildren(stravaLink(name));
         $(&quot;period&quot;).textContent = y ? y + &quot; season&quot; : &quot;Lifetime&quot;;
         const peers = neighbors(name, y);
         $(&quot;peers&quot;).replaceChildren();
@@ -2180,6 +2216,17 @@
         a.click();
         setTimeout(() =&gt; URL.revokeObjectURL(a.href), 1000);
       };
+      let athleteIds = new Map();
+      function stravaLink(name) {
+        const id = athleteIds.get(name);
+        const a = document.createElement(&quot;a&quot;);
+        a.href = &quot;https://www.strava.com/athletes/&quot; + (id || &quot;search?&quot; + new URLSearchParams({ text: name }));
+        a.textContent = id ? &quot;Strava ↗&quot; : &quot;Search Strava ↗&quot;;
+        a.setAttribute(&quot;aria-label&quot;, (id ? &quot;Strava profile for &quot; : &quot;Search Strava for &quot;) + name);
+        a.target = &quot;_blank&quot;;
+        a.rel = &quot;noopener noreferrer&quot;;
+        return a;
+      }
       roster(&quot;Matt Sawyer&quot;);
       function teamSnapshot() {
         return {
@@ -2190,6 +2237,11 @@
           esc,
           events,
           origin,
+          stravaLink,
+          setAthleteIds(ids) {
+            athleteIds = ids;
+            $(&quot;athleteLink&quot;).replaceChildren(stravaLink($(&quot;runner&quot;).value));
+          },
           openRunner(name, year) {
             $(&quot;runner&quot;).value = name;
             choose(year);

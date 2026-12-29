@@ -304,6 +304,15 @@
           ><label>Find a runner<input id="search" type="search" /></label><button data-go="compare">See comparison →</button>
         </div>
         <p id="legend"></p>
+        <details>
+          <summary>Load private Strava links</summary>
+          <p>
+            Searches can return namesakes. For direct links, load a JSON object mapping exact runner names to Strava athlete IDs as strings. The file
+            stays in this tab until you reload.
+          </p>
+          <input type="file" accept=".json" id="athleteIds" aria-label="Choose Strava links JSON" />
+          <p id="linkStatus" role="status"></p>
+        </details>
         <div class="scroll"><table id="matrix"></table></div>
       </section>
       <section id="compare">
@@ -340,7 +349,31 @@
         el.replaceChildren(...values.map((v) => new Option(format(v), v)));
         el.value = values.includes(preferred) ? preferred : values[0];
       }
+      let stravaLink, setAthleteIds;
+      $("athleteIds").onchange = async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        try {
+          if (file.size > 1048576) throw Error("Choose a file under 1 MiB.");
+          const data = JSON.parse(await file.text());
+          if (
+            !data ||
+            Array.isArray(data) ||
+            typeof data !== "object" ||
+            Object.values(data).some((id) => typeof id !== "string" || !/^[1-9]\d{0,14}$/.test(id))
+          ) {
+            throw Error("Use a JSON object with numeric athlete IDs in quotes.");
+          }
+          const ids = new Map(Object.entries(data));
+          setAthleteIds(ids);
+          matrix();
+          $("linkStatus").textContent = `${[...profiles.keys()].filter((name) => ids.has(name)).length} runners matched.`;
+        } catch (error) {
+          $("linkStatus").textContent = `Links unchanged. ${error.message}`;
+        }
+      };
       function refresh(snapshot) {
+        ({ stravaLink, setAthleteIds } = snapshot);
         ({ label, esc, expected, time, origin, openRunner, rows } = snapshot);
         distances = [1600, ...snapshot.events];
         const years = [...new Set(rows.map((r) => r.date.slice(0, 4)).filter(Boolean))].sort().reverse();
@@ -456,6 +489,7 @@
               ([n, p]) =>
                 "<tr><td>" +
                 button(n, esc(n)) +
+                `<small>${stravaLink(n).outerHTML}</small>` +
                 "</td>" +
                 cols
                   .map((d) => {
