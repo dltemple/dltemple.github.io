@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; font-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Team Explorer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #edf3f3;
+        color: #142e40;
+        font: 15px/1.5 system-ui;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 22px clamp(10px, 3vw, 36px) 60px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0 0 10px;
+      }
+      h1 {
+        font-size: 30px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      p,
+      small {
+        color: #405767;
+      }
+      small {
+        display: block;
+        font-size: 13px;
+      }
+      section,
+      header {
+        background: white;
+        padding: clamp(12px, 2vw, 24px);
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+      header {
+        border-top: 5px solid #008677;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 650;
+      }
+      select,
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #b9cacd;
+        background: white;
+        border-radius: 8px;
+        padding: 8px;
+        max-width: 100%;
+      }
+      select,
+      input {
+        display: block;
+        font: 15px system-ui;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        background: #e6f5f2;
+      }
+      button[aria-pressed="true"] {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+        font-weight: 700;
+      }
+      nav {
+        margin: 0 0 14px;
+      }
+      nav button {
+        background: #142e40;
+        color: white;
+        border: 0;
+      }
+      nav button:hover,
+      nav button:focus-visible {
+        color: #142e40;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
+        gap: 14px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 540px;
+      }
+      table {
+        border-spacing: 3px;
+        width: 100%;
+        font-size: 14px;
+      }
+      td,
+      th {
+        text-align: center;
+        background: #f5f3ed;
+        border-radius: 5px;
+        padding: 7px;
+        white-space: nowrap;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #17384b;
+        color: white;
+      }
+      td:first-child,
+      th:first-child {
+        position: sticky;
+        left: 0;
+        text-align: left;
+        z-index: 1;
+      }
+      th:first-child {
+        z-index: 3;
+      }
+      td button {
+        width: 100%;
+        text-align: left;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+      }
+      svg text {
+        font: 13px system-ui;
+        fill: #304959;
+      }
+      svg [data-name] {
+        cursor: pointer;
+      }
+      .rank {
+        max-height: 335px;
+        overflow: auto;
+      }
+      .rank button {
+        width: 100%;
+        text-align: left;
+        margin-bottom: 4px;
+      }
+      .rank strong {
+        float: right;
+      }
+      .fast {
+        color: #006354;
+      }
+      .slow {
+        color: #8b410c;
+      }
+      #pins button {
+        margin: 3px;
+      }
+      #notice {
+        position: fixed;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #142e40;
+        color: white;
+        border-radius: 10px;
+        padding: 9px 16px;
+        z-index: 6;
+      }
+      #notice:empty {
+        display: none;
+      }
+      .track {
+        position: relative;
+        height: 16px;
+        background: linear-gradient(90deg, #e0f3ee 49.8%, #80909a 49.8% 50.2%, #fbebdf 50.2%);
+        border-radius: 7px;
+      }
+      .dot {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        top: 2px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+      }
+      .compareRow {
+        display: grid;
+        grid-template-columns: 135px minmax(110px, 1fr) 235px;
+        gap: 12px;
+        align-items: center;
+        margin: 6px 0;
+      }
+      .event {
+        border-top: 1px solid #dbe4e5;
+        margin-top: 12px;
+        padding-top: 10px;
+      }
+      #groupOutput button {
+        margin: 3px;
+      }
+      @media (max-width: 780px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .compareRow {
+          grid-template-columns: 1fr 1.4fr;
+        }
+        .track {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        .rank {
+          max-height: 200px;
+        }
+        td:first-child {
+          white-space: normal;
+          min-width: 102px;
+          max-width: 140px;
+          overflow-wrap: anywhere;
+        }
+        input,
+        select {
+          font-size: 16px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/assets/css/seacoast.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Seacoast Track Club</h1>
+        <div class="bar">
+          <label>Season<select id="year"></select></label><label>Predict from<select id="base"></select></label
+          ><label>Compare to<select id="target"></select></label
+          ><label
+            >Results<select id="mode">
+              <option value="all">Races + run efforts</option>
+              <option value="race">Races only</option>
+            </select></label
+          >
+        </div>
+        <p id="coverage" style="margin-top: 10px"></p>
+        <details>
+          <summary>Which results count?</summary>
+          We use the fastest listed time at each exact distance, excluding flagged downhill results. ◇ marks a run effort, which may be a split.
+          Estimates compare performances in either date order. Groups use races only.
+        </details>
+      </header>
+      <nav class="bar" aria-label="Team views">
+        <button data-go="heat">Times</button><button data-go="chart">Chart</button><button data-go="compare" id="jump">Compare</button
+        ><button data-go="groups">Groups</button>
+      </nav>
+      <section id="chart">
+        <h2 id="plotTitle"></h2>
+        <p id="plotHelp"></p>
+        <div class="split">
+          <div><svg id="plot" height="332" role="img" aria-label="Distance comparison; exact values in numbered runner list"></svg></div>
+          <div class="rank" id="rank"></div>
+        </div>
+        <small>Select up to three dots or names to compare. <button data-go="compare">See comparison →</button></small>
+      </section>
+      <section id="heat">
+        <h2>Team heatmap</h2>
+        <div class="bar">
+          <label
+            >Cells<select id="cells">
+              <option value="gap">Gap from estimate</option>
+              <option value="actual">Actual times</option>
+            </select></label
+          ><label
+            >Order by<select id="sort">
+              <option value="gap">Comparison gap</option>
+              <option value="speed">Reference time</option>
+              <option value="count">Most distances</option>
+              <option value="name">Name</option>
+            </select></label
+          ><label>Find a runner<input id="search" type="search" /></label><button data-go="compare">See comparison →</button>
+        </div>
+        <p id="legend"></p>
+        <details>
+          <summary>Load private Strava links</summary>
+          <p>
+            Searches can return namesakes. For direct links, load a JSON object mapping exact runner names to Strava athlete IDs as strings. The file
+            stays in this tab until you reload.
+          </p>
+          <input type="file" accept=".json" id="athleteIds" aria-label="Choose Strava links JSON" />
+          <p id="linkStatus" role="status"></p>
+        </details>
+        <div class="scroll"><table id="matrix"></table></div>
+      </section>
+      <section id="compare">
+        <h2>Compare</h2>
+        <div class="bar">
+          <label>Add a runner<select id="add"></select></label><button id="clear">Clear selection</button
+          ><button data-go="top">Change distances ↑</button>
+        </div>
+        <div id="pins"></div>
+        <div id="overlay"></div>
+      </section>
+      <section id="groups">
+        <h2>Do similar strengths repeat?</h2>
+        <div class="bar">
+          <label>Third distance<select id="third"></select></label><button data-go="top">Change first two ↑</button
+          ><button data-go="compare">Compare →</button>
+        </div>
+        <div id="groupOutput"></div>
+      </section>
+      <div role="status" id="notice"></div>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        colors = ["#6446ac", "#12696c", "#b04423"];
+      let label, esc, expected, time, origin, openRunner, rows, distances, profiles, base, target, pairs;
+      let chosen = ["Matt Sawyer", "Jenna Swain"];
+      const attr = (s) => esc(s).replaceAll('"', "&quot;"),
+        ink = (n) => colors[chosen.indexOf(n)] || "#393b36";
+      const button = (n, content) =>
+        `<button data-name="${attr(n)}" style="color:${ink(n)}" aria-pressed="${chosen.includes(n)}">${content}</button>`;
+      function options(id, values, preferred, format) {
+        const el = $(id);
+        el.replaceChildren(...values.map((v) => new Option(format(v), v)));
+        el.value = values.includes(preferred) ? preferred : values[0];
+      }
+      let stravaLink, setAthleteIds;
+      let linkRequest = 0;
+      $("athleteIds").onchange = async (event) => {
+        const request = ++linkRequest;
+        const file = event.target.files[0];
+        if (!file) return;
+        try {
+          if (file.size > 1048576) throw Error("Choose a file under 1 MiB.");
+          const data = JSON.parse(await file.text());
+          if (request !== linkRequest) return;
+          if (
+            !data ||
+            Array.isArray(data) ||
+            typeof data !== "object" ||
+            Object.values(data).some((id) => typeof id !== "string" || !/^[1-9]\d{0,14}$/.test(id))
+          ) {
+            throw Error("Use a JSON object with numeric athlete IDs in quotes.");
+          }
+          const ids = new Map(Object.entries(data));
+          setAthleteIds(ids);
+          matrix();
+          $("linkStatus").textContent = `${[...profiles.keys()].filter((name) => ids.has(name)).length} runners matched.`;
+        } catch (error) {
+          if (request !== linkRequest) return;
+          $("linkStatus").textContent = `Links unchanged. ${error.message}`;
+        }
+      };
+      function refresh(snapshot) {
+        ({ stravaLink, setAthleteIds } = snapshot);
+        ({ label, esc, expected, time, origin, openRunner, rows } = snapshot);
+        distances = [1600, ...snapshot.events];
+        const years = [...new Set(rows.map((r) => r.date.slice(0, 4)).filter(Boolean))].sort().reverse();
+        options("year", ["", ...years], $("year").options.length ? $("year").value : "2026", (v) => v || "All listed years");
+        options("base", distances, +$("base").value || 5000, label);
+        update();
+      }
+      function metric(p, d) {
+        const r = p.get(d),
+          a = p.get(base);
+        if (!r || !a) return null;
+        const estimate = Math.round(expected(d, a.q)),
+          gap = Math.round(r.seconds) - estimate;
+        return { estimate, gap, pct: (100 * gap) / estimate };
+      }
+      const signed = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + time(Math.abs(v));
+      const pct = (v) => Math.abs(v).toFixed(1) + "%";
+      const words = (m) => (m.gap ? pct(m.pct) + (m.gap < 0 ? " faster" : " slower") : "On estimate");
+      const effort = (r) => r?.kind === "effort";
+      function timing(a, r) {
+        if (!a?.date || !r.date) return "Date unknown";
+
+        const days = (Date.parse(r.date) - Date.parse(a.date)) / 86400000;
+        return !days ? "Same day" : `${Math.abs(days)} days ${days > 0 ? "after" : "before"} ${label(base)}`;
+      }
+      function update() {
+        base = +$("base").value;
+        const rest = distances.filter((d) => d !== base);
+        options("target", rest, rest.includes(+$("target").value) ? +$("target").value : base === 42195 ? 5000 : 42195, label);
+        target = +$("target").value;
+        const thirds = rest.filter((d) => d !== target);
+        options(
+          "third",
+          thirds,
+          thirds.includes(+$("third").value) ? +$("third").value : [10000, 42195, 5000].find((d) => thirds.includes(d)),
+          label
+        );
+        const year = $("year").value;
+        profiles = new Map([...new Set(rows.map((r) => r.runner))].sort().map((n) => [n, new Map()]));
+        for (const r of rows) {
+          if (!r.q || r.down || !distances.includes(r.distance) || !r.date.startsWith(year) || ($("mode").value === "race" && effort(r))) continue;
+          const p = profiles.get(r.runner),
+            old = p.get(r.distance);
+          if (!old || r.seconds < old.seconds || (r.seconds === old.seconds && effort(old))) p.set(r.distance, r);
+        }
+        chosen = chosen.filter((n) => profiles.has(n));
+        pairs = [...profiles]
+          .filter(([, p]) => p.has(base) && p.has(target))
+          .map(([n, p]) => ({ n, a: p.get(base), b: p.get(target), ...metric(p, target) }))
+          .sort((a, b) => a.pct - b.pct);
+        $("coverage").textContent = `${pairs.length} of ${profiles.size} runners have both distances · ${
+          [...profiles.values()].filter((p) => p.size).length
+        } have at least one listed distance. ${year ? "" : "All years can mix different seasons."}`;
+        options("add", ["", ...profiles.keys()], "", (n) => n || "Choose runner…");
+        $("plotTitle").textContent = `${label(base)} → ${label(target)}`;
+        $("plotHelp").textContent = `Above the line (−) means faster than predicted from ${label(base)}. Below (+) means slower. ◇ Run effort.`;
+        renderGroups();
+        paint();
+      }
+      function renderGroups() {
+        $("groupOutput").innerHTML = groups(rows, $("year").value, base, target, +$("third").value);
+      }
+      function scatter() {
+        const svg = $("plot"),
+          w = svg.clientWidth;
+        if (!w || !pairs) return;
+        svg.innerHTML = "";
+        if (!pairs.length) {
+          svg.setAttribute("height", 40);
+          return;
+        }
+        svg.setAttribute("height", 332);
+        const values = pairs.map((p) => p.a.seconds),
+          min = Math.min(...values),
+          max = Math.max(...values);
+        const limit = Math.max(2, Math.ceil(Math.max(...pairs.map((p) => Math.abs(p.pct))) / 2) * 2);
+        const x = (s) => 70 + (w - 115) * (max === min ? 0.5 : (s - min) / (max - min)),
+          y = (v) => 148 + (120 * v) / limit;
+        let html = "";
+        for (const v of [-limit, -limit / 2, 0, limit / 2, limit])
+          html += `<line x1="50" x2="${w - 20}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? "#dad6cb" : "#645f55"}"/><text x="43" y="${
+            y(v) + 4
+          }" text-anchor="end">${v > 0 ? "+" : ""}${v}%</text>`;
+        for (const s of new Set(w > 410 ? [min, (min + max) / 2, max] : [min, max]))
+          html += `<text x="${x(s)}" y="301" text-anchor="middle">${time(Math.round(s))}</text>`;
+        html += `<text x="${w / 2}" y="326" text-anchor="middle">${label(base)} finish time</text>`;
+        pairs.forEach(({ n, a, b, pct: v }, i) => {
+          const shape = effort(a) || effort(b) ? '<path d="M0 -17L17 0 0 17 -17 0Z"/>' : '<circle r="13"/>';
+          html += `<g transform="translate(${x(a.seconds)},${y(v)})" data-name="${attr(n)}" fill="${ink(n)}" stroke="white"><title>${esc(n)} · ${time(
+            a.seconds
+          )} → ${time(b.seconds)}</title>${shape}<text y="4" text-anchor="middle" style="fill:white;stroke:none">${i + 1}</text></g>`;
+        });
+        svg.innerHTML = html;
+      }
+      function matrix() {
+        const actual = $("cells").value === "actual",
+          sort = $("sort").value;
+        $("legend").textContent = actual
+          ? "Fastest listed times. ◇ Run effort. Gray dash = missing."
+          : "Teal − faster, orange + slower. Deeper color = larger % gap (capped at 8%). Gray time = no reference. ◇ Effort in either time. Dates and sources in head-to-head.";
+        const order = (p) =>
+          sort === "gap" ? metric(p, target)?.pct ?? Infinity : sort === "speed" ? p.get(base)?.seconds ?? Infinity : sort === "count" ? -p.size : 0;
+        const list = [...profiles]
+          .filter(([n]) => n.toLowerCase().includes($("search").value.trim().toLowerCase()))
+          .sort(([a, p], [b, q]) => order(p) - order(q) || Number(!p.size) - Number(!q.size) || a.localeCompare(b));
+        const cols = [base, target, ...distances.filter((d) => d !== base && d !== target)];
+        $("matrix").innerHTML =
+          "<thead><tr><th>Compare</th>" +
+          cols.map((d) => `<th>${label(d)}${d === base ? " · ref" : ""}</th>`).join("") +
+          "</tr></thead><tbody>" +
+          list
+            .map(
+              ([n, p]) =>
+                "<tr><td>" +
+                button(n, esc(n)) +
+                `<small>${stravaLink(n).outerHTML}</small>` +
+                "</td>" +
+                cols
+                  .map((d) => {
+                    const r = p.get(d),
+                      m = metric(p, d);
+                    if (!r) return "<td>–</td>";
+                    const gap = !actual && m && d !== base,
+                      diamond = effort(r) || (gap && effort(p.get(base))) ? "◇ " : "";
+                    const bg =
+                      gap && m.gap
+                        ? `hsl(${m.gap < 0 ? 166 : 28} 65% ${95 - 2 * Math.min(8, Math.abs(m.pct))}%)`
+                        : actual || d === base
+                          ? "#edeae2"
+                          : "#f5f3ed";
+                    return `<td style="background:${bg}" title="${attr(r.race)} · ${r.date || "Undated"} · ${time(r.seconds)}">${diamond}${
+                      gap ? signed(m.gap) : time(r.seconds)
+                    }${gap ? `<small>${words(m)}</small>` : ""}</td>`;
+                  })
+                  .join("") +
+                "</tr>"
+            )
+            .join("") +
+          "</tbody>";
+      }
+      function compare() {
+        $("jump").textContent = `Compare (${chosen.length})`;
+        $("pins").innerHTML = chosen
+          .map((n) => button(n, esc(n) + " ×") + `<button data-profile="${attr(n)}" aria-label="Open profile for ${attr(n)}">Profile ↗</button>`)
+          .join(" ");
+        const cols = [base, target, ...distances.filter((d) => d !== base && d !== target && chosen.some((n) => profiles.get(n).has(d)))];
+        const limit = Math.max(2, Math.ceil(Math.max(0, ...chosen.flatMap((n) => cols.map((d) => Math.abs(metric(profiles.get(n), d)?.pct || 0))))));
+        $("overlay").innerHTML = !chosen.length
+          ? "<p>Select up to three names.</p>"
+          : `<p>Every row uses the same scale: ${limit}% faster on the left, estimate at center, ${limit}% slower on the right. Blank track = no comparison. ◇ Effort, not a race.</p>` +
+            cols
+              .map(
+                (d) =>
+                  `<div class="event"><b>${label(d)}${d === base ? " · reference" : ""}</b>` +
+                  chosen
+                    .map((n) => {
+                      const p = profiles.get(n),
+                        r = p.get(d),
+                        a = p.get(base),
+                        m = metric(p, d),
+                        split = effort(a) || effort(r);
+                      const dot = m
+                        ? `<span class="dot" style="left:${50 + (50 * m.pct) / limit}%;background:${ink(n)};${
+                            split ? "border-radius:1px;transform:translateX(-50%) rotate(45deg)" : ""
+                          }"></span>`
+                        : "";
+                      const detail = r
+                        ? `<b>${effort(r) ? "◇ " : ""}${time(r.seconds)}</b> · ${d === base ? "Reference" : m ? words(m) : "No reference"}<small>${
+                            m && d !== base ? `Estimate ${time(m.estimate)} · ${signed(m.gap)}<br>` : ""
+                          }${r.date || "Undated"}${a && d !== base ? " · " + timing(a, r) : ""}<br>${esc(r.race)} · ${esc(origin(r))}</small>`
+                        : "No result";
+                      return `<div class="compareRow" style="overflow-wrap:anywhere"><b style="color:${ink(n)}">${esc(
+                        n
+                      )}</b><div class="track">${dot}</div><div>${detail}</div></div>`;
+                    })
+                    .join("") +
+                  "</div>"
+              )
+              .join("");
+      }
+      function paint() {
+        $("rank").innerHTML =
+          pairs
+            .map((m, i) =>
+              button(
+                m.n,
+                `<strong class="${m.gap < 0 ? "fast" : "slow"}">${words(m)}</strong>${i + 1}. ${esc(m.n)}<small>${
+                  effort(m.a) || effort(m.b) ? "◇ " : ""
+                }${time(m.a.seconds)} → ${time(m.b.seconds)} · ${signed(m.gap)} · ${timing(m.a, m.b)}</small>`
+              )
+            )
+            .join("") || "No one has both results. Try another distance or season.";
+        scatter();
+        matrix();
+        compare();
+        document.querySelectorAll("#groupOutput [data-name]").forEach((b) => b.setAttribute("aria-pressed", chosen.includes(b.dataset.name)));
+      }
+      function panel(id) {
+        document.querySelectorAll("main > section").forEach((s) => (s.hidden = s.id !== id));
+        document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", String(b.dataset.go === id)));
+        window.scrollTo(0, 0);
+      }
+      panel("heat");
+      let timer;
+      function toggle(n) {
+        let msg;
+        if (chosen.includes(n)) {
+          chosen = chosen.filter((v) => v !== n);
+          msg = `Removed ${n}`;
+        } else if (chosen.length < 3) {
+          chosen.push(n);
+          msg = `Added ${n}`;
+        } else {
+          msg = "Remove one of the three selected runners first.";
+          panel("compare");
+        }
+        $("notice").textContent = msg;
+        clearTimeout(timer);
+        timer = setTimeout(() => ($("notice").textContent = ""), 2400);
+        paint();
+      }
+      document.addEventListener("click", (e) => {
+        const group = e.target.closest("[data-group]");
+        if (group) {
+          chosen = [...group.parentElement.querySelectorAll("[data-name]")].map((b) => b.dataset.name);
+          $("year").value = group.dataset.group;
+          $("mode").value = "race";
+          update();
+          panel("compare");
+          return;
+        }
+        const item = e.target.closest("[data-go],[data-name],[data-profile]");
+        if (!item) return;
+        const { go, name, profile } = item.dataset;
+        if (go) go === "top" ? window.scrollTo(0, 0) : panel(go);
+        if (name) toggle(name);
+        if (profile) {
+          openRunner(profile, $("year").value);
+          parent.location.hash = "index";
+          parent.document.getElementById("index").contentWindow.scrollTo(0, 0);
+        }
+      });
+      for (const id of ["base", "target", "year", "mode", "third"]) $(id).onchange = update;
+      $("cells").onchange = $("sort").onchange = $("search").oninput = matrix;
+      $("add").onchange = (e) => {
+        if (e.target.value && !chosen.includes(e.target.value)) toggle(e.target.value);
+        e.target.value = "";
+      };
+      $("clear").onclick = () => {
+        chosen = [];
+        paint();
+      };
+      new ResizeObserver(scatter).observe($("plot"));
+      function groups(rows, year, base, target, third) {
+        const distances = [base, target, third].sort((a, b) => a - b);
+        if (new Set(distances).size !== 3 || distances.some((d) => !Number.isFinite(d) || d <= 0)) {
+          return "<p>Select three different distances to compare runners.</p>";
+        }
+
+        const seasons = new Map();
+        for (const r of rows) {
+          const i = distances.indexOf(r.distance);
+          if (
+            i < 0 ||
+            r.kind !== "public" ||
+            r.down ||
+            !Number.isFinite(r.q) ||
+            r.q <= 0 ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(r.date) ||
+            !Number.isFinite(Date.parse(r.date)) ||
+            new Date(r.date).toISOString().slice(0, 10) !== r.date
+          )
+            continue;
+          const y = r.date.slice(0, 4);
+          if (!seasons.has(y)) seasons.set(y, new Map());
+          const runners = seasons.get(y);
+          if (!runners.has(r.runner))
+            runners.set(
+              r.runner,
+              distances.map(() => new Map())
+            );
+          const dates = runners.get(r.runner)[i];
+          dates.set(r.date, Math.max(dates.get(r.date) || 0, r.q));
+        }
+
+        function profile(results) {
+          // The other two distances can rule out at most two dates.
+          const [short, middle, long] = results.map((dates) => [...dates].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3));
+          let best = 0,
+            scores;
+          for (const [a, x] of short)
+            for (const [b, y] of middle)
+              for (const [c, z] of long) {
+                if (a !== b && a !== c && b !== c && x * y * z > best) {
+                  best = x * y * z;
+                  scores = [x, y, z];
+                }
+              }
+          return scores?.map((q) => 100 * Math.log(q / Math.cbrt(best)));
+        }
+
+        const button = (name) => `<button data-name="${esc(name).replaceAll('"', "&quot;")}">${esc(name)}</button>`;
+        const history = new Map();
+        let html = `<p>${distances
+          .map((d) => esc(label(d)))
+          .join(
+            " / "
+          )} · Groups match how performance changes with distance, regardless of speed. Each runner needs three public races on separate dates in the same year. Run efforts and flagged downhill races don’t count.</p>
+    <details><summary>How we group runners</summary><p>Choose three separate dates with the highest geometric mean VDOT (race score). Subtract each runner’s mean log score and measure the root mean square difference × 100. Merge the closest groups first, using the largest pair gap between them. Stop at 3, a descriptive cutoff on score differences, not finish times. A close pair can still end up apart.</p></details>`;
+
+        if (year && !seasons.has(year)) seasons.set(year, new Map());
+        if (!seasons.size) return html + "<p>No qualifying races. No pairs to compare across years.</p>";
+        for (const y of [...seasons.keys()].sort().reverse()) {
+          const runners = seasons.get(y);
+          const profiles = new Map();
+          for (const name of [...runners.keys()].sort()) {
+            const scores = profile(runners.get(name));
+            if (scores) profiles.set(name, scores);
+          }
+          const names = [...profiles.keys()];
+          const clusters = names.map((name) => [name]);
+          const gaps = names.map((a) => names.map((b) => Math.hypot(...profiles.get(a).map((v, i) => v - profiles.get(b)[i])) / Math.sqrt(3)));
+          const active = new Set(clusters.keys());
+          while (active.size > 1) {
+            let closest = Infinity,
+              left,
+              right;
+            for (const i of active)
+              for (const j of active) {
+                if (i < j && gaps[i][j] < closest) {
+                  closest = gaps[i][j];
+                  left = i;
+                  right = j;
+                }
+              }
+            if (closest > 3) break;
+            clusters[left].push(...clusters[right]);
+            active.delete(right);
+            for (const k of active) {
+              gaps[left][k] = gaps[k][left] = Math.max(gaps[left][k], gaps[right][k]);
+            }
+          }
+
+          const membership = new Map();
+          for (const i of active) for (const name of clusters[i]) membership.set(name, i);
+          for (const [i, a] of names.entries())
+            for (const b of names.slice(i + 1)) {
+              const key = JSON.stringify([a, b]);
+              if (!history.has(key)) history.set(key, { a, b, eligible: [], together: [] });
+              const pair = history.get(key);
+              pair.eligible.push(y);
+              if (membership.get(a) === membership.get(b)) pair.together.push(y);
+            }
+          if (year && year !== y) continue;
+          const grouped = [...active].map((i) => clusters[i]).filter((g) => g.length > 1);
+          html += `<p><strong>${esc(y)}</strong>: ${names.length} of ${
+            runners.size
+          } runners with a qualifying race at any selected distance had all three on separate dates. Ungrouped among those with all three: ${
+            active.size - grouped.length
+          }.</p>`;
+          html += grouped.length
+            ? `<ul>${grouped
+                .map((g) => `<li>${g.sort().map(button).join(" ")} ${g.length <= 3 ? `<button data-group="${y}">Compare group ↑</button>` : ""}</li>`)
+                .join("")}</ul>`
+            : "<p>No group this year.</p>";
+        }
+
+        const pairs = [...history.values()].filter((p) => (year ? p.together.includes(year) : p.together.length));
+        const comparable = pairs.filter((p) => p.eligible.length > 1);
+        const repeats = comparable.filter((p) => p.together.length > 1);
+        html += `<p>Of ${pairs.length} distinct pairs grouped ${year ? `in ${esc(year)}` : "at least once"}, ${
+          comparable.length
+        } had both runners qualify in another calendar year. `;
+        html += comparable.length
+          ? `${repeats.length} of those ${comparable.length} pairs grouped together again.</p>`
+          : "Repeat membership is unknown.</p>";
+        if (comparable.length) {
+          html += `<ul>${comparable
+            .map(
+              (p) =>
+                `<li>${button(p.a)} ${button(p.b)}: together in ${p.together.length} of ${
+                  p.eligible.length
+                } shared years (together: ${p.together.join(", ")}; eligible: ${p.eligible.join(", ")}).</li>`
+            )
+            .join("")}</ul>`;
+        }
+        return (
+          html +
+          "<p>Coverage can be thin. Missing years don’t count against a pair. Race conditions and who else qualified can change the groups. These are season comparisons, not stable runner types.</p>"
+        );
+      }
+    </script>
+  </body>
+</html>

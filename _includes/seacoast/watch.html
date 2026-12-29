@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; font-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Seacoast | Watch runs</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eff3f2;
+        color: #142e40;
+        font: 14px/1.5 system-ui;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header div {
+        max-width: 1040px;
+        margin: auto;
+        padding: 16px;
+      }
+      header {
+        background: #102c40;
+        color: white;
+      }
+      header b {
+        color: #86e1d2;
+        letter-spacing: 0.1em;
+        margin-right: 18px;
+      }
+      header small {
+        float: right;
+      }
+      section {
+        background: white;
+        border: 1px solid #d6e1df;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0 0 10px;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: -0.03em;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      p,
+      details,
+      small {
+        color: #466272;
+      }
+      header small {
+        color: white;
+      }
+      .row {
+        display: flex;
+        align-items: end;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      label,
+      th {
+        font-size: 12px;
+        font-weight: 650;
+      }
+      input,
+      button,
+      select {
+        display: block;
+        padding: 8px;
+        border: 1px solid #adc2c6;
+        border-radius: 6px;
+        background: white;
+        font: 14px system-ui;
+        color: inherit;
+        max-width: 100%;
+      }
+      label {
+        max-width: 100%;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      #save {
+        background: #096960;
+        color: white;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #status,
+      details,
+      #totals {
+        margin-top: 12px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 350px;
+        margin: 12px 0;
+      }
+      table {
+        width: 100%;
+        border-spacing: 0;
+        white-space: nowrap;
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 7px 10px;
+        border-bottom: 1px solid #e2ebea;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #e9f4f2;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      meter {
+        width: 75px;
+        margin-left: 10px;
+      }
+      summary {
+        color: #096960;
+      }
+    </style>
+    <link rel="stylesheet" href="/assets/css/seacoast.css" />
+  </head>
+  <body>
+    <header>
+      <div><small>Offline · private</small><b>SEACOAST</b> Watch runs</div>
+    </header>
+    <main>
+      <section>
+        <h1>Import your runs</h1>
+        <p>Choose only runs you want to include for one athlete. A new selection replaces the batch. Nothing is uploaded or saved automatically.</p>
+        <div class="row">
+          <label>Athlete name<input id="name" maxlength="120" autocomplete="off" placeholder="Match dashboard spelling" /></label
+          ><label>GPX or TCX files<input id="files" type="file" accept=".gpx,.tcx" multiple /></label><button id="clear">Clear</button>
+        </div>
+        <div id="status" role="status"></div>
+        <details>
+          <summary>What counts?</summary>
+          One GPX track or TCX activity is one run. Select running files only; unlabelled tracks and TCX Other are assumed to be runs. Dates use the
+          first usable point’s recorded calendar day. Distance uses TCX cumulative meters when available, otherwise GPS. Missing or invalid samples,
+          reversed time or distance, gaps over 30 seconds, and jumps over 12 m/s break continuity. GPX segments and separate TCX tracks within a lap
+          stay separate; consecutive laps can connect. Recorded stops count as elapsed time. Effort boundaries are interpolated between samples. GPS
+          drift and unrecorded pauses can still affect estimates. Duplicate uploads count twice.
+        </details>
+      </section>
+      <section>
+        <div class="row">
+          <h2>Training before race day</h2>
+          <label>Race date<input type="date" id="race" min="0100-01-01" max="9999-12-31" /></label
+          ><label
+            >Weeks<select id="weeks">
+              <option>4</option>
+              <option>8</option>
+              <option selected>12</option>
+              <option>16</option>
+              <option>20</option>
+              <option>26</option>
+            </select></label
+          >
+        </div>
+        <p id="totals"></p>
+        <small>Seven-day blocks exclude race day. Totals and longest runs use accepted distance only. No uploaded run means unknown, not zero.</small>
+        <div class="scroll" id="training"></div>
+      </section>
+      <section>
+        <h2>Fastest elapsed efforts · all imported runs</h2>
+        <p>The race date filters training only. A dash means no continuous stretch covered that distance. Times shown to the nearest second.</p>
+        <div class="scroll" id="results"></div>
+        <div class="row"><button id="save" disabled>Download JSON</button><small id="hint"></small></div>
+        <details>
+          <summary>What leaves the page?</summary>
+          The download contains your typed name, run date, distance in meters, elapsed seconds, and the labels “Watch effort” and “effort”. No route,
+          timestamps, filenames, or device data. Load the file in the dashboard’s Private points section.
+        </details>
+      </section>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        mile = 1609.344,
+        targets = [mile, 5000, 10000, 16093.44, 21097.5, 42195],
+        day = 86400000;
+      const children = (el, key) => Array.from(el?.children || []).filter((c) => c.localName === key && c.namespaceURI === el.namespaceURI);
+      const text = (el, key) => children(el, key)[0]?.textContent.trim();
+      const num = (s) => (s?.trim() ? Number(s) : NaN);
+      const iso = (t) => new Date(t).toISOString().slice(0, 10);
+      function sample(p, gpx) {
+        const stamp = text(p, gpx ? "time" : "Time");
+        if (!/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(stamp)) return;
+        const t = Date.parse(stamp),
+          date = stamp.slice(0, 10);
+        if (!Number.isFinite(t) || iso(Date.parse(date)) !== date) return;
+        const pos = gpx ? p : children(p, "Position")[0],
+          raw = gpx ? undefined : text(p, "DistanceMeters");
+        const d = raw === undefined ? null : num(raw);
+        if (d !== null && (!Number.isFinite(d) || d < 0)) return;
+        const lat = num(gpx ? p.getAttribute("lat") : text(pos, "LatitudeDegrees")),
+          lon = num(gpx ? p.getAttribute("lon") : text(pos, "LongitudeDegrees"));
+        if (pos ? !(Math.abs(lat) <= 90 && Math.abs(lon) <= 180) : d === null) return;
+        return { date, t, d, lat, lon, gps: !!pos };
+      }
+      function gps(a, b) {
+        const r = Math.PI / 180,
+          h = (x) => Math.sin((x * r) / 2) ** 2;
+        return 12742000 * Math.asin(Math.sqrt(Math.min(1, h(b.lat - a.lat) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * h(b.lon - a.lon))));
+      }
+      // Between sample boundaries elapsed time varies linearly. Sweep both directions
+      // so either endpoint can land on a sample, including either side of a stop.
+      function fastest(points, D) {
+        let best = Infinity;
+        for (const step of [1, -1]) {
+          let j = step === 1 ? 0 : points.length - 1;
+          for (let i = j; points[i]; i += step) {
+            const a = points[i];
+            while (points[j] && step * (points[j].x - a.x) < D - 1e-7) j += step;
+            if (!points[j]) break;
+            const b = points[j - step],
+              c = points[j],
+              f = Math.min(1, (step * D - (b.x - a.x)) / (c.x - b.x));
+            best = Math.min(best, (step * (b.t - a.t + f * (c.t - b.t))) / 1000);
+          }
+        }
+        return best;
+      }
+      function analyze(activity, gpx) {
+        const sport = gpx ? text(activity, "type") : activity.getAttribute("Sport");
+        if (sport && !/^(?:.*run(?:ning)?|other|\d+)$/i.test(sport)) return;
+        const run = { meters: 0, best: targets.map(() => Infinity), breaks: 0 };
+        let prev,
+          latest = -Infinity,
+          points = [];
+        function flush() {
+          const length = points.at(-1)?.x || 0;
+          run.meters += length;
+          targets.forEach((d, i) => {
+            if (length + 1e-7 >= d) run.best[i] = Math.min(run.best[i], fastest(points, d));
+          });
+          points = [];
+          prev = null;
+        }
+        function split() {
+          run.breaks++;
+          flush();
+        }
+        for (const lap of gpx ? [activity] : children(activity, "Lap")) {
+          const tracks = children(lap, gpx ? "trkseg" : "Track");
+          if (!tracks.length) split();
+          tracks.forEach((track, index) => {
+            if (index) split();
+            const samples = children(track, gpx ? "trkpt" : "Trackpoint");
+            if (!samples.length) split();
+            for (const node of samples) {
+              const p = sample(node, gpx);
+              if (!p || p.t < latest) {
+                split();
+                continue;
+              }
+              latest = p.t;
+              let x = 0;
+              if (prev) {
+                const dt = (p.t - prev.t) / 1000,
+                  ground = p.gps && prev.gps ? gps(prev, p) : null;
+                const dx = p.d === null && prev.d === null ? ground : p.d !== null && prev.d !== null ? p.d - prev.d : null;
+                if (dt === 0 && dx === 0 && p.gps === prev.gps && !ground) continue;
+                if (dt <= 0 || dt > 30 || dx === null || dx < 0 || dx > 12 * dt || ground > 12 * dt) split();
+                else x = points.at(-1).x + dx;
+              }
+              run.date ??= p.date;
+              points.push({ x, t: p.t });
+              prev = p;
+            }
+          });
+        }
+        flush();
+        return run.meters > 0 ? run : null;
+      }
+      function parse(xml) {
+        if (/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(xml)) throw Error();
+        const doc = new DOMParser().parseFromString(xml, "application/xml"),
+          root = doc.documentElement;
+        if (doc.getElementsByTagNameNS("*", "parsererror").length) throw Error();
+        const gpx = root.localName === "gpx";
+        if (!gpx && root.localName !== "TrainingCenterDatabase") throw Error();
+        const items = gpx ? children(root, "trk") : children(root, "Activities").flatMap((a) => children(a, "Activity"));
+        if (!items.length) throw Error();
+        return items.map((a) => analyze(a, gpx));
+      }
+      let runs = [],
+        batch = 0;
+      const miles = (d) => (d / mile).toFixed(2);
+      const clock = (s) =>
+        Number.isFinite(s)
+          ? new Date(Math.round(s) * 1000)
+              .toISOString()
+              .slice(11, 19)
+              .replace(/^\d\d/, Math.floor(Math.round(s) / 3600))
+          : "–";
+      function table(id, labels, rows) {
+        const t = document.createElement("table");
+        for (const row of [labels, ...rows]) {
+          const tr = t.insertRow();
+          for (const value of row) {
+            const cell = document.createElement(row === labels ? "th" : "td");
+            cell.append(value);
+            tr.append(cell);
+          }
+        }
+        $(id).replaceChildren(t);
+      }
+      function training() {
+        const end = $("race").valueAsNumber;
+        if (!$("race").validity.valid || !Number.isFinite(end)) {
+          $("training").replaceChildren();
+          $("totals").textContent = "Choose a race date.";
+          return;
+        }
+        const weeks = Array.from({ length: +$("weeks").value }, () => ({ n: 0, sum: 0, max: 0 }));
+        let longest,
+          total = 0;
+        for (const r of runs) {
+          const w = weeks[Math.ceil((end - Date.parse(r.date)) / (7 * day)) - 1];
+          if (!w) continue;
+          w.n++;
+          w.sum += r.meters;
+          w.max = Math.max(w.max, r.meters);
+          total += r.meters;
+          if (!longest || r.meters > longest.meters) longest = r;
+        }
+        $("totals").textContent =
+          `${weeks.filter((w) => w.n).length} of ${weeks.length} weeks represented · ` +
+          (longest ? `${miles(total)} mi recorded · Longest: ${miles(longest.meters)} mi on ${longest.date}` : "Mileage and longest run unknown");
+        const peak = Math.max(...weeks.map((w) => w.sum));
+        table(
+          "training",
+          ["Weeks out", "From", "Through", "Runs", "Miles", "Longest (mi)"],
+          weeks.map((w, i) => {
+            const last = end - (7 * i + 1) * day,
+              row = [i + 1, iso(last - 6 * day), iso(last)];
+            if (!w.n) return [...row, "–", "Unknown", "–"];
+            const bar = document.createElement("meter"),
+              cell = document.createElement("span");
+            bar.max = peak;
+            bar.value = w.sum;
+            bar.setAttribute("aria-hidden", "true");
+            cell.append(miles(w.sum), bar);
+            return [...row, w.n, cell, miles(w.max)];
+          })
+        );
+      }
+      function efforts() {
+        const runner = $("name")
+          .value.replace(/[\p{Cc}\u202a-\u202e\u2066-\u2069]/gu, "")
+          .trim();
+        return runs.flatMap(({ date, best }) =>
+          best.flatMap((s, i) =>
+            Number.isFinite(s) ? [{ runner, distance: targets[i], seconds: +s.toFixed(3), date, race: "Watch effort", kind: "effort" }] : []
+          )
+        );
+      }
+      function check() {
+        const rows = efforts();
+        const reason = !rows.length
+          ? "No qualifying efforts."
+          : rows.length > 5000
+            ? "Select fewer files (5,000-point limit)."
+            : !rows[0].runner
+              ? "Enter an athlete name."
+              : "";
+        $("save").disabled = !!reason;
+        $("hint").textContent = reason || `${rows.length} efforts ready`;
+        return reason ? null : rows;
+      }
+      function render() {
+        training();
+        check();
+        table(
+          "results",
+          ["Run · date", "Miles", "Breaks", "Mile", "5K", "10K", "10 mi", "Half", "Marathon"],
+          runs.map((r, i) => [`${i + 1} · ${r.date}`, miles(r.meters), r.breaks, ...r.best.map(clock)])
+        );
+      }
+      $("files").onchange = async () => {
+        const id = ++batch,
+          files = Array.from($("files").files),
+          accepted = [];
+        let failed = 0,
+          skipped = 0;
+        runs = [];
+        render();
+        for (const [i, file] of files.entries()) {
+          $("status").textContent = `Reading ${i + 1} of ${files.length}…`;
+          try {
+            const xml = await file.text();
+            if (batch !== id) return;
+            for (const r of parse(xml))
+              if (r) accepted.push(r);
+              else skipped++;
+          } catch {
+            if (batch !== id) return;
+            failed++;
+          }
+        }
+        runs = accepted.sort((a, b) => b.date.localeCompare(a.date));
+        $("status").textContent =
+          `${runs.length} runs · ${failed} unreadable or unsupported files · ${skipped} non-running or unusable tracks/activities`;
+        render();
+      };
+      $("save").onclick = () => {
+        const rows = check();
+        if (!rows) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: "application/json" }));
+        a.download = "watch-efforts.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      };
+      $("clear").onclick = () => {
+        batch++;
+        runs = [];
+        $("files").value = $("name").value = $("status").textContent = "";
+        render();
+      };
+      $("name").oninput = check;
+      $("race").oninput = $("weeks").onchange = training;
+      const now = new Date();
+      $("race").value = iso(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      render();
+    </script>
+  </body>
+</html>

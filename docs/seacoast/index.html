@@ -1,0 +1,2924 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; base-uri 'none'; form-action 'none'"
+    >
+    <title>Seacoast Track Club | Runner profiles</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: #142e40;
+        font: 500 14px system-ui;
+      }
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        padding: 6px;
+      }
+      a {
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: white;
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
+      a[aria-current='page'] {
+        background: #e6f6f2;
+        color: #124641;
+      }
+      iframe {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        border: none;
+        background: white;
+      }
+    </style>
+    <link rel="stylesheet" href="/assets/css/seacoast.css">
+  </head>
+  <body class="shell">
+    <nav aria-label="Seacoast">
+      <a href="/#runner">← dwght.com</a><a href="#team">Team</a><a href="#index">Runners</a><a href="#watch">Import</a><a href="#backtest">Method</a>
+    </nav>
+
+    <iframe hidden id="team" title="Team Explorer" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot; /&gt;
+    &lt;meta
+      http-equiv=&quot;Content-Security-Policy&quot;
+      content=&quot;default-src &#39;none&#39;; font-src &#39;self&#39;; script-src &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;&quot;
+    /&gt;
+    &lt;title&gt;Team Explorer&lt;/title&gt;
+    &lt;style&gt;
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #edf3f3;
+        color: #142e40;
+        font: 15px/1.5 system-ui;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 22px clamp(10px, 3vw, 36px) 60px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0 0 10px;
+      }
+      h1 {
+        font-size: 30px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      p,
+      small {
+        color: #405767;
+      }
+      small {
+        display: block;
+        font-size: 13px;
+      }
+      section,
+      header {
+        background: white;
+        padding: clamp(12px, 2vw, 24px);
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+      header {
+        border-top: 5px solid #008677;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 650;
+      }
+      select,
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #b9cacd;
+        background: white;
+        border-radius: 8px;
+        padding: 8px;
+        max-width: 100%;
+      }
+      select,
+      input {
+        display: block;
+        font: 15px system-ui;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        background: #e6f5f2;
+      }
+      button[aria-pressed=&quot;true&quot;] {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+        font-weight: 700;
+      }
+      nav {
+        margin: 0 0 14px;
+      }
+      nav button {
+        background: #142e40;
+        color: white;
+        border: 0;
+      }
+      nav button:hover,
+      nav button:focus-visible {
+        color: #142e40;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
+        gap: 14px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 540px;
+      }
+      table {
+        border-spacing: 3px;
+        width: 100%;
+        font-size: 14px;
+      }
+      td,
+      th {
+        text-align: center;
+        background: #f5f3ed;
+        border-radius: 5px;
+        padding: 7px;
+        white-space: nowrap;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #17384b;
+        color: white;
+      }
+      td:first-child,
+      th:first-child {
+        position: sticky;
+        left: 0;
+        text-align: left;
+        z-index: 1;
+      }
+      th:first-child {
+        z-index: 3;
+      }
+      td button {
+        width: 100%;
+        text-align: left;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+      }
+      svg text {
+        font: 13px system-ui;
+        fill: #304959;
+      }
+      svg [data-name] {
+        cursor: pointer;
+      }
+      .rank {
+        max-height: 335px;
+        overflow: auto;
+      }
+      .rank button {
+        width: 100%;
+        text-align: left;
+        margin-bottom: 4px;
+      }
+      .rank strong {
+        float: right;
+      }
+      .fast {
+        color: #006354;
+      }
+      .slow {
+        color: #8b410c;
+      }
+      #pins button {
+        margin: 3px;
+      }
+      #notice {
+        position: fixed;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #142e40;
+        color: white;
+        border-radius: 10px;
+        padding: 9px 16px;
+        z-index: 6;
+      }
+      #notice:empty {
+        display: none;
+      }
+      .track {
+        position: relative;
+        height: 16px;
+        background: linear-gradient(90deg, #e0f3ee 49.8%, #80909a 49.8% 50.2%, #fbebdf 50.2%);
+        border-radius: 7px;
+      }
+      .dot {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        top: 2px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+      }
+      .compareRow {
+        display: grid;
+        grid-template-columns: 135px minmax(110px, 1fr) 235px;
+        gap: 12px;
+        align-items: center;
+        margin: 6px 0;
+      }
+      .event {
+        border-top: 1px solid #dbe4e5;
+        margin-top: 12px;
+        padding-top: 10px;
+      }
+      #groupOutput button {
+        margin: 3px;
+      }
+      @media (max-width: 780px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .compareRow {
+          grid-template-columns: 1fr 1.4fr;
+        }
+        .track {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        .rank {
+          max-height: 200px;
+        }
+        td:first-child {
+          white-space: normal;
+          min-width: 102px;
+          max-width: 140px;
+          overflow-wrap: anywhere;
+        }
+        input,
+        select {
+          font-size: 16px;
+        }
+      }
+    &lt;/style&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/css/seacoast.css&quot; /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;
+      &lt;header&gt;
+        &lt;h1&gt;Seacoast Track Club&lt;/h1&gt;
+        &lt;div class=&quot;bar&quot;&gt;
+          &lt;label&gt;Season&lt;select id=&quot;year&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Predict from&lt;select id=&quot;base&quot;&gt;&lt;/select&gt;&lt;/label
+          &gt;&lt;label&gt;Compare to&lt;select id=&quot;target&quot;&gt;&lt;/select&gt;&lt;/label
+          &gt;&lt;label
+            &gt;Results&lt;select id=&quot;mode&quot;&gt;
+              &lt;option value=&quot;all&quot;&gt;Races + run efforts&lt;/option&gt;
+              &lt;option value=&quot;race&quot;&gt;Races only&lt;/option&gt;
+            &lt;/select&gt;&lt;/label
+          &gt;
+        &lt;/div&gt;
+        &lt;p id=&quot;coverage&quot; style=&quot;margin-top: 10px&quot;&gt;&lt;/p&gt;
+        &lt;details&gt;
+          &lt;summary&gt;Which results count?&lt;/summary&gt;
+          We use the fastest listed time at each exact distance, excluding flagged downhill results. ◇ marks a run effort, which may be a split.
+          Estimates compare performances in either date order. Groups use races only.
+        &lt;/details&gt;
+      &lt;/header&gt;
+      &lt;nav class=&quot;bar&quot; aria-label=&quot;Team views&quot;&gt;
+        &lt;button data-go=&quot;heat&quot;&gt;Times&lt;/button&gt;&lt;button data-go=&quot;chart&quot;&gt;Chart&lt;/button&gt;&lt;button data-go=&quot;compare&quot; id=&quot;jump&quot;&gt;Compare&lt;/button
+        &gt;&lt;button data-go=&quot;groups&quot;&gt;Groups&lt;/button&gt;
+      &lt;/nav&gt;
+      &lt;section id=&quot;chart&quot;&gt;
+        &lt;h2 id=&quot;plotTitle&quot;&gt;&lt;/h2&gt;
+        &lt;p id=&quot;plotHelp&quot;&gt;&lt;/p&gt;
+        &lt;div class=&quot;split&quot;&gt;
+          &lt;div&gt;&lt;svg id=&quot;plot&quot; height=&quot;332&quot; role=&quot;img&quot; aria-label=&quot;Distance comparison; exact values in numbered runner list&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+          &lt;div class=&quot;rank&quot; id=&quot;rank&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;small&gt;Select up to three dots or names to compare. &lt;button data-go=&quot;compare&quot;&gt;See comparison →&lt;/button&gt;&lt;/small&gt;
+      &lt;/section&gt;
+      &lt;section id=&quot;heat&quot;&gt;
+        &lt;h2&gt;Team heatmap&lt;/h2&gt;
+        &lt;div class=&quot;bar&quot;&gt;
+          &lt;label
+            &gt;Cells&lt;select id=&quot;cells&quot;&gt;
+              &lt;option value=&quot;gap&quot;&gt;Gap from estimate&lt;/option&gt;
+              &lt;option value=&quot;actual&quot;&gt;Actual times&lt;/option&gt;
+            &lt;/select&gt;&lt;/label
+          &gt;&lt;label
+            &gt;Order by&lt;select id=&quot;sort&quot;&gt;
+              &lt;option value=&quot;gap&quot;&gt;Comparison gap&lt;/option&gt;
+              &lt;option value=&quot;speed&quot;&gt;Reference time&lt;/option&gt;
+              &lt;option value=&quot;count&quot;&gt;Most distances&lt;/option&gt;
+              &lt;option value=&quot;name&quot;&gt;Name&lt;/option&gt;
+            &lt;/select&gt;&lt;/label
+          &gt;&lt;label&gt;Find a runner&lt;input id=&quot;search&quot; type=&quot;search&quot; /&gt;&lt;/label&gt;&lt;button data-go=&quot;compare&quot;&gt;See comparison →&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;p id=&quot;legend&quot;&gt;&lt;/p&gt;
+        &lt;details&gt;
+          &lt;summary&gt;Load private Strava links&lt;/summary&gt;
+          &lt;p&gt;
+            Searches can return namesakes. For direct links, load a JSON object mapping exact runner names to Strava athlete IDs as strings. The file
+            stays in this tab until you reload.
+          &lt;/p&gt;
+          &lt;input type=&quot;file&quot; accept=&quot;.json&quot; id=&quot;athleteIds&quot; aria-label=&quot;Choose Strava links JSON&quot; /&gt;
+          &lt;p id=&quot;linkStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+        &lt;/details&gt;
+        &lt;div class=&quot;scroll&quot;&gt;&lt;table id=&quot;matrix&quot;&gt;&lt;/table&gt;&lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section id=&quot;compare&quot;&gt;
+        &lt;h2&gt;Compare&lt;/h2&gt;
+        &lt;div class=&quot;bar&quot;&gt;
+          &lt;label&gt;Add a runner&lt;select id=&quot;add&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;button id=&quot;clear&quot;&gt;Clear selection&lt;/button
+          &gt;&lt;button data-go=&quot;top&quot;&gt;Change distances ↑&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;pins&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;overlay&quot;&gt;&lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section id=&quot;groups&quot;&gt;
+        &lt;h2&gt;Do similar strengths repeat?&lt;/h2&gt;
+        &lt;div class=&quot;bar&quot;&gt;
+          &lt;label&gt;Third distance&lt;select id=&quot;third&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;button data-go=&quot;top&quot;&gt;Change first two ↑&lt;/button
+          &gt;&lt;button data-go=&quot;compare&quot;&gt;Compare →&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;groupOutput&quot;&gt;&lt;/div&gt;
+      &lt;/section&gt;
+      &lt;div role=&quot;status&quot; id=&quot;notice&quot;&gt;&lt;/div&gt;
+    &lt;/main&gt;
+    &lt;script&gt;
+      &quot;use strict&quot;;
+      const $ = (id) =&gt; document.getElementById(id),
+        colors = [&quot;#6446ac&quot;, &quot;#12696c&quot;, &quot;#b04423&quot;];
+      let label, esc, expected, time, origin, openRunner, rows, distances, profiles, base, target, pairs;
+      let chosen = [&quot;Matt Sawyer&quot;, &quot;Jenna Swain&quot;];
+      const attr = (s) =&gt; esc(s).replaceAll(&#39;&quot;&#39;, &quot;&amp;quot;&quot;),
+        ink = (n) =&gt; colors[chosen.indexOf(n)] || &quot;#393b36&quot;;
+      const button = (n, content) =&gt;
+        `&lt;button data-name=&quot;${attr(n)}&quot; style=&quot;color:${ink(n)}&quot; aria-pressed=&quot;${chosen.includes(n)}&quot;&gt;${content}&lt;/button&gt;`;
+      function options(id, values, preferred, format) {
+        const el = $(id);
+        el.replaceChildren(...values.map((v) =&gt; new Option(format(v), v)));
+        el.value = values.includes(preferred) ? preferred : values[0];
+      }
+      let stravaLink, setAthleteIds;
+      let linkRequest = 0;
+      $(&quot;athleteIds&quot;).onchange = async (event) =&gt; {
+        const request = ++linkRequest;
+        const file = event.target.files[0];
+        if (!file) return;
+        try {
+          if (file.size &gt; 1048576) throw Error(&quot;Choose a file under 1 MiB.&quot;);
+          const data = JSON.parse(await file.text());
+          if (request !== linkRequest) return;
+          if (
+            !data ||
+            Array.isArray(data) ||
+            typeof data !== &quot;object&quot; ||
+            Object.values(data).some((id) =&gt; typeof id !== &quot;string&quot; || !/^[1-9]\d{0,14}$/.test(id))
+          ) {
+            throw Error(&quot;Use a JSON object with numeric athlete IDs in quotes.&quot;);
+          }
+          const ids = new Map(Object.entries(data));
+          setAthleteIds(ids);
+          matrix();
+          $(&quot;linkStatus&quot;).textContent = `${[...profiles.keys()].filter((name) =&gt; ids.has(name)).length} runners matched.`;
+        } catch (error) {
+          if (request !== linkRequest) return;
+          $(&quot;linkStatus&quot;).textContent = `Links unchanged. ${error.message}`;
+        }
+      };
+      function refresh(snapshot) {
+        ({ stravaLink, setAthleteIds } = snapshot);
+        ({ label, esc, expected, time, origin, openRunner, rows } = snapshot);
+        distances = [1600, ...snapshot.events];
+        const years = [...new Set(rows.map((r) =&gt; r.date.slice(0, 4)).filter(Boolean))].sort().reverse();
+        options(&quot;year&quot;, [&quot;&quot;, ...years], $(&quot;year&quot;).options.length ? $(&quot;year&quot;).value : &quot;2026&quot;, (v) =&gt; v || &quot;All listed years&quot;);
+        options(&quot;base&quot;, distances, +$(&quot;base&quot;).value || 5000, label);
+        update();
+      }
+      function metric(p, d) {
+        const r = p.get(d),
+          a = p.get(base);
+        if (!r || !a) return null;
+        const estimate = Math.round(expected(d, a.q)),
+          gap = Math.round(r.seconds) - estimate;
+        return { estimate, gap, pct: (100 * gap) / estimate };
+      }
+      const signed = (v) =&gt; (v &gt; 0 ? &quot;+&quot; : v &lt; 0 ? &quot;−&quot; : &quot;&quot;) + time(Math.abs(v));
+      const pct = (v) =&gt; Math.abs(v).toFixed(1) + &quot;%&quot;;
+      const words = (m) =&gt; (m.gap ? pct(m.pct) + (m.gap &lt; 0 ? &quot; faster&quot; : &quot; slower&quot;) : &quot;On estimate&quot;);
+      const effort = (r) =&gt; r?.kind === &quot;effort&quot;;
+      function timing(a, r) {
+        if (!a?.date || !r.date) return &quot;Date unknown&quot;;
+
+        const days = (Date.parse(r.date) - Date.parse(a.date)) / 86400000;
+        return !days ? &quot;Same day&quot; : `${Math.abs(days)} days ${days &gt; 0 ? &quot;after&quot; : &quot;before&quot;} ${label(base)}`;
+      }
+      function update() {
+        base = +$(&quot;base&quot;).value;
+        const rest = distances.filter((d) =&gt; d !== base);
+        options(&quot;target&quot;, rest, rest.includes(+$(&quot;target&quot;).value) ? +$(&quot;target&quot;).value : base === 42195 ? 5000 : 42195, label);
+        target = +$(&quot;target&quot;).value;
+        const thirds = rest.filter((d) =&gt; d !== target);
+        options(
+          &quot;third&quot;,
+          thirds,
+          thirds.includes(+$(&quot;third&quot;).value) ? +$(&quot;third&quot;).value : [10000, 42195, 5000].find((d) =&gt; thirds.includes(d)),
+          label
+        );
+        const year = $(&quot;year&quot;).value;
+        profiles = new Map([...new Set(rows.map((r) =&gt; r.runner))].sort().map((n) =&gt; [n, new Map()]));
+        for (const r of rows) {
+          if (!r.q || r.down || !distances.includes(r.distance) || !r.date.startsWith(year) || ($(&quot;mode&quot;).value === &quot;race&quot; &amp;&amp; effort(r))) continue;
+          const p = profiles.get(r.runner),
+            old = p.get(r.distance);
+          if (!old || r.seconds &lt; old.seconds || (r.seconds === old.seconds &amp;&amp; effort(old))) p.set(r.distance, r);
+        }
+        chosen = chosen.filter((n) =&gt; profiles.has(n));
+        pairs = [...profiles]
+          .filter(([, p]) =&gt; p.has(base) &amp;&amp; p.has(target))
+          .map(([n, p]) =&gt; ({ n, a: p.get(base), b: p.get(target), ...metric(p, target) }))
+          .sort((a, b) =&gt; a.pct - b.pct);
+        $(&quot;coverage&quot;).textContent = `${pairs.length} of ${profiles.size} runners have both distances · ${
+          [...profiles.values()].filter((p) =&gt; p.size).length
+        } have at least one listed distance. ${year ? &quot;&quot; : &quot;All years can mix different seasons.&quot;}`;
+        options(&quot;add&quot;, [&quot;&quot;, ...profiles.keys()], &quot;&quot;, (n) =&gt; n || &quot;Choose runner…&quot;);
+        $(&quot;plotTitle&quot;).textContent = `${label(base)} → ${label(target)}`;
+        $(&quot;plotHelp&quot;).textContent = `Above the line (−) means faster than predicted from ${label(base)}. Below (+) means slower. ◇ Run effort.`;
+        renderGroups();
+        paint();
+      }
+      function renderGroups() {
+        $(&quot;groupOutput&quot;).innerHTML = groups(rows, $(&quot;year&quot;).value, base, target, +$(&quot;third&quot;).value);
+      }
+      function scatter() {
+        const svg = $(&quot;plot&quot;),
+          w = svg.clientWidth;
+        if (!w || !pairs) return;
+        svg.innerHTML = &quot;&quot;;
+        if (!pairs.length) {
+          svg.setAttribute(&quot;height&quot;, 40);
+          return;
+        }
+        svg.setAttribute(&quot;height&quot;, 332);
+        const values = pairs.map((p) =&gt; p.a.seconds),
+          min = Math.min(...values),
+          max = Math.max(...values);
+        const limit = Math.max(2, Math.ceil(Math.max(...pairs.map((p) =&gt; Math.abs(p.pct))) / 2) * 2);
+        const x = (s) =&gt; 70 + (w - 115) * (max === min ? 0.5 : (s - min) / (max - min)),
+          y = (v) =&gt; 148 + (120 * v) / limit;
+        let html = &quot;&quot;;
+        for (const v of [-limit, -limit / 2, 0, limit / 2, limit])
+          html += `&lt;line x1=&quot;50&quot; x2=&quot;${w - 20}&quot; y1=&quot;${y(v)}&quot; y2=&quot;${y(v)}&quot; stroke=&quot;${v ? &quot;#dad6cb&quot; : &quot;#645f55&quot;}&quot;/&gt;&lt;text x=&quot;43&quot; y=&quot;${
+            y(v) + 4
+          }&quot; text-anchor=&quot;end&quot;&gt;${v &gt; 0 ? &quot;+&quot; : &quot;&quot;}${v}%&lt;/text&gt;`;
+        for (const s of new Set(w &gt; 410 ? [min, (min + max) / 2, max] : [min, max]))
+          html += `&lt;text x=&quot;${x(s)}&quot; y=&quot;301&quot; text-anchor=&quot;middle&quot;&gt;${time(Math.round(s))}&lt;/text&gt;`;
+        html += `&lt;text x=&quot;${w / 2}&quot; y=&quot;326&quot; text-anchor=&quot;middle&quot;&gt;${label(base)} finish time&lt;/text&gt;`;
+        pairs.forEach(({ n, a, b, pct: v }, i) =&gt; {
+          const shape = effort(a) || effort(b) ? &#39;&lt;path d=&quot;M0 -17L17 0 0 17 -17 0Z&quot;/&gt;&#39; : &#39;&lt;circle r=&quot;13&quot;/&gt;&#39;;
+          html += `&lt;g transform=&quot;translate(${x(a.seconds)},${y(v)})&quot; data-name=&quot;${attr(n)}&quot; fill=&quot;${ink(n)}&quot; stroke=&quot;white&quot;&gt;&lt;title&gt;${esc(n)} · ${time(
+            a.seconds
+          )} → ${time(b.seconds)}&lt;/title&gt;${shape}&lt;text y=&quot;4&quot; text-anchor=&quot;middle&quot; style=&quot;fill:white;stroke:none&quot;&gt;${i + 1}&lt;/text&gt;&lt;/g&gt;`;
+        });
+        svg.innerHTML = html;
+      }
+      function matrix() {
+        const actual = $(&quot;cells&quot;).value === &quot;actual&quot;,
+          sort = $(&quot;sort&quot;).value;
+        $(&quot;legend&quot;).textContent = actual
+          ? &quot;Fastest listed times. ◇ Run effort. Gray dash = missing.&quot;
+          : &quot;Teal − faster, orange + slower. Deeper color = larger % gap (capped at 8%). Gray time = no reference. ◇ Effort in either time. Dates and sources in head-to-head.&quot;;
+        const order = (p) =&gt;
+          sort === &quot;gap&quot; ? metric(p, target)?.pct ?? Infinity : sort === &quot;speed&quot; ? p.get(base)?.seconds ?? Infinity : sort === &quot;count&quot; ? -p.size : 0;
+        const list = [...profiles]
+          .filter(([n]) =&gt; n.toLowerCase().includes($(&quot;search&quot;).value.trim().toLowerCase()))
+          .sort(([a, p], [b, q]) =&gt; order(p) - order(q) || Number(!p.size) - Number(!q.size) || a.localeCompare(b));
+        const cols = [base, target, ...distances.filter((d) =&gt; d !== base &amp;&amp; d !== target)];
+        $(&quot;matrix&quot;).innerHTML =
+          &quot;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Compare&lt;/th&gt;&quot; +
+          cols.map((d) =&gt; `&lt;th&gt;${label(d)}${d === base ? &quot; · ref&quot; : &quot;&quot;}&lt;/th&gt;`).join(&quot;&quot;) +
+          &quot;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&quot; +
+          list
+            .map(
+              ([n, p]) =&gt;
+                &quot;&lt;tr&gt;&lt;td&gt;&quot; +
+                button(n, esc(n)) +
+                `&lt;small&gt;${stravaLink(n).outerHTML}&lt;/small&gt;` +
+                &quot;&lt;/td&gt;&quot; +
+                cols
+                  .map((d) =&gt; {
+                    const r = p.get(d),
+                      m = metric(p, d);
+                    if (!r) return &quot;&lt;td&gt;–&lt;/td&gt;&quot;;
+                    const gap = !actual &amp;&amp; m &amp;&amp; d !== base,
+                      diamond = effort(r) || (gap &amp;&amp; effort(p.get(base))) ? &quot;◇ &quot; : &quot;&quot;;
+                    const bg =
+                      gap &amp;&amp; m.gap
+                        ? `hsl(${m.gap &lt; 0 ? 166 : 28} 65% ${95 - 2 * Math.min(8, Math.abs(m.pct))}%)`
+                        : actual || d === base
+                          ? &quot;#edeae2&quot;
+                          : &quot;#f5f3ed&quot;;
+                    return `&lt;td style=&quot;background:${bg}&quot; title=&quot;${attr(r.race)} · ${r.date || &quot;Undated&quot;} · ${time(r.seconds)}&quot;&gt;${diamond}${
+                      gap ? signed(m.gap) : time(r.seconds)
+                    }${gap ? `&lt;small&gt;${words(m)}&lt;/small&gt;` : &quot;&quot;}&lt;/td&gt;`;
+                  })
+                  .join(&quot;&quot;) +
+                &quot;&lt;/tr&gt;&quot;
+            )
+            .join(&quot;&quot;) +
+          &quot;&lt;/tbody&gt;&quot;;
+      }
+      function compare() {
+        $(&quot;jump&quot;).textContent = `Compare (${chosen.length})`;
+        $(&quot;pins&quot;).innerHTML = chosen
+          .map((n) =&gt; button(n, esc(n) + &quot; ×&quot;) + `&lt;button data-profile=&quot;${attr(n)}&quot; aria-label=&quot;Open profile for ${attr(n)}&quot;&gt;Profile ↗&lt;/button&gt;`)
+          .join(&quot; &quot;);
+        const cols = [base, target, ...distances.filter((d) =&gt; d !== base &amp;&amp; d !== target &amp;&amp; chosen.some((n) =&gt; profiles.get(n).has(d)))];
+        const limit = Math.max(2, Math.ceil(Math.max(0, ...chosen.flatMap((n) =&gt; cols.map((d) =&gt; Math.abs(metric(profiles.get(n), d)?.pct || 0))))));
+        $(&quot;overlay&quot;).innerHTML = !chosen.length
+          ? &quot;&lt;p&gt;Select up to three names.&lt;/p&gt;&quot;
+          : `&lt;p&gt;Every row uses the same scale: ${limit}% faster on the left, estimate at center, ${limit}% slower on the right. Blank track = no comparison. ◇ Effort, not a race.&lt;/p&gt;` +
+            cols
+              .map(
+                (d) =&gt;
+                  `&lt;div class=&quot;event&quot;&gt;&lt;b&gt;${label(d)}${d === base ? &quot; · reference&quot; : &quot;&quot;}&lt;/b&gt;` +
+                  chosen
+                    .map((n) =&gt; {
+                      const p = profiles.get(n),
+                        r = p.get(d),
+                        a = p.get(base),
+                        m = metric(p, d),
+                        split = effort(a) || effort(r);
+                      const dot = m
+                        ? `&lt;span class=&quot;dot&quot; style=&quot;left:${50 + (50 * m.pct) / limit}%;background:${ink(n)};${
+                            split ? &quot;border-radius:1px;transform:translateX(-50%) rotate(45deg)&quot; : &quot;&quot;
+                          }&quot;&gt;&lt;/span&gt;`
+                        : &quot;&quot;;
+                      const detail = r
+                        ? `&lt;b&gt;${effort(r) ? &quot;◇ &quot; : &quot;&quot;}${time(r.seconds)}&lt;/b&gt; · ${d === base ? &quot;Reference&quot; : m ? words(m) : &quot;No reference&quot;}&lt;small&gt;${
+                            m &amp;&amp; d !== base ? `Estimate ${time(m.estimate)} · ${signed(m.gap)}&lt;br&gt;` : &quot;&quot;
+                          }${r.date || &quot;Undated&quot;}${a &amp;&amp; d !== base ? &quot; · &quot; + timing(a, r) : &quot;&quot;}&lt;br&gt;${esc(r.race)} · ${esc(origin(r))}&lt;/small&gt;`
+                        : &quot;No result&quot;;
+                      return `&lt;div class=&quot;compareRow&quot; style=&quot;overflow-wrap:anywhere&quot;&gt;&lt;b style=&quot;color:${ink(n)}&quot;&gt;${esc(
+                        n
+                      )}&lt;/b&gt;&lt;div class=&quot;track&quot;&gt;${dot}&lt;/div&gt;&lt;div&gt;${detail}&lt;/div&gt;&lt;/div&gt;`;
+                    })
+                    .join(&quot;&quot;) +
+                  &quot;&lt;/div&gt;&quot;
+              )
+              .join(&quot;&quot;);
+      }
+      function paint() {
+        $(&quot;rank&quot;).innerHTML =
+          pairs
+            .map((m, i) =&gt;
+              button(
+                m.n,
+                `&lt;strong class=&quot;${m.gap &lt; 0 ? &quot;fast&quot; : &quot;slow&quot;}&quot;&gt;${words(m)}&lt;/strong&gt;${i + 1}. ${esc(m.n)}&lt;small&gt;${
+                  effort(m.a) || effort(m.b) ? &quot;◇ &quot; : &quot;&quot;
+                }${time(m.a.seconds)} → ${time(m.b.seconds)} · ${signed(m.gap)} · ${timing(m.a, m.b)}&lt;/small&gt;`
+              )
+            )
+            .join(&quot;&quot;) || &quot;No one has both results. Try another distance or season.&quot;;
+        scatter();
+        matrix();
+        compare();
+        document.querySelectorAll(&quot;#groupOutput [data-name]&quot;).forEach((b) =&gt; b.setAttribute(&quot;aria-pressed&quot;, chosen.includes(b.dataset.name)));
+      }
+      function panel(id) {
+        document.querySelectorAll(&quot;main &gt; section&quot;).forEach((s) =&gt; (s.hidden = s.id !== id));
+        document.querySelectorAll(&quot;nav button&quot;).forEach((b) =&gt; b.setAttribute(&quot;aria-current&quot;, String(b.dataset.go === id)));
+        window.scrollTo(0, 0);
+      }
+      panel(&quot;heat&quot;);
+      let timer;
+      function toggle(n) {
+        let msg;
+        if (chosen.includes(n)) {
+          chosen = chosen.filter((v) =&gt; v !== n);
+          msg = `Removed ${n}`;
+        } else if (chosen.length &lt; 3) {
+          chosen.push(n);
+          msg = `Added ${n}`;
+        } else {
+          msg = &quot;Remove one of the three selected runners first.&quot;;
+          panel(&quot;compare&quot;);
+        }
+        $(&quot;notice&quot;).textContent = msg;
+        clearTimeout(timer);
+        timer = setTimeout(() =&gt; ($(&quot;notice&quot;).textContent = &quot;&quot;), 2400);
+        paint();
+      }
+      document.addEventListener(&quot;click&quot;, (e) =&gt; {
+        const group = e.target.closest(&quot;[data-group]&quot;);
+        if (group) {
+          chosen = [...group.parentElement.querySelectorAll(&quot;[data-name]&quot;)].map((b) =&gt; b.dataset.name);
+          $(&quot;year&quot;).value = group.dataset.group;
+          $(&quot;mode&quot;).value = &quot;race&quot;;
+          update();
+          panel(&quot;compare&quot;);
+          return;
+        }
+        const item = e.target.closest(&quot;[data-go],[data-name],[data-profile]&quot;);
+        if (!item) return;
+        const { go, name, profile } = item.dataset;
+        if (go) go === &quot;top&quot; ? window.scrollTo(0, 0) : panel(go);
+        if (name) toggle(name);
+        if (profile) {
+          openRunner(profile, $(&quot;year&quot;).value);
+          parent.location.hash = &quot;index&quot;;
+          parent.document.getElementById(&quot;index&quot;).contentWindow.scrollTo(0, 0);
+        }
+      });
+      for (const id of [&quot;base&quot;, &quot;target&quot;, &quot;year&quot;, &quot;mode&quot;, &quot;third&quot;]) $(id).onchange = update;
+      $(&quot;cells&quot;).onchange = $(&quot;sort&quot;).onchange = $(&quot;search&quot;).oninput = matrix;
+      $(&quot;add&quot;).onchange = (e) =&gt; {
+        if (e.target.value &amp;&amp; !chosen.includes(e.target.value)) toggle(e.target.value);
+        e.target.value = &quot;&quot;;
+      };
+      $(&quot;clear&quot;).onclick = () =&gt; {
+        chosen = [];
+        paint();
+      };
+      new ResizeObserver(scatter).observe($(&quot;plot&quot;));
+      function groups(rows, year, base, target, third) {
+        const distances = [base, target, third].sort((a, b) =&gt; a - b);
+        if (new Set(distances).size !== 3 || distances.some((d) =&gt; !Number.isFinite(d) || d &lt;= 0)) {
+          return &quot;&lt;p&gt;Select three different distances to compare runners.&lt;/p&gt;&quot;;
+        }
+
+        const seasons = new Map();
+        for (const r of rows) {
+          const i = distances.indexOf(r.distance);
+          if (
+            i &lt; 0 ||
+            r.kind !== &quot;public&quot; ||
+            r.down ||
+            !Number.isFinite(r.q) ||
+            r.q &lt;= 0 ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(r.date) ||
+            !Number.isFinite(Date.parse(r.date)) ||
+            new Date(r.date).toISOString().slice(0, 10) !== r.date
+          )
+            continue;
+          const y = r.date.slice(0, 4);
+          if (!seasons.has(y)) seasons.set(y, new Map());
+          const runners = seasons.get(y);
+          if (!runners.has(r.runner))
+            runners.set(
+              r.runner,
+              distances.map(() =&gt; new Map())
+            );
+          const dates = runners.get(r.runner)[i];
+          dates.set(r.date, Math.max(dates.get(r.date) || 0, r.q));
+        }
+
+        function profile(results) {
+          // The other two distances can rule out at most two dates.
+          const [short, middle, long] = results.map((dates) =&gt; [...dates].sort((a, b) =&gt; b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3));
+          let best = 0,
+            scores;
+          for (const [a, x] of short)
+            for (const [b, y] of middle)
+              for (const [c, z] of long) {
+                if (a !== b &amp;&amp; a !== c &amp;&amp; b !== c &amp;&amp; x * y * z &gt; best) {
+                  best = x * y * z;
+                  scores = [x, y, z];
+                }
+              }
+          return scores?.map((q) =&gt; 100 * Math.log(q / Math.cbrt(best)));
+        }
+
+        const button = (name) =&gt; `&lt;button data-name=&quot;${esc(name).replaceAll(&#39;&quot;&#39;, &quot;&amp;quot;&quot;)}&quot;&gt;${esc(name)}&lt;/button&gt;`;
+        const history = new Map();
+        let html = `&lt;p&gt;${distances
+          .map((d) =&gt; esc(label(d)))
+          .join(
+            &quot; / &quot;
+          )} · Groups match how performance changes with distance, regardless of speed. Each runner needs three public races on separate dates in the same year. Run efforts and flagged downhill races don’t count.&lt;/p&gt;
+    &lt;details&gt;&lt;summary&gt;How we group runners&lt;/summary&gt;&lt;p&gt;Choose three separate dates with the highest geometric mean VDOT (race score). Subtract each runner’s mean log score and measure the root mean square difference × 100. Merge the closest groups first, using the largest pair gap between them. Stop at 3, a descriptive cutoff on score differences, not finish times. A close pair can still end up apart.&lt;/p&gt;&lt;/details&gt;`;
+
+        if (year &amp;&amp; !seasons.has(year)) seasons.set(year, new Map());
+        if (!seasons.size) return html + &quot;&lt;p&gt;No qualifying races. No pairs to compare across years.&lt;/p&gt;&quot;;
+        for (const y of [...seasons.keys()].sort().reverse()) {
+          const runners = seasons.get(y);
+          const profiles = new Map();
+          for (const name of [...runners.keys()].sort()) {
+            const scores = profile(runners.get(name));
+            if (scores) profiles.set(name, scores);
+          }
+          const names = [...profiles.keys()];
+          const clusters = names.map((name) =&gt; [name]);
+          const gaps = names.map((a) =&gt; names.map((b) =&gt; Math.hypot(...profiles.get(a).map((v, i) =&gt; v - profiles.get(b)[i])) / Math.sqrt(3)));
+          const active = new Set(clusters.keys());
+          while (active.size &gt; 1) {
+            let closest = Infinity,
+              left,
+              right;
+            for (const i of active)
+              for (const j of active) {
+                if (i &lt; j &amp;&amp; gaps[i][j] &lt; closest) {
+                  closest = gaps[i][j];
+                  left = i;
+                  right = j;
+                }
+              }
+            if (closest &gt; 3) break;
+            clusters[left].push(...clusters[right]);
+            active.delete(right);
+            for (const k of active) {
+              gaps[left][k] = gaps[k][left] = Math.max(gaps[left][k], gaps[right][k]);
+            }
+          }
+
+          const membership = new Map();
+          for (const i of active) for (const name of clusters[i]) membership.set(name, i);
+          for (const [i, a] of names.entries())
+            for (const b of names.slice(i + 1)) {
+              const key = JSON.stringify([a, b]);
+              if (!history.has(key)) history.set(key, { a, b, eligible: [], together: [] });
+              const pair = history.get(key);
+              pair.eligible.push(y);
+              if (membership.get(a) === membership.get(b)) pair.together.push(y);
+            }
+          if (year &amp;&amp; year !== y) continue;
+          const grouped = [...active].map((i) =&gt; clusters[i]).filter((g) =&gt; g.length &gt; 1);
+          html += `&lt;p&gt;&lt;strong&gt;${esc(y)}&lt;/strong&gt;: ${names.length} of ${
+            runners.size
+          } runners with a qualifying race at any selected distance had all three on separate dates. Ungrouped among those with all three: ${
+            active.size - grouped.length
+          }.&lt;/p&gt;`;
+          html += grouped.length
+            ? `&lt;ul&gt;${grouped
+                .map((g) =&gt; `&lt;li&gt;${g.sort().map(button).join(&quot; &quot;)} ${g.length &lt;= 3 ? `&lt;button data-group=&quot;${y}&quot;&gt;Compare group ↑&lt;/button&gt;` : &quot;&quot;}&lt;/li&gt;`)
+                .join(&quot;&quot;)}&lt;/ul&gt;`
+            : &quot;&lt;p&gt;No group this year.&lt;/p&gt;&quot;;
+        }
+
+        const pairs = [...history.values()].filter((p) =&gt; (year ? p.together.includes(year) : p.together.length));
+        const comparable = pairs.filter((p) =&gt; p.eligible.length &gt; 1);
+        const repeats = comparable.filter((p) =&gt; p.together.length &gt; 1);
+        html += `&lt;p&gt;Of ${pairs.length} distinct pairs grouped ${year ? `in ${esc(year)}` : &quot;at least once&quot;}, ${
+          comparable.length
+        } had both runners qualify in another calendar year. `;
+        html += comparable.length
+          ? `${repeats.length} of those ${comparable.length} pairs grouped together again.&lt;/p&gt;`
+          : &quot;Repeat membership is unknown.&lt;/p&gt;&quot;;
+        if (comparable.length) {
+          html += `&lt;ul&gt;${comparable
+            .map(
+              (p) =&gt;
+                `&lt;li&gt;${button(p.a)} ${button(p.b)}: together in ${p.together.length} of ${
+                  p.eligible.length
+                } shared years (together: ${p.together.join(&quot;, &quot;)}; eligible: ${p.eligible.join(&quot;, &quot;)}).&lt;/li&gt;`
+            )
+            .join(&quot;&quot;)}&lt;/ul&gt;`;
+        }
+        return (
+          html +
+          &quot;&lt;p&gt;Coverage can be thin. Missing years don’t count against a pair. Race conditions and who else qualified can change the groups. These are season comparisons, not stable runner types.&lt;/p&gt;&quot;
+        );
+      }
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+    <iframe hidden id="index" title="Runner profiles" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+    &lt;meta
+      http-equiv=&quot;Content-Security-Policy&quot;
+      content=&quot;default-src &#39;none&#39;; font-src &#39;self&#39;; script-src &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;&quot;
+    /&gt;
+    &lt;title&gt;Seacoast | Distance profiles&lt;/title&gt;
+    &lt;style&gt;
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eff3f2;
+        color: #142e40;
+        font: 14px/1.45 system-ui;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header &gt; div {
+        max-width: 1120px;
+        margin: auto;
+        padding: 16px 24px;
+      }
+      header {
+        background: #102c40;
+        color: white;
+      }
+      header &gt; div,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      header b,
+      label,
+      .tag,
+      th {
+        font-size: 11px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      header b {
+        color: #86e1d2;
+        font-size: 14px;
+      }
+      header small {
+        margin-left: auto;
+        color: #c6d7df;
+      }
+      h1 {
+        font-size: clamp(25px, 3vw, 36px);
+        letter-spacing: -0.04em;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      h2 {
+        margin: 0;
+        font-size: 17px;
+        letter-spacing: -0.02em;
+      }
+      label,
+      small,
+      p,
+      th,
+      .muted {
+        color: #506776;
+      }
+      p {
+        margin: 5px 0;
+        font-size: 13px;
+      }
+      select,
+      button,
+      input {
+        font: inherit;
+        color: #142e40;
+      }
+      select,
+      button {
+        background: white;
+        border: 1px solid #bacbd1;
+        border-radius: 7px;
+        padding: 8px 10px;
+        cursor: pointer;
+      }
+      select {
+        display: block;
+        width: 100%;
+        font: 500 14px system-ui;
+        margin-top: 4px;
+      }
+      button:hover,
+      summary:hover {
+        color: #00786e;
+        border-color: currentColor;
+      }
+      label {
+        min-width: 0;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 2fr 1fr 3fr auto;
+        gap: 12px;
+        align-items: end;
+      }
+      section,
+      details {
+        background: white;
+        border: 1px solid #d5e1e3;
+        padding: 15px 18px;
+        border-radius: 12px;
+        min-width: 0;
+        margin-bottom: 12px;
+      }
+      details {
+        margin-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      #headline {
+        margin: 20px 0 14px;
+        justify-content: space-between;
+      }
+      #stats strong {
+        font-size: 23px;
+        display: block;
+      }
+      #stats span {
+        border-left: 2px solid #bfd5d5;
+        padding-left: 12px;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: 12px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: 255px;
+      }
+      svg text {
+        font: 12px system-ui;
+        fill: #486273;
+      }
+      svg .grid {
+        stroke: #dae4e6;
+        fill: none;
+      }
+      .legend {
+        font-size: 12px;
+        margin-bottom: 9px;
+        gap: 14px;
+      }
+      .pub {
+        color: #007e72;
+      }
+      .priv {
+        color: #8046a2;
+      }
+      .ref {
+        color: #aa5317;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 400px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      td,
+      th {
+        padding: 8px 9px;
+        text-align: right;
+        white-space: nowrap;
+        border-bottom: 1px solid #e5ebed;
+      }
+      td:first-child,
+      th:first-child,
+      td:last-child,
+      th:last-child {
+        text-align: left;
+      }
+      td:last-child {
+        white-space: normal;
+        min-width: 220px;
+        overflow-wrap: anywhere;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #f4f7f7;
+      }
+      td small {
+        display: block;
+      }
+      #peers button {
+        text-align: left;
+        margin: 8px 8px 0 0;
+      }
+      #peers small {
+        display: block;
+      }
+      input {
+        max-width: 100%;
+      }
+      #status {
+        color: #753b91;
+      }
+      footer {
+        font-size: 12px;
+        color: #506776;
+      }
+      a {
+        color: inherit;
+      }
+      @media (max-width: 760px) {
+        main,
+        header &gt; div {
+          padding: 12px;
+        }
+        article {
+          display: block;
+        }
+        nav {
+          grid-template-columns: 2fr 1fr;
+        }
+        header small {
+          margin: 0;
+        }
+        section {
+          padding: 12px;
+        }
+        svg {
+          height: auto;
+          max-height: 265px;
+        }
+        #stats strong {
+          font-size: 18px;
+        }
+        #headline {
+          gap: 8px;
+        }
+        #env {
+          min-width: 455px;
+        }
+      }
+    &lt;/style&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/css/seacoast.css&quot; /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;
+      &lt;nav&gt;
+        &lt;label&gt;Runner&lt;select id=&quot;runner&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Season&lt;select id=&quot;season&quot;&gt;&lt;/select&gt;&lt;/label
+        &gt;&lt;label&gt;Expected times based on&lt;select id=&quot;base&quot;&gt;&lt;/select&gt;&lt;/label
+        &gt;&lt;button id=&quot;toggle&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;imports&quot;&gt;＋ Add runner or times&lt;/button&gt;
+      &lt;/nav&gt;
+      &lt;section hidden id=&quot;imports&quot;&gt;
+        &lt;h2&gt;Times shared by a runner&lt;/h2&gt;
+        &lt;p&gt;Enter a new name or match an existing runner. Use elapsed time, not moving time. Only mark a standalone race finish as a race.&lt;/p&gt;
+        &lt;div style=&quot;display: flex; gap: 12px; flex-wrap: wrap; align-items: end&quot;&gt;
+          &lt;label&gt;Runner&lt;input id=&quot;athlete&quot; maxlength=&quot;120&quot; placeholder=&quot;Full name&quot; /&gt;&lt;/label&gt;
+          &lt;label&gt;Event&lt;select id=&quot;event&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+          &lt;label&gt;Finish&lt;input id=&quot;elapsed&quot; placeholder=&quot;mm:ss or h:mm:ss&quot; /&gt;&lt;/label&gt;
+          &lt;label&gt;Date (optional)&lt;input type=&quot;date&quot; id=&quot;day&quot; /&gt;&lt;/label&gt;
+          &lt;label
+            &gt;Source&lt;select id=&quot;sourceType&quot;&gt;
+              &lt;option&gt;Strava best effort&lt;/option&gt;
+              &lt;option&gt;Strava race finish&lt;/option&gt;
+              &lt;option&gt;Other effort&lt;/option&gt;
+              &lt;option&gt;Other race finish&lt;/option&gt;
+            &lt;/select&gt;&lt;/label
+          &gt;
+          &lt;button id=&quot;addTime&quot;&gt;Add time&lt;/button&gt;&lt;button id=&quot;saveTimes&quot;&gt;Save private JSON&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;p&gt;Save private JSON before closing to keep these points. Reload that file here next time. Private bests are linked in dashed purple.&lt;/p&gt;
+        &lt;p&gt;
+          Choose a JSON array to replace the current import. Match the runner’s name exactly or use a new name. Nothing is saved or sent. Clear or
+          reload to remove it.
+        &lt;/p&gt;
+        &lt;code&gt;[{&quot;runner&quot;:&quot;Example Runner&quot;,&quot;distance&quot;:5000,&quot;seconds&quot;:1200,&quot;date&quot;:&quot;&quot;,&quot;race&quot;:&quot;Tempo&quot;,&quot;kind&quot;:&quot;effort&quot;}]&lt;/code&gt;
+        &lt;p&gt;
+          Up to 5 MiB and 5,000 points. Meters and seconds must be numbers from 0.001 to 1 billion. Date: YYYY-MM-DD or empty (lifetime only). Kind:
+          race or effort. Private points never change public bests or neighbors. Effort-based equivalents are provisional.
+        &lt;/p&gt;
+        &lt;input id=&quot;file&quot; type=&quot;file&quot; accept=&quot;.json,application/json&quot; aria-label=&quot;Import private JSON&quot; /&gt;&lt;button id=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+        &lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+      &lt;/section&gt;
+      &lt;p style=&quot;text-align: right&quot;&gt;
+        &lt;a href=&quot;#watch&quot; target=&quot;_parent&quot;&gt;Watch files &amp;amp; training&lt;/a&gt;　&lt;a href=&quot;#backtest&quot; target=&quot;_parent&quot;&gt;Backtest&lt;/a&gt;
+      &lt;/p&gt;
+      &lt;div id=&quot;headline&quot; class=&quot;row&quot;&gt;
+        &lt;div&gt;
+          &lt;div id=&quot;period&quot; class=&quot;tag pub&quot;&gt;&lt;/div&gt;
+          &lt;h1 id=&quot;name&quot;&gt;&lt;/h1&gt;
+          &lt;span id=&quot;athleteLink&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;row&quot; id=&quot;stats&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;section aria-live=&quot;polite&quot;&gt;
+        &lt;h2&gt;Best recorded time vs. estimate&lt;/h2&gt;
+        &lt;p id=&quot;explanation&quot;&gt;&lt;/p&gt;
+        &lt;div id=&quot;quick&quot; style=&quot;display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 10px&quot;&gt;&lt;/div&gt;
+        &lt;p id=&quot;context&quot;&gt;&lt;/p&gt;
+      &lt;/section&gt;
+      &lt;div class=&quot;row legend&quot;&gt;
+        &lt;b class=&quot;pub&quot;&gt;● ○ Club　■ □ GSRS public　·　Filled = public best&lt;/b&gt;&lt;b class=&quot;ref&quot;&gt;┄ Expected&lt;/b
+        &gt;&lt;b class=&quot;priv&quot; id=&quot;key&quot;&gt;◆ Private race　◇ Effort&lt;/b&gt;
+      &lt;/div&gt;
+      &lt;article&gt;
+        &lt;section&gt;
+          &lt;h2&gt;Which distances look strongest?&lt;/h2&gt;
+          &lt;p&gt;Outside the orange ring = faster than estimated. Inside = slower. Compare points within this chart only.&lt;/p&gt;
+          &lt;p id=&quot;rings&quot;&gt;&lt;/p&gt;
+          &lt;svg id=&quot;rad&quot; viewBox=&quot;0 0 345 255&quot; role=&quot;img&quot; aria-label=&quot;VDOT by event; values in results below&quot;&gt;&lt;/svg&gt;
+        &lt;/section&gt;
+        &lt;section&gt;
+          &lt;h2&gt;How does pace change with distance?&lt;/h2&gt;
+          &lt;p&gt;Above the orange line = faster than estimated. Pace is minutes per mile. Lines connect recorded bests; gaps aren’t results.&lt;/p&gt;
+          &lt;div class=&quot;scroll&quot;&gt;
+            &lt;svg id=&quot;env&quot; viewBox=&quot;0 0 540 255&quot; role=&quot;img&quot; aria-label=&quot;Actual and expected pace by distance; results below&quot;&gt;&lt;/svg&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+      &lt;/article&gt;
+      &lt;details&gt;
+        &lt;summary&gt;Detailed race comparisons, dates, and sources&lt;/summary&gt;
+        &lt;section&gt;
+          &lt;h2&gt;Six-distance comparison&lt;/h2&gt;
+          &lt;p&gt;
+            Public, unflagged races only. “Other distances” uses the median score at each other distance, then the median across those scores. Each
+            distance gets one vote. Requires two others. A 1,600 m race is never a measured mile. These are equivalents, not forecasts.
+          &lt;/p&gt;
+          &lt;div class=&quot;scroll&quot;&gt;
+            &lt;table&gt;
+              &lt;thead&gt;
+                &lt;tr&gt;
+                  &lt;th&gt;Event&lt;/th&gt;
+                  &lt;th&gt;Races&lt;/th&gt;
+                  &lt;th&gt;Best&lt;/th&gt;
+                  &lt;th&gt;Median&lt;/th&gt;
+                  &lt;th&gt;Selected reference&lt;/th&gt;
+                  &lt;th&gt;Other distances&lt;/th&gt;
+                &lt;/tr&gt;
+              &lt;/thead&gt;
+              &lt;tbody id=&quot;six&quot;&gt;&lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+        &lt;section&gt;
+          &lt;h2&gt;Actual vs. expected&lt;/h2&gt;
+          &lt;p id=&quot;hint&quot;&gt;&lt;/p&gt;
+          &lt;div class=&quot;scroll&quot;&gt;
+            &lt;table&gt;
+              &lt;thead&gt;
+                &lt;tr&gt;
+                  &lt;th&gt;Distance&lt;/th&gt;
+                  &lt;th&gt;Actual&lt;/th&gt;
+                  &lt;th&gt;/ mile&lt;/th&gt;
+                  &lt;th&gt;VDOT&lt;/th&gt;
+                  &lt;th&gt;Expected&lt;/th&gt;
+                  &lt;th&gt;Gap&lt;/th&gt;
+                  &lt;th&gt;Date&lt;/th&gt;
+                  &lt;th&gt;Event&lt;/th&gt;
+                &lt;/tr&gt;
+              &lt;/thead&gt;
+              &lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+        &lt;section&gt;
+          &lt;h2&gt;Runners with similar strengths&lt;/h2&gt;
+          &lt;p&gt;Similar relative strengths across shared public distances, regardless of speed. Select a runner to see the same season.&lt;/p&gt;
+          &lt;div id=&quot;peers&quot;&gt;&lt;/div&gt;
+        &lt;/section&gt;
+      &lt;/details&gt;
+      &lt;details&gt;
+        &lt;summary&gt;How to read this profile&lt;/summary&gt;
+        &lt;p&gt;
+          Both club results and GSRS public chip times count toward bests, references, and neighbors. GSRS links open the original event results
+          online. Lifetime means all listed years, not a complete race history. Seasons are calendar years. Overall and age-group listings with the
+          same name, date, distance, and time count once. Meets labeled 1600 use 1,600 m; the radar groups these with the mile. Half marathons use
+          21,097.5 m.
+        &lt;/p&gt;
+        &lt;p&gt;
+          The radar shows estimated VDOT on eight club events. Higher is farther out. Lines join adjacent public bests only. The envelope joins the
+          fastest public time at each exact distance. Connecting segments are guides, not measured splits. Custom distances appear on the envelope and
+          in the table.
+        &lt;/p&gt;
+        &lt;p&gt;
+          Expected times hold the reference VDOT constant using Seacoast’s Daniels–Gilbert equations. The reference defaults to the highest public
+          score without a downhill flag. This dashboard flags Hollis, Millenium Mile, and entries mentioning downhill. Without a public reference, we
+          use the strongest unflagged private race, then the most recent day&#39;s longest effort. Scores here cover 1,500 m through the marathon and VDOT
+          15–95. Other points remain in the table. Estimates ignore terrain, weather, changes in fitness, and marathon readiness.
+        &lt;/p&gt;
+        &lt;p&gt;
+          Neighbors use the best unflagged public score at each exact distance. Both runners need at least three shared distances spanning at least 2×
+          in length, on separate dates per runner. We subtract the mean log score ratio across those distances, then take the root mean square of the
+          residuals × 100. Lower is closer. Show at most three within 3%, preferring more shared distances, then smaller gaps. These are descriptive
+          cutoffs, not a prediction.
+        &lt;/p&gt;
+      &lt;/details&gt;
+      &lt;footer&gt;
+        Public snapshot · Dec 28, 2026 ·
+        &lt;a href=&quot;https://www.seacoasttrackclub.com/records/&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;109 club results (159 listings)&lt;/a&gt;
+        · 47 GSRS chip times ·
+        &lt;a href=&quot;https://www.seacoasttrackclub.com/paces/&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Seacoast VDOT&lt;/a&gt;
+      &lt;/footer&gt;
+    &lt;/main&gt;
+    &lt;script id=&quot;data&quot; type=&quot;application/json&quot;&gt;
+      [
+        [&quot;Thomas Orcutt&quot;, 1600, 269, &quot;2026-06-25&quot;, &quot;Seacoast All-Comers Meet 1 (1600)&quot;, &quot;&quot;],
+        [&quot;Donovan Ingle&quot;, 1600, 278, &quot;2026-06-25&quot;, &quot;Seacoast All-Comers Meet 1 (1600)&quot;, &quot;&quot;],
+        [&quot;Chris Dunn&quot;, 1609.344, 280, &quot;2026-01-01&quot;, &quot;Millenium Mile&quot;, &quot;&quot;],
+        [&quot;Chris Ritchie&quot;, 1600, 281, &quot;2026-06-25&quot;, &quot;Seacoast All-Comers Meet 1 (1600)&quot;, &quot;&quot;],
+        [&quot;John Schroeder&quot;, 1600, 293, &quot;2026-06-25&quot;, &quot;Seacoast All-Comers Meet 1 (1600)&quot;, &quot;&quot;],
+        [&quot;Matt Sawyer&quot;, 1600, 293, &quot;2026-08-06&quot;, &quot;Seacoast All Comer&#39;s Meet 2 (1600)&quot;, &quot;&quot;],
+        [&quot;Mike Guarascio&quot;, 1600, 300, &quot;2026-06-25&quot;, &quot;Seacoast All-Comers Meet 1 (1600)&quot;, &quot;&quot;],
+        [&quot;Evan Jaworski&quot;, 5000, 900, &quot;2026-07-16&quot;, &quot;Tracksmith Twilight 5000&quot;, &quot;&quot;],
+        [&quot;Thomas Orcutt&quot;, 5000, 921, &quot;2026-06-11&quot;, &quot;Hollis Fast 5k&quot;, &quot;Downhill course (Hollis)&quot;],
+        [&quot;Donovan Ingle&quot;, 5000, 939, &quot;2026-10-24&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Peter Carnigan&quot;, 5000, 946, &quot;2025-10-25&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Chris Ritchie&quot;, 5000, 955, &quot;2025-10-25&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Sherwin Parkhurst&quot;, 5000, 971, &quot;2025-05-18&quot;, &quot;Stratham 5k&quot;, &quot;&quot;],
+        [&quot;Matt Sawyer&quot;, 5000, 981, &quot;2026-10-24&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Matt Daly&quot;, 5000, 991, &quot;2025-10-25&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Mike Guarascio&quot;, 5000, 1060, &quot;2026-10-24&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Tim Finelli&quot;, 5000, 1074, &quot;2025-10-25&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Will Locandro&quot;, 5000, 1082, &quot;2025-01-01&quot;, &quot;Hangover Classic&quot;, &quot;&quot;],
+        [&quot;Mac Weiler&quot;, 5000, 973, &quot;2026-10-24&quot;, &quot;Great Bay 5K · Race for a Healthy Estuary&quot;, &quot;Age 35 · Net time · Official results: Patrick Weiler&quot;],
+        [&quot;John Schroeder&quot;, 5000, 977, &quot;2026-10-24&quot;, &quot;Great Bay 5K · Race for a Healthy Estuary&quot;, &quot;Age 39 · Net time&quot;],
+        [&quot;Chris Dunn&quot;, 6437.376, 1353, &quot;2025-11-27&quot;, &quot;Portland Thanksgiving 4 Miler&quot;, &quot;&quot;],
+        [&quot;Kevin St Laurent&quot;, 6437.376, 1371, &quot;2026-03-28&quot;, &quot;April Fool&#39;s 4 Miler&quot;, &quot;&quot;],
+        [&quot;Matt Sawyer&quot;, 6437.376, 1377, &quot;2026-07-04&quot;, &quot;York 4 on the 4th&quot;, &quot;&quot;],
+        [&quot;James Soldner&quot;, 6437.376, 1511, &quot;2026-07-04&quot;, &quot;York 4 on the 4th&quot;, &quot;&quot;],
+        [&quot;Timothy Carven&quot;, 6437.376, 1587, &quot;2026-01-18&quot;, &quot;Jimmy the Greek&#39;s Frozen 4 Miler&quot;, &quot;&quot;],
+        [&quot;Sherwin Parkhurst&quot;, 8046.72, 1552, &quot;2025-07-19&quot;, &quot;Yarmouth Clam Festival 5 miler&quot;, &quot;&quot;],
+        [&quot;Donovan Ingle&quot;, 8046.72, 1678, &quot;2026-04-11&quot;, &quot;Reds 5 miler&quot;, &quot;&quot;],
+        [&quot;Kevin St Laurent&quot;, 8046.72, 1779, &quot;2026-04-11&quot;, &quot;Reds 5 miler&quot;, &quot;&quot;],
+        [&quot;Chris Ritchie&quot;, 10000, 1968, &quot;2025-01-01&quot;, &quot;Hangover Classic&quot;, &quot;&quot;],
+        [&quot;Sherwin Parkhurst&quot;, 10000, 1971, &quot;2026-01-01&quot;, &quot;Hangover Classic&quot;, &quot;&quot;],
+        [&quot;Donovan Ingle&quot;, 10000, 1978, &quot;2026-01-01&quot;, &quot;Hangover Classic&quot;, &quot;&quot;],
+        [&quot;Matt Daly&quot;, 10000, 2014, &quot;2025-08-21&quot;, &quot;Saunders 10k&quot;, &quot;&quot;],
+        [&quot;Phil Shaw&quot;, 10000, 2052, &quot;2025-01-01&quot;, &quot;Hangover Classic&quot;, &quot;&quot;],
+        [&quot;Matt Sawyer&quot;, 10000, 2057, &quot;2026-09-20&quot;, &quot;Lone Gull 10k&quot;, &quot;&quot;],
+        [&quot;James Soldner&quot;, 10000, 2156, &quot;2025-08-21&quot;, &quot;Saunders 10k&quot;, &quot;&quot;],
+        [&quot;Nicholas Blei&quot;, 10000, 2215, &quot;2024-11-28&quot;, &quot;Thanks for Giving 10k&quot;, &quot;Age 40 · Chip time&quot;],
+        [&quot;Chris Ritchie&quot;, 16093.44, 3295, &quot;2025-02-02&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Sherwin Parkhurst&quot;, 16093.44, 3301, &quot;2026-03-01&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Matt Daly&quot;, 16093.44, 3352, &quot;2025-02-02&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Mac Weiler&quot;, 16093.44, 3365, &quot;2026-03-01&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Donovan Ingle&quot;, 16093.44, 3395, &quot;2025-02-02&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Matt Sawyer&quot;, 16093.44, 3488, &quot;2026-03-01&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Phil Shaw&quot;, 16093.44, 3508, &quot;2025-02-02&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Mike Guarascio&quot;, 16093.44, 3605, &quot;2026-03-01&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Tim Finelli&quot;, 16093.44, 3618, &quot;2025-02-02&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Thomas Orcutt&quot;, 21097.5, 4127, &quot;2026-03-21&quot;, &quot;Project 13.1&quot;, &quot;&quot;],
+        [&quot;John Schroeder&quot;, 21097.5, 4426, &quot;2026-03-21&quot;, &quot;Project 13.1&quot;, &quot;&quot;],
+        [&quot;Matt Sawyer&quot;, 21097.5, 4429, &quot;2026-03-21&quot;, &quot;Project 13.1&quot;, &quot;&quot;],
+        [&quot;Chris Ritchie&quot;, 21097.5, 4446, &quot;2026-03-21&quot;, &quot;Project 13.1&quot;, &quot;&quot;],
+        [&quot;Chris Busby&quot;, 21097.5, 4450, &quot;2026-03-15&quot;, &quot;New Bedford Half Marathon&quot;, &quot;&quot;],
+        [&quot;Josh Bouchard&quot;, 21097.5, 4729, &quot;2025-10-19&quot;, &quot;New England Half Marathon&quot;, &quot;&quot;],
+        [&quot;James Soldner&quot;, 21097.5, 4780, &quot;2025-10-05&quot;, &quot;Maine Marathon (Half)&quot;, &quot;&quot;],
+        [&quot;Will Locandro&quot;, 21097.5, 4964, &quot;2025-03-16&quot;, &quot;Eastern States Half Marathon&quot;, &quot;&quot;],
+        [&quot;Tim Finelli&quot;, 21097.5, 4844.8, &quot;2024-11-16&quot;, &quot;Novant Health Charlotte Half Marathon&quot;, &quot;Age 51 · Chip time&quot;],
+        [&quot;Tom Stocker&quot;, 21097.5, 5394, &quot;2024-11-10&quot;, &quot;Manchester City Half Marathon&quot;, &quot;&quot;],
+        [&quot;Thomas Orcutt&quot;, 42195, 8639, &quot;2026-03-28&quot;, &quot;MT Charleston (Revel Downhill Marathon)&quot;, &quot;* Revel Downhill Marathon&quot;],
+        [&quot;Keith Lundquist&quot;, 42195, 8942, &quot;2026-04-20&quot;, &quot;Boston Marathon&quot;, &quot;&quot;],
+        [&quot;Donovan Ingle&quot;, 42195, 9035, &quot;2026-09-27&quot;, &quot;Berlin Marathon&quot;, &quot;&quot;],
+        [&quot;Matt Garfield&quot;, 42195, 9372, &quot;2026-10-10&quot;, &quot;Hartford Marathon&quot;, &quot;&quot;],
+        [&quot;Matt Daly&quot;, 42195, 9510, &quot;2025-04-21&quot;, &quot;Boston Marathon&quot;, &quot;&quot;],
+        [&quot;Sherwin Parkhurst&quot;, 42195, 9575, &quot;2026-04-26&quot;, &quot;London Marathon&quot;, &quot;&quot;],
+        [&quot;Matt Sawyer&quot;, 42195, 9724, &quot;2026-12-12&quot;, &quot;The Marathon Project&quot;, &quot;Age 53 · PR&quot;],
+        [&quot;Josh Bouchard&quot;, 42195, 9862, &quot;2026-04-20&quot;, &quot;Boston Marathon&quot;, &quot;&quot;],
+        [&quot;Chris Ritchie&quot;, 42195, 10191, &quot;2025-09-21&quot;, &quot;Berlin Marathon&quot;, &quot;&quot;],
+        [&quot;Mike Guarascio&quot;, 42195, 10215, &quot;2025-04-21&quot;, &quot;Boston Marathon&quot;, &quot;&quot;],
+        [&quot;Will Locandro&quot;, 42195, 10542, &quot;2025-04-21&quot;, &quot;Boston Marathon&quot;, &quot;&quot;],
+        [&quot;Stelley Foley&quot;, 1600, 319, &quot;2026-06-25&quot;, &quot;Seacoast All-Comers Meet 1 (1600)&quot;, &quot;&quot;],
+        [&quot;Saeger Fischer&quot;, 1600, 333, &quot;2026-08-06&quot;, &quot;Seacoast All Comer&#39;s Meet 2 (1600)&quot;, &quot;&quot;],
+        [&quot;Christine Shaw&quot;, 1600, 338, &quot;2026-08-06&quot;, &quot;Seacoast All Comer&#39;s Meet 2 (1600)&quot;, &quot;&quot;],
+        [&quot;Liver&quot;, 1609.344, 348, &quot;2025-04-12&quot;, &quot;Irish Eyes Are Mileing&quot;, &quot;&quot;],
+        [&quot;Jenna Swain&quot;, 5000, 1067, &quot;2026-10-24&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Caroline Weinberg&quot;, 5000, 1092, &quot;2025-09-27&quot;, &quot;Eliot Days 5k&quot;, &quot;&quot;],
+        [&quot;Anna Villanova&quot;, 5000, 1119, &quot;2025-10-25&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Amanda Richmond&quot;, 5000, 1122, &quot;2024-11-27&quot;, &quot;Thanks for Giving 5k&quot;, &quot;&quot;],
+        [&quot;Stelley Foley&quot;, 5000, 1122, &quot;2026-10-24&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Saeger Fischer&quot;, 5000, 1125, &quot;2026-10-24&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Kelly Sweeney&quot;, 5000, 1126, &quot;2025-10-25&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Jordan Weiler&quot;, 5000, 1138, &quot;2026-10-24&quot;, &quot;Great Bay 5K · Race for a Healthy Estuary&quot;, &quot;Age 37 · Net time · 1st F35–39&quot;],
+        [&quot;Christine Shaw&quot;, 5000, 1184, &quot;2026-05-17&quot;, &quot;Stratham 5k&quot;, &quot;&quot;],
+        [&quot;Sarah Canney&quot;, 5000, 1235, &quot;2026-10-24&quot;, &quot;Great Bay 5k&quot;, &quot;&quot;],
+        [&quot;Jenna Swain&quot;, 6437.376, 1504, &quot;2026-07-04&quot;, &quot;York 4 on the 4th&quot;, &quot;&quot;],
+        [&quot;Anna Villanova&quot;, 6437.376, 1578, &quot;2026-07-04&quot;, &quot;York 4 on the 4th&quot;, &quot;&quot;],
+        [&quot;Caroline Weinberg&quot;, 10000, 2263, &quot;2025-10-11&quot;, &quot;Boston Women&#39;s 10k&quot;, &quot;&quot;],
+        [&quot;Jenna Swain&quot;, 10000, 2354, &quot;2026-08-01&quot;, &quot;Beach to Beacon&quot;, &quot;&quot;],
+        [&quot;Christine Shaw&quot;, 10000, 2368, &quot;2026-08-20&quot;, &quot;Saunders 10k&quot;, &quot;&quot;],
+        [&quot;Annika Finelli&quot;, 10000, 2408, &quot;2026-06-13&quot;, &quot;Market Square Day 10k&quot;, &quot;&quot;],
+        [&quot;Anna Villanova&quot;, 10000, 2424, &quot;2025-08-21&quot;, &quot;Saunders 10k&quot;, &quot;&quot;],
+        [&quot;Saeger Fischer&quot;, 16093.44, 3759, &quot;2025-02-02&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Jordan Weiler&quot;, 16093.44, 3878, &quot;2026-03-01&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Jenna Swain&quot;, 16093.44, 3885, &quot;2026-03-01&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Anna Villanova&quot;, 16093.44, 3905, &quot;2026-03-01&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Kelly Sweeney&quot;, 16093.44, 3975, &quot;2025-02-02&quot;, &quot;Mid Winter Classic&quot;, &quot;&quot;],
+        [&quot;Jenna Swain&quot;, 21097.5, 4955, &quot;2026-10-18&quot;, &quot;Baystate Half Marathon&quot;, &quot;&quot;],
+        [&quot;Caroline Weinberg&quot;, 21097.5, 4952, &quot;2026-11-14&quot;, &quot;Richmond Half Marathon&quot;, &quot;10th place · Richmond Half Marathon&quot;],
+        [&quot;Anna Villanova&quot;, 21097.5, 5105, &quot;2026-10-18&quot;, &quot;Baystate Half Marathon&quot;, &quot;&quot;],
+        [&quot;Liz Starbuck&quot;, 21097.5, 5265, &quot;2025-12-14&quot;, &quot;BMW Dallas Marathon (Half)&quot;, &quot;&quot;],
+        [&quot;Kelly Sweeney&quot;, 21097.5, 5285, &quot;2025-10-19&quot;, &quot;New England Half Marathon&quot;, &quot;&quot;],
+        [&quot;Kelsey Pine&quot;, 21097.5, 5372, &quot;2025-12-07&quot;, &quot;Jingle Bell Half Marathon&quot;, &quot;&quot;],
+        [&quot;Liver&quot;, 42195, 9397, &quot;2026-04-20&quot;, &quot;Boston Marathon&quot;, &quot;&quot;],
+        [&quot;Caroline Weinberg&quot;, 42195, 10546, &quot;2026-05-03&quot;, &quot;Maine Coast Marathon&quot;, &quot;&quot;],
+        [&quot;Anna Villanova&quot;, 42195, 10649, &quot;2026-03-28&quot;, &quot;McKirdy Micro Marathon&quot;, &quot;&quot;],
+        [&quot;Saeger Fischer&quot;, 42195, 10749, &quot;2026-03-28&quot;, &quot;McKirdy Micro Marathon&quot;, &quot;&quot;],
+        [&quot;Christine Shaw&quot;, 42195, 10792, &quot;2026-10-18&quot;, &quot;Baystate Marathon&quot;, &quot;&quot;],
+        [&quot;Jordan Weiler&quot;, 42195, 11114, &quot;2026-04-20&quot;, &quot;Boston Marathon&quot;, &quot;&quot;],
+        [&quot;Cassie Kruse&quot;, 42195, 11181, &quot;2026-04-20&quot;, &quot;Boston Marathon&quot;, &quot;&quot;],
+        [&quot;Jackie Haker-Bonci&quot;, 42195, 11809, &quot;2026-04-20&quot;, &quot;Boston Marathon&quot;, &quot;&quot;],
+        [&quot;Mac Weiler&quot;, 42195, 9553, &quot;2026-12-12&quot;, &quot;The Marathon Project&quot;, &quot;Age 35 · PR · Official results: Patrick Weiler&quot;],
+        [&quot;Kanoa King&quot;, 42195, 9880, &quot;2026-12-12&quot;, &quot;The Marathon Project&quot;, &quot;Age 38&quot;],
+        [&quot;Jenna Swain&quot;, 42195, 10743, &quot;2026-12-12&quot;, &quot;The Marathon Project&quot;, &quot;Age 31 · PR&quot;]
+      ]
+    &lt;/script&gt;
+    &lt;script id=&quot;archive&quot; type=&quot;application/json&quot;&gt;
+      [
+        {
+          &quot;runner&quot;: &quot;Sherwin Parkhurst&quot;,
+          &quot;date&quot;: &quot;2024-10-26&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 945,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Ritchie&quot;,
+          &quot;date&quot;: &quot;2024-10-26&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 974,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;John Schroeder&quot;,
+          &quot;date&quot;: &quot;2024-10-26&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 978,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Matt Sawyer&quot;,
+          &quot;date&quot;: &quot;2024-10-26&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1023,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Kevin St Laurent&quot;,
+          &quot;date&quot;: &quot;2024-10-26&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1028,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;James Soldner&quot;,
+          &quot;date&quot;: &quot;2024-10-26&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1062,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Saeger Fischer&quot;,
+          &quot;date&quot;: &quot;2024-10-26&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1099,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Amanda Richmond&quot;,
+          &quot;date&quot;: &quot;2024-10-26&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1118,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Anna Villanova&quot;,
+          &quot;date&quot;: &quot;2024-10-26&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1155,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Mike Guarascio&quot;,
+          &quot;date&quot;: &quot;2024-10-26&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1365,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Donovan Ingle&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 940,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;John Schroeder&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 979,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Matt Sawyer&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 991,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Kevin St Laurent&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1010,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;James Soldner&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1034,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Sherwin Parkhurst&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1078,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Jenna Swain&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1093,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Saeger Fischer&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1143,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Amanda Richmond&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1167,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Sarah Canney&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1212,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Mike Guarascio&quot;,
+          &quot;date&quot;: &quot;2025-10-25&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1302,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Dunn&quot;,
+          &quot;date&quot;: &quot;2026-10-24&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1012,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Kevin St Laurent&quot;,
+          &quot;date&quot;: &quot;2026-10-24&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1031,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Sherwin Parkhurst&quot;,
+          &quot;date&quot;: &quot;2026-10-24&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1077,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Nicholas Blei&quot;,
+          &quot;date&quot;: &quot;2026-10-24&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1121,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Amanda Richmond&quot;,
+          &quot;date&quot;: &quot;2026-10-24&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1163,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Kelsey Pine&quot;,
+          &quot;date&quot;: &quot;2026-10-24&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1210,
+          &quot;race&quot;: &quot;Great Bay 5K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Great%20Bay%205K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Ritchie&quot;,
+          &quot;date&quot;: &quot;2024-09-22&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2048,
+          &quot;race&quot;: &quot;Lone Gull 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Lone%20Gull%2010K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Sherwin Parkhurst&quot;,
+          &quot;date&quot;: &quot;2024-09-22&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2095,
+          &quot;race&quot;: &quot;Lone Gull 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Lone%20Gull%2010K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Anna Villanova&quot;,
+          &quot;date&quot;: &quot;2024-09-22&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2699,
+          &quot;race&quot;: &quot;Lone Gull 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Lone%20Gull%2010K/2024%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Ritchie&quot;,
+          &quot;date&quot;: &quot;2026-09-20&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2020,
+          &quot;race&quot;: &quot;Lone Gull 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Lone%20Gull%2010K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Josh Bouchard&quot;,
+          &quot;date&quot;: &quot;2026-09-20&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2317,
+          &quot;race&quot;: &quot;Lone Gull 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Lone%20Gull%2010K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Ritchie&quot;,
+          &quot;date&quot;: &quot;2024-06-08&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2055,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2024%20Overall.txt&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;John Schroeder&quot;,
+          &quot;date&quot;: &quot;2024-06-08&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2074,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2024%20Overall.txt&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Kevin St Laurent&quot;,
+          &quot;date&quot;: &quot;2024-06-08&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2153,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2024%20Overall.txt&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;James Soldner&quot;,
+          &quot;date&quot;: &quot;2024-06-08&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2156,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2024%20Overall.txt&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Matt Sawyer&quot;,
+          &quot;date&quot;: &quot;2024-06-08&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2228,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2024%20Overall.txt&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Mike Guarascio&quot;,
+          &quot;date&quot;: &quot;2024-06-08&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2257,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2024%20Overall.txt&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Josh Bouchard&quot;,
+          &quot;date&quot;: &quot;2024-06-08&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2277,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2024%20Overall.txt&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Kevin St Laurent&quot;,
+          &quot;date&quot;: &quot;2025-06-14&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2214,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;John Schroeder&quot;,
+          &quot;date&quot;: &quot;2025-06-14&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2314,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2025%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Donovan Ingle&quot;,
+          &quot;date&quot;: &quot;2026-06-13&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2068,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Ritchie&quot;,
+          &quot;date&quot;: &quot;2026-06-13&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2123,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;John Schroeder&quot;,
+          &quot;date&quot;: &quot;2026-06-13&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2220,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Dunn&quot;,
+          &quot;date&quot;: &quot;2026-06-13&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2307,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Kevin St Laurent&quot;,
+          &quot;date&quot;: &quot;2026-06-13&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2311,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;James Soldner&quot;,
+          &quot;date&quot;: &quot;2026-06-13&quot;,
+          &quot;distance&quot;: 10000,
+          &quot;seconds&quot;: 2337,
+          &quot;race&quot;: &quot;Market Square Day 10K (GSRS net)&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Market%20Square%20Day%2010K/2026%20Overall.TXT&quot;
+        }
+      ]
+    &lt;/script&gt;
+    &lt;script&gt;
+      &quot;use strict&quot;;
+      const $ = (id) =&gt; document.getElementById(id),
+        mile = 1609.344,
+        events = [mile, 5000, 6437.376, 8046.72, 10000, 16093.44, 21097.5, 42195],
+        labels = [&quot;Mile&quot;, &quot;5K&quot;, &quot;4 mi&quot;, &quot;5 mi&quot;, &quot;10K&quot;, &quot;10 mi&quot;, &quot;Half&quot;, &quot;Marathon&quot;];
+      const label = (d) =&gt; labels[events.indexOf(d)] || d + &quot; m&quot;,
+        axis = (d) =&gt; events.indexOf(d === 1600 ? mile : d);
+      function score(d, s) {
+        const t = s / 60,
+          v = d / t;
+        return (-4.6 + 0.182258 * v + 0.000104 * v * v) / (0.8 + 0.1894393 * Math.exp(-0.012778 * t) + 0.2989558 * Math.exp(-0.1932605 * t));
+      }
+      function expected(d, q) {
+        let lo = 27,
+          hi = 51000;
+        for (let i = 0; i &lt; 45; i++) {
+          const s = (lo + hi) / 2;
+          if (score(d, s) &gt; q) lo = s;
+          else hi = s;
+        }
+        return (lo + hi) / 2;
+      }
+      function point(r) {
+        const q = score(r.distance, r.seconds);
+        return {
+          ...r,
+          q: r.distance &gt;= 1500 &amp;&amp; r.distance &lt;= 42195 &amp;&amp; q &gt;= 15 &amp;&amp; q &lt;= 95 ? q : null,
+          down: /downhill|hollis|millen+ium mile/i.test(r.race + &quot; &quot; + (r.notes || &quot;&quot;)),
+        };
+      }
+      const club = JSON.parse($(&quot;data&quot;).textContent).map(([runner, distance, seconds, date, race, notes]) =&gt;
+        point({ runner, distance, seconds, date, race, notes, kind: &quot;public&quot; })
+      );
+      const results = club.concat(JSON.parse($(&quot;archive&quot;).textContent).map((r) =&gt; point({ ...r, kind: &quot;public&quot; })));
+      function origin(r) {
+        return r.source ? &quot;GSRS public&quot; : publicRace(r) ? &quot;Club&quot; : &quot;Private &quot; + r.kind;
+      }
+      function provenance(r) {
+        return /^https:\/\/www\.gsrs\.com\/archive\/[a-z0-9%/._-]+\.txt$/i.test(r.source)
+          ? `&lt;a href=&quot;${r.source}&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;GSRS public · chip time ↗&lt;/a&gt;`
+          : origin(r);
+      }
+      let extra = [],
+        current = [],
+        refs = [];
+      const publicRace = (r) =&gt; r.kind === &quot;public&quot;,
+        eligible = (r) =&gt; publicRace(r) &amp;&amp; !r.down &amp;&amp; r.q &amp;&amp; r.date;
+      function parse(text) {
+        const a = JSON.parse(text);
+        if (!Array.isArray(a) || a.length &gt; 5000) throw Error(&quot;Expected an array of up to 5,000 points.&quot;);
+        return a.map((r, i) =&gt; {
+          const { runner, distance, seconds, date, race, kind } = r || {};
+          if (
+            typeof runner !== &quot;string&quot; ||
+            !runner.trim() ||
+            typeof race !== &quot;string&quot; ||
+            ![distance, seconds].every((n) =&gt; Number.isFinite(n) &amp;&amp; n &gt;= 0.001 &amp;&amp; n &lt;= 1e9) ||
+            ![&quot;race&quot;, &quot;effort&quot;].includes(kind) ||
+            typeof date !== &quot;string&quot; ||
+            (date &amp;&amp; (!/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date))
+          )
+            throw Error(&quot;Check point &quot; + (i + 1) + &quot; against the example.&quot;);
+          return point({ runner: runner.trim(), distance, seconds, date, race, kind });
+        });
+      }
+      function time(s) {
+        let n = Math.round(s * 100) / 100;
+        const h = Math.floor(n / 3600),
+          m = Math.floor(n / 60) % 60,
+          p = (x) =&gt; String(x).padStart(2, &quot;0&quot;);
+        return (h ? h + &quot;:&quot; + p(m) : m) + &quot;:&quot; + p(Math.floor(n) % 60) + (n % 1 ? (n % 1).toFixed(2).slice(1).replace(/0$/, &quot;&quot;) : &quot;&quot;);
+      }
+      const esc = (s) =&gt; String(s).replaceAll(&quot;&amp;&quot;, &quot;&amp;amp;&quot;).replaceAll(&quot;&lt;&quot;, &quot;&amp;lt;&quot;).replaceAll(&quot;&gt;&quot;, &quot;&amp;gt;&quot;);
+      function best(rows, key = (r) =&gt; r.distance) {
+        const map = new Map();
+        for (const r of rows) if (!map.has(key(r)) || map.get(key(r)).q &lt; r.q) map.set(key(r), r);
+        return map;
+      }
+      const inYear = (r, y) =&gt; !y || r.date.slice(0, 4) === y;
+      function neighbors(name, year) {
+        const pool = results.filter((r) =&gt; eligible(r) &amp;&amp; inYear(r, year));
+        const profile = (n) =&gt; best(pool.filter((r) =&gt; r.runner === n)),
+          a = profile(name),
+          matches = [];
+        for (const n of new Set(pool.map((r) =&gt; r.runner))) {
+          if (n === name) continue;
+          const b = profile(n),
+            ds = [...a.keys()].filter((d) =&gt; b.has(d)).sort((x, y) =&gt; x - y);
+          if (ds.length &lt; 3 || ds.at(-1) &lt; 2 * ds[0] || [a, b].some((p) =&gt; new Set(ds.map((d) =&gt; p.get(d).date)).size !== ds.length)) continue;
+          const ratios = ds.map((d) =&gt; Math.log(a.get(d).q / b.get(d).q)),
+            mean = (xs) =&gt; xs.reduce((s, x) =&gt; s + x, 0) / xs.length,
+            center = mean(ratios),
+            gap = 100 * Math.sqrt(mean(ratios.map((x) =&gt; (x - center) ** 2)));
+          if (gap &lt;= 3) matches.push({ n, ds, gap });
+        }
+        return matches.sort((x, y) =&gt; y.ds.length - x.ds.length || x.gap - y.gap).slice(0, 3);
+      }
+      const sea = &quot;#007e72&quot;,
+        orange = &quot;#bc5c14&quot;,
+        purple = &quot;#8046a2&quot;;
+      function line(coords, color, dash = &quot;&quot;) {
+        return `&lt;polyline points=&quot;${coords.join(&quot; &quot;)}&quot; fill=&quot;none&quot; stroke=&quot;${color}&quot; stroke-width=&quot;2.3&quot; stroke-dasharray=&quot;${dash || &quot;none&quot;}&quot;/&gt;`;
+      }
+      function text([x, y], s) {
+        return `&lt;text x=&quot;${x}&quot; y=&quot;${y + 4}&quot; text-anchor=&quot;middle&quot;&gt;${s}&lt;/text&gt;`;
+      }
+      function mark([x, y], r, top) {
+        const pub = publicRace(r),
+          color = pub ? sea : purple,
+          fill = (pub ? top : r.kind === &quot;race&quot;) ? color : &quot;white&quot;;
+        const shape = r.source ? &#39;&lt;rect x=&quot;-4&quot; y=&quot;-4&quot; width=&quot;8&quot; height=&quot;8&quot;/&gt;&#39; : pub ? &#39;&lt;circle r=&quot;4&quot;/&gt;&#39; : &#39;&lt;path d=&quot;M0 -6L6 0 0 6 -6 0Z&quot;/&gt;&#39;;
+        return `&lt;g transform=&quot;translate(${x} ${y})&quot; stroke=&quot;${color}&quot; fill=&quot;${fill}&quot; stroke-width=&quot;2&quot;&gt;&lt;title&gt;${esc(
+          `${origin(r)} · ${r.race} · ${r.date || &quot;Undated&quot;} · ${label(r.distance)} · ${time(r.seconds)} · VDOT ${r.q.toFixed(1)}`
+        )}&lt;/title&gt;${shape}&lt;/g&gt;`;
+      }
+      function radar(points, ref) {
+        const rows = points.filter((r) =&gt; axis(r.distance) &gt;= 0),
+          tops = best(rows.filter(publicRace), (r) =&gt; axis(r.distance));
+        const qs = rows.map((r) =&gt; r.q);
+        if (ref) qs.push(ref.q);
+        const step = Math.max(2, Math.ceil((Math.max(...qs) - Math.min(...qs)) / 3)),
+          low = qs.length ? Math.floor(Math.min(...qs)) - step : 0;
+        const at = (i, r) =&gt; [172 + r * Math.sin((i * Math.PI) / 4), 127 - r * Math.cos((i * Math.PI) / 4)],
+          pos = (i, q) =&gt; at(i, (90 * (q - low)) / (5 * step)),
+          ring = (q) =&gt; Array.from({ length: 9 }, (_, i) =&gt; pos(i, q));
+        let out = &quot;&quot;;
+        for (let j = 1; j &lt;= 5; j++) out += `&lt;polygon class=&quot;grid&quot; points=&quot;${ring(low + j * step).join(&quot; &quot;)}&quot;/&gt;`;
+        labels.forEach((l, i) =&gt; {
+          out += `&lt;polyline class=&quot;grid&quot; points=&quot;172,127 ${at(i, 90)}&quot;/&gt;` + text(at(i, 116), i ? l : &quot;Mile / 1600&quot;);
+        });
+        if (ref) out += line(ring(ref.q), orange, &quot;5 4&quot;);
+        for (const [i, r] of tops) {
+          const j = (i + 1) % 8;
+          if (tops.has(j)) out += line([pos(i, r.q), pos(j, tops.get(j).q)], sea);
+        }
+        const personal = best(
+          rows.filter((r) =&gt; !publicRace(r)),
+          (r) =&gt; axis(r.distance)
+        );
+        for (const [i, r] of personal) {
+          const j = (i + 1) % 8;
+          if (personal.has(j)) out += line([pos(i, r.q), pos(j, personal.get(j).q)], purple, &quot;3 3&quot;);
+        }
+        for (const r of rows) {
+          const i = axis(r.distance);
+          out += mark(pos(i, r.q), r, tops.get(i) === r);
+        }
+        $(&quot;rings&quot;).textContent = rows.length
+          ? `VDOT · Center ${low} · +${step} per ring · Outer ${low + 5 * step}`
+          : &quot;No scored points at club distances.&quot;;
+        $(&quot;rad&quot;).innerHTML = out;
+      }
+      const pace = (r) =&gt; (r.seconds * mile) / r.distance;
+      function envelope(points, ref, tops) {
+        if (!points.length) {
+          $(&quot;env&quot;).innerHTML = text([270, 125], &quot;No points in the scoring range&quot;);
+          return;
+        }
+        const curve = [];
+        if (ref)
+          for (let i = 0; i &lt;= 48; i++) {
+            const d = 1500 * (42195 / 1500) ** (i / 48);
+            curve.push({ distance: d, seconds: expected(d, ref.q) });
+          }
+        const ps = points.concat(curve).map(pace),
+          step = Math.max(10, Math.ceil((Math.max(...ps) - Math.min(...ps)) / 20) * 5),
+          low = Math.floor(Math.min(...ps) / 5) * 5 - 5;
+        const X = (d) =&gt; 58 + (448 * Math.log(d / 1500)) / Math.log(42195 / 1500),
+          Y = (p) =&gt; 15 + (200 * (p - low)) / (5 * step),
+          xy = (r) =&gt; [X(r.distance), Y(pace(r))];
+        let out = &quot;&quot;;
+        for (let i = 0; i &lt;= 5; i++) {
+          const p = low + i * step;
+          out += text([25, Y(p)], time(p)) + `&lt;path class=&quot;grid&quot; d=&quot;M52 ${Y(p)}h460&quot;/&gt;`;
+        }
+        for (const i of [0, 1, 4, 6, 7]) {
+          const x = X(events[i]);
+          out += text([x, 237], labels[i]) + `&lt;path class=&quot;grid&quot; d=&quot;M${x} 15v200&quot;/&gt;`;
+        }
+        if (ref) out += line(curve.map(xy), orange, &quot;5 4&quot;);
+        if (tops.size &gt; 1) out += line([...tops.values()].map(xy), sea);
+        const personal = [...best(points.filter((r) =&gt; !publicRace(r))).values()];
+        if (personal.length &gt; 1) out += line(personal.map(xy), purple, &quot;3 3&quot;);
+        for (const r of points) out += mark(xy(r), r, tops.get(r.distance) === r);
+        $(&quot;env&quot;).innerHTML = out;
+      }
+      function options(id, pairs, value) {
+        $(id).replaceChildren(...pairs.map(([v, s]) =&gt; new Option(s, v)));
+        $(id).value = value;
+      }
+      function roster(name) {
+        const names = [...new Set(results.concat(extra).map((r) =&gt; r.runner))].sort((a, b) =&gt; a.localeCompare(b));
+        options(
+          &quot;runner&quot;,
+          names.map((n) =&gt; [n, n]),
+          names.includes(name) ? name : &quot;Matt Sawyer&quot;
+        );
+        choose();
+      }
+      function choose(year = &quot;&quot;) {
+        const years = [
+          ...new Set(
+            results
+              .concat(extra)
+              .filter((r) =&gt; r.runner === $(&quot;runner&quot;).value &amp;&amp; r.date)
+              .map((r) =&gt; r.date.slice(0, 4))
+          ),
+        ]
+          .sort()
+          .reverse();
+        options(&quot;season&quot;, [[&quot;&quot;, &quot;Lifetime&quot;], ...years.map((y) =&gt; [y, y])], years.includes(year) ? year : &quot;&quot;);
+        season();
+      }
+      function season() {
+        const name = $(&quot;runner&quot;).value,
+          y = $(&quot;season&quot;).value;
+        current = results
+          .concat(extra)
+          .filter((r) =&gt; r.runner === name &amp;&amp; inYear(r, y))
+          .sort((a, b) =&gt; a.distance - b.distance || a.seconds - b.seconds);
+        refs = current.filter((r) =&gt; r.q).sort((a, b) =&gt; b.q - a.q);
+        const recent = refs.filter((r) =&gt; !r.down &amp;&amp; r.kind === &quot;effort&quot;).sort((a, b) =&gt; b.date.localeCompare(a.date) || b.distance - a.distance);
+        const ix = refs.indexOf(refs.find(eligible) || refs.find((r) =&gt; !r.down &amp;&amp; r.kind === &quot;race&quot;) || recent[0]);
+        options(
+          &quot;base&quot;,
+          [
+            [&quot;&quot;, &quot;No reference&quot;],
+            ...refs.map((r, i) =&gt; [
+              String(i),
+              `${label(r.distance)} · ${time(r.seconds)} · ${r.down ? &quot;Downhill · &quot; : &quot;&quot;}${r.date} · ${origin(r)} · ${r.race}`,
+            ]),
+          ],
+          ix &lt; 0 ? &quot;&quot; : String(ix)
+        );
+        $(&quot;name&quot;).textContent = name;
+        $(&quot;athleteLink&quot;).replaceChildren(stravaLink(name));
+        $(&quot;period&quot;).textContent = y ? y + &quot; season&quot; : &quot;Lifetime&quot;;
+        const peers = neighbors(name, y);
+        $(&quot;peers&quot;).replaceChildren();
+        if (!peers.length) $(&quot;peers&quot;).textContent = &quot;No close match with 3 shared distances on separate dates spanning 2× or more.&quot;;
+        for (const { n, ds, gap } of peers) {
+          const b = document.createElement(&quot;button&quot;);
+          b.innerHTML = `&lt;b&gt;${esc(n)}&lt;/b&gt; · ${gap.toFixed(1)}% gap&lt;small&gt;${ds.map(label).join(&quot; · &quot;)}&lt;/small&gt;`;
+          b.onclick = () =&gt; {
+            $(&quot;runner&quot;).value = n;
+            choose(y);
+            $(&quot;runner&quot;).focus();
+          };
+          $(&quot;peers&quot;).append(b);
+        }
+        draw();
+      }
+      function draw() {
+        const ref = refs[$(&quot;base&quot;).value],
+          points = current.filter((r) =&gt; r.q),
+          tops = best(points.filter(publicRace)),
+          count = current.filter(publicRace).length,
+          privateCount = current.length - count;
+        $(&quot;key&quot;).hidden = !privateCount;
+        $(&quot;stats&quot;).innerHTML = [
+          [current.filter((r) =&gt; r.kind !== &quot;effort&quot;).length, &quot;Race results&quot;],
+          [current.filter((r) =&gt; r.kind === &quot;effort&quot;).length, &quot;Run efforts&quot;],
+        ]
+          .map(([v, k]) =&gt; `&lt;span&gt;&lt;strong&gt;${v}&lt;/strong&gt;&lt;small&gt;${k}&lt;/small&gt;&lt;/span&gt;`)
+          .join(&quot;&quot;);
+        radar(points, ref);
+        envelope(points, ref, tops);
+        const median = (xs) =&gt; {
+          xs.sort((a, b) =&gt; a - b);
+          return (xs[Math.floor(xs.length / 2)] + xs[Math.floor((xs.length - 1) / 2)]) / 2;
+        };
+        const races = points.filter(eligible);
+        const scores = events.map((_, i) =&gt; median(races.filter((r) =&gt; axis(r.distance) === i).map((r) =&gt; r.q)));
+        const finish = (s) =&gt; (Number.isFinite(s) ? time(Math.round(s)) : &quot;–&quot;);
+        const dateText = (r) =&gt;
+          r.date ? new Date(r.date + &quot;T12:00:00&quot;).toLocaleDateString(&quot;en-US&quot;, { month: &quot;short&quot;, day: &quot;numeric&quot;, year: &quot;numeric&quot; }) : &quot;Undated&quot;;
+        $(&quot;explanation&quot;).textContent = ref
+          ? `Estimates use the ${finish(ref.seconds)} ${label(ref.distance)} ${ref.kind === &quot;effort&quot; ? &quot;run effort&quot; : &quot;race&quot;} (${dateText(ref)}${
+              ref.down ? &quot;, downhill&quot; : &quot;&quot;
+            }). Change the reference above. These are equivalent times, not race forecasts.`
+          : &quot;Select a reference above to calculate estimates.&quot;;
+        const recorded = best(points.filter((r) =&gt; !r.down));
+        $(&quot;quick&quot;).innerHTML = [0, 1, 4, 5, 6, 7]
+          .map((i) =&gt; {
+            const d = events[i],
+              r = recorded.get(d),
+              est = ref ? Math.round(expected(d, ref.q)) : null;
+            const gap = r &amp;&amp; ref ? Math.round(r.seconds) - est : 0;
+            const verdict = !r
+              ? &quot;No comparable result&quot;
+              : !ref
+                ? &quot;&quot;
+                : r === ref
+                  ? &quot;Reference time&quot;
+                  : !gap
+                    ? &quot;Matches estimate&quot;
+                    : `${finish(Math.abs(gap))} ${gap &lt; 0 ? &quot;faster&quot; : &quot;slower&quot;}`;
+            const color = !r || !gap ? &quot;#415568&quot; : gap &lt; 0 ? &quot;#00685d&quot; : &quot;#89440d&quot;;
+            return `&lt;div style=&quot;background:#f1f5f6;border-radius:12px;padding:14px;line-height:1.55;font-variant-numeric:tabular-nums&quot;&gt;&lt;b&gt;${
+              i === 6 ? &quot;Half marathon&quot; : labels[i]
+            }&lt;/b&gt;&lt;div style=&quot;font-size:1.45rem;font-weight:700&quot;&gt;${r ? finish(r.seconds) : &quot;–&quot;}&lt;/div&gt;&lt;div&gt;${
+              r ? (r.kind === &quot;effort&quot; ? &quot;Run effort&quot; : &quot;Race finish&quot;) : &quot;No time listed*&quot;
+            }&lt;/div&gt;&lt;div&gt;${r ? dateText(r) : &quot;&amp;nbsp;&quot;}&lt;/div&gt;&lt;div&gt;Estimate: ${
+              est ? finish(est) : &quot;–&quot;
+            }&lt;/div&gt;&lt;b style=&quot;color:${color}&quot;&gt;${verdict}&lt;/b&gt;&lt;/div&gt;`;
+          })
+          .join(&quot;&quot;);
+        $(&quot;context&quot;).textContent =
+          (!$(&quot;season&quot;).value ? &quot;Lifetime bests may be years apart. &quot; : &quot;&quot;) +
+          &quot;*Cards omit flagged downhill results and keep 1,600 m separate from the mile.&quot;;
+        $(&quot;six&quot;).innerHTML = [0, 1, 4, 5, 6, 7]
+          .map((i) =&gt; {
+            const d = events[i],
+              times = races.filter((r) =&gt; r.distance === d).map((r) =&gt; r.seconds);
+            const others = scores.filter((q, j) =&gt; j !== i &amp;&amp; Number.isFinite(q));
+            const cells = [
+              labels[i],
+              times.length,
+              finish(Math.min(...times)),
+              finish(median(times)),
+              ref ? finish(expected(d, ref.q)) : &quot;–&quot;,
+              others.length &gt;= 2 ? finish(expected(d, median(others))) : &quot;–&quot;,
+            ];
+            return &quot;&lt;tr&gt;&quot; + cells.map((x) =&gt; `&lt;td&gt;${x}&lt;/td&gt;`).join(&quot;&quot;) + &quot;&lt;/tr&gt;&quot;;
+          })
+          .join(&quot;&quot;);
+        $(&quot;hint&quot;).textContent = ref
+          ? `Reference: ${ref.race || origin(ref)}${ref.down ? &quot; (downhill)&quot; : &quot;&quot;}${
+              ref.kind === &quot;effort&quot; ? &quot; (provisional, not a race forecast)&quot; : &quot;&quot;
+            }. Gap = actual minus expected. Negative means faster.`
+          : refs.length
+            ? &quot;Choose a reference above to see equivalent times.&quot;
+            : &quot;No result in the scoring range.&quot;;
+        $(&quot;rows&quot;).innerHTML = current
+          .map((r) =&gt; {
+            const e = ref &amp;&amp; r.q ? expected(r.distance, ref.q) : null,
+              gap = Math.round(r.seconds - (e || 0)),
+              pub = publicRace(r),
+              symbols = r.source ? &quot;■□&quot; : &quot;●○&quot;,
+              symbol = pub ? symbols[tops.get(r.distance) === r ? 0 : 1] : r.kind === &quot;race&quot; ? &quot;◆&quot; : &quot;◇&quot;;
+            return `&lt;tr&gt;&lt;td class=&quot;${pub ? &quot;pub&quot; : &quot;priv&quot;}&quot;&gt;${symbol} ${label(r.distance)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${time(r.seconds)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${time(
+              Math.round(pace(r))
+            )}&lt;/td&gt;&lt;td&gt;${r.q ? r.q.toFixed(1) : &quot;–&quot;}&lt;/td&gt;&lt;td class=&quot;ref&quot;&gt;${e ? time(Math.round(e)) : &quot;–&quot;}&lt;/td&gt;&lt;td&gt;${
+              r === ref ? &quot;Ref.&quot; : e ? (gap &lt; 0 ? &quot;−&quot; : gap &gt; 0 ? &quot;+&quot; : &quot;&quot;) + time(Math.abs(gap)) : &quot;–&quot;
+            }&lt;/td&gt;&lt;td&gt;${r.date || &quot;Undated&quot;}&lt;/td&gt;&lt;td&gt;${esc(r.race)}&lt;small&gt;${provenance(r)} ${esc(
+              [r.down ? &quot;Downhill&quot; : &quot;&quot;, r.q ? &quot;&quot; : &quot;Outside scoring range&quot;, r.notes].filter(Boolean).join(&quot; · &quot;)
+            )}&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;`;
+          })
+          .join(&quot;&quot;);
+      }
+      $(&quot;runner&quot;).onchange = () =&gt; choose($(&quot;season&quot;).value);
+      $(&quot;season&quot;).onchange = season;
+      $(&quot;base&quot;).onchange = draw;
+      $(&quot;toggle&quot;).onclick = () =&gt; {
+        const panel = $(&quot;imports&quot;);
+        panel.hidden = !panel.hidden;
+        $(&quot;toggle&quot;).setAttribute(&quot;aria-expanded&quot;, String(!panel.hidden));
+      };
+      let request = 0;
+      function replace(rows) {
+        extra = rows;
+        $(&quot;toggle&quot;).textContent = &quot;＋ Add runner or times&quot; + (rows.length ? ` (${rows.length})` : &quot;&quot;);
+        $(&quot;status&quot;).textContent = rows.length ? `${rows.length} points loaded in memory.` : &quot;No private points loaded.&quot;;
+        roster(rows[0]?.runner || $(&quot;runner&quot;).value);
+      }
+      $(&quot;clear&quot;).onclick = () =&gt; {
+        request++;
+        $(&quot;file&quot;).value = &quot;&quot;;
+        replace([]);
+      };
+      $(&quot;file&quot;).onchange = async () =&gt; {
+        const f = $(&quot;file&quot;).files[0];
+        if (!f) return;
+        const token = ++request;
+        $(&quot;file&quot;).value = &quot;&quot;;
+        let rows;
+        try {
+          if (f.size &gt; 5 * 1024 * 1024) throw Error(&quot;File exceeds 5 MiB.&quot;);
+          rows = parse(await f.text());
+        } catch (e) {
+          if (token === request) $(&quot;status&quot;).textContent = (e instanceof SyntaxError ? &quot;Invalid JSON.&quot; : e.message) + &quot; Import unchanged.&quot;;
+          return;
+        }
+        if (token === request) replace(rows);
+      };
+      options(
+        &quot;event&quot;,
+        [1600, ...events].map((d) =&gt; [String(d), label(d)]),
+        &quot;5000&quot;
+      );
+      $(&quot;addTime&quot;).onclick = () =&gt; {
+        try {
+          const text = $(&quot;elapsed&quot;).value.trim(),
+            race = $(&quot;sourceType&quot;).value;
+          if (!/^\d+:[0-5]\d(:[0-5]\d)?$/.test(text)) throw Error(&quot;Enter mm:ss or h:mm:ss.&quot;);
+          const seconds = text.split(&quot;:&quot;).reduce((s, x) =&gt; 60 * s + Number(x), 0);
+          const [r] = parse(
+            JSON.stringify([
+              {
+                runner: $(&quot;athlete&quot;).value.trim(),
+                distance: Number($(&quot;event&quot;).value),
+                seconds,
+                date: $(&quot;day&quot;).value,
+                race,
+                kind: race.endsWith(&quot;finish&quot;) ? &quot;race&quot; : &quot;effort&quot;,
+              },
+            ])
+          );
+          if (!r.q || extra.length &gt;= 5000) throw Error(&quot;Check the time and distance, or the 5,000-point limit.&quot;);
+          if (extra.some((x) =&gt; [&quot;runner&quot;, &quot;date&quot;, &quot;distance&quot;, &quot;seconds&quot;, &quot;kind&quot;].every((k) =&gt; x[k] === r[k]))) throw Error(&quot;Already added.&quot;);
+          request++;
+          replace([r, ...extra]);
+          $(&quot;elapsed&quot;).value = &quot;&quot;;
+        } catch (e) {
+          $(&quot;status&quot;).textContent = e.message;
+        }
+      };
+      $(&quot;saveTimes&quot;).onclick = () =&gt; {
+        if (!extra.length) {
+          $(&quot;status&quot;).textContent = &quot;Add a time first.&quot;;
+          return;
+        }
+        const a = document.createElement(&quot;a&quot;);
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify(extra, [&quot;runner&quot;, &quot;distance&quot;, &quot;seconds&quot;, &quot;date&quot;, &quot;race&quot;, &quot;kind&quot;])], { type: &quot;application/json&quot; })
+        );
+        a.download = &quot;private-times.json&quot;;
+        a.click();
+        setTimeout(() =&gt; URL.revokeObjectURL(a.href), 1000);
+      };
+      let athleteIds = new Map();
+      function stravaLink(name) {
+        const id = athleteIds.get(name);
+        const a = document.createElement(&quot;a&quot;);
+        a.href = &quot;https://www.strava.com/athletes/&quot; + (id || &quot;search?&quot; + new URLSearchParams({ text: name }));
+        a.textContent = id ? &quot;Strava ↗&quot; : &quot;Search Strava ↗&quot;;
+        a.setAttribute(&quot;aria-label&quot;, (id ? &quot;Strava profile for &quot; : &quot;Search Strava for &quot;) + name);
+        a.target = &quot;_blank&quot;;
+        a.rel = &quot;noopener noreferrer&quot;;
+        return a;
+      }
+      roster(&quot;Matt Sawyer&quot;);
+      function teamSnapshot() {
+        return {
+          rows: results.concat(extra),
+          label,
+          time,
+          expected,
+          esc,
+          events,
+          origin,
+          stravaLink,
+          setAthleteIds(ids) {
+            athleteIds = ids;
+            $(&quot;athleteLink&quot;).replaceChildren(stravaLink($(&quot;runner&quot;).value));
+          },
+          openRunner(name, year) {
+            $(&quot;runner&quot;).value = name;
+            choose(year);
+          },
+        };
+      }
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+    <iframe hidden id="watch" title="Watch files" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+    &lt;meta
+      http-equiv=&quot;Content-Security-Policy&quot;
+      content=&quot;default-src &#39;none&#39;; font-src &#39;self&#39;; script-src &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;&quot;
+    /&gt;
+    &lt;title&gt;Seacoast | Watch runs&lt;/title&gt;
+    &lt;style&gt;
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eff3f2;
+        color: #142e40;
+        font: 14px/1.5 system-ui;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header div {
+        max-width: 1040px;
+        margin: auto;
+        padding: 16px;
+      }
+      header {
+        background: #102c40;
+        color: white;
+      }
+      header b {
+        color: #86e1d2;
+        letter-spacing: 0.1em;
+        margin-right: 18px;
+      }
+      header small {
+        float: right;
+      }
+      section {
+        background: white;
+        border: 1px solid #d6e1df;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0 0 10px;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: -0.03em;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      p,
+      details,
+      small {
+        color: #466272;
+      }
+      header small {
+        color: white;
+      }
+      .row {
+        display: flex;
+        align-items: end;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      label,
+      th {
+        font-size: 12px;
+        font-weight: 650;
+      }
+      input,
+      button,
+      select {
+        display: block;
+        padding: 8px;
+        border: 1px solid #adc2c6;
+        border-radius: 6px;
+        background: white;
+        font: 14px system-ui;
+        color: inherit;
+        max-width: 100%;
+      }
+      label {
+        max-width: 100%;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      #save {
+        background: #096960;
+        color: white;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #status,
+      details,
+      #totals {
+        margin-top: 12px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 350px;
+        margin: 12px 0;
+      }
+      table {
+        width: 100%;
+        border-spacing: 0;
+        white-space: nowrap;
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 7px 10px;
+        border-bottom: 1px solid #e2ebea;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #e9f4f2;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      meter {
+        width: 75px;
+        margin-left: 10px;
+      }
+      summary {
+        color: #096960;
+      }
+    &lt;/style&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/css/seacoast.css&quot; /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header&gt;
+      &lt;div&gt;&lt;small&gt;Offline · private&lt;/small&gt;&lt;b&gt;SEACOAST&lt;/b&gt; Watch runs&lt;/div&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+      &lt;section&gt;
+        &lt;h1&gt;Import your runs&lt;/h1&gt;
+        &lt;p&gt;Choose only runs you want to include for one athlete. A new selection replaces the batch. Nothing is uploaded or saved automatically.&lt;/p&gt;
+        &lt;div class=&quot;row&quot;&gt;
+          &lt;label&gt;Athlete name&lt;input id=&quot;name&quot; maxlength=&quot;120&quot; autocomplete=&quot;off&quot; placeholder=&quot;Match dashboard spelling&quot; /&gt;&lt;/label
+          &gt;&lt;label&gt;GPX or TCX files&lt;input id=&quot;files&quot; type=&quot;file&quot; accept=&quot;.gpx,.tcx&quot; multiple /&gt;&lt;/label&gt;&lt;button id=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+        &lt;details&gt;
+          &lt;summary&gt;What counts?&lt;/summary&gt;
+          One GPX track or TCX activity is one run. Select running files only; unlabelled tracks and TCX Other are assumed to be runs. Dates use the
+          first usable point’s recorded calendar day. Distance uses TCX cumulative meters when available, otherwise GPS. Missing or invalid samples,
+          reversed time or distance, gaps over 30 seconds, and jumps over 12 m/s break continuity. GPX segments and separate TCX tracks within a lap
+          stay separate; consecutive laps can connect. Recorded stops count as elapsed time. Effort boundaries are interpolated between samples. GPS
+          drift and unrecorded pauses can still affect estimates. Duplicate uploads count twice.
+        &lt;/details&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;div class=&quot;row&quot;&gt;
+          &lt;h2&gt;Training before race day&lt;/h2&gt;
+          &lt;label&gt;Race date&lt;input type=&quot;date&quot; id=&quot;race&quot; min=&quot;0100-01-01&quot; max=&quot;9999-12-31&quot; /&gt;&lt;/label
+          &gt;&lt;label
+            &gt;Weeks&lt;select id=&quot;weeks&quot;&gt;
+              &lt;option&gt;4&lt;/option&gt;
+              &lt;option&gt;8&lt;/option&gt;
+              &lt;option selected&gt;12&lt;/option&gt;
+              &lt;option&gt;16&lt;/option&gt;
+              &lt;option&gt;20&lt;/option&gt;
+              &lt;option&gt;26&lt;/option&gt;
+            &lt;/select&gt;&lt;/label
+          &gt;
+        &lt;/div&gt;
+        &lt;p id=&quot;totals&quot;&gt;&lt;/p&gt;
+        &lt;small&gt;Seven-day blocks exclude race day. Totals and longest runs use accepted distance only. No uploaded run means unknown, not zero.&lt;/small&gt;
+        &lt;div class=&quot;scroll&quot; id=&quot;training&quot;&gt;&lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h2&gt;Fastest elapsed efforts · all imported runs&lt;/h2&gt;
+        &lt;p&gt;The race date filters training only. A dash means no continuous stretch covered that distance. Times shown to the nearest second.&lt;/p&gt;
+        &lt;div class=&quot;scroll&quot; id=&quot;results&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;row&quot;&gt;&lt;button id=&quot;save&quot; disabled&gt;Download JSON&lt;/button&gt;&lt;small id=&quot;hint&quot;&gt;&lt;/small&gt;&lt;/div&gt;
+        &lt;details&gt;
+          &lt;summary&gt;What leaves the page?&lt;/summary&gt;
+          The download contains your typed name, run date, distance in meters, elapsed seconds, and the labels “Watch effort” and “effort”. No route,
+          timestamps, filenames, or device data. Load the file in the dashboard’s Private points section.
+        &lt;/details&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+    &lt;script&gt;
+      &quot;use strict&quot;;
+      const $ = (id) =&gt; document.getElementById(id),
+        mile = 1609.344,
+        targets = [mile, 5000, 10000, 16093.44, 21097.5, 42195],
+        day = 86400000;
+      const children = (el, key) =&gt; Array.from(el?.children || []).filter((c) =&gt; c.localName === key &amp;&amp; c.namespaceURI === el.namespaceURI);
+      const text = (el, key) =&gt; children(el, key)[0]?.textContent.trim();
+      const num = (s) =&gt; (s?.trim() ? Number(s) : NaN);
+      const iso = (t) =&gt; new Date(t).toISOString().slice(0, 10);
+      function sample(p, gpx) {
+        const stamp = text(p, gpx ? &quot;time&quot; : &quot;Time&quot;);
+        if (!/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(stamp)) return;
+        const t = Date.parse(stamp),
+          date = stamp.slice(0, 10);
+        if (!Number.isFinite(t) || iso(Date.parse(date)) !== date) return;
+        const pos = gpx ? p : children(p, &quot;Position&quot;)[0],
+          raw = gpx ? undefined : text(p, &quot;DistanceMeters&quot;);
+        const d = raw === undefined ? null : num(raw);
+        if (d !== null &amp;&amp; (!Number.isFinite(d) || d &lt; 0)) return;
+        const lat = num(gpx ? p.getAttribute(&quot;lat&quot;) : text(pos, &quot;LatitudeDegrees&quot;)),
+          lon = num(gpx ? p.getAttribute(&quot;lon&quot;) : text(pos, &quot;LongitudeDegrees&quot;));
+        if (pos ? !(Math.abs(lat) &lt;= 90 &amp;&amp; Math.abs(lon) &lt;= 180) : d === null) return;
+        return { date, t, d, lat, lon, gps: !!pos };
+      }
+      function gps(a, b) {
+        const r = Math.PI / 180,
+          h = (x) =&gt; Math.sin((x * r) / 2) ** 2;
+        return 12742000 * Math.asin(Math.sqrt(Math.min(1, h(b.lat - a.lat) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * h(b.lon - a.lon))));
+      }
+      // Between sample boundaries elapsed time varies linearly. Sweep both directions
+      // so either endpoint can land on a sample, including either side of a stop.
+      function fastest(points, D) {
+        let best = Infinity;
+        for (const step of [1, -1]) {
+          let j = step === 1 ? 0 : points.length - 1;
+          for (let i = j; points[i]; i += step) {
+            const a = points[i];
+            while (points[j] &amp;&amp; step * (points[j].x - a.x) &lt; D - 1e-7) j += step;
+            if (!points[j]) break;
+            const b = points[j - step],
+              c = points[j],
+              f = Math.min(1, (step * D - (b.x - a.x)) / (c.x - b.x));
+            best = Math.min(best, (step * (b.t - a.t + f * (c.t - b.t))) / 1000);
+          }
+        }
+        return best;
+      }
+      function analyze(activity, gpx) {
+        const sport = gpx ? text(activity, &quot;type&quot;) : activity.getAttribute(&quot;Sport&quot;);
+        if (sport &amp;&amp; !/^(?:.*run(?:ning)?|other|\d+)$/i.test(sport)) return;
+        const run = { meters: 0, best: targets.map(() =&gt; Infinity), breaks: 0 };
+        let prev,
+          latest = -Infinity,
+          points = [];
+        function flush() {
+          const length = points.at(-1)?.x || 0;
+          run.meters += length;
+          targets.forEach((d, i) =&gt; {
+            if (length + 1e-7 &gt;= d) run.best[i] = Math.min(run.best[i], fastest(points, d));
+          });
+          points = [];
+          prev = null;
+        }
+        function split() {
+          run.breaks++;
+          flush();
+        }
+        for (const lap of gpx ? [activity] : children(activity, &quot;Lap&quot;)) {
+          const tracks = children(lap, gpx ? &quot;trkseg&quot; : &quot;Track&quot;);
+          if (!tracks.length) split();
+          tracks.forEach((track, index) =&gt; {
+            if (index) split();
+            const samples = children(track, gpx ? &quot;trkpt&quot; : &quot;Trackpoint&quot;);
+            if (!samples.length) split();
+            for (const node of samples) {
+              const p = sample(node, gpx);
+              if (!p || p.t &lt; latest) {
+                split();
+                continue;
+              }
+              latest = p.t;
+              let x = 0;
+              if (prev) {
+                const dt = (p.t - prev.t) / 1000,
+                  ground = p.gps &amp;&amp; prev.gps ? gps(prev, p) : null;
+                const dx = p.d === null &amp;&amp; prev.d === null ? ground : p.d !== null &amp;&amp; prev.d !== null ? p.d - prev.d : null;
+                if (dt === 0 &amp;&amp; dx === 0 &amp;&amp; p.gps === prev.gps &amp;&amp; !ground) continue;
+                if (dt &lt;= 0 || dt &gt; 30 || dx === null || dx &lt; 0 || dx &gt; 12 * dt || ground &gt; 12 * dt) split();
+                else x = points.at(-1).x + dx;
+              }
+              run.date ??= p.date;
+              points.push({ x, t: p.t });
+              prev = p;
+            }
+          });
+        }
+        flush();
+        return run.meters &gt; 0 ? run : null;
+      }
+      function parse(xml) {
+        if (/&lt;!DOCTYPE|&lt;!ENTITY|&lt;\?xml-stylesheet/i.test(xml)) throw Error();
+        const doc = new DOMParser().parseFromString(xml, &quot;application/xml&quot;),
+          root = doc.documentElement;
+        if (doc.getElementsByTagNameNS(&quot;*&quot;, &quot;parsererror&quot;).length) throw Error();
+        const gpx = root.localName === &quot;gpx&quot;;
+        if (!gpx &amp;&amp; root.localName !== &quot;TrainingCenterDatabase&quot;) throw Error();
+        const items = gpx ? children(root, &quot;trk&quot;) : children(root, &quot;Activities&quot;).flatMap((a) =&gt; children(a, &quot;Activity&quot;));
+        if (!items.length) throw Error();
+        return items.map((a) =&gt; analyze(a, gpx));
+      }
+      let runs = [],
+        batch = 0;
+      const miles = (d) =&gt; (d / mile).toFixed(2);
+      const clock = (s) =&gt;
+        Number.isFinite(s)
+          ? new Date(Math.round(s) * 1000)
+              .toISOString()
+              .slice(11, 19)
+              .replace(/^\d\d/, Math.floor(Math.round(s) / 3600))
+          : &quot;–&quot;;
+      function table(id, labels, rows) {
+        const t = document.createElement(&quot;table&quot;);
+        for (const row of [labels, ...rows]) {
+          const tr = t.insertRow();
+          for (const value of row) {
+            const cell = document.createElement(row === labels ? &quot;th&quot; : &quot;td&quot;);
+            cell.append(value);
+            tr.append(cell);
+          }
+        }
+        $(id).replaceChildren(t);
+      }
+      function training() {
+        const end = $(&quot;race&quot;).valueAsNumber;
+        if (!$(&quot;race&quot;).validity.valid || !Number.isFinite(end)) {
+          $(&quot;training&quot;).replaceChildren();
+          $(&quot;totals&quot;).textContent = &quot;Choose a race date.&quot;;
+          return;
+        }
+        const weeks = Array.from({ length: +$(&quot;weeks&quot;).value }, () =&gt; ({ n: 0, sum: 0, max: 0 }));
+        let longest,
+          total = 0;
+        for (const r of runs) {
+          const w = weeks[Math.ceil((end - Date.parse(r.date)) / (7 * day)) - 1];
+          if (!w) continue;
+          w.n++;
+          w.sum += r.meters;
+          w.max = Math.max(w.max, r.meters);
+          total += r.meters;
+          if (!longest || r.meters &gt; longest.meters) longest = r;
+        }
+        $(&quot;totals&quot;).textContent =
+          `${weeks.filter((w) =&gt; w.n).length} of ${weeks.length} weeks represented · ` +
+          (longest ? `${miles(total)} mi recorded · Longest: ${miles(longest.meters)} mi on ${longest.date}` : &quot;Mileage and longest run unknown&quot;);
+        const peak = Math.max(...weeks.map((w) =&gt; w.sum));
+        table(
+          &quot;training&quot;,
+          [&quot;Weeks out&quot;, &quot;From&quot;, &quot;Through&quot;, &quot;Runs&quot;, &quot;Miles&quot;, &quot;Longest (mi)&quot;],
+          weeks.map((w, i) =&gt; {
+            const last = end - (7 * i + 1) * day,
+              row = [i + 1, iso(last - 6 * day), iso(last)];
+            if (!w.n) return [...row, &quot;–&quot;, &quot;Unknown&quot;, &quot;–&quot;];
+            const bar = document.createElement(&quot;meter&quot;),
+              cell = document.createElement(&quot;span&quot;);
+            bar.max = peak;
+            bar.value = w.sum;
+            bar.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+            cell.append(miles(w.sum), bar);
+            return [...row, w.n, cell, miles(w.max)];
+          })
+        );
+      }
+      function efforts() {
+        const runner = $(&quot;name&quot;)
+          .value.replace(/[\p{Cc}\u202a-\u202e\u2066-\u2069]/gu, &quot;&quot;)
+          .trim();
+        return runs.flatMap(({ date, best }) =&gt;
+          best.flatMap((s, i) =&gt;
+            Number.isFinite(s) ? [{ runner, distance: targets[i], seconds: +s.toFixed(3), date, race: &quot;Watch effort&quot;, kind: &quot;effort&quot; }] : []
+          )
+        );
+      }
+      function check() {
+        const rows = efforts();
+        const reason = !rows.length
+          ? &quot;No qualifying efforts.&quot;
+          : rows.length &gt; 5000
+            ? &quot;Select fewer files (5,000-point limit).&quot;
+            : !rows[0].runner
+              ? &quot;Enter an athlete name.&quot;
+              : &quot;&quot;;
+        $(&quot;save&quot;).disabled = !!reason;
+        $(&quot;hint&quot;).textContent = reason || `${rows.length} efforts ready`;
+        return reason ? null : rows;
+      }
+      function render() {
+        training();
+        check();
+        table(
+          &quot;results&quot;,
+          [&quot;Run · date&quot;, &quot;Miles&quot;, &quot;Breaks&quot;, &quot;Mile&quot;, &quot;5K&quot;, &quot;10K&quot;, &quot;10 mi&quot;, &quot;Half&quot;, &quot;Marathon&quot;],
+          runs.map((r, i) =&gt; [`${i + 1} · ${r.date}`, miles(r.meters), r.breaks, ...r.best.map(clock)])
+        );
+      }
+      $(&quot;files&quot;).onchange = async () =&gt; {
+        const id = ++batch,
+          files = Array.from($(&quot;files&quot;).files),
+          accepted = [];
+        let failed = 0,
+          skipped = 0;
+        runs = [];
+        render();
+        for (const [i, file] of files.entries()) {
+          $(&quot;status&quot;).textContent = `Reading ${i + 1} of ${files.length}…`;
+          try {
+            const xml = await file.text();
+            if (batch !== id) return;
+            for (const r of parse(xml))
+              if (r) accepted.push(r);
+              else skipped++;
+          } catch {
+            if (batch !== id) return;
+            failed++;
+          }
+        }
+        runs = accepted.sort((a, b) =&gt; b.date.localeCompare(a.date));
+        $(&quot;status&quot;).textContent =
+          `${runs.length} runs · ${failed} unreadable or unsupported files · ${skipped} non-running or unusable tracks/activities`;
+        render();
+      };
+      $(&quot;save&quot;).onclick = () =&gt; {
+        const rows = check();
+        if (!rows) return;
+        const a = document.createElement(&quot;a&quot;);
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: &quot;application/json&quot; }));
+        a.download = &quot;watch-efforts.json&quot;;
+        a.click();
+        setTimeout(() =&gt; URL.revokeObjectURL(a.href), 1000);
+      };
+      $(&quot;clear&quot;).onclick = () =&gt; {
+        batch++;
+        runs = [];
+        $(&quot;files&quot;).value = $(&quot;name&quot;).value = $(&quot;status&quot;).textContent = &quot;&quot;;
+        render();
+      };
+      $(&quot;name&quot;).oninput = check;
+      $(&quot;race&quot;).oninput = $(&quot;weeks&quot;).onchange = training;
+      const now = new Date();
+      $(&quot;race&quot;).value = iso(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      render();
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+    <iframe hidden id="backtest" title="Marathon test" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;meta charset=&quot;utf-8&quot; /&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot; /&gt;&lt;title&gt;Marathon holdouts&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      max-width: 900px;
+      margin: 4vw auto;
+      padding: 0 18px;
+      background: #f5f8f7;
+      color: #183747;
+      font: 16px/1.55 system-ui;
+    }
+    table {
+      width: 100%;
+      background: white;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    div {
+      overflow: auto;
+    }
+    td,
+    th {
+      vertical-align: top;
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #dee6e4;
+    }
+    small {
+      display: block;
+    }
+    summary,
+    a {
+      color: #00695e;
+      cursor: pointer;
+    }
+    details p,
+    small {
+      color: #536371;
+    }
+    h2 {
+      margin-top: 2em;
+    }&lt;/style
+  &gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/css/seacoast.css&quot; /&gt;
+  &lt;a href=&quot;#index&quot; target=&quot;_parent&quot;&gt;← Runner profiles&lt;/a&gt;
+  &lt;h1&gt;Do more races improve marathon estimates?&lt;/h1&gt;
+  &lt;p&gt;
+    Each row holds out one marathon. Latest uses the most recent shorter race. Pooled takes the median marathon equivalent of the latest finish at
+    each distinct distance. Both use the club’s VDOT formula. Negative gaps mean the estimate was too fast.
+  &lt;/p&gt;
+  &lt;p&gt;
+    Public club and GSRS results only, 2024–26. Requires at least two distances from 5K through half marathon strictly before race day. Excludes
+    flagged downhill events. The 90-day check overlaps the 180-day sample. These are selected records, not a complete history or a trained personal
+    forecast.
+  &lt;/p&gt;
+  &lt;h2&gt;Prior 180 days&lt;/h2&gt;
+  &lt;p&gt;7 marathons · Median absolute error: latest 5:18, pooled 3:41. Pooled closer in 3; ties: 0.&lt;/p&gt;
+  &lt;div&gt;
+    &lt;table&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Finish · open for source races&lt;/th&gt;
+        &lt;th&gt;Actual&lt;/th&gt;
+        &lt;th&gt;Latest&lt;/th&gt;
+        &lt;th&gt;Pooled&lt;/th&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;details&gt;
+            &lt;summary&gt;Anna Villanova · 2026-03-28&lt;/summary&gt;
+            McKirdy Micro Marathon
+            &lt;p&gt;2026-03-01 · Mid Winter Classic · 1:05:05 → 3:01:20&lt;br /&gt;2025-10-25 · Great Bay 5k · 18:39 → 2:58:33&lt;/p&gt;
+          &lt;/details&gt;
+        &lt;/td&gt;
+        &lt;td&gt;2:57:29&lt;/td&gt;
+        &lt;td&gt;3:01:20&lt;small&gt;+3:51&lt;/small&gt;&lt;/td&gt;
+        &lt;td&gt;2:59:56&lt;small&gt;+2:27&lt;/small&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;details&gt;
+            &lt;summary&gt;Christine Shaw · 2026-10-18&lt;/summary&gt;
+            Baystate Marathon
+            &lt;p&gt;2026-08-20 · Saunders 10k · 39:28 → 3:02:12&lt;br /&gt;2026-05-17 · Stratham 5k · 19:44 → 3:08:47&lt;/p&gt;
+          &lt;/details&gt;
+        &lt;/td&gt;
+        &lt;td&gt;2:59:52&lt;/td&gt;
+        &lt;td&gt;3:02:12&lt;small&gt;+2:20&lt;/small&gt;&lt;/td&gt;
+        &lt;td&gt;3:05:30&lt;small&gt;+5:38&lt;/small&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;details&gt;
+            &lt;summary&gt;Donovan Ingle · 2026-09-27&lt;/summary&gt;
+            Berlin Marathon
+            &lt;p&gt;2026-06-13 · Market Square Day 10K (GSRS net) · 34:28 → 2:39:14&lt;br /&gt;2026-04-11 · Reds 5 miler · 27:58 → 2:42:21&lt;/p&gt;
+          &lt;/details&gt;
+        &lt;/td&gt;
+        &lt;td&gt;2:30:35&lt;/td&gt;
+        &lt;td&gt;2:39:14&lt;small&gt;+8:39&lt;/small&gt;&lt;/td&gt;
+        &lt;td&gt;2:40:48&lt;small&gt;+10:13&lt;/small&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;details&gt;
+            &lt;summary&gt;Jenna Swain · 2026-12-12&lt;/summary&gt;
+            The Marathon Project
+            &lt;p&gt;
+              2026-10-24 · Great Bay 5k · 17:47 → 2:50:22&lt;br /&gt;2026-10-18 · Baystate Half Marathon · 1:22:35 → 2:52:28&lt;br /&gt;2026-08-01 · Beach to
+              Beacon · 39:14 → 3:01:08&lt;br /&gt;2026-07-04 · York 4 on the 4th · 25:04 → 3:03:51
+            &lt;/p&gt;
+          &lt;/details&gt;
+        &lt;/td&gt;
+        &lt;td&gt;2:59:03&lt;/td&gt;
+        &lt;td&gt;2:50:22&lt;small&gt;−8:41&lt;/small&gt;&lt;/td&gt;
+        &lt;td&gt;2:56:48&lt;small&gt;−2:15&lt;/small&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;details&gt;
+            &lt;summary&gt;Matt Sawyer · 2026-12-12&lt;/summary&gt;
+            The Marathon Project
+            &lt;p&gt;
+              2026-10-24 · Great Bay 5k · 16:21 → 2:36:46&lt;br /&gt;2026-09-20 · Lone Gull 10k · 34:17 → 2:38:23&lt;br /&gt;2026-07-04 · York 4 on the 4th ·
+              22:57 → 2:48:24
+            &lt;/p&gt;
+          &lt;/details&gt;
+        &lt;/td&gt;
+        &lt;td&gt;2:42:04&lt;/td&gt;
+        &lt;td&gt;2:36:46&lt;small&gt;−5:18&lt;/small&gt;&lt;/td&gt;
+        &lt;td&gt;2:38:23&lt;small&gt;−3:41&lt;/small&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;details&gt;
+            &lt;summary&gt;Sherwin Parkhurst · 2026-04-26&lt;/summary&gt;
+            London Marathon
+            &lt;p&gt;2026-03-01 · Mid Winter Classic · 55:01 → 2:33:41&lt;br /&gt;2026-01-01 · Hangover Classic · 32:51 → 2:31:44&lt;/p&gt;
+          &lt;/details&gt;
+        &lt;/td&gt;
+        &lt;td&gt;2:39:35&lt;/td&gt;
+        &lt;td&gt;2:33:41&lt;small&gt;−5:54&lt;/small&gt;&lt;/td&gt;
+        &lt;td&gt;2:32:42&lt;small&gt;−6:53&lt;/small&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;details&gt;
+            &lt;summary&gt;Will Locandro · 2025-04-21&lt;/summary&gt;
+            Boston Marathon
+            &lt;p&gt;2025-03-16 · Eastern States Half Marathon · 1:22:44 → 2:52:47&lt;br /&gt;2025-01-01 · Hangover Classic · 18:02 → 2:52:44&lt;/p&gt;
+          &lt;/details&gt;
+        &lt;/td&gt;
+        &lt;td&gt;2:55:42&lt;/td&gt;
+        &lt;td&gt;2:52:47&lt;small&gt;−2:55&lt;/small&gt;&lt;/td&gt;
+        &lt;td&gt;2:52:46&lt;small&gt;−2:56&lt;/small&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;h2&gt;Prior 90 days&lt;/h2&gt;
+  &lt;p&gt;2 marathons · Median absolute error: latest 7:00, pooled 6:04. Pooled closer in 2; ties: 0.&lt;/p&gt;
+  &lt;div&gt;
+    &lt;table&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Finish · open for source races&lt;/th&gt;
+        &lt;th&gt;Actual&lt;/th&gt;
+        &lt;th&gt;Latest&lt;/th&gt;
+        &lt;th&gt;Pooled&lt;/th&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;details&gt;
+            &lt;summary&gt;Jenna Swain · 2026-12-12&lt;/summary&gt;
+            The Marathon Project
+            &lt;p&gt;2026-10-24 · Great Bay 5k · 17:47 → 2:50:22&lt;br /&gt;2026-10-18 · Baystate Half Marathon · 1:22:35 → 2:52:28&lt;/p&gt;
+          &lt;/details&gt;
+        &lt;/td&gt;
+        &lt;td&gt;2:59:03&lt;/td&gt;
+        &lt;td&gt;2:50:22&lt;small&gt;−8:41&lt;/small&gt;&lt;/td&gt;
+        &lt;td&gt;2:51:25&lt;small&gt;−7:38&lt;/small&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          &lt;details&gt;
+            &lt;summary&gt;Matt Sawyer · 2026-12-12&lt;/summary&gt;
+            The Marathon Project
+            &lt;p&gt;2026-10-24 · Great Bay 5k · 16:21 → 2:36:46&lt;br /&gt;2026-09-20 · Lone Gull 10k · 34:17 → 2:38:23&lt;/p&gt;
+          &lt;/details&gt;
+        &lt;/td&gt;
+        &lt;td&gt;2:42:04&lt;/td&gt;
+        &lt;td&gt;2:36:46&lt;small&gt;−5:18&lt;/small&gt;&lt;/td&gt;
+        &lt;td&gt;2:37:34&lt;small&gt;−4:30&lt;/small&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/html&gt;
+"></iframe>
+    <script>
+      function show() {
+        const views = [...document.querySelectorAll('iframe')];
+        const active = views.find((v) => '#' + v.id === location.hash) || views[0];
+        for (const v of views) v.hidden = v !== active;
+        for (const a of document.links) a.setAttribute('aria-current', a.hash === '#' + active.id ? 'page' : 'false');
+        if (active.id === 'team') {
+          const snapshot = document.getElementById('index').contentWindow.teamSnapshot;
+          if (snapshot && active.contentWindow.refresh) active.contentWindow.refresh(snapshot());
+        }
+      }
+      window.onload = show;
+      window.onhashchange = show;
+      show();
+    </script>
+  </body>
+</html>
