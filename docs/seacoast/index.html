@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; base-uri 'none'; form-action 'none'"
-    >
+    />
     <title>Seacoast Track Club | Runner profiles</title>
     <style>
       body {
@@ -20,6 +20,7 @@
       }
       nav {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
         gap: 4px;
         padding: 6px;
@@ -33,7 +34,7 @@
         padding: 8px 12px;
         border-radius: 6px;
       }
-      a[aria-current='page'] {
+      a[aria-current="page"] {
         background: #e6f6f2;
         color: #124641;
       }
@@ -45,11 +46,12 @@
         background: white;
       }
     </style>
-    <link rel="stylesheet" href="/assets/css/seacoast.css">
+    <link rel="stylesheet" href="/assets/css/seacoast.css" />
   </head>
   <body class="shell">
     <nav aria-label="Seacoast">
-      <a href="/#runner">← dwght.com</a><a href="#team">Team</a><a href="#index">Runners</a><a href="#watch">Import</a><a href="#backtest">Method</a>
+      <a href="/#runner">← dwght.com</a><a href="#team">Team</a><a href="#compare">Compare</a><a href="#index">Runners</a><a href="#watch">Import</a
+      ><a href="#backtest">Method</a>
     </nav>
 
     <iframe hidden id="team" title="Team Explorer" srcdoc="&lt;!doctype html&gt;
@@ -1147,7 +1149,7 @@
         &lt;p id=&quot;context&quot;&gt;&lt;/p&gt;
       &lt;/section&gt;
       &lt;div class=&quot;row legend&quot;&gt;
-        &lt;b class=&quot;pub&quot;&gt;● ○ Club　■ □ GSRS public　·　Filled = public best&lt;/b&gt;&lt;b class=&quot;ref&quot;&gt;┄ Expected&lt;/b
+        &lt;b class=&quot;pub&quot;&gt;● ○ Club　■ □ Official results　·　Filled = public best&lt;/b&gt;&lt;b class=&quot;ref&quot;&gt;┄ Expected&lt;/b
         &gt;&lt;b class=&quot;priv&quot; id=&quot;key&quot;&gt;◆ Private race　◇ Effort&lt;/b&gt;
       &lt;/div&gt;
       &lt;article&gt;
@@ -1219,7 +1221,7 @@
       &lt;details&gt;
         &lt;summary&gt;How to read this profile&lt;/summary&gt;
         &lt;p&gt;
-          Both club results and GSRS public chip times count toward bests, references, and neighbors. GSRS links open the original event results
+          Both club results and official chip times count toward bests, references, and neighbors. Source links open the original event results
           online. Lifetime means all listed years, not a complete race history. Seasons are calendar years. Overall and age-group listings with the
           same name, date, distance, and time count once. Meets labeled 1600 use 1,600 m; the radar groups these with the mile. Half marathons use
           21,097.5 m.
@@ -1245,7 +1247,7 @@
       &lt;footer&gt;
         Public snapshot · Dec 28, 2026 ·
         &lt;a href=&quot;https://www.seacoasttrackclub.com/records/&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;109 club results (159 listings)&lt;/a&gt;
-        · 47 GSRS chip times · 8 runner-shared Strava efforts (may include splits) ·
+        · 54 official chip times · 8 runner-shared Strava efforts (may include splits) ·
         &lt;a href=&quot;https://www.seacoasttrackclub.com/paces/&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Seacoast VDOT&lt;/a&gt;
       &lt;/footer&gt;
     &lt;/main&gt;
@@ -1364,6 +1366,69 @@
     &lt;/script&gt;
     &lt;script id=&quot;archive&quot; type=&quot;application/json&quot;&gt;
       [
+        {
+          &quot;runner&quot;: &quot;Anna Villanova&quot;,
+          &quot;date&quot;: &quot;2026-05-17&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1191,
+          &quot;race&quot;: &quot;Stratham 5K&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Stratham%205k/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Josh Bouchard&quot;,
+          &quot;date&quot;: &quot;2026-05-17&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1136,
+          &quot;race&quot;: &quot;Stratham 5K&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Stratham%205k/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Ritchie&quot;,
+          &quot;date&quot;: &quot;2026-07-10&quot;,
+          &quot;distance&quot;: 5000,
+          &quot;seconds&quot;: 1027,
+          &quot;race&quot;: &quot;Kennebunk Free Library 5K&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Kennebunk%20Free%20Library%205k/2026%20Overall.TXT&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Saeger Fischer&quot;,
+          &quot;date&quot;: &quot;2026-03-01&quot;,
+          &quot;distance&quot;: 16093.44,
+          &quot;seconds&quot;: 3977,
+          &quot;race&quot;: &quot;Mid-Winter Classic&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://midwinterclassic10miler.com/results/2026-results/&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Dunn&quot;,
+          &quot;date&quot;: &quot;2026-03-01&quot;,
+          &quot;distance&quot;: 16093.44,
+          &quot;seconds&quot;: 3552,
+          &quot;race&quot;: &quot;Mid-Winter Classic&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://midwinterclassic10miler.com/results/2026-results/&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Dunn&quot;,
+          &quot;date&quot;: &quot;2026-10-04&quot;,
+          &quot;distance&quot;: 21097.5,
+          &quot;seconds&quot;: 4740,
+          &quot;race&quot;: &quot;Maine Half Marathon · bib 77&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.allsportsevents.com/results/maine-marathon-half-marathon-marathon-relay-2026/#2_228C76&quot;
+        },
+        {
+          &quot;runner&quot;: &quot;Chris Dunn&quot;,
+          &quot;date&quot;: &quot;2026-10-25&quot;,
+          &quot;distance&quot;: 21097.5,
+          &quot;seconds&quot;: 5859,
+          &quot;race&quot;: &quot;Seacoast Half Marathon&quot;,
+          &quot;kind&quot;: &quot;race&quot;,
+          &quot;source&quot;: &quot;https://www.gsrs.com/archive/Seacoast%20Half%20Marathon/2026%20Overall.TXT&quot;
+        },
         {
           &quot;runner&quot;: &quot;Sherwin Parkhurst&quot;,
           &quot;date&quot;: &quot;2024-10-26&quot;,
@@ -1839,11 +1904,14 @@
       );
       function origin(r) {
         if (sharedEfforts.includes(r)) return &quot;Strava · shared by runner&quot;;
-        return r.source ? &quot;GSRS public&quot; : publicRace(r) ? &quot;Club&quot; : &quot;Private &quot; + r.kind;
+        return r.source ? &quot;Official results&quot; : publicRace(r) ? &quot;Club&quot; : &quot;Private &quot; + r.kind;
       }
       function provenance(r) {
-        return /^https:\/\/www\.gsrs\.com\/archive\/[a-z0-9%/._-]+\.txt$/i.test(r.source)
-          ? `&lt;a href=&quot;${r.source}&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;GSRS public · chip time ↗&lt;/a&gt;`
+        return publicRace(r) &amp;&amp;
+          /^https:\/\/(www\.gsrs\.com\/archive|midwinterclassic10miler\.com\/results|www\.allsportsevents\.com\/results)\/[a-z0-9%/._#-]+$/i.test(
+            r.source
+          )
+          ? `&lt;a href=&quot;${r.source}&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Official chip time ↗&lt;/a&gt;`
           : origin(r);
       }
       let extra = [],
@@ -2249,6 +2317,7 @@
       function teamSnapshot() {
         return {
           rows: results.concat(extra),
+          published: results,
           label,
           time,
           expected,
@@ -2266,6 +2335,363 @@
           },
         };
       }
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+    <iframe hidden id="compare" title="Runner comparisons" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot; /&gt;
+    &lt;title&gt;Runner comparisons&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/css/seacoast.css&quot; /&gt;
+    &lt;style&gt;
+      header,
+      nav {
+        display: flex;
+        align-items: end;
+        gap: 12px 24px;
+        flex-wrap: wrap;
+      }
+      select,
+      input {
+        display: block;
+      }
+      svg {
+        width: 100%;
+        display: block;
+      }
+      svg text {
+        font-size: 13px;
+      }
+      svg g {
+        cursor: pointer;
+      }
+      svg g:hover {
+        opacity: 1;
+        stroke: var(--ink);
+      }
+      #keys button,
+      #peers button {
+        margin-right: 14px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+      td,
+      th {
+        white-space: nowrap;
+        padding: 7px 12px 7px 0;
+      }
+      td:first-child,
+      th:first-child {
+        position: sticky;
+        left: 0;
+        background: var(--paper);
+      }
+      td small {
+        display: block;
+      }
+      details {
+        max-width: 72ch;
+        margin: 12px 0;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;
+      &lt;h1&gt;How do I compare?&lt;/h1&gt;
+      &lt;header&gt;
+        &lt;label&gt;Runner&lt;select id=&quot;who&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Season&lt;select id=&quot;year&quot;&gt;&lt;/select&gt;&lt;/label
+        &gt;&lt;label&gt;Add to comparison&lt;select id=&quot;add&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Team background&lt;select id=&quot;pattern&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+      &lt;/header&gt;
+      &lt;nav&gt;&lt;button id=&quot;speed&quot;&gt;Overall speed&lt;/button&gt;&lt;button id=&quot;shape&quot;&gt;Relative strengths&lt;/button&gt;&lt;button id=&quot;clear&quot;&gt;Clear others&lt;/button&gt;&lt;/nav&gt;
+      &lt;p id=&quot;help&quot;&gt;&lt;/p&gt;
+      &lt;small id=&quot;legend&quot;&gt;&lt;/small&gt;
+      &lt;div id=&quot;keys&quot;&gt;&lt;/div&gt;
+      &lt;svg id=&quot;plot&quot; height=&quot;282&quot; role=&quot;img&quot; aria-label=&quot;Team performance by distance. Individual values are listed below.&quot;&gt;&lt;/svg
+      &gt;&lt;small id=&quot;count&quot;&gt;&lt;/small&gt;
+      &lt;h2 id=&quot;title&quot;&gt;&lt;/h2&gt;
+      &lt;button id=&quot;profile&quot;&gt;View results and sources →&lt;/button&gt;
+      &lt;div id=&quot;note&quot;&gt;&lt;/div&gt;
+      &lt;div id=&quot;gaps&quot;&gt;&lt;/div&gt;
+      &lt;div id=&quot;peers&quot;&gt;&lt;/div&gt;
+      &lt;details&gt;
+        &lt;summary&gt;How to read the patterns and matches&lt;/summary&gt;
+        &lt;p&gt;
+          Best published time per distance in one season, excluding flagged downhill results and private imports. Each time becomes an equivalent 5K
+          using the club calculator. This is a common scale, not a forecast or an age or sex adjustment. Relative strengths center each runner on
+          their own median equivalent. Different event mixes can shift that baseline.
+        &lt;/p&gt;
+        &lt;p&gt;
+          Patterns compare 5K with the longest half or marathon result. They require three distinct race distances on separate dates. A difference
+          under 2% is called even. This illustrative cutoff is not a validated cluster. Weather, course, fitness changes, and effort can affect the
+          result.
+        &lt;/p&gt;
+        &lt;p&gt;
+          Similar speed uses average absolute percentage difference at shared race distances. Similar shape first centers both runners on just their
+          shared distances. Both require independent dates for each runner, at least two distances for speed or three for shape. The closest three are
+          shown; closest doesn’t necessarily mean close.
+        &lt;/p&gt;
+      &lt;/details&gt;
+      &lt;h2&gt;Team results&lt;/h2&gt;
+      &lt;header&gt;
+        &lt;label&gt;Find a runner&lt;input id=&quot;filter&quot; type=&quot;search&quot; /&gt;&lt;/label&gt;
+      &lt;/header&gt;
+      &lt;p&gt;Click a teammate’s name to highlight or remove it. Selected runners stay first. Smaller numbers below each finish show the chart value.&lt;/p&gt;
+      &lt;div class=&quot;scroll&quot;&gt;&lt;table id=&quot;results&quot;&gt;&lt;/table&gt;&lt;/div&gt;
+    &lt;/main&gt;
+    &lt;script&gt;
+      let names, rows, time;
+      const $ = (id) =&gt; document.getElementById(id),
+        dist = [&quot;Mile&quot;, &quot;5K&quot;, &quot;10K&quot;, &quot;10 mi&quot;, &quot;Half&quot;, &quot;Marathon&quot;],
+        colors = [&quot;#b04423&quot;, &quot;#12696c&quot;, &quot;#68449d&quot;, &quot;#315985&quot;, &quot;#745313&quot;];
+      const esc = (s) =&gt; String(s).replaceAll(&quot;&amp;&quot;, &quot;&amp;amp;&quot;).replaceAll(&quot;&lt;&quot;, &quot;&amp;lt;&quot;).replaceAll(&#39;&quot;&#39;, &quot;&amp;quot;&quot;);
+
+      function median(a) {
+        a.sort((x, y) =&gt; x - y);
+        return (a[Math.floor(a.length / 2)] + a[Math.floor((a.length - 1) / 2)]) / 2;
+      }
+      const independent = (a) =&gt; a.every((r) =&gt; r.kind === &quot;public&quot;) &amp;&amp; new Set(a.map((r) =&gt; r.date)).size === a.length;
+      let picks = new Set(),
+        shape = true;
+      function options(id, arr) {
+        $(id).replaceChildren(...arr.map((n) =&gt; new Option(n, n)));
+      }
+      function refresh(snapshot) {
+        if (rows) {
+          draw();
+          return;
+        }
+        const distances = [1609.344, 5000, 10000, 16093.44, 21097.5, 42195];
+        time = (v) =&gt; snapshot.time(Math.round(v));
+        names = [...new Set(snapshot.published.map((r) =&gt; r.runner))].sort();
+        rows = snapshot.published
+          .filter((r) =&gt; r.date &amp;&amp; r.q &amp;&amp; !r.down &amp;&amp; distances.includes(r.distance))
+          .map((r) =&gt; ({ ...r, event: distances.indexOf(r.distance), equivalent: snapshot.expected(5000, r.q) }));
+        $(&quot;profile&quot;).onclick = () =&gt; {
+          snapshot.openRunner($(&quot;who&quot;).value, $(&quot;year&quot;).value);
+          parent.location.hash = &quot;index&quot;;
+        };
+        options(&quot;who&quot;, names);
+        $(&quot;who&quot;).value = &quot;Dwight Temple&quot;;
+        options(&quot;year&quot;, [...new Set(rows.map((r) =&gt; r.date.slice(0, 4)))].sort().reverse());
+        options(&quot;add&quot;, [&quot;Choose runner…&quot;, ...names]);
+        options(&quot;pattern&quot;, [&quot;All runners&quot;, &quot;Stronger long&quot;, &quot;Stronger at 5K&quot;, &quot;Even&quot;, &quot;Not enough evidence&quot;]);
+        draw();
+      }
+      function toggle(n) {
+        if (n === $(&quot;who&quot;).value) return;
+        picks.has(n) ? picks.delete(n) : picks.add(n);
+        draw();
+      }
+      function draw() {
+        const me = $(&quot;who&quot;).value,
+          selected = [me, ...picks],
+          profiles = new Map(names.map((n) =&gt; [n, []]));
+        for (const r of rows) {
+          if (!r.date.startsWith($(&quot;year&quot;).value)) continue;
+          const a = profiles.get(r.runner);
+          if (!a[r.event] || r.seconds &lt; a[r.event].seconds) a[r.event] = r;
+        }
+        const list = (n) =&gt; profiles.get(n).filter(Boolean),
+          base = (a) =&gt; median(a.map((r) =&gt; r.equivalent)),
+          pct = (v) =&gt; (v &gt; 0 ? &quot;+&quot; : &quot;&quot;) + v.toFixed(1) + &quot;%&quot;,
+          value = (r, a) =&gt; (shape ? 100 * (1 - r.equivalent / base(a)) : -r.equivalent),
+          fmt = (v) =&gt; (shape ? pct(v) : time(-v));
+        function pattern(n) {
+          let a = list(n),
+            b = profiles.get(n)[1],
+            l = a.at(-1);
+          if (a.length &lt; 3 || !b || l.event &lt; 4 || !independent(a)) return &quot;Not enough evidence&quot;;
+          let gap = 100 * (1 - l.equivalent / b.equivalent);
+          return Math.abs(gap) &lt; 2 ? &quot;Even&quot; : gap &gt; 0 ? &quot;Stronger long&quot; : &quot;Stronger at 5K&quot;;
+        }
+        const pool = names.filter((n) =&gt; selected.includes(n) || !$(&quot;pattern&quot;).selectedIndex || pattern(n) === $(&quot;pattern&quot;).value),
+          visible = pool.filter((n) =&gt; list(n).length &gt;= (shape ? 2 : 1));
+        for (const o of $(&quot;pattern&quot;).options)
+          o.textContent =
+            o.value + &quot; (&quot; + names.filter((n) =&gt; list(n).length &gt;= (shape ? 2 : 1) &amp;&amp; (!o.index || pattern(n) === o.value)).length + &quot;)&quot;;
+        $(&quot;plot&quot;).style.height = visible.length ? &quot;282px&quot; : &quot;0&quot;;
+        const shades = { &quot;Stronger long&quot;: &quot;#18713b&quot;, &quot;Stronger at 5K&quot;: &quot;#2459ac&quot;, Even: &quot;#942164&quot;, &quot;Not enough evidence&quot;: &quot;#777369&quot; };
+        $(&quot;legend&quot;).innerHTML =
+          &quot;Background: &quot; +
+          Object.entries(shades)
+            .map(([k, c]) =&gt; `&lt;span style=&quot;white-space:nowrap;color:${c}&quot;&gt;● ${k}&lt;/span&gt;`)
+            .join(&quot; · &quot;);
+        const color = (n) =&gt;
+          selected.includes(n) ? colors[selected.indexOf(n)] || `hsl(${(selected.indexOf(n) * 137.5) % 360} 60% 32%)` : shades[pattern(n)];
+        const btn = (n, text) =&gt;
+          `&lt;button data-n=&quot;${esc(n)}&quot; style=&quot;color:${selected.includes(n) ? color(n) : &quot;#393b36&quot;}&quot; aria-pressed=&quot;${selected.includes(n)}&quot;&gt;${esc(
+            text
+          )}&lt;/button&gt;`;
+        $(&quot;shape&quot;).setAttribute(&quot;aria-pressed&quot;, shape);
+        $(&quot;speed&quot;).setAttribute(&quot;aria-pressed&quot;, !shape);
+        $(&quot;help&quot;).textContent = shape
+          ? &quot;Above zero = stronger than your own typical result this season. Below = weaker among listed results. Two distances required. Compare the slopes, not your raw speed.&quot;
+          : &quot;Higher = faster. Each result is shown as an equivalent 5K time, so you can compare a mile with a marathon.&quot;;
+        $(&quot;keys&quot;).innerHTML = selected.map((n) =&gt; btn(n, n + (visible.includes(n) ? &quot;&quot; : &quot; (not plotted)&quot;) + (n === me ? &quot;&quot; : &quot; ×&quot;))).join(&quot;&quot;);
+        const vals = !visible.length ? [0] : visible.flatMap((n) =&gt; list(n).map((r) =&gt; value(r, list(n)))),
+          step = shape
+            ? Math.max(1, Math.ceil(Math.max(0, ...vals.map(Math.abs)) / 2))
+            : Math.max(30, Math.ceil((Math.max(...vals) - Math.min(...vals)) / 240) * 60),
+          lo = shape ? -2 * step : Math.floor(Math.min(...vals) / 60) * 60,
+          hi = shape ? 2 * step : Math.max(lo + step, Math.ceil((Math.max(...vals) - lo) / step) * step + lo);
+        const w = $(&quot;plot&quot;).clientWidth,
+          x = (i) =&gt; 60 + ((w - 98) * i) / 5,
+          y = (v) =&gt; 240 - (215 * (v - lo)) / (hi - lo);
+        let svg = &quot;&quot;;
+        if (visible.length)
+          for (let v = lo; v &lt;= hi; v += step)
+            svg += `&lt;path stroke=&quot;${v ? &quot;#dad6cb&quot; : &quot;#645f55&quot;}&quot; d=&quot;M54 ${y(v)}H${w - 24}&quot;/&gt;&lt;text text-anchor=&quot;end&quot; x=&quot;49&quot; y=&quot;${y(v) + 4}&quot;&gt;${fmt(
+              v
+            )}&lt;/text&gt;`;
+        dist.forEach((d, i) =&gt; (svg += `&lt;text text-anchor=&quot;middle&quot; x=&quot;${x(i)}&quot; y=&quot;270&quot;&gt;${w &lt; 480 &amp;&amp; i === 5 ? &quot;Full&quot; : d}&lt;/text&gt;`));
+        for (const n of [
+          ...visible.filter((n) =&gt; !selected.includes(n)),
+          ...selected
+            .slice()
+            .reverse()
+            .filter((n) =&gt; visible.includes(n)),
+        ]) {
+          const a = list(n),
+            on = selected.includes(n);
+          svg += `&lt;g data-n=&quot;${esc(n)}&quot; stroke=&quot;${color(n)}&quot; fill=&quot;${color(n)}&quot; opacity=&quot;${
+            on ? 1 : pattern(n) !== &quot;Not enough evidence&quot; ? 0.64 : 0.35
+          }&quot;&gt;&lt;title&gt;${esc(n)}&lt;/title&gt;`;
+          a.forEach((r, j) =&gt; {
+            const X = x(r.event),
+              Y = y(value(r, a)),
+              p = a[j - 1];
+            if (p)
+              svg += `&lt;path stroke-width=&quot;${on ? 3 : 1.5}&quot; stroke-dasharray=&quot;${p.event + 1 === r.event ? &quot;none&quot; : &quot;4 4&quot;}&quot; d=&quot;M${x(p.event)} ${y(
+                value(p, a)
+              )}L${X} ${Y}&quot;/&gt;`;
+            svg += `&lt;circle cx=&quot;${X}&quot; cy=&quot;${Y}&quot; r=&quot;${on ? 5 : 3}&quot; fill=&quot;${r.kind === &quot;effort&quot; ? &quot;#f9f8f3&quot; : color(n)}&quot; stroke-width=&quot;2&quot;&gt;&lt;title&gt;${esc(
+              n
+            )} · ${dist[r.event]} ${time(r.seconds)} · ${r.date} · ${esc(r.race)}&lt;/title&gt;&lt;/circle&gt;`;
+          });
+          svg += &quot;&lt;/g&gt;&quot;;
+        }
+        $(&quot;plot&quot;).innerHTML = svg;
+        $(&quot;count&quot;).textContent = !visible.length
+          ? &quot;Nothing to plot. Change the season or background; relative strengths need two distances.&quot;
+          : `${visible.length} plotted · bold = selected · hollow = run effort · dashed = missing distances, not estimates.`;
+        const a = list(me),
+          best = [...a].sort((x, y) =&gt; x.equivalent - y.equivalent)[0];
+        $(&quot;title&quot;).textContent = me + &quot; · &quot; + pattern(me);
+        $(&quot;note&quot;).textContent = !best
+          ? &quot;No results at these distances this season. Try another year.&quot;
+          : `Strongest listed result: ${dist[best.event]} in ${time(best.seconds)}, worth ${time(best.equivalent)} for 5K. ` +
+            (independent(a)
+              ? pattern(me) === &quot;Not enough evidence&quot;
+                ? &quot;Need three race distances, including 5K and a half or marathon.&quot;
+                : `Comparing 5K with ${dist[a.at(-1).event]}. This is a season pattern, not a fixed type.`
+              : `${a.length} results on ${
+                  new Set(a.map((r) =&gt; r.date)).size
+                } dates. Splits and training runs can’t establish a racing strength or weakness.`);
+        $(&quot;gaps&quot;).innerHTML = [...picks]
+          .map((n) =&gt; {
+            const parts = a
+              .filter((r) =&gt; profiles.get(n)[r.event])
+              .map((r) =&gt; {
+                const t = profiles.get(n)[r.event],
+                  d = r.seconds - t.seconds;
+                return (
+                  dist[r.event] +
+                  &quot;: &quot; +
+                  (!d ? &quot;tied&quot; : time(Math.abs(d)) + (d &lt; 0 ? &quot; faster&quot; : &quot; slower&quot;)) +
+                  ([r, t].some((v) =&gt; v.kind === &quot;effort&quot;) ? &quot; (effort)&quot; : &quot;&quot;)
+                );
+              });
+            return `&lt;p&gt;&lt;strong&gt;${esc(me)} vs ${esc(n)}&lt;/strong&gt;&lt;br&gt;${parts.join(&quot; · &quot;) || &quot;No shared distances this season.&quot;}&lt;/p&gt;`;
+          })
+          .join(&quot;&quot;);
+        const peers = [];
+        for (const n of pool.filter((n) =&gt; n !== me)) {
+          const shared = a.filter((r) =&gt; profiles.get(n)[r.event]),
+            other = shared.map((r) =&gt; profiles.get(n)[r.event]);
+          if (shared.length &lt; (shape ? 3 : 2) || !independent(shared) || !independent(other)) continue;
+          const gap =
+            shared.reduce(
+              (s, r, i) =&gt; s + (shape ? Math.abs(value(r, shared) - value(other[i], other)) : 100 * Math.abs(other[i].seconds / r.seconds - 1)),
+              0
+            ) / shared.length;
+          peers.push({ n, gap, k: shared.length });
+        }
+        $(&quot;peers&quot;).innerHTML = peers.length
+          ? &quot;Closest &quot; +
+            (shape ? &quot;shapes&quot; : &quot;times&quot;) +
+            &quot;: &quot; +
+            peers
+              .sort((a, b) =&gt; a.gap - b.gap)
+              .slice(0, 3)
+              .map(({ n, gap, k }) =&gt; btn(n, `${n} · ${gap.toFixed(1)}${shape ? &quot; pts&quot; : &quot;%&quot;} apart (${k} events)`))
+              .join(&quot;&quot;)
+          : &quot;No automatic race match. Add a teammate above to see time gaps, including efforts.&quot;;
+        const rest = pool
+          .filter((n) =&gt; !selected.includes(n) &amp;&amp; n.toLowerCase().includes($(&quot;filter&quot;).value.toLowerCase()))
+          .sort((a, b) =&gt; list(b).length - list(a).length);
+        $(&quot;results&quot;).innerHTML =
+          &quot;&lt;tr&gt;&lt;th&gt;Runner&lt;/th&gt;&quot; +
+          dist.map((d) =&gt; `&lt;th&gt;${d}&lt;/th&gt;`).join(&quot;&quot;) +
+          &quot;&lt;th&gt;Season pattern&lt;/th&gt;&lt;/tr&gt;&quot; +
+          [...selected, ...rest]
+            .map(
+              (n) =&gt;
+                &quot;&lt;tr&gt;&lt;td&gt;&quot; +
+                btn(n, n) +
+                &quot;&lt;/td&gt;&quot; +
+                dist
+                  .map((_, i) =&gt; {
+                    const r = profiles.get(n)[i];
+                    return r
+                      ? `&lt;td title=&quot;${esc(r.race)}&quot;&gt;${r.kind === &quot;effort&quot; ? &quot;○ &quot; : &quot;&quot;}${time(r.seconds)}&lt;small&gt;${
+                          visible.includes(n) ? fmt(value(r, list(n))) + &quot; · &quot; : &quot;&quot;
+                        }${r.date.slice(5)}&lt;/small&gt;&lt;/td&gt;`
+                      : &quot;&lt;td&gt;–&lt;/td&gt;&quot;;
+                  })
+                  .join(&quot;&quot;) +
+                `&lt;td&gt;${pattern(n)}&lt;/td&gt;&lt;/tr&gt;`
+            )
+            .join(&quot;&quot;);
+      }
+      $(&quot;who&quot;).onchange = () =&gt; {
+        picks.delete($(&quot;who&quot;).value);
+        draw();
+      };
+      $(&quot;year&quot;).onchange = $(&quot;pattern&quot;).onchange = $(&quot;filter&quot;).oninput = draw;
+      $(&quot;add&quot;).onchange = (e) =&gt; {
+        if (e.target.selectedIndex &amp;&amp; e.target.value !== $(&quot;who&quot;).value) picks.add(e.target.value);
+        e.target.selectedIndex = 0;
+        draw();
+      };
+      $(&quot;clear&quot;).onclick = () =&gt; {
+        picks.clear();
+        draw();
+      };
+      $(&quot;speed&quot;).onclick = () =&gt; {
+        shape = false;
+        draw();
+      };
+      $(&quot;shape&quot;).onclick = () =&gt; {
+        shape = true;
+        draw();
+      };
+      document.addEventListener(&quot;click&quot;, (e) =&gt; {
+        const n = e.target.closest(&quot;[data-n]&quot;)?.dataset.n;
+        if (n) toggle(n);
+      });
+      window.onresize = () =&gt; {
+        if (rows) draw();
+      };
     &lt;/script&gt;
   &lt;/body&gt;
 &lt;/html&gt;
@@ -2921,12 +3347,12 @@
 "></iframe>
     <script>
       function show() {
-        const views = [...document.querySelectorAll('iframe')];
-        const active = views.find((v) => '#' + v.id === location.hash) || views[0];
+        const views = [...document.querySelectorAll("iframe")];
+        const active = views.find((v) => "#" + v.id === location.hash) || views[0];
         for (const v of views) v.hidden = v !== active;
-        for (const a of document.links) a.setAttribute('aria-current', a.hash === '#' + active.id ? 'page' : 'false');
-        if (active.id === 'team') {
-          const snapshot = document.getElementById('index').contentWindow.teamSnapshot;
+        for (const a of document.links) a.setAttribute("aria-current", a.hash === "#" + active.id ? "page" : "false");
+        if (active.id === "team" || active.id === "compare") {
+          const snapshot = document.getElementById("index").contentWindow.teamSnapshot;
           if (snapshot && active.contentWindow.refresh) active.contentWindow.refresh(snapshot());
         }
       }
