@@ -1,15 +1,16 @@
 ---
 layout: null
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; base-uri 'none'; form-action 'none'"
-    >
+    />
     <title>Seacoast Track Club | Runner profiles</title>
     <style>
       body {
@@ -23,6 +24,7 @@ layout: null
       }
       nav {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
         gap: 4px;
         padding: 6px;
@@ -36,7 +38,7 @@ layout: null
         padding: 8px 12px;
         border-radius: 6px;
       }
-      a[aria-current='page'] {
+      a[aria-current="page"] {
         background: #e6f6f2;
         color: #124641;
       }
@@ -48,28 +50,31 @@ layout: null
         background: white;
       }
     </style>
-    <link rel="stylesheet" href="/assets/css/seacoast.css">
+    <link rel="stylesheet" href="/assets/css/seacoast.css" />
   </head>
   <body class="shell">
     <nav aria-label="Seacoast">
-      <a href="/#runner">← dwght.com</a><a href="#team">Team</a><a href="#index">Runners</a><a href="#watch">Import</a><a href="#backtest">Method</a>
+      <a href="/#runner">← dwght.com</a><a href="#team">Team</a><a href="#compare">Compare</a><a href="#index">Runners</a><a href="#watch">Import</a
+      ><a href="#backtest">Method</a>
     </nav>
     {% capture view %}{% include seacoast/team.html %}{% endcapture %}
     <iframe hidden id="team" title="Team Explorer" srcdoc="{{ view | escape }}"></iframe>
     {% capture view %}{% include seacoast/index.html %}{% endcapture %}
     <iframe hidden id="index" title="Runner profiles" srcdoc="{{ view | escape }}"></iframe>
+    {% capture view %}{% include seacoast/compare.html %}{% endcapture %}
+    <iframe hidden id="compare" title="Runner comparisons" srcdoc="{{ view | escape }}"></iframe>
     {% capture view %}{% include seacoast/watch.html %}{% endcapture %}
     <iframe hidden id="watch" title="Watch files" srcdoc="{{ view | escape }}"></iframe>
     {% capture view %}{% include seacoast/backtest.html %}{% endcapture %}
     <iframe hidden id="backtest" title="Marathon test" srcdoc="{{ view | escape }}"></iframe>
     <script>
       function show() {
-        const views = [...document.querySelectorAll('iframe')];
-        const active = views.find((v) => '#' + v.id === location.hash) || views[0];
+        const views = [...document.querySelectorAll("iframe")];
+        const active = views.find((v) => "#" + v.id === location.hash) || views[0];
         for (const v of views) v.hidden = v !== active;
-        for (const a of document.links) a.setAttribute('aria-current', a.hash === '#' + active.id ? 'page' : 'false');
-        if (active.id === 'team') {
-          const snapshot = document.getElementById('index').contentWindow.teamSnapshot;
+        for (const a of document.links) a.setAttribute("aria-current", a.hash === "#" + active.id ? "page" : "false");
+        if (active.id === "team" || active.id === "compare") {
+          const snapshot = document.getElementById("index").contentWindow.teamSnapshot;
           if (snapshot && active.contentWindow.refresh) active.contentWindow.refresh(snapshot());
         }
       }

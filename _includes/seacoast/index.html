@@ -317,7 +317,7 @@
         <p id="context"></p>
       </section>
       <div class="row legend">
-        <b class="pub">● ○ Club　■ □ GSRS public　·　Filled = public best</b><b class="ref">┄ Expected</b
+        <b class="pub">● ○ Club　■ □ Official results　·　Filled = public best</b><b class="ref">┄ Expected</b
         ><b class="priv" id="key">◆ Private race　◇ Effort</b>
       </div>
       <article>
@@ -389,7 +389,7 @@
       <details>
         <summary>How to read this profile</summary>
         <p>
-          Both club results and GSRS public chip times count toward bests, references, and neighbors. GSRS links open the original event results
+          Both club results and official chip times count toward bests, references, and neighbors. Source links open the original event results
           online. Lifetime means all listed years, not a complete race history. Seasons are calendar years. Overall and age-group listings with the
           same name, date, distance, and time count once. Meets labeled 1600 use 1,600 m; the radar groups these with the mile. Half marathons use
           21,097.5 m.
@@ -415,7 +415,7 @@
       <footer>
         Public snapshot · Dec 28, 2026 ·
         <a href="https://www.seacoasttrackclub.com/records/" target="_blank" rel="noreferrer">109 club results (159 listings)</a>
-        · 47 GSRS chip times · 8 runner-shared Strava efforts (may include splits) ·
+        · 54 official chip times · 8 runner-shared Strava efforts (may include splits) ·
         <a href="https://www.seacoasttrackclub.com/paces/" target="_blank" rel="noreferrer">Seacoast VDOT</a>
       </footer>
     </main>
@@ -534,6 +534,69 @@
     </script>
     <script id="archive" type="application/json">
       [
+        {
+          "runner": "Anna Villanova",
+          "date": "2026-05-17",
+          "distance": 5000,
+          "seconds": 1191,
+          "race": "Stratham 5K",
+          "kind": "race",
+          "source": "https://www.gsrs.com/archive/Stratham%205k/2026%20Overall.TXT"
+        },
+        {
+          "runner": "Josh Bouchard",
+          "date": "2026-05-17",
+          "distance": 5000,
+          "seconds": 1136,
+          "race": "Stratham 5K",
+          "kind": "race",
+          "source": "https://www.gsrs.com/archive/Stratham%205k/2026%20Overall.TXT"
+        },
+        {
+          "runner": "Chris Ritchie",
+          "date": "2026-07-10",
+          "distance": 5000,
+          "seconds": 1027,
+          "race": "Kennebunk Free Library 5K",
+          "kind": "race",
+          "source": "https://www.gsrs.com/archive/Kennebunk%20Free%20Library%205k/2026%20Overall.TXT"
+        },
+        {
+          "runner": "Saeger Fischer",
+          "date": "2026-03-01",
+          "distance": 16093.44,
+          "seconds": 3977,
+          "race": "Mid-Winter Classic",
+          "kind": "race",
+          "source": "https://midwinterclassic10miler.com/results/2026-results/"
+        },
+        {
+          "runner": "Chris Dunn",
+          "date": "2026-03-01",
+          "distance": 16093.44,
+          "seconds": 3552,
+          "race": "Mid-Winter Classic",
+          "kind": "race",
+          "source": "https://midwinterclassic10miler.com/results/2026-results/"
+        },
+        {
+          "runner": "Chris Dunn",
+          "date": "2026-10-04",
+          "distance": 21097.5,
+          "seconds": 4740,
+          "race": "Maine Half Marathon · bib 77",
+          "kind": "race",
+          "source": "https://www.allsportsevents.com/results/maine-marathon-half-marathon-marathon-relay-2026/#2_228C76"
+        },
+        {
+          "runner": "Chris Dunn",
+          "date": "2026-10-25",
+          "distance": 21097.5,
+          "seconds": 5859,
+          "race": "Seacoast Half Marathon",
+          "kind": "race",
+          "source": "https://www.gsrs.com/archive/Seacoast%20Half%20Marathon/2026%20Overall.TXT"
+        },
         {
           "runner": "Sherwin Parkhurst",
           "date": "2024-10-26",
@@ -1009,11 +1072,14 @@
       );
       function origin(r) {
         if (sharedEfforts.includes(r)) return "Strava · shared by runner";
-        return r.source ? "GSRS public" : publicRace(r) ? "Club" : "Private " + r.kind;
+        return r.source ? "Official results" : publicRace(r) ? "Club" : "Private " + r.kind;
       }
       function provenance(r) {
-        return /^https:\/\/www\.gsrs\.com\/archive\/[a-z0-9%/._-]+\.txt$/i.test(r.source)
-          ? `<a href="${r.source}" target="_blank" rel="noreferrer">GSRS public · chip time ↗</a>`
+        return publicRace(r) &&
+          /^https:\/\/(www\.gsrs\.com\/archive|midwinterclassic10miler\.com\/results|www\.allsportsevents\.com\/results)\/[a-z0-9%/._#-]+$/i.test(
+            r.source
+          )
+          ? `<a href="${r.source}" target="_blank" rel="noreferrer">Official chip time ↗</a>`
           : origin(r);
       }
       let extra = [],
@@ -1419,6 +1485,7 @@
       function teamSnapshot() {
         return {
           rows: results.concat(extra),
+          published: results,
           label,
           time,
           expected,
