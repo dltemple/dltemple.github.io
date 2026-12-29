@@ -404,12 +404,15 @@
         el.value = values.includes(preferred) ? preferred : values[0];
       }
       let stravaLink, setAthleteIds;
+      let linkRequest = 0;
       $(&quot;athleteIds&quot;).onchange = async (event) =&gt; {
+        const request = ++linkRequest;
         const file = event.target.files[0];
         if (!file) return;
         try {
           if (file.size &gt; 1048576) throw Error(&quot;Choose a file under 1 MiB.&quot;);
           const data = JSON.parse(await file.text());
+          if (request !== linkRequest) return;
           if (
             !data ||
             Array.isArray(data) ||
@@ -423,6 +426,7 @@
           matrix();
           $(&quot;linkStatus&quot;).textContent = `${[...profiles.keys()].filter((name) =&gt; ids.has(name)).length} runners matched.`;
         } catch (error) {
+          if (request !== linkRequest) return;
           $(&quot;linkStatus&quot;).textContent = `Links unchanged. ${error.message}`;
         }
       };
