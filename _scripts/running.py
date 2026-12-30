@@ -1,4 +1,4 @@
-"""Update the monthly running totals from Strava. .github/workflows/running.yml runs this twice a day."""
+"""Update monthly running totals and marathon training weeks from Strava."""
 
 import json
 import os
@@ -6,8 +6,9 @@ import subprocess
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 os.chdir(Path(__file__).resolve().parents[1])
 LOG = Path("_data/running.json")
@@ -15,6 +16,9 @@ PAST = Path("_data/running_history.json")
 TOKEN = Path(".github/strava-token.gpg")
 # Earlier months were added up by hand and stay as they are.
 FIRST = (2026, 12)
+MARATHON_START = date(2026, 12, 27)
+MARATHON_WEEKS = 14
+MARATHON_END = MARATHON_START + timedelta(weeks=MARATHON_WEEKS, days=-1)
 
 
 def gpg(*args, data):
@@ -97,10 +101,31 @@ def update(log, past, runs):
     return {"through": through, "months": years.pop(year)}, {str(key): years[key] for key in sorted(years)}
 
 
+def sync(log, past, token):
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    refresh = MARATHON_START <= today <= MARATHON_END + timedelta(days=7)
+    since = date(*window(log), 1)
+    runs = runs_since(min(since, MARATHON_START) if refresh else since, token)
+    new_log, new_past = update(log, past, runs)
+    if refresh:
+        through = min(today, MARATHON_END)
+        meters = [0.0] * MARATHON_WEEKS
+        for run in runs:
+            if run.get("visibility") != "everyone" or run.get("private"):
+                continue
+            day = date.fromisoformat(run["start_date_local"][:10])
+            if MARATHON_START <= day <= through:
+                meters[(day - MARATHON_START).days // 7] += run["distance"]
+        new_log["marathon"] = {"through": through.isoformat(), "meters": [round(total, 2) for total in meters]}
+    elif "marathon" in log:
+        new_log["marathon"] = log["marathon"]
+    return new_log, new_past
+
+
 def main():
     log, past = json.loads(LOG.read_text()), json.loads(PAST.read_text())
     token = sign_in()
-    new_log, new_past = update(log, past, runs_since(date(*window(log), 1), token))
+    new_log, new_past = sync(log, past, token)
     for path, data in ((LOG, new_log), (PAST, new_past)):
         path.write_text(json.dumps(data, indent=2) + "\n")
     miles = new_log["months"][-1]["meters"] / 1609.344

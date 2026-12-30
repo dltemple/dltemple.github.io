@@ -20,6 +20,28 @@ styles: [run-weather, run-game, run-race]
       <a href="#run-race">Race my past self <span aria-hidden="true">↓</span></a>
     </nav>
   </div>
+  <section id="spring" aria-labelledby="spring-title">
+    <div>
+      <h2 id="spring-title">Spring 2027 · Cheap Marathon</h2>
+      <p>Mid-Winter 10 Mile Classic · Feb 7<br>Cheap Marathon · Apr 3</p>
+      <p id="block-total"></p>
+      <p id="block-logged"></p>
+    </div>
+    <div id="block-chart" hidden>
+      <div id="block-weeks" role="group" aria-label="Select a training week"></div>
+      <p><span>■ Logged</span> &nbsp; ━ Target &nbsp; <b>◆ Race week</b></p>
+      <p id="block-detail" aria-live="polite"></p>
+    </div>
+    <details hidden id="block-editor">
+      <summary>Adjust targets</summary>
+      <form id="block-form">
+        <label>Week of <span id="block-date"></span> · miles <input id="block-input" type="number" required min="0" max="999" step="0.1"></label>
+        <button>Save draft</button> <button type="button" id="block-reset">Reset week</button>
+      </form>
+      <p id="block-edits" role="status"></p>
+      <p>Drafts stay in this browser. To publish, change the matching dates in <a href="https://github.com/dltemple/dltemple.github.io/edit/master/docs/running/targets.json" target="_blank" rel="noopener">GitHub</a> and commit. Daily workouts and Calendar stay unchanged.</p>
+    </details>
+  </section>
   {% assign runs = 0 %}
   {% assign meters = 0 %}
   {% for row in log.months %}

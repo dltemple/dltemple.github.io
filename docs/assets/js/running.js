@@ -109,7 +109,9 @@
     const minutes = Math.round(row.seconds / 60);
     showDistance(row);
     get("#period").textContent = selected >= 0 ? range(selected) : current ? "Jan 1 – " + endDate : String(year);
-    get("#run-source").textContent = current ? "Watch time and estimated elevation gain, from Strava." : "Distance, time, and elevation gain from Strava.";
+    get("#run-source").textContent = current
+      ? "Watch time and estimated elevation gain, from Strava."
+      : "Distance, time, and elevation gain from Strava.";
     const stats = [
       [row.runs, "logged runs"],
       [Math.floor(minutes / 60) + "h " + (minutes % 60) + "m", current ? "watch time" : "Strava time"],
@@ -174,4 +176,107 @@
   render();
   get("#run-history").hidden = false;
   get("#run-fallback").hidden = true;
+
+  async function spring() {
+    const response = await fetch("/running/targets.json", { cache: "no-cache" });
+    if (!response.ok) throw Error();
+    const targets = await response.json();
+    const dates = Array.from({ length: 14 }, (_, i) => new Date(Date.UTC(2026, 11, 27 + i * 7)).toISOString().slice(0, 10));
+    const valid = (n) => Number.isFinite(n) && n >= 0 && n <= 999;
+    if (!dates.every((d) => valid(targets[d]))) throw Error();
+    const actual = log.marathon;
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "America/New_York" });
+    const short = (d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+    const sum = (values) => values.reduce((a, b) => a + b, 0);
+    const editor = get("#block-editor");
+    const input = get("#block-input");
+    const key = (d) => "spring-target-" + d;
+    let week = dates.filter((d) => d <= today).pop() || dates[0];
+    const bars = dates.map((d, i) => {
+      const button = document.createElement("button");
+      button.textContent = i === 6 || i === 13 ? "◆" : i + 1;
+      button.classList.toggle("race", button.textContent === "◆");
+      button.onclick = () => {
+        if (d === week) return;
+        if (input.value !== input.defaultValue && !confirm("Discard the unsaved target?")) return;
+        week = d;
+        draw();
+      };
+      get("#block-weeks").append(button);
+      return button;
+    });
+    let firstDraw = true;
+    function draw(resetInput = true) {
+      const plan = { ...targets };
+      const edits = [];
+      try {
+        editor.hidden = !localStorage.getItem("marathon-link");
+        if (!editor.hidden)
+          for (const d of dates) {
+            const stored = localStorage.getItem(key(d));
+            if (stored === null || !valid(+stored)) continue;
+            if (+stored === targets[d]) {
+              if (firstDraw) localStorage.removeItem(key(d));
+            } else {
+              plan[d] = +stored;
+              edits.push(`${short(d)}: ${targets[d]} → ${plan[d]} mi`);
+            }
+          }
+      } catch {
+        editor.hidden = true;
+      }
+      firstDraw = false;
+      get("#block-edits").textContent = edits.join(" · ");
+      get("#block-date").textContent = short(week);
+      if (resetInput) input.value = input.defaultValue = plan[week];
+      const miles = dates.map((d) => plan[d]);
+      const logged = actual ? actual.meters.map((m) => m / 1609.344) : [];
+      const max = Math.max(1, ...miles, ...logged);
+      const distance = (mi) => number((mi * 1609.344) / metersPerUnit()) + " " + unit;
+      get("#block-total").textContent = `${edits.length ? "Draft · " : ""}14 weeks · ${distance(sum(miles))} planned · ${distance(
+        Math.max(...miles)
+      )} peak`;
+      get("#block-logged").textContent = actual
+        ? `${distance(sum(logged))} · public Strava runs through ${short(actual.through)}`
+        : "Waiting for the first Strava update";
+      dates.forEach((d, i) => {
+        const bar = bars[i];
+        let detail = `Week of ${short(d)} · ${distance(miles[i])} target`;
+        if (actual && d <= actual.through) {
+          const delta = logged[i] - miles[i];
+          const closed = dates[i + 1] ? dates[i + 1] <= actual.through : today > "2027-04-03" && actual.through === "2027-04-03";
+          detail += ` · ${distance(logged[i])} logged`;
+          if (Math.abs(delta) >= 0.05) detail += ` · ${distance(Math.abs(delta))} ${delta > 0 ? "over" : closed ? "under" : "left"}`;
+        }
+        bar.style.setProperty("--target", (72 * miles[i]) / max + "px");
+        bar.style.setProperty("--logged", (72 * (logged[i] || 0)) / max + "px");
+        bar.title = detail;
+        bar.setAttribute("aria-label", detail + (bar.classList.contains("race") ? ", race week" : ""));
+        bar.setAttribute("aria-pressed", d === week);
+        if (d === week) get("#block-detail").textContent = detail;
+      });
+    }
+    function save(value) {
+      try {
+        if (value === targets[week]) localStorage.removeItem(key(week));
+        else localStorage.setItem(key(week), value);
+      } catch {
+        get("#block-edits").textContent = "Could not save in this browser.";
+        return;
+      }
+      draw();
+    }
+    get("#block-form").onsubmit = (event) => {
+      event.preventDefault();
+      save(input.valueAsNumber);
+    };
+    get("#block-reset").onclick = () => save(targets[week]);
+    for (const u of ["km", "mi"]) get("#" + u).addEventListener("click", () => draw(false));
+    addEventListener("storage", (e) => draw(!e.key || e.key === key(week) || e.key === "marathon-link"));
+    draw();
+    get("#block-chart").hidden = false;
+  }
+  spring().catch(() => {
+    get("#block-total").textContent = "Weekly targets unavailable.";
+  });
 })();
