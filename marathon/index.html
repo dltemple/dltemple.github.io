@@ -62,6 +62,7 @@
       }
       #chart {
         display: flex;
+        flex-wrap: wrap;
         gap: clamp(2px, 1vw, 10px);
         margin: 32px 0 40px;
       }
@@ -69,7 +70,7 @@
         border: none;
         padding: 0;
         flex: 1;
-        min-width: 0;
+        min-width: 28px;
         font-size: 0.75rem;
         display: flex;
         flex-direction: column;
@@ -139,6 +140,14 @@
         color: white;
       }
       @media (max-width: 600px) {
+        #chart {
+          display: grid;
+          grid-template-columns: repeat(7, 1fr);
+          row-gap: 14px;
+        }
+        #chart button::before {
+          height: calc(var(--height) * 0.6);
+        }
         #week summary {
           grid-template-columns: 1fr auto;
           gap: 0.2rem 0.8rem;
@@ -164,7 +173,7 @@
         <div id="picker">
           <p>
             Open a local plan. Nothing is uploaded. Add a passphrase to keep an encrypted copy in this browser, or leave it blank to open the file
-            once.
+            once. Either way, anyone using this browser profile will see a flag in the homepage footer until you choose Forget this browser.
           </p>
           <label for="file">Plan file</label><input id="file" type="file" accept=".json" />
         </div>
