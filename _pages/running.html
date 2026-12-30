@@ -7,6 +7,7 @@ title: Running
 permalink: /running/
 description: Explore Dwight Temple’s mileage, compare running pace across weather and cities, predict his next three miles, and replay two runs on the same hills.
 demo: running
+asset_version: '?v=spring27'
 styles: [run-weather, run-game, run-race]
 ---
 {% assign log = site.data.running %}
@@ -23,7 +24,7 @@ styles: [run-weather, run-game, run-race]
   <section id="spring" aria-labelledby="spring-title">
     <div>
       <h2 id="spring-title">Spring 2027 · Cheap Marathon</h2>
-      <p>Mid-Winter 10 Mile Classic · Feb 7<br>Cheap Marathon · Apr 3</p>
+      <p>Mid-Winter 10 Mile Classic · Feb 7<br>Cheap Marathon · Apr 3 · {{ site.data.spring.goal | escape }}</p>
       <p id="block-total"></p>
       <p id="block-logged"></p>
     </div>
@@ -32,28 +33,36 @@ styles: [run-weather, run-game, run-race]
       <p><span>■ Logged</span> &nbsp; ━ Target &nbsp; <b>◆ Race week</b></p>
       <p id="block-detail" aria-live="polite"></p>
     </div>
-    <details id="daily-plan" style="flex-basis: 100%">
-      <summary style="cursor: pointer; width: fit-content">Full training plan · Private</summary>
-      <noscript><a href="/marathon/">Enable JavaScript to open a local plan.</a></noscript>
-    </details>
-    <script>
-      const dailyPlan = document.getElementById("daily-plan");
-      dailyPlan.addEventListener("toggle", () => {
-        if (!dailyPlan.open) {
-          dailyPlan.querySelector("iframe")?.remove();
-          return;
-        }
-        if (dailyPlan.querySelector("iframe")) return;
-        const frame = document.createElement("iframe");
-        frame.title = "Private daily workouts and training notes";
-        frame.style.cssText = "display:block; width:100%; height:480px; border:0";
-        frame.src = "/marathon/";
-        dailyPlan.append(frame);
-      });
-      if (location.hash === "#daily-plan") dailyPlan.open = true;
-    </script>
+    <section id="daily-plan" aria-label="Daily training plan">
+      <nav hidden id="week-nav" aria-label="Training weeks">
+        <button id="week-prev" aria-label="Previous week">←</button>
+        <button id="week-now">This week</button>
+        <button id="week-next" aria-label="Next week">→</button>
+        <button id="week-expand">Expand week</button>
+      </nav>
+      {% for week in site.data.spring.weeks %}
+        <article data-week="{{ week.days.first.date }}">
+          <h3><small>Week {{ forloop.index }} · {{ week.days.first.date | date: '%b %-d' }} – {{ week.days.last.date | date: '%b %-d' }}</small>{{ week.title | escape }}</h3>
+          <p>{{ week.note | escape }}</p>
+          {% for day in week.days %}
+            <details>
+              <summary><time datetime="{{ day.date }}">{{ day.date | date: '%a %-d' }}</time><span>{{ day.title | escape }}{% if day.lift != empty %} <small>+ strength / mobility</small>{% endif %}</span><strong data-mi="{{ day.mi }}">{{ day.mi }} mi</strong></summary>
+              <p>{{ day.run | escape }}</p>
+              {% if day.lift != empty %}<p>{{ day.lift | escape }}</p>{% endif %}
+            </details>
+          {% endfor %}
+        </article>
+      {% endfor %}
+      <p hidden id="week-difference"></p>
+      <details id="field-notes">
+        <summary>Pacing, fueling &amp; training notes</summary>
+        {% for note in site.data.spring.guide %}
+          <details><summary>{{ note.title | escape }}</summary><p>{{ note.body | escape }}</p></details>
+        {% endfor %}
+      </details>
+    </section>
     <details hidden id="block-editor">
-      <summary>Adjust targets</summary>
+      <summary>Adjust targets · local draft</summary>
       <form id="block-form">
         <label>Week of <span id="block-date"></span> · miles <input id="block-input" type="number" required min="0" max="999" step="0.1"></label>
         <button>Save draft</button> <button type="button" id="block-reset">Reset week</button>

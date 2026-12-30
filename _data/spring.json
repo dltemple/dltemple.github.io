@@ -1,0 +1,802 @@
+{
+  "race": "Cheap Marathon",
+  "goal": "2:40:00 stretch",
+  "weeks": [
+    {
+      "title": "Opening week",
+      "note": "Mileage for Dec 27–29 is rounded to the nearest tenth. If tired after last week, cut Wednesday to 6 mi, Thursday to 4, Friday to rest, and Saturday to 9 (36.3 mi total), or run less. Keep lifts light.",
+      "days": [
+        {
+          "date": "2026-12-27",
+          "mi": 5.3,
+          "title": "Run",
+          "run": "5.26 mi.",
+          "lift": ""
+        },
+        {
+          "date": "2026-12-28",
+          "mi": 0,
+          "title": "No run",
+          "run": "No run.",
+          "lift": "Lift A · upper + core · 1 light set each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2026-12-29",
+          "mi": 12,
+          "title": "Run",
+          "run": "12.02 mi.",
+          "lift": ""
+        },
+        {
+          "date": "2026-12-30",
+          "mi": 8,
+          "title": "Easy",
+          "run": "Easy group only. Skip intervals. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift B · legs · After running: 1 light set each of squat × 5, Romanian deadlift × 6, calf raise × 10."
+        },
+        {
+          "date": "2026-12-31",
+          "mi": 6,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-01",
+          "mi": 3,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-02",
+          "mi": 11,
+          "title": "Easy long run",
+          "run": "Full sentences. Practice fuel if out over 90 minutes. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Introduce controlled reps",
+      "note": "52 if recovered, 50 with a shorter group run. If you cut week 1, repeat comfortable easy mileage instead of adding reps.",
+      "days": [
+        {
+          "date": "2027-01-03",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-04",
+          "mi": 7,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift A · upper + core · After running: 2 sets each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2027-01-05",
+          "mi": 9,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-06",
+          "mi": 12,
+          "title": "15 min threshold cap",
+          "run": "2 mi easy, then club reps at controlled effort or 3 × 5 min threshold with 2 min jog between. Jog to 12 mi total. Easy instead if tired. Keep one rep in reserve. Range: 10–12 mi; vary only the easy miles.",
+          "lift": "Lift B · legs · After running: 2 sets each of squat × 5, Romanian deadlift × 6, calf raise × 10."
+        },
+        {
+          "date": "2027-01-07",
+          "mi": 8,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-08",
+          "mi": 3,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-09",
+          "mi": 13,
+          "title": "Easy long run",
+          "run": "Full sentences. Practice fuel if out over 90 minutes. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Extend to 14",
+      "note": "Keep the same 15-minute cap as last week. Saturday stays easy.",
+      "days": [
+        {
+          "date": "2027-01-10",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-11",
+          "mi": 7,
+          "title": "Easy",
+          "run": "Conversational throughout. Solo or treadmill. Shorten if you need more recovery. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift A · upper + core · After running: 2 sets each of row × 8, press × 8, side plank 20 sec/side. Use familiar equivalents or skip if unavailable."
+        },
+        {
+          "date": "2027-01-12",
+          "mi": 9,
+          "title": "Easy",
+          "run": "Conversational throughout. Solo or treadmill. Shorten if you need more recovery. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-13",
+          "mi": 12,
+          "title": "15 min threshold cap",
+          "run": "2 mi easy, then 3 × 5 min threshold with 2 min jog between. Jog to 12 mi total. Easy instead if tired. Keep one rep in reserve. Solo or treadmill. Shorten if you need more recovery. Range: 10–12 mi; vary only the easy miles.",
+          "lift": "Lift B · legs · After running: 2 sets each of squat × 5, Romanian deadlift × 6, calf raise × 10. Use familiar equivalents or skip if unavailable."
+        },
+        {
+          "date": "2027-01-14",
+          "mi": 7,
+          "title": "Easy",
+          "run": "Conversational throughout. Solo or treadmill. Shorten if you need more recovery. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-15",
+          "mi": 3,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-16",
+          "mi": 14,
+          "title": "Easy long run",
+          "run": "Full sentences. Practice fuel if out over 90 minutes. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Controlled 10K",
+      "note": "No taper. Saturday is the only workout. Keep Wednesday easy.",
+      "days": [
+        {
+          "date": "2027-01-17",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-18",
+          "mi": 8,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift A · upper + core · After running: 1 light set each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2027-01-19",
+          "mi": 10,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-20",
+          "mi": 10,
+          "title": "Easy",
+          "run": "Within the easy miles, do 4 × 20 sec relaxed strides with 60–90 sec easy between. Skip club reps. Easy: full sentences, roughly 7:15–8:15/mi or slower. Range: 10–12 mi; vary only the easy miles.",
+          "lift": "Light upper + core · After running: 1 light set each of pulldown × 8, push-up × 8, dead bug × 6/side; no leg weights."
+        },
+        {
+          "date": "2027-01-21",
+          "mi": 7,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-22",
+          "mi": 3,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-23",
+          "mi": 12,
+          "title": "Controlled 10K",
+          "run": "3 mi easy, 10K steady at 5–6/10 effort, then easy to 12 mi. No fast finish. If tired or footing is poor, run easy instead.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Return to easy distance",
+      "note": "54–56 only after two comfortable weeks at 50–52. Otherwise take 2–4 easy miles off or repeat your last comfortable week.",
+      "days": [
+        {
+          "date": "2027-01-24",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-25",
+          "mi": 8,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift A · upper + core · After running: 1 light set each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2027-01-26",
+          "mi": 10,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-27",
+          "mi": 10,
+          "title": "Easy",
+          "run": "Easy group only. Skip intervals. Easy: full sentences, roughly 7:15–8:15/mi or slower. Range: 10–12 mi; vary only the easy miles.",
+          "lift": "Lift B · legs · After running: 1 light set each of squat × 5, Romanian deadlift × 6, calf raise × 10."
+        },
+        {
+          "date": "2027-01-28",
+          "mi": 8,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-29",
+          "mi": 3,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-01-30",
+          "mi": 15,
+          "title": "Easy long run",
+          "run": "Full sentences. Practice fuel if out over 90 minutes. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Fresh legs for Sunday",
+      "note": "29 miles before the race. No Saturday long run or leg weights. Sunday’s 13 miles count in week 7: 42 miles Monday through race day as scheduled.",
+      "days": [
+        {
+          "date": "2027-01-31",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-01",
+          "mi": 7,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift A · upper + core · After running: 2 sets each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2027-02-02",
+          "mi": 8,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-03",
+          "mi": 6,
+          "title": "10-mile rhythm",
+          "run": "2 mi easy, 3 × 3 min at 10-mile effort with 2 min easy between, then jog to 6 total. Skip club reps. 10-mile target: 5:59/mi on clear roads.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-04",
+          "mi": 5,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-05",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-06",
+          "mi": 3,
+          "title": "Shakeout",
+          "run": "Easy with 4 × 15 sec relaxed strides if fresh. Rest instead if tired.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Mid-Winter 10 Mile Classic",
+      "note": "Sunday replaces the long run and both workouts. Monday off. Skip Tuesday if sore. No leg weights this week.",
+      "days": [
+        {
+          "date": "2027-02-07",
+          "mi": 13,
+          "title": "Mid-Winter 10 Mile Classic",
+          "run": "Race 10 mi. Allow up to 2 mi easy with 4 short strides before and 1 mi easy after. Target 59:50 on clear roads. First 2 at 6:04/mi, next 6 at 5:59, last 2 at 5:54 if strong.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-08",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-09",
+          "mi": 4,
+          "title": "Easy",
+          "run": "Conversational throughout. Recovery only. Rest if sore. No make-up miles. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-10",
+          "mi": 6,
+          "title": "Recovery",
+          "run": "Easy recovery only. Rest if sore. No make-up miles. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-11",
+          "mi": 6,
+          "title": "Easy",
+          "run": "Conversational throughout. Recovery only. Rest if sore. No make-up miles. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-12",
+          "mi": 3,
+          "title": "Optional easy",
+          "run": "Skip if tired. Recovery only. Rest if sore. No make-up miles. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-13",
+          "mi": 13,
+          "title": "Easy long run",
+          "run": "13 only if easy effort and stride are normal. Otherwise shorten or rest. No marathon blocks. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Extend to 17",
+      "note": "55–58 only if recovered from the race. Only extend to 17 if January’s 15-mile run and recovery week felt comfortable. Otherwise repeat 13–15. Skip reps if still fatigued.",
+      "days": [
+        {
+          "date": "2027-02-14",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-15",
+          "mi": 7,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower. Range: 7–8 mi; vary only the easy miles.",
+          "lift": "Lift A · upper + core · After running: 2 sets each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2027-02-16",
+          "mi": 10,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-17",
+          "mi": 10,
+          "title": "20 min threshold cap",
+          "run": "2 mi easy, then club reps at controlled effort or 2 × 10 min threshold with 2 min jog between. Jog to 10 mi total. Easy instead if tired. Keep one rep in reserve. Range: 10–12 mi; vary only the easy miles.",
+          "lift": "Lift B · legs · After running: 2 sets each of squat × 5, Romanian deadlift × 6, calf raise × 10."
+        },
+        {
+          "date": "2027-02-18",
+          "mi": 8,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-19",
+          "mi": 3,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-20",
+          "mi": 17,
+          "title": "Easy long run",
+          "run": "Full sentences. Practice fuel if out over 90 minutes. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Half-marathon check",
+      "note": "Race evenly. Use elapsed time, not moving time.",
+      "days": [
+        {
+          "date": "2027-02-21",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-22",
+          "mi": 5,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift A · upper + core · After running: 1 light set each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2027-02-23",
+          "mi": 6,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-24",
+          "mi": 7,
+          "title": "Easy",
+          "run": "Within the easy miles, do 4 × 20 sec relaxed strides with 60–90 sec easy between. Skip club reps. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Light upper + core · After running: 1 light set each of pulldown × 8, push-up × 8, dead bug × 6/side; no leg weights."
+        },
+        {
+          "date": "2027-02-25",
+          "mi": 5,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-26",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-02-27",
+          "mi": 16,
+          "title": "Half-marathon benchmark",
+          "run": "2 mi easy, measured 13.1 mi race or time trial, then about 0.9 mi easy. Practice gels.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Recover from the half",
+      "note": "Shorten Saturday to 12–14 or less if tired. If you shorten it, skip next week’s peak and rehearsal.",
+      "days": [
+        {
+          "date": "2027-02-28",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-01",
+          "mi": 4,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift A · upper + core · After running: 1 light set each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2027-03-02",
+          "mi": 7,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-03",
+          "mi": 6,
+          "title": "Easy",
+          "run": "Easy group only. Skip intervals. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Light upper + core · After running: 1 light set each of pulldown × 8, push-up × 8, dead bug × 6/side; no leg weights."
+        },
+        {
+          "date": "2027-03-04",
+          "mi": 9,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-05",
+          "mi": 3,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-06",
+          "mi": 18,
+          "title": "Easy long run",
+          "run": "Full sentences. Practice fuel if out over 90 minutes. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Marathon rehearsal",
+      "note": "Only after a comfortable 17–18 and full recovery. Otherwise repeat the last comfortable easy long run and cut weekday mileage.",
+      "days": [
+        {
+          "date": "2027-03-07",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-08",
+          "mi": 7,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower. Range: 7–8 mi; vary only the easy miles.",
+          "lift": "Lift A · upper + core · After running: 1 light set each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2027-03-09",
+          "mi": 10,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-10",
+          "mi": 9,
+          "title": "Easy",
+          "run": "Within the easy miles, do 4 × 20 sec relaxed strides with 60–90 sec easy between. Skip club reps. Easy: full sentences, roughly 7:15–8:15/mi or slower. Range: 9–11 mi; vary only the easy miles.",
+          "lift": "Light upper + core · After running: 1 light set each of pulldown × 8, push-up × 8, dead bug × 6/side; no leg weights."
+        },
+        {
+          "date": "2027-03-11",
+          "mi": 6,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-12",
+          "mi": 4,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-13",
+          "mi": 19,
+          "title": "Marathon blocks",
+          "run": "9 easy + 4 M + 1 easy + 4 M + 1 easy. M = candidate pace from the half. Repeat the same out-and-back. Rehearse breakfast and gels. Finish easy if straining. Use the pace supported by the half and recovery, not the stretch goal by default.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Choose your pace",
+      "note": "Start tapering. Choose the slower pace if the half and rehearsal disagree.",
+      "days": [
+        {
+          "date": "2027-03-14",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-15",
+          "mi": 5,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift A · upper + core · After running: 1 light set each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2027-03-16",
+          "mi": 9,
+          "title": "Easy",
+          "run": "Compare half time, rehearsal effort, fueling, and recovery. Choose your start pace. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-17",
+          "mi": 8,
+          "title": "Easy",
+          "run": "Easy group only. Skip intervals. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift B · legs · After running: 1 light set each of squat × 5, Romanian deadlift × 6, calf raise × 10."
+        },
+        {
+          "date": "2027-03-18",
+          "mi": 5,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-19",
+          "mi": 3,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-20",
+          "mi": 14,
+          "title": "Marathon blocks",
+          "run": "5 easy + 4 M + 5 easy if fresh. M = chosen race pace. All easy if tired. Use the pace supported by the half and recovery, not the stretch goal by default.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Taper",
+      "note": "Both lifts are light upper body and core only.",
+      "days": [
+        {
+          "date": "2027-03-21",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-22",
+          "mi": 5,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Lift A · upper + core · After running: 1 light set each of row × 8, press × 8, side plank 20 sec/side."
+        },
+        {
+          "date": "2027-03-23",
+          "mi": 6,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-24",
+          "mi": 7,
+          "title": "Race-pace tune-up",
+          "run": "1.5 mi easy, 3 × 1 mi at chosen race pace with 2 min jog between. Easy to 7 mi total. No other reps. Use the pace supported by the half and recovery, not the stretch goal by default.",
+          "lift": "Light upper + core · After running: 1 light set each of pulldown × 8, push-up × 8, dead bug × 6/side; no leg weights."
+        },
+        {
+          "date": "2027-03-25",
+          "mi": 4,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-26",
+          "mi": 2,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-27",
+          "mi": 9,
+          "title": "Easy long run",
+          "run": "Full sentences. Practice fuel if out over 90 minutes. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        }
+      ]
+    },
+    {
+      "title": "Race week",
+      "note": "No weights. Two optional mobility sessions replace lifting. Do not add club intervals.",
+      "days": [
+        {
+          "date": "2027-03-28",
+          "mi": 0,
+          "title": "Rest",
+          "run": "Rest.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-29",
+          "mi": 4,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Optional mobility · 5 min of gentle ankle and hip mobility. No weights."
+        },
+        {
+          "date": "2027-03-30",
+          "mi": 5,
+          "title": "Race-pace tune-up",
+          "run": "1.5 mi easy, 2 × 1 mi at chosen race pace with 2 min jog between. Easy to 5 mi total. No other reps. Use the pace supported by the half and recovery, not the stretch goal by default.",
+          "lift": ""
+        },
+        {
+          "date": "2027-03-31",
+          "mi": 3,
+          "title": "Easy",
+          "run": "Easy group only. Skip intervals. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": "Optional mobility · 5 min of gentle ankle and hip mobility. No weights."
+        },
+        {
+          "date": "2027-04-01",
+          "mi": 3,
+          "title": "Easy",
+          "run": "Conversational throughout. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-04-02",
+          "mi": 2,
+          "title": "Optional easy",
+          "run": "Skip if tired. Easy: full sentences, roughly 7:15–8:15/mi or slower.",
+          "lift": ""
+        },
+        {
+          "date": "2027-04-03",
+          "mi": 26.2,
+          "title": "Cheap Marathon",
+          "run": "Use your chosen pace and practiced fuel plan.",
+          "lift": ""
+        }
+      ]
+    }
+  ],
+  "guide": [
+    {
+      "title": "February 7 · Mid-Winter 10 Mile Classic",
+      "body": "Target: 59:50 at 5:59/mi. Estimated range on clear roads: 59–62 minutes.\n\nJan 23: Run the 10K at controlled effort. Don’t convert its time to a race prediction. If it feels unusually hard, start February 7 more conservatively.\n\nFor 59:50: First two miles around 6:04 each, next six at 5:59, last two at 5:54 if strong. Halfway near 30:05. Use course markers; let the pace slow uphill or into wind. On ice, drop the time goal.\n\nGroup mileage: Keep the extra two miles when the group runs 12 instead of 10, provided they’re conversational and fit the weekly range. Count warmup and cooldown. Stop the reps at the listed cap even if the group continues."
+    },
+    {
+      "title": "How to use group workouts",
+      "body": "Plan for Wednesday. The caps apply regardless of the group workout. If you move the workout to Tuesday, swap Tuesday and Wednesday. Leave at least two easy or rest days before a hard Saturday. If that’s impossible, keep the club day easy.\n\nT weeks: Run the coach’s reps at controlled threshold effort, about 7/10, with one rep left in reserve. The cap counts the work portions only. For example, if the club does 6 × 5 minutes and your cap is 15, do three, then jog. If the session calls for sprints or racing the reps, use a slower group or run 3 × 5 or 2 × 10 minutes at T for the respective 15- and 20-minute caps, with two minutes easy between. Warm up 1.5–2 miles and cool down easy.\n\nEasy or strides weeks: Join for easy mileage only. Strides mean 4 × 20 seconds relaxed and quick with 60–90 seconds easy between. If you do hard reps anyway, make Saturday easy; don’t stack the two workouts. A club weekend run replaces Saturday’s run, not an extra session.\n\nEasy: Full sentences, 2–3/10. Try 7:15–8:15/mile on flat ground; slower is fine. Keep Tuesday conversational before Wednesday. No unscheduled fast finishes.\n\nM: Current marathon effort, controlled at 5–6/10. Use the half to choose March’s pace. In the taper, run the prescribed M reps instead of track intervals.\n\nWeights: Monday upper body and core, Wednesday legs after running when specified. The listed moves are examples. Substitute familiar equivalents, warm up with light sets, rest 1–2 minutes between sets, and leave at least three reps in reserve. Skip legs if form suffers after track. No new lifts or max attempts. If you move the workout to Tuesday, move leg work with it; keep race week as printed.\n\nBefore moving above 52: Look for two weeks of controlled Wednesday reps, energy left on Saturday, and normal easy effort within 48 hours. Otherwise hold or cut back. If Wednesday leaves you tired, cut Thursday short. If March 6 was shortened, skip the 58-mile peak and the full rehearsal: repeat your last comfortable easy long run. Don’t make up missed miles."
+    },
+    {
+      "title": "When to change the plan",
+      "body": "Progress only if you’re back to normal on easy runs within about 48 hours of a typical long run. Allow longer after racing. If sleep, energy, or easy effort deteriorate for several days, remove the workout, drop Friday, and repeat the last comfortable long-run distance. After illness or a missed week, return below your last comfortable load. Never squeeze missed sessions together. Stop for worsening or focal pain or a changed stride; get assessed before resuming. If you cannot comfortably build beyond 15–16 miles, reconsider racing the full distance hard."
+    },
+    {
+      "title": "Marathon rehearsal",
+      "body": "The organizer lists two out-and-back laps, 406 feet of total climbing, and water and Gatorade about every three miles. Carry the gels you’ve practiced with. On March 13, run both M blocks on the same gently graded out-and-back, with an easy loop between. Compare elapsed pace and effort on each pass. Practice slowing into the turn and settling back into rhythm without surging."
+    },
+    {
+      "title": "Choose a pace",
+      "body": "These are coaching judgments for fair conditions, not validated pass/fail tests. Use elapsed time on a measured course. A solo effort in bad weather is weaker evidence than a race.\n\nFebruary 7: Use the 10-miler to assess pacing, not to set your April goal. Wait for the half and long-run rehearsal.\n\nFebruary 27: Aim for an honest, evenly paced half. Around 1:15–1:16 supports trying 6:06 in March if long runs have gone well. At 1:17–1:19, try 6:18–6:29 (roughly 2:45–2:50) instead. Slower, or no reliable benchmark: use a more conservative effort. If no race is available, use a measured flat loop with company; don’t add a second test.\n\nMarch 13–16: Only try the full rehearsal after a comfortable 17–18 miles and recovery from the half. Both blocks should be even, without stops, straining, or a late fade. Record pace, effort, fuel, gut comfort, and how you feel two days later. If the first block feels like a race, finish easy. If the half and rehearsal disagree, choose the slower start. Even a good rehearsal leaves the last seven miles untested."
+    },
+    {
+      "title": "Fuel and race execution",
+      "body": "On runs over 90 minutes, start with a familiar amount and work toward 60 g carbohydrate/hour, including drink. One 25 g gel every 25 minutes averages 60 g/hour. Practice the same breakfast and water access you’ll have on race day. Drink to thirst; don’t force fluids. If your stomach struggles, change one thing at a time during training.\n\nFor exactly 2:40, even splits are 18:58 per 5K, 37:55 at 10K, 1:20:00 halfway, 1:53:45 at 30K, and 2:31:41 at 40K. Start the first 5K around 19:05, settle near 18:55–18:58 per 5K, and check official markers rather than GPS pace. Avoid chasing seconds on climbs. Reassess at 32K; accelerate only if you still feel in control. In heat or strong wind, adjust the time goal before the start."
+    }
+  ]
+}

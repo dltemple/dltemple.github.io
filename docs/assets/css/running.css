@@ -431,3 +431,116 @@ main:has(#running) {
 #block-input {
   width: 6em;
 }
+#daily-plan {
+  flex: 1 0 100%;
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(14px, 3vw, 28px);
+}
+#week-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#week-nav button {
+  min-height: 40px;
+  min-width: 36px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--teal);
+}
+#week-nav button:disabled {
+  color: var(--muted);
+  opacity: 0.45;
+  cursor: default;
+}
+#week-nav button:enabled:hover,
+#daily-plan .today {
+  background: var(--wash);
+}
+#week-expand {
+  margin-left: auto;
+}
+#daily-plan article {
+  max-width: none;
+}
+#daily-plan h3 {
+  margin: 12px 0 0;
+  font: 2rem/1.2 var(--display);
+}
+#daily-plan h3 small {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  font: 600 0.76rem/2 var(--text);
+}
+#daily-plan article > p {
+  max-width: 78ch;
+  margin-bottom: 18px;
+}
+#daily-plan article details {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 0 8px;
+}
+#daily-plan article summary {
+  display: grid;
+  grid-template-columns: 4em 1fr auto 1em;
+  align-items: baseline;
+  gap: 8px;
+  padding: 13px 0;
+  color: var(--ink);
+  list-style: none;
+}
+#daily-plan article summary::-webkit-details-marker {
+  display: none;
+}
+#daily-plan article summary::after {
+  content: "+";
+  color: var(--teal);
+  text-align: right;
+}
+#daily-plan article details[open] summary::after {
+  content: "−";
+}
+#daily-plan time,
+#daily-plan summary small {
+  color: var(--muted);
+}
+#daily-plan strong,
+#daily-plan .today time {
+  color: var(--teal);
+  font-weight: 600;
+}
+#daily-plan details p {
+  white-space: pre-line;
+  max-width: 72ch;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+#daily-plan article details p {
+  margin-left: calc(4em + 8px);
+}
+#field-notes {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+#field-notes details {
+  margin: 12px 0 0 16px;
+}
+@media (max-width: 560px) {
+  #daily-plan article details p {
+    margin-left: 0;
+  }
+  #daily-plan summary small {
+    display: block;
+  }
+  #week-nav button {
+    padding-inline: 4px;
+  }
+}
