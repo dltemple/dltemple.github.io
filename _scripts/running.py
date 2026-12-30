@@ -111,6 +111,8 @@ def sync(log, past, token):
         through = min(today, MARATHON_END)
         meters = [0.0] * MARATHON_WEEKS
         for run in runs:
+            if run.get("visibility") != "everyone" or run.get("private"):
+                continue
             day = date.fromisoformat(run["start_date_local"][:10])
             if MARATHON_START <= day <= through:
                 meters[(day - MARATHON_START).days // 7] += run["distance"]

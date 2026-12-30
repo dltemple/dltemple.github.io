@@ -6,7 +6,7 @@ import running
 
 
 def run(day, meters):
-    return {"start_date_local": day + "T23:00:00Z", "distance": meters, "moving_time": 60, "total_elevation_gain": 0}
+    return {"start_date_local": day + "T23:00:00Z", "distance": meters, "moving_time": 60, "total_elevation_gain": 0, "visibility": "everyone"}
 
 
 class MarathonTests(unittest.TestCase):
@@ -16,6 +16,15 @@ class MarathonTests(unittest.TestCase):
             result, past = running.sync(log, {}, None)
         fetch.assert_called_once_with(date.fromisoformat(since), None)
         return result, past
+
+    def test_only_public_runs_contribute_to_training_weeks(self):
+        log = {"through": "2026-12-27", "months": []}
+        public = run("2026-12-27", 100)
+        runs = [public, dict(public, private=True), dict(public, visibility="only_me"), dict(public, visibility="followers_only")]
+        runs.append({k: v for k, v in public.items() if k != "visibility"})
+        result, _ = self.sync("2026-12-28T04:30+00:00", log, runs, "2026-12-01")
+        self.assertEqual(result["marathon"]["meters"][0], 100)
+        self.assertEqual(result["months"][-1]["meters"], 500)
 
     def test_first_sync_on_rest_day(self):
         log = {"through": "2026-12-26", "months": []}

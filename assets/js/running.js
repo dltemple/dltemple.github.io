@@ -204,7 +204,7 @@
       return button;
     });
     let firstDraw = true;
-    function draw() {
+    function draw(resetInput = true) {
       const plan = { ...targets };
       const edits = [];
       try {
@@ -226,7 +226,7 @@
       firstDraw = false;
       get("#block-edits").textContent = edits.join(" · ");
       get("#block-date").textContent = short(week);
-      input.value = plan[week];
+      if (resetInput) input.value = plan[week];
       const miles = dates.map((d) => plan[d]);
       const logged = actual ? actual.meters.map((m) => m / 1609.344) : [];
       const max = Math.max(1, ...miles, ...logged);
@@ -235,7 +235,7 @@
         Math.max(...miles)
       )} peak`;
       get("#block-logged").textContent = actual
-        ? `${distance(sum(logged))} logged through ${short(actual.through)}`
+        ? `${distance(sum(logged))} · public Strava runs through ${short(actual.through)}`
         : "Waiting for the first Strava update";
       dates.forEach((d, i) => {
         const bar = bars[i];
@@ -269,8 +269,8 @@
       save(input.valueAsNumber);
     };
     get("#block-reset").onclick = () => save(targets[week]);
-    for (const u of ["km", "mi"]) get("#" + u).addEventListener("click", draw);
-    addEventListener("storage", draw);
+    for (const u of ["km", "mi"]) get("#" + u).addEventListener("click", () => draw(false));
+    addEventListener("storage", (e) => draw(!e.key || e.key === key(week) || e.key === "marathon-link"));
     draw();
     get("#block-chart").hidden = false;
   }
