@@ -42,7 +42,7 @@
     {% for style in page.styles %}
       <link rel="stylesheet" href="/assets/css/{{ style }}.css">
     {% endfor %}
-    {%- if site.goatcounter %}
+    {%- if site.goatcounter and page.demo != 'running' %}
       <script async data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     {% endif %}
   </head>

@@ -13,6 +13,28 @@
     <link rel="stylesheet" href="/assets/css/temple.css" />
     <link rel="icon" href="/icon.svg" />
     <style>
+      body.embedded {
+        width: 100%;
+        max-width: none;
+        padding: 12px 4px;
+      }
+      .embedded header {
+        justify-content: flex-end;
+        padding: 0;
+        border: 0;
+      }
+      .embedded .brand,
+      .embedded main > .kicker,
+      .embedded main:has(#plan[hidden]) h1 {
+        display: none;
+      }
+      .embedded main {
+        min-height: 0;
+        padding: 12px 0;
+      }
+      .embedded h1 {
+        font-size: 2rem;
+      }
       body {
         max-width: 800px;
         overflow-wrap: anywhere;
@@ -193,6 +215,13 @@
     <footer><span>Local copy · no calendar sync</span><button hidden id="forget">Forget this browser</button></footer>
     <script type="module">
       const $ = (id) => document.getElementById(id);
+      const frame = window.frameElement;
+      if (frame) {
+        document.body.classList.add("embedded");
+        new ResizeObserver(() => {
+          frame.style.height = Math.ceil(document.body.getBoundingClientRect().height) + "px";
+        }).observe(document.body);
+      }
       const store = "marathon-copy",
         flag = "marathon-link";
       let saved;

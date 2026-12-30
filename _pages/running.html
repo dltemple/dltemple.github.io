@@ -32,6 +32,26 @@ styles: [run-weather, run-game, run-race]
       <p><span>■ Logged</span> &nbsp; ━ Target &nbsp; <b>◆ Race week</b></p>
       <p id="block-detail" aria-live="polite"></p>
     </div>
+    <details id="daily-plan" style="flex-basis: 100%">
+      <summary style="cursor: pointer; width: fit-content">Full training plan · Private</summary>
+      <noscript><a href="/marathon/">Enable JavaScript to open a local plan.</a></noscript>
+    </details>
+    <script>
+      const dailyPlan = document.getElementById("daily-plan");
+      dailyPlan.addEventListener("toggle", () => {
+        if (!dailyPlan.open) {
+          dailyPlan.querySelector("iframe")?.remove();
+          return;
+        }
+        if (dailyPlan.querySelector("iframe")) return;
+        const frame = document.createElement("iframe");
+        frame.title = "Private daily workouts and training notes";
+        frame.style.cssText = "display:block; width:100%; height:480px; border:0";
+        frame.src = "/marathon/";
+        dailyPlan.append(frame);
+      });
+      if (location.hash === "#daily-plan") dailyPlan.open = true;
+    </script>
     <details hidden id="block-editor">
       <summary>Adjust targets</summary>
       <form id="block-form">
