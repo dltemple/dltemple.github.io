@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Marathon · dwght.</title>
+    <link rel="stylesheet" href="/assets/css/temple.css" />
+    <link rel="icon" href="/icon.svg" />
+    <style>
+      body {
+        max-width: 800px;
+        overflow-wrap: anywhere;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 0.55em 0.85em;
+        max-width: 100%;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      summary:hover {
+        color: var(--accent);
+      }
+      header button,
+      footer button {
+        font-size: 0.9rem;
+      }
+      strong {
+        font-weight: 600;
+      }
+      #overview,
+      .kicker,
+      time,
+      small {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .kicker {
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        color: var(--accent);
+        margin: 0 0 12px;
+      }
+      h1,
+      h2 {
+        margin-bottom: 12px;
+      }
+      #chart {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(2px, 1vw, 10px);
+        margin: 32px 0 40px;
+      }
+      #chart button {
+        border: none;
+        padding: 0;
+        flex: 1;
+        min-width: 28px;
+        font-size: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+      }
+      #chart button::before {
+        content: "";
+        width: 100%;
+        height: var(--height);
+        background: var(--line);
+        border-radius: 3px 3px 0 0;
+      }
+      #chart button:hover::before {
+        background: var(--teal);
+      }
+      #chart [aria-pressed="true"]::before {
+        background: var(--accent);
+      }
+      #week h2 {
+        margin-top: 0;
+      }
+      details {
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        padding: 15px 0;
+      }
+      #week summary {
+        display: grid;
+        grid-template-columns: 6rem 1fr auto;
+        align-items: baseline;
+        gap: 1rem;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      #week strong {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      #week details p {
+        margin: 0 0 18px 7rem;
+      }
+      details p {
+        font-size: 1rem;
+        white-space: pre-line;
+      }
+      time.today,
+      #error {
+        color: var(--accent);
+      }
+      form label {
+        display: block;
+        margin: 24px 0 8px;
+      }
+      form button {
+        background: var(--ink);
+        color: white;
+        margin-top: 20px;
+      }
+      form button:hover {
+        background: var(--teal);
+        color: white;
+      }
+      @media (max-width: 600px) {
+        #chart {
+          display: grid;
+          grid-template-columns: repeat(7, 1fr);
+          row-gap: 14px;
+        }
+        #chart button::before {
+          height: calc(var(--height) * 0.6);
+        }
+        #week summary {
+          grid-template-columns: 1fr auto;
+          gap: 0.2rem 0.8rem;
+        }
+        time {
+          grid-column: 1/-1;
+        }
+        #week details p {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">dwght<span>.</span></a
+      ><button hidden id="lock">Close plan</button>
+    </header>
+    <main>
+      <p class="kicker">Training notes</p>
+      <h1 id="race">Marathon</h1>
+      <form id="openPlan" autocomplete="off">
+        <div id="picker">
+          <p>
+            Open a local plan. Nothing is uploaded. Add a passphrase to keep an encrypted copy in this browser, or leave it blank to open the file
+            once. Either way, anyone using this browser profile will see a flag in the homepage footer until you choose Forget this browser.
+          </p>
+          <label for="file">Plan file</label><input id="file" type="file" accept=".json" />
+        </div>
+        <label for="password">Passphrase</label
+        ><input id="password" type="password" minlength="12" placeholder="12 characters or more" autocomplete="off" /><br />
+        <button>Open plan</button>
+      </form>
+      <p role="status" id="error"></p>
+      <div hidden id="plan">
+        <p id="overview"></p>
+        <div id="chart" role="group" aria-label="Select a training week"></div>
+        <section id="week" aria-live="polite"></section>
+        <h2>Field notes</h2>
+        <section id="guide"></section>
+      </div>
+    </main>
+    <footer><span>Local copy · no calendar sync</span><button hidden id="forget">Forget this browser</button></footer>
+    <script type="module">
+      const $ = (id) => document.getElementById(id);
+      const store = "marathon-copy",
+        flag = "marathon-link";
+      let saved;
+      try {
+        saved = localStorage.getItem(store);
+        $("forget").hidden = !saved && !localStorage.getItem(flag);
+      } catch {}
+      $("picker").hidden = !!saved;
+      $("password").required = !!saved;
+      $("file").required = !saved;
+      function add(parent, tag, text = "") {
+        const n = document.createElement(tag);
+        n.textContent = text;
+        parent.append(n);
+        return n;
+      }
+      function render({ race, place, goal, weeks, guide }) {
+        const date = (s) => new Date(s + "T12:00:00");
+        const fmt = (s, extra = {}) => date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", ...extra });
+        const today = new Date().setHours(12, 0, 0, 0);
+        const last = (w) => w.days.at(-1).date;
+        const totals = weeks.map((w) => +w.days.reduce((sum, d) => sum + Number(d.mi), 0).toFixed(1));
+        const chart = $("chart");
+        chart.replaceChildren();
+        $("guide").replaceChildren();
+        function select(i) {
+          const w = weeks[i],
+            panel = $("week");
+          panel.replaceChildren();
+          Array.from(chart.children).forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+          add(panel, "p", `Week ${i + 1} · ${fmt(w.days[0].date)} – ${fmt(last(w))} · ${totals[i]} mi`).className = "kicker";
+          add(panel, "h2", w.title);
+          add(panel, "p", w.note);
+          for (const d of w.days) {
+            const item = add(panel, "details"),
+              row = add(item, "summary"),
+              now = +date(d.date) === today;
+            const day = add(row, "time", now ? "Today" : fmt(d.date, { weekday: "short" }));
+            day.dateTime = d.date;
+            if (now) {
+              day.className = "today";
+              item.open = true;
+            }
+            add(row, "span", d.title + (d.lift ? " + strength / mobility" : ""));
+            add(row, "strong", d.mi ? d.mi + " mi" : "Off");
+            for (const text of [d.place, d.run, d.lift].filter(Boolean)) add(item, "p", text);
+          }
+        }
+        weeks.forEach((w, i) => {
+          const b = add(chart, "button", i + 1);
+          b.title = `Week ${i + 1}: ${totals[i]} miles`;
+          b.setAttribute("aria-label", b.title);
+          b.style.setProperty("--height", `${Math.max(4, (82 * totals[i]) / Math.max(...totals))}px`);
+          b.onclick = () => select(i);
+        });
+        const i = weeks.findIndex((w) => date(last(w)) >= today);
+        select(i < 0 ? weeks.length - 1 : i);
+        for (const g of guide) {
+          const item = add($("guide"), "details");
+          add(item, "summary", g.title);
+          add(item, "p", g.body);
+        }
+        $("overview").textContent = `${place} · ${fmt(last(weeks.at(-1)), { year: "numeric" })} · ${goal}`;
+        $("race").textContent = race;
+      }
+      async function crypt(pass, plain) {
+        const box = saved
+          ? JSON.parse(saved)
+          : { salt: Array.from(crypto.getRandomValues(new Uint8Array(16))), iv: Array.from(crypto.getRandomValues(new Uint8Array(12))) };
+        const bytes = new TextEncoder(),
+          api = crypto.subtle;
+        const seed = await api.importKey("raw", bytes.encode(pass), "PBKDF2", false, ["deriveKey"]);
+        const key = await api.deriveKey(
+          { name: "PBKDF2", hash: "SHA-256", iterations: 600000, salt: new Uint8Array(box.salt) },
+          seed,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+        const alg = { name: "AES-GCM", iv: new Uint8Array(box.iv) };
+        if (saved) return new TextDecoder().decode(await api.decrypt(alg, key, new Uint8Array(box.data)));
+        box.data = Array.from(new Uint8Array(await api.encrypt(alg, key, bytes.encode(plain))));
+        return JSON.stringify(box);
+      }
+      $("openPlan").onsubmit = async (e) => {
+        e.preventDefault();
+        const button = e.target.querySelector("button");
+        button.disabled = true;
+        try {
+          const pass = $("password").value;
+          const data = saved ? await crypt(pass) : await $("file").files[0].text();
+          const copy = !saved && pass ? await crypt(pass, data) : null;
+          const plan = JSON.parse(data);
+          if (
+            !plan.weeks?.length ||
+            !plan.weeks.every((w) => w.days?.length === 7 && w.days.every((d) => Number.isFinite(d.mi) && /^\d{4}-\d\d-\d\d$/.test(d.date)))
+          )
+            throw Error();
+          render(plan);
+          $("error").textContent = "";
+          try {
+            if (copy) {
+              if (localStorage.getItem(store)) throw Error();
+              localStorage.setItem(store, copy);
+            }
+            localStorage.setItem(flag, "1");
+            $("forget").hidden = false;
+          } catch {
+            $("error").textContent = "Opened for this visit. Browser storage could not be updated.";
+          }
+          $("openPlan").reset();
+          $("openPlan").hidden = true;
+          $("plan").hidden = $("lock").hidden = false;
+        } catch {
+          $("error").textContent = saved
+            ? "Could not unlock. Try again or forget this copy and reopen the original file."
+            : "Could not open this plan. Choose the training JSON file.";
+        } finally {
+          button.disabled = false;
+        }
+      };
+      $("lock").onclick = () => location.reload();
+      $("forget").onclick = () => {
+        if (confirm("Remove the saved copy and footer shortcut? Your original file stays unchanged.")) {
+          localStorage.removeItem(store);
+          localStorage.removeItem(flag);
+          location.reload();
+        }
+      };
+      addEventListener("pagehide", () => {
+        document.body.replaceChildren();
+      });
+      addEventListener("pageshow", (e) => {
+        if (e.persisted) location.reload();
+      });
+      addEventListener("storage", (e) => {
+        if (!e.key || e.key === store || e.key === flag) location.reload();
+      });
+    </script>
+  </body>
+</html>
