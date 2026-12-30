@@ -197,6 +197,8 @@
       button.textContent = i === 6 || i === 13 ? "◆" : i + 1;
       button.classList.toggle("race", button.textContent === "◆");
       button.onclick = () => {
+        if (d === week) return;
+        if (input.value !== input.defaultValue && !confirm("Discard the unsaved target?")) return;
         week = d;
         draw();
       };
@@ -226,7 +228,7 @@
       firstDraw = false;
       get("#block-edits").textContent = edits.join(" · ");
       get("#block-date").textContent = short(week);
-      if (resetInput) input.value = plan[week];
+      if (resetInput) input.value = input.defaultValue = plan[week];
       const miles = dates.map((d) => plan[d]);
       const logged = actual ? actual.meters.map((m) => m / 1609.344) : [];
       const max = Math.max(1, ...miles, ...logged);
