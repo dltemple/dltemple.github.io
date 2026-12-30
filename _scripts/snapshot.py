@@ -66,6 +66,8 @@ for source in sorted(files):
         shutil.copyfile(source, dest)
 
 for old in docs.rglob("*"):
+    if old == docs / "running/targets.json":
+        continue  # Edited directly on GitHub, independently of the Strava snapshot.
     if old.is_file() and root / old.relative_to(docs) not in files:
         old.unlink()
 
