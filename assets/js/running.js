@@ -181,7 +181,8 @@
     const response = await fetch("/running/targets.json", { cache: "no-cache" });
     if (!response.ok) throw Error();
     const targets = await response.json();
-    const dates = Array.from({ length: 14 }, (_, i) => new Date(Date.UTC(2026, 11, 27 + i * 7)).toISOString().slice(0, 10));
+    const panels = [...get("#daily-plan").querySelectorAll("article")];
+    const dates = panels.map((panel) => panel.dataset.week);
     const valid = (n) => Number.isFinite(n) && n >= 0 && n <= 999;
     if (!dates.every((d) => valid(targets[d]))) throw Error();
     const actual = log.marathon;
@@ -191,7 +192,38 @@
     const editor = get("#block-editor");
     const input = get("#block-input");
     const key = (d) => "spring-target-" + d;
-    let week = dates.filter((d) => d <= today).pop() || dates[0];
+    const current = dates.filter((d) => d <= today).pop() || dates[0];
+    let week = current;
+    const expand = get("#week-expand");
+    const days = [...get("#daily-plan").querySelectorAll("article details")];
+    const dateOf = (day) => day.querySelector("time").dateTime;
+    let opened = [today];
+    try {
+      const view = JSON.parse(localStorage.getItem("spring-view"));
+      if (view?.today === today && dates.includes(view.week) && Array.isArray(view.opened)) {
+        week = view.week;
+        opened = view.opened;
+      }
+    } catch {}
+    function remember() {
+      expand.textContent = panels[dates.indexOf(week)].querySelector("details:not([open])") ? "Expand week" : "Collapse week";
+      try {
+        localStorage.setItem("spring-view", JSON.stringify({ today, week, opened: days.filter((day) => day.open).map(dateOf) }));
+      } catch {}
+    }
+    for (const day of days) {
+      if (dateOf(day) === today) {
+        day.classList.add("today");
+        day.querySelector("time").textContent = "Today";
+      }
+      day.open = opened.includes(dateOf(day));
+      day.ontoggle = remember;
+    }
+    expand.onclick = () => {
+      const panel = panels[dates.indexOf(week)];
+      const open = !!panel.querySelector("details:not([open])");
+      for (const day of panel.querySelectorAll("details")) day.open = open;
+    };
     const bars = dates.map((d, i) => {
       const button = document.createElement("button");
       button.textContent = i === 6 || i === 13 ? "◆" : i + 1;
@@ -201,27 +233,31 @@
         if (input.value !== input.defaultValue && !confirm("Discard the unsaved target?")) return;
         week = d;
         draw();
+        remember();
       };
       get("#block-weeks").append(button);
       return button;
     });
+    get("#week-prev").onclick = () => bars[dates.indexOf(week) - 1].click();
+    get("#week-next").onclick = () => bars[dates.indexOf(week) + 1].click();
+    get("#week-now").textContent = today < dates[0] ? "First week" : today > "2027-04-03" ? "Race week" : "This week";
+    get("#week-now").onclick = () => bars[dates.indexOf(current)].click();
     let firstDraw = true;
     function draw(resetInput = true) {
       const plan = { ...targets };
       const edits = [];
       try {
-        editor.hidden = !localStorage.getItem("marathon-link");
-        if (!editor.hidden)
-          for (const d of dates) {
-            const stored = localStorage.getItem(key(d));
-            if (stored === null || !valid(+stored)) continue;
-            if (+stored === targets[d]) {
-              if (firstDraw) localStorage.removeItem(key(d));
-            } else {
-              plan[d] = +stored;
-              edits.push(`${short(d)}: ${targets[d]} → ${plan[d]} mi`);
-            }
+        editor.hidden = false;
+        for (const d of dates) {
+          const stored = localStorage.getItem(key(d));
+          if (stored === null || !valid(+stored)) continue;
+          if (+stored === targets[d]) {
+            if (firstDraw) localStorage.removeItem(key(d));
+          } else {
+            plan[d] = +stored;
+            edits.push(`${short(d)}: ${targets[d]} → ${plan[d]} mi`);
           }
+        }
       } catch {
         editor.hidden = true;
       }
@@ -233,6 +269,13 @@
       const logged = actual ? actual.meters.map((m) => m / 1609.344) : [];
       const max = Math.max(1, ...miles, ...logged);
       const distance = (mi) => number((mi * 1609.344) / metersPerUnit()) + " " + unit;
+      get("#week-prev").disabled = week === dates[0];
+      get("#week-next").disabled = week === dates.at(-1);
+      const rows = [...panels[dates.indexOf(week)].querySelectorAll("[data-mi]")];
+      for (const row of rows) row.textContent = distance(+row.dataset.mi);
+      const written = sum(rows.map((row) => +row.dataset.mi));
+      get("#week-difference").hidden = Math.abs(written - plan[week]) < 0.05;
+      get("#week-difference").textContent = `Workouts total ${distance(written)}. Adjusted target: ${distance(plan[week])}.`;
       get("#block-total").textContent = `${edits.length ? "Draft · " : ""}14 weeks · ${distance(sum(miles))} planned · ${distance(
         Math.max(...miles)
       )} peak`;
@@ -241,6 +284,7 @@
         : "Waiting for the first Strava update";
       dates.forEach((d, i) => {
         const bar = bars[i];
+        panels[i].hidden = d !== week;
         let detail = `Week of ${short(d)} · ${distance(miles[i])} target`;
         if (actual && d <= actual.through) {
           const delta = logged[i] - miles[i];
@@ -272,8 +316,12 @@
     };
     get("#block-reset").onclick = () => save(targets[week]);
     for (const u of ["km", "mi"]) get("#" + u).addEventListener("click", () => draw(false));
-    addEventListener("storage", (e) => draw(!e.key || e.key === key(week) || e.key === "marathon-link"));
+    addEventListener("storage", (e) => {
+      if (!e.key || e.key.startsWith("spring-target-")) draw(input.value === input.defaultValue);
+    });
     draw();
+    remember();
+    get("#week-nav").hidden = false;
     get("#block-chart").hidden = false;
   }
   spring().catch(() => {

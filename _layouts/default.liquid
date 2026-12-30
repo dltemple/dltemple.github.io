@@ -36,8 +36,8 @@
     {% endfor %}
     <link rel="stylesheet" href="/assets/css/temple.css">
     {% if page.demo %}
-      <link rel="stylesheet" href="/assets/css/{{ page.demo }}.css">
-      <script defer src="/assets/js/{{ page.demo }}.js"></script>
+      <link rel="stylesheet" href="/assets/css/{{ page.demo }}.css{{ page.asset_version }}">
+      <script defer src="/assets/js/{{ page.demo }}.js{{ page.asset_version }}"></script>
     {% endif %}
     {% for style in page.styles %}
       <link rel="stylesheet" href="/assets/css/{{ style }}.css">
