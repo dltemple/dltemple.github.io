@@ -16,7 +16,7 @@
 .flag-setting input {
   width: 100%;
   min-height: 38px;
-  margin: 0;
+  margin: 0.6rem 0 0;
 }
 .flag-budget table {
   display: table;

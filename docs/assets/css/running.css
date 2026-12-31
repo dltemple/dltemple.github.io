@@ -347,6 +347,10 @@ main:has(#running) {
   border-block: 1px solid var(--line);
   font-size: 0.9rem;
 }
+#spring:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
 #spring h2 {
   font: 2rem var(--display);
   margin: 0;

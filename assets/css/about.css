@@ -5,7 +5,6 @@ html {
   --big: clamp(2.7rem, 7vw, 5.6rem);
   max-width: none;
 }
-.about h1,
 .about h2 {
   margin: 0;
   font-size: var(--big);
@@ -35,14 +34,33 @@ html {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
   gap: 6%;
-  align-items: center;
+  align-items: start;
   margin-bottom: 110px;
+}
+.opening h1 {
+  margin: 0 0 28px;
+  font-size: clamp(2.15rem, 4.4vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.opening summary {
+  width: fit-content;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+.opening figure {
+  width: min(100%, 300px);
+  justify-self: center;
 }
 .opening img {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 30%;
-  border-radius: 14px;
+  border-radius: 6px;
+}
+.opening figcaption {
+  font-size: 1.3rem;
 }
 
 .band,
@@ -325,14 +343,10 @@ html {
 }
 
 .turn {
-  padding: clamp(90px, 15vw, 190px) 0 clamp(30px, 5vw, 60px);
+  padding: clamp(40px, 6vw, 72px) 0 24px;
 }
-.about .turn h2 {
-  font-size: clamp(5.6rem, 29vw, 22rem);
+.turn h2 {
   font-style: italic;
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
   color: var(--accent);
 }
 .turn p,
@@ -343,6 +357,9 @@ html {
   font: 400 clamp(2rem, 4.6vw, 3.5rem) / 1.12 var(--display);
   letter-spacing: -0.02em;
   text-wrap: pretty;
+}
+.turn p {
+  margin-top: 12px;
 }
 .day p {
   margin: 0 0 44px;
@@ -358,13 +375,21 @@ html {
 }
 
 @media (max-width: 760px) {
-  .opening,
   .evidence {
     grid-template-columns: 1fr;
     gap: 40px;
   }
   .opening {
+    grid-template-columns: 1fr;
+    gap: 26px;
     margin-bottom: 72px;
+  }
+  .opening h1 {
+    margin-bottom: 16px;
+  }
+  .opening figure {
+    width: min(100%, 284px);
+    justify-self: start;
   }
   .band {
     padding-inline: 24px;

@@ -5,7 +5,7 @@ permalink: /about/
 preview:
   image: about.jpg
   alt: I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar. Dwight, looking straight at the camera without smiling.
-description: I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar.
+description: I’d love to say there’s something uniquely special about me, but I’m not a liar.
 styles: [timeline, about, run-times]
 ---
 
@@ -16,9 +16,36 @@ assign all_runs = 0 %} {% assign all_meters = 0 %} {% assign all_seconds = 0 %}
 <script defer src="/assets/js/about.js"></script>
 <article class="about">
   <section class="opening">
-    <h1>I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar.</h1>
+    <div>
+      <h1>I’d love to say there’s something uniquely special about me, but I’m not a liar.</h1>
+      <details>
+        <summary>The résumé version</summary>
+        <dl class="timeline">
+          <div>
+            <dt>Now</dt>
+            <dd><b>Ramp</b> Staff machine learning engineer</dd>
+          </div>
+          <div>
+            <dt>From 2020</dt>
+            <dd><b>Apple</b> Machine learning engineer, then senior machine learning engineer</dd>
+          </div>
+          <div>
+            <dt>2016–2020</dt>
+            <dd><b>ExoAnalytic Solutions</b> Systems engineer, then artificial intelligence engineer</dd>
+          </div>
+          <div>
+            <dt>2020</dt>
+            <dd><b>University of Alabama in Huntsville</b> Master’s in business analytics</dd>
+          </div>
+          <div>
+            <dt>2016</dt>
+            <dd><b>Mississippi State University</b> Bachelor’s in aerospace engineering</dd>
+          </div>
+        </dl>
+      </details>
+    </div>
     <figure>
-      {% include photo.liquid id="headshot_2024" eager=true sizes="(max-width: 760px) 90vw, 400px" alt="Dwight in a navy T-shirt, looking straight at
+      {% include photo.liquid id="headshot_2024" eager=true sizes="(max-width: 760px) 284px, 300px" alt="Dwight in a navy T-shirt, looking straight at
       the camera without smiling" %}
       <figcaption>Me, not lying.</figcaption>
     </figure>
@@ -54,7 +81,7 @@ assign all_runs = 0 %} {% assign all_meters = 0 %} {% assign all_seconds = 0 %}
   <section class="split">
     <h2>nor the most proficient machine learning engineer I’ve ever met.</h2>
     <div class="evidence">
-      <a class="slip" href="/transaction-transformer/">
+      <a class="slip" href="/transaction-transformer/#rollback">
         {% include run-times.html %}
         <b>What went wrong&nbsp;→</b>
       </a>
@@ -166,30 +193,4 @@ assign all_runs = 0 %} {% assign all_meters = 0 %} {% assign all_seconds = 0 %}
       <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
   </section>
-
-  <details>
-    <summary>The résumé version</summary>
-    <dl class="timeline">
-      <div>
-        <dt>Now</dt>
-        <dd><b>Ramp</b> Staff machine learning engineer</dd>
-      </div>
-      <div>
-        <dt>From 2020</dt>
-        <dd><b>Apple</b> Machine learning engineer, then senior machine learning engineer</dd>
-      </div>
-      <div>
-        <dt>2016–2020</dt>
-        <dd><b>ExoAnalytic Solutions</b> Systems engineer, then artificial intelligence engineer</dd>
-      </div>
-      <div>
-        <dt>2020</dt>
-        <dd><b>University of Alabama in Huntsville</b> Master’s in business analytics</dd>
-      </div>
-      <div>
-        <dt>2016</dt>
-        <dd><b>Mississippi State University</b> Bachelor’s in aerospace engineering</dd>
-      </div>
-    </dl>
-  </details>
 </article>

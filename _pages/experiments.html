@@ -6,62 +6,92 @@ layout: default
 title: Experiments
 permalink: /experiments/
 description: Try Dwight Temple’s interactive experiments with machine learning, satellite tracking, physics, and running.
-examples:
-  kvae: Compare model performance at tracking through obstruction
-  double_pendulum: Play with the starting angle and watch the divergence
-  activation-functions: Pick a function and check the gradients
-  radar: How does station location affect tracking accuracy?
-styles: [notebook, lead, tracking]
+styles: [notebook]
+notebooks:
+  - id: models
+    title: Models and motion
+    entries:
+      - url: /kvae/
+        image: kvae
+        note: I hid 15 frames. Where did the ball go?
+      - url: /thoughts/2023/interactive-double-pendulum/
+        image: double_pendulum
+        note: The two swings start 0.1° apart.
+      - url: /thoughts/2023/activation-functions/
+        image: activation-functions
+        note: Change the curve and watch the gradient.
+      - url: /kalman-filter/
+        image: radar
+        note: Move a station and see where each filter puts the beacon.
+    related:
+      url: /transaction-transformer/
+      title: Does this $1,400 charge look odd?
+  - id: tracking
+    title: Satellites and radar
+    entries:
+      - url: /orbit-lab/?maneuver=rendezvous
+        image: orbit-lab
+        note: Add ground stations and see when the tracker catches up.
+      - url: /milky-way-streak/
+        image: astro1
+        note: I caught two rocket stages in 20 seconds.
+      - url: /lsq-iod/
+        note: Radial error fell 63%. The 3D error fell just 4%.
+      - url: /star-or-satellite/
+        note: Leave the shutter open. Which one leaves a streak?
+      - url: /one-more-look/
+        note: A bad reading can look like a maneuver.
+      - url: /radar-study/
+        note: Track a weather balloon through a radar blackout.
+    related:
+      url: /publications/
+      title: Explore the figures from my AMOS papers
 ---
 
 <h1>Experiments</h1>
-{% include lead.html eager=true %}
-<p><a href="#models">Models&nbsp;↓</a> · <a href="#tracking">Satellites&nbsp;↓</a> · <a href="#runs">Running&nbsp;↓</a></p>
-<section id="models">
-  <h2>Models and motion</h2>
+<nav class="topics" aria-label="Experiment topics">
+  <a href="#models">Models<span aria-hidden="true">&nbsp;↓</span></a>
+  <a href="#tracking">Satellites<span aria-hidden="true">&nbsp;↓</span></a>
+  <a href="#runs">Running<span aria-hidden="true">&nbsp;↓</span></a>
+</nav>
+{% assign studies = site.posts | concat: site.pages %} {% for notebook in page.notebooks %}
+<section id="{{ notebook.id }}" aria-labelledby="{{ notebook.id }}-title">
+  <h2 id="{{ notebook.id }}-title">{{ notebook.title }}</h2>
   <ul class="notebook" role="list">
-    {% for post in site.posts %}
-      {% if post.demo and page.examples[post.demo] %}
-        <li>
-          <a href="{{ post.url }}">
-            <img src="/assets/img/{{ post.demo }}.webp" alt="" width="112" height="112" loading="lazy" />
-            <div>
-              <h3>{{ post.short_title | default: post.title | escape }} <span aria-hidden="true">→</span></h3>
-              <p>{{ page.examples[post.demo] | escape }}</p>
-            </div>
-          </a>
-        </li>
-      {% endif %}
-    {% endfor %}
-  </ul>
-  <p><a href="/transaction-transformer/">Does this $1,400 charge look odd?&nbsp;→</a></p>
-</section>
-{% include tracking.html %}
-<ul class="notebook" role="list">
-  <li>
-    <a href="/star-or-satellite/">
-      {% include photo.liquid id="astro1" alt="" sizes="168px" %}
-      <div>
-        <h3>Star or satellite? <span aria-hidden="true">→</span></h3>
-        <p>Long exposures reveal a lot</p>
-      </div>
-    </a>
-  </li>
-</ul>
-<p><a href="/publications/">Explore the figures from my AMOS papers&nbsp;→</a></p>
-<section id="runs">
-  <h2>Running</h2>
-  <ul class="notebook" role="list">
+    {% for entry in notebook.entries %} {% assign path = entry.url | split: '?' | first %} {% assign study = studies | where: 'url', path | first %}
     <li>
-      <a href="/running/#run-game">
-        <span aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--teal);color:white;font:400 clamp(24px,5vw,44px) var(--display)">6:26?</span>
+      <a href="{{ entry.url | escape }}">
+        {% if entry.image == 'astro1' %}
+        <div class="streak">
+          {% include photo.liquid id=entry.image sizes="135px" alt="" %}
+          <svg viewBox="0 0 6000 4000" aria-hidden="true"><path d="M1690 290 1650 273 1449 752 1489 769" /></svg>
+        </div>
+        {% elsif entry.image %}
+        <img src="/assets/img/{{ entry.image }}.webp" alt="" width="90" height="90" loading="lazy" />
+        {% endif %}
         <div>
-          <h3>Can you predict my next three miles? <span aria-hidden="true">→</span></h3>
-          <p>See my opening splits, take a look at the hills, and try to beat four predictions.</p>
+          <h3>{{ study.short_title | default: study.title | escape }}</h3>
+          <p>{{ entry.note | escape }}</p>
         </div>
       </a>
     </li>
+    {% endfor %}
   </ul>
-  <p><a href="/running/#run-weather">Do I run slower in the heat?&nbsp;→</a></p>
-  <p><a href="/running/#run-race">Race two of my runs on the same route&nbsp;→</a></p>
+  <p class="related"><a href="{{ notebook.related.url }}">{{ notebook.related.title | escape }}</a></p>
+</section>
+{% endfor %}
+<section id="runs" aria-labelledby="runs-title">
+  <h2 id="runs-title">Running</h2>
+  <div class="runs">
+    <div>
+      <a href="/running/#run-game">
+        <h3>Can you predict my next three miles?</h3>
+        <p>You get my opening splits and a look at the hills.</p>
+      </a>
+    </div>
+    <div>
+      <a href="/running/#run-weather"><h3>Do I run slower in the heat?</h3></a>
+      <a href="/running/#run-race"><h3>Race two of my runs on the same route</h3></a>
+    </div>
+  </div>
 </section>
