@@ -40,10 +40,6 @@
 
       <link rel="stylesheet" href="/assets/css/notebook.css">
 
-      <link rel="stylesheet" href="/assets/css/lead.css">
-
-      <link rel="stylesheet" href="/assets/css/tracking.css">
-
       <script async data-goatcounter="https://dwight.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 
   </head>
@@ -88,136 +84,92 @@
     </header>
     <main id="main">
       <h1>Experiments</h1>
-<a class="lead" href="/milky-way-streak/">
-  <div class="lead-photo">
-    <img
-  src="/assets/photos/astro1-1200.webp"
-  srcset="/assets/photos/astro1-640.webp 640w, /assets/photos/astro1-1200.webp 1200w, /assets/photos/astro1-2048.webp 2048w"
-  sizes="(max-width: 760px) min(170vw - 68px, 918px), min(100vw - 80px, 1000px)"
-  width="2048"
-  height="1365"
-  alt="The Milky Way over a dark horizon. A gold
-    bracket marks a thin line near the top left."
+<nav class="topics" aria-label="Experiment topics">
+  <a href="#models">Models&nbsp;↓</a>
+  <a href="#tracking">Satellites&nbsp;↓</a>
+  <a href="#runs">Running&nbsp;↓</a>
+</nav>
 
-
-    fetchpriority="high"
-
->
-
-    <svg viewBox="0 0 6000 4000" aria-hidden="true"><path d="M1690 290 1650 273 1449 752 1489 769" /></svg>
-  </div>
-  <div class="lead-text">
-    <h2>What flew through my photo?</h2>
-    <p>A thin line crosses my picture of the Milky Way. Using the stars and timing, you can find what the object is.</p>
-    <b>See how I figured it out&nbsp;→</b>
-  </div>
-</a>
-
-<p><a href="#models">Models&nbsp;↓</a> · <a href="#tracking">Satellites&nbsp;↓</a> · <a href="#runs">Running&nbsp;↓</a></p>
-<section id="models">
-  <h2>Models and motion</h2>
+<section id="models" aria-labelledby="models-title">
+  <h2 id="models-title">Models and motion</h2>
   <ul class="notebook" role="list">
 
+    <li>
+      <a href="/kvae/">
 
+        <img src="/assets/img/kvae.webp" alt="" width="90" height="90" loading="lazy" />
 
+        <div>
+          <h3>Tracking a bouncing ball with a KVAE</h3>
+          <p>I hid 15 frames. Where did the ball go?</p>
+        </div>
+      </a>
+    </li>
 
+    <li>
+      <a href="/thoughts/2023/interactive-double-pendulum/">
 
+        <img src="/assets/img/double_pendulum.webp" alt="" width="90" height="90" loading="lazy" />
 
+        <div>
+          <h3>Chaos in a double pendulum</h3>
+          <p>The two swings start 0.1° apart.</p>
+        </div>
+      </a>
+    </li>
 
+    <li>
+      <a href="/thoughts/2023/activation-functions/">
 
+        <img src="/assets/img/activation-functions.webp" alt="" width="90" height="90" loading="lazy" />
 
+        <div>
+          <h3>Activation functions and their slopes</h3>
+          <p>Change the curve and watch the gradient.</p>
+        </div>
+      </a>
+    </li>
 
+    <li>
+      <a href="/kalman-filter/">
 
+        <img src="/assets/img/radar.webp" alt="" width="90" height="90" loading="lazy" />
 
-
-
-        <li>
-          <a href="/kvae/">
-            <img src="/assets/img/kvae.webp" alt="" width="112" height="112" loading="lazy" />
-            <div>
-              <h3>Tracking a bouncing ball with a KVAE <span aria-hidden="true">→</span></h3>
-              <p>Compare model performance at tracking through obstruction</p>
-            </div>
-          </a>
-        </li>
-
-
-
-        <li>
-          <a href="/thoughts/2023/interactive-double-pendulum/">
-            <img src="/assets/img/double_pendulum.webp" alt="" width="112" height="112" loading="lazy" />
-            <div>
-              <h3>Chaos in a double pendulum <span aria-hidden="true">→</span></h3>
-              <p>Play with the starting angle and watch the divergence</p>
-            </div>
-          </a>
-        </li>
-
-
-
-        <li>
-          <a href="/thoughts/2023/activation-functions/">
-            <img src="/assets/img/activation-functions.webp" alt="" width="112" height="112" loading="lazy" />
-            <div>
-              <h3>Activation functions and their slopes <span aria-hidden="true">→</span></h3>
-              <p>Pick a function and check the gradients</p>
-            </div>
-          </a>
-        </li>
-
-
-
-        <li>
-          <a href="/kalman-filter/">
-            <img src="/assets/img/radar.webp" alt="" width="112" height="112" loading="lazy" />
-            <div>
-              <h3>Radar tracking with Kalman filters <span aria-hidden="true">→</span></h3>
-              <p>How does station location affect tracking accuracy?</p>
-            </div>
-          </a>
-        </li>
-
-
-
-
-
+        <div>
+          <h3>Radar tracking with Kalman filters</h3>
+          <p>Move a station and see where each filter puts the beacon.</p>
+        </div>
+      </a>
+    </li>
 
   </ul>
-  <p><a href="/transaction-transformer/">Does this $1,400 charge look odd?&nbsp;→</a></p>
-</section>
-<section id="tracking" aria-labelledby="tracking-title">
-  <h2 id="tracking-title">Satellites and radar</h2>
-  <div class="tracking-spread">
-    <a class="tracking-lead" href="/orbit-lab/?maneuver=rendezvous">
-      <img src="/assets/img/orbit-lab.webp" width="900" height="600" loading="lazy" alt="" />
-      <div>
-        <h3>Tracking a satellite through a burn <span aria-hidden="true">→</span></h3>
-        <p>Use multiple ground sites to track maneuvers</p>
-      </div>
-    </a>
-    <div class="tracking-studies">
-      <a href="/lsq-iod/">
-        <h3>Which part of an orbit should I correct? <span aria-hidden="true">→</span></h3>
-        <p>Adding a ridge correction to the physics forecast cut radial error by 63% and 3D error by 4%.</p>
-      </a>
-      <a href="/one-more-look/">
-        <h3>Is this orbit worth another look? <span aria-hidden="true">→</span></h3>
-        <p>How do measurements change findings?</p>
-      </a>
-      <a href="/radar-study/">
-        <h3>When do later readings make tracking worse? <span aria-hidden="true">→</span></h3>
-      </a>
-    </div>
-  </div>
+  <p class="related"><a href="/transaction-transformer/">Does this $1,400 charge look odd?</a></p>
 </section>
 
-<ul class="notebook" role="list">
-  <li>
-    <a href="/star-or-satellite/">
-      <img
+<section id="tracking" aria-labelledby="tracking-title">
+  <h2 id="tracking-title">Satellites and radar</h2>
+  <ul class="notebook" role="list">
+
+    <li>
+      <a href="/orbit-lab/?maneuver=rendezvous">
+
+        <img src="/assets/img/orbit-lab.webp" alt="" width="90" height="90" loading="lazy" />
+
+        <div>
+          <h3>Tracking a satellite through a burn</h3>
+          <p>Add ground stations and see when the tracker catches up.</p>
+        </div>
+      </a>
+    </li>
+
+    <li>
+      <a href="/milky-way-streak/">
+
+        <div class="streak">
+          <img
   src="/assets/photos/astro1-1200.webp"
   srcset="/assets/photos/astro1-640.webp 640w, /assets/photos/astro1-1200.webp 1200w, /assets/photos/astro1-2048.webp 2048w"
-  sizes="168px"
+  sizes="135px"
   width="2048"
   height="1365"
   alt=""
@@ -229,29 +181,72 @@
 
 >
 
-      <div>
-        <h3>Star or satellite? <span aria-hidden="true">→</span></h3>
-        <p>Long exposures reveal a lot</p>
-      </div>
-    </a>
-  </li>
-</ul>
-<p><a href="/publications/">Explore the figures from my AMOS papers&nbsp;→</a></p>
-<section id="runs">
-  <h2>Running</h2>
-  <ul class="notebook" role="list">
-    <li>
-      <a href="/running/#run-game">
-        <span aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--teal);color:white;font:400 clamp(24px,5vw,44px) var(--display)">6:26?</span>
+          <svg viewBox="0 0 6000 4000" aria-hidden="true"><path d="M1690 290 1650 273 1449 752 1489 769" /></svg>
+        </div>
+
         <div>
-          <h3>Can you predict my next three miles? <span aria-hidden="true">→</span></h3>
-          <p>See my opening splits, take a look at the hills, and try to beat four predictions.</p>
+          <h3>What flew through my photo?</h3>
+          <p>I caught two rocket stages in 20 seconds.</p>
         </div>
       </a>
     </li>
+
+    <li>
+      <a href="/lsq-iod/">
+
+        <div>
+          <h3>Which part of an orbit should I correct?</h3>
+          <p>Radial error fell 63%. The 3D error fell just 4%.</p>
+        </div>
+      </a>
+    </li>
+
+    <li>
+      <a href="/star-or-satellite/">
+
+        <div>
+          <h3>Star or satellite?</h3>
+          <p>Leave the shutter open. Which one leaves a streak?</p>
+        </div>
+      </a>
+    </li>
+
+    <li>
+      <a href="/one-more-look/">
+
+        <div>
+          <h3>Is this orbit worth another look?</h3>
+          <p>A bad reading can look like a maneuver.</p>
+        </div>
+      </a>
+    </li>
+
+    <li>
+      <a href="/radar-study/">
+
+        <div>
+          <h3>When do later readings make tracking worse?</h3>
+          <p>Track a weather balloon through a radar blackout.</p>
+        </div>
+      </a>
+    </li>
+
   </ul>
-  <p><a href="/running/#run-weather">Do I run slower in the heat?&nbsp;→</a></p>
-  <p><a href="/running/#run-race">Race two of my runs on the same route&nbsp;→</a></p>
+  <p class="related"><a href="/publications/">Explore the figures from my AMOS papers</a></p>
+</section>
+
+<section id="runs" aria-labelledby="runs-title">
+  <h2 id="runs-title">Running</h2>
+  <div class="runs">
+    <div>
+      <a href="/running/#run-game">Can you predict my next three miles?</a>
+      <p>You get my opening splits and a look at the hills.</p>
+    </div>
+    <div>
+      <a href="/running/#run-weather">Do I run slower in the heat?</a>
+      <a href="/running/#run-race">Race two of my runs on the same route</a>
+    </div>
+  </div>
 </section>
 
     </main>

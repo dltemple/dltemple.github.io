@@ -10,15 +10,15 @@ Run `python3 _scripts/snapshot.py` to build the site, check page links, and refr
 
 ## Editing
 
-- `_pages/about.html` is the homepage. `_includes/finding.html` is the photo card at its top, and `_includes/lead.html` is the wide one on Experiments.
+- `_pages/about.html` is the homepage. `_includes/finding.html` is the photo card at its top.
 - Every post ends with `_includes/byline.html`. A post's `share_title` replaces its title in browser tabs, link previews, and search results.
-- Add articles and experiments to `_posts`. They show up in Writing, the RSS feed, and the sitemap. The `experiments` list in `_pages/about.html` selects and orders the homepage links. A post with `demo: name` loads `assets/css/name.css` and `assets/js/name.js`. List any other stylesheets under `styles`, so they load before the page shows. To feature it, add a matching entry to `_pages/experiments.html` and a thumbnail in `assets/img/name.webp`.
+- Add articles and experiments to `_posts`. They show up in Writing, the RSS feed, and the sitemap. The `experiments` list in `_pages/about.html` selects and orders the homepage links. A post with `demo: name` loads `assets/css/name.css` and `assets/js/name.js`. List any other stylesheets under `styles`, so they load before the page shows.
 - A demo that a script fills in starts as `<section class="experiment" hidden>` with its starting text already in the page. It keeps its space until the script shows it, so the page doesn't jump. [PERF.md](PERF.md) has the speed scores and how I got them.
 - `_data/running.json` has this year's monthly running totals, and `_data/running_history.json` has earlier years. `_scripts/running.py` reads new runs from Strava, and `.github/workflows/running.yml` runs it twice a day. The spring 2027 block also saves weekly distances. Edit Sunday targets in miles directly in `docs/running/targets.json`, the one hand-maintained file in the snapshot. Strava can change the sign-in key at any time, so the job keeps the current one in `.github/strava-token.gpg`, encrypted with the `STRAVA_TOKEN_KEY` secret.
 - `_data/clips.json` holds four simulated video replays for the KVAE article.
 - `_data/photos.yml` lists the photos. To add one, list it there and run `python3 _scripts/photos.py` with the folder that has the originals. It makes four sizes in `assets/photos` and leaves out camera and location data.
 - To keep an old address working, add a page in `_pages/moved`.
-- `_includes/tracking.html` features the satellite and radar studies on the Experiments page.
+- To feature a study on Experiments, add its `url` and a `note` to one of the `notebooks` in `_pages/experiments.html`. Entries use the linked page’s title or `short_title`. Set `image: name` to include a thumbnail from `assets/img/name.webp`.
 - For a link preview, set `preview.image` and `preview.alt` in the page’s front matter. Put the 1200 × 630 image in `assets/share`.
 
 ## Reproduce the experiments

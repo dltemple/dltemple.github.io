@@ -157,7 +157,7 @@
   <h2>How do you train it before you know what’s fraud?</h2>
   <p>One of the difficulties with fraud is that the labels can take weeks to arrive. Pretraining avoids this because the next purchase is the label. In addition to predicting the next purchase, the model had to reconstruct earlier purchases that were hidden and detect when fields had been swapped between purchases.</p>
   <p>After one pass through two years of transactions, the weights of the Transformer are frozen. Once the fraud labels are available, XGBoost is trained on the outputs of the Transformer, the counts, and the features that we already had. It is important that the history is defined the same way in training and at checkout, so a purchase is only included if it had already happened <em>and</em> had reached us in time.</p>
-  <h2>Why we rolled it back</h2>
+  <h2 id="rollback">Why we rolled it back</h2>
   <p>When we first deployed this model, it took roughly twice as long to return a score. There is a deadline for authorizing a card transaction, and some of our scores were coming back after it.</p>
   <p>There were a few different reasons for this. The largest one was the padding, since every request was the size of 32 purchases. For a single swipe, the model was still scoring approximately 47,000 possible merchants for each of the 32 positions, and this accounted for more than half of its time. We removed the padding, moved a large lookup table out of the garbage collector in Python, and built the small inputs directly in NumPy.</p>
   <table class="latency">

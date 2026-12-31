@@ -170,10 +170,11 @@
   color: #071326;
   font-size: 1rem;
   font-weight: 600;
-  width: 78px;
+  width: 4.875rem;
+  white-space: nowrap;
 }
 #orbit-time {
-  flex: 1;
+  flex: 1 0 64px;
   min-height: 44px;
   margin: 0;
 }
@@ -312,9 +313,6 @@
   }
   .orbit-transport {
     gap: 6px;
-  }
-  #orbit-play {
-    width: 64px;
   }
   #orbit-minute {
     width: 5.2em;

@@ -156,7 +156,10 @@
     render();
   }
   const requestedYear = new URLSearchParams(location.search).get("year");
-  if ([...yearSelect.options].some((option) => option.value === requestedYear)) yearSelect.value = requestedYear;
+  if ([...yearSelect.options].some((option) => option.value === requestedYear)) {
+    yearSelect.value = requestedYear;
+    get(".run-method").after(get("#spring"));
+  }
   yearSelect.onchange = selectYear;
   get("#compare-years").onclick = () => {
     yearSelect.value = yearSelect.value === "all" ? String(currentYear) : "all";
