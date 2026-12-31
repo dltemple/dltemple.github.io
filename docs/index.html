@@ -38,9 +38,7 @@
     <link rel="stylesheet" href="/assets/css/temple.css">
 
 
-      <link rel="stylesheet" href="/assets/css/notebook.css">
-
-      <link rel="stylesheet" href="/assets/css/run-times.css">
+      <link rel="stylesheet" href="/assets/css/home.css">
 
       <script async data-goatcounter="https://dwight.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 
@@ -48,7 +46,7 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a class="brand" href="/" aria-label="Dwight Temple home">dwght<span>.</span></a>
+      <a class="brand" href="/" aria-label="dwght. Dwight Temple home">dwght<span>.</span></a>
       <nav aria-label="Main">
         <a
           href="/about/"
@@ -86,14 +84,22 @@
       <section class="intro">
   <h1>Dwight <i>Temple</i></h1>
   <div class="bio">
-    <p class="claim">I find something niche and obsess over it until I figure it out, like <a href="/milky-way-streak/">what flew through this photo</a>.</p>
-    <p>I’m a staff machine learning engineer at <a href="#ramp-work">Ramp</a>. I helped build the model that checks every Ramp card purchase for fraud. Before that, I worked at Apple and tracked satellites at ExoAnalytic.</p>
+    <p class="claim">
+      I find something niche and obsess over it until I figure it out<span class="compact"
+        >, like <a href="/milky-way-streak/">what flew through this photo</a></span
+      >.
+    </p>
+    <p>
+      I’m a staff machine learning engineer at <span class="compact">Ramp.</span>
+      <span class="expanded"
+        ><a href="#ramp-work">Ramp</a>. I helped build the model that checks every Ramp card purchase for fraud. Before that, I worked at Apple and
+        tracked satellites at ExoAnalytic.</span
+      >
+    </p>
     <div class="contact">
-      <a class="email" href="mailto:dwight@dwght.com"><span aria-hidden="true">✉︎</span> Email me</a>
-      <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a href="https://www.instagram.com/dtemp93/">Instagram <span aria-hidden="true">↗</span></a>
-      <a href="https://x.com/dwight_temple_" aria-label="Dwight Temple on X">X <span aria-hidden="true">↗</span></a>
+      <a href="mailto:dwight@dwght.com">Email me</a>
+      <a href="https://github.com/dltemple">GitHub</a>
+      <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn</a>
     </div>
   </div>
   <a class="finding" href="/milky-way-streak/">
@@ -115,58 +121,25 @@
     <span style="left: 35%; top: 4%">Rocket stage, launched 1992</span>
     <span style="left: 42%; bottom: 23%">Rocket stage, launched 2012</span>
   </div>
-  <h2>What flew through my photo? <span aria-hidden="true">→</span></h2>
+  <h2>What flew through my photo?</h2>
   <p>Two dead rockets. The second one’s orbit wasn’t public.</p>
 </a>
 
-</section>
-<section>
-  <div class="section-title">
-    <h2 id="ramp-work">My work at Ramp</h2>
-    <a href="/blog/">All writing <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="ramp-lead">
-    <div>
-      <h3><a href="/transaction-transformer/">Why we rolled back our fraud model</a></h3>
-      <p>At the same number of flags, it caught 32% more fraud dollars. It also took too long to answer, so we pulled it, fixed it, and relaunched in less than a day.</p>
-      <b aria-hidden="true">See what went wrong&nbsp;→</b>
+  <section id="ramp-work">
+    <h2><a href="/transaction-transformer/">Why we rolled back our fraud model</a></h2>
+    <p>
+      <span class="expanded"
+        >We padded every request to 32 purchases, even for a single swipe. After the fix, median runtime fell from 145&nbsp;ms to 65&nbsp;ms.</span
+      >
+      <span class="compact">One swipe meant scoring 31 empty slots. We&nbsp;cut median runtime from 145 to 65&nbsp;ms.</span>
+    </p>
+
+    <div class="expanded work-link">
+      <a href="https://ramp.com/blog/how-ramp-detects-invoice-fraud">Catching invoice fraud <span aria-hidden="true">↗</span></a>
+      <small>With Harry Channing</small>
     </div>
-    <div class="slip"><span>Card fraud Transformer, median run time</span>
-<dl>
-  <div>
-    <dt>First launch</dt>
-    <dd>145 ms</dd>
-  </div>
-  <div class="stamp"><dt>Too slow. Rolled back.</dt></div>
-  <div>
-    <dt>Less than a day later</dt>
-    <dd>65 ms</dd>
-  </div>
-  <div>
-    <dt>A week later</dt>
-    <dd>54 ms</dd>
-  </div>
-</dl>
-</div>
-  </div>
-  <ul class="work-notes" role="list">
 
-    <li>
-      <a href="https://ramp.com/blog/how-ramp-detects-invoice-fraud">
-        <h3>Catching invoice fraud <span aria-hidden="true">↗</span></h3>
-        <p>How can we catch fraudsters perpetrating sophisticated phishing attempts?</p>
-        <small>Nov 2026 · With Harry Channing</small>
-      </a>
-    </li>
-
-    <li>
-      <a href="https://www.anthropic.com/claude-fable-and-mythos-5-1">
-        <h3>Anthropic quoted me in the Claude Fable 5.1 launch <span aria-hidden="true">↗</span></h3>
-        <p>“For anything research, greenfield or long-horizon, I would absolutely use Claude Fable 5.1 as the orchestrator.”</p>
-        <small>Sep 2026</small>
-      </a>
-    </li>
-  </ul>
+  </section>
 </section>
 <div class="features">
 
@@ -183,11 +156,9 @@
 <section class="mileage">
   <a class="mileage-heading" href="/running/?year=all">
     <h2>Running</h2>
-    <span>All years →</span>
+    <span>All years <span aria-hidden="true">→</span></span>
   </a>
-  <p>
-    <strong>8,311 miles</strong> · 1,039 runs
-  </p>
+  <p>8,311 miles · 1,039 runs</p>
   <div class="mileage-bars" role="group" aria-label="Miles run by year">
 
 
@@ -195,13 +166,13 @@
       <a
         href="/running/?year=2020"
         style="--height: 76.13%"
-        aria-label="2020, 1153.8 miles"
+        aria-label="2020: 1154 miles"
         title="2020 · 1153.8 miles"
       >
+        <span>2020</span>
         <span class="mileage-column"
           ><span>1154</span><i></i
         ></span>
-        <span>2020</span>
       </a>
 
 
@@ -209,13 +180,13 @@
       <a
         href="/running/?year=2021"
         style="--height: 66.79%"
-        aria-label="2021, 1012.3 miles"
+        aria-label="2021: 1012 miles"
         title="2021 · 1012.3 miles"
       >
+        <span>2021</span>
         <span class="mileage-column"
           ><span>1012</span><i></i
         ></span>
-        <span>2021</span>
       </a>
 
 
@@ -223,13 +194,13 @@
       <a
         href="/running/?year=2022"
         style="--height: 58.63%"
-        aria-label="2022, 888.6 miles"
+        aria-label="2022: 889 miles"
         title="2022 · 888.6 miles"
       >
+        <span>2022</span>
         <span class="mileage-column"
           ><span>889</span><i></i
         ></span>
-        <span>2022</span>
       </a>
 
 
@@ -237,13 +208,13 @@
       <a
         href="/running/?year=2023"
         style="--height: 100.0%"
-        aria-label="2023, 1515.6 miles"
+        aria-label="2023: 1516 miles"
         title="2023 · 1515.6 miles"
       >
+        <span>2023</span>
         <span class="mileage-column"
           ><span>1516</span><i></i
         ></span>
-        <span>2023</span>
       </a>
 
 
@@ -251,13 +222,13 @@
       <a
         href="/running/?year=2024"
         style="--height: 91.71%"
-        aria-label="2024, 1389.9 miles"
+        aria-label="2024: 1390 miles"
         title="2024 · 1389.9 miles"
       >
+        <span>2024</span>
         <span class="mileage-column"
           ><span>1390</span><i></i
         ></span>
-        <span>2024</span>
       </a>
 
 
@@ -265,13 +236,13 @@
       <a
         href="/running/?year=2025"
         style="--height: 65.97%"
-        aria-label="2025, 999.8 miles"
+        aria-label="2025: 1000 miles"
         title="2025 · 999.8 miles"
       >
+        <span>2025</span>
         <span class="mileage-column"
           ><span>1000</span><i></i
         ></span>
-        <span>2025</span>
       </a>
 
 
@@ -279,60 +250,39 @@
       <a
         href="/running/?year=2026"
         style="--height: 89.12%"
-        aria-label="2026, 1350.7 miles"
+        aria-label="2026: 1351 miles"
         title="2026 · 1350.7 miles"
       >
+        <span>2026</span>
         <span class="mileage-column"
           ><span>1351</span><i></i
         ></span>
-        <span>2026</span>
       </a>
 
   </div>
   <small>Whole miles by year · Through Dec 30, 2026</small>
-  <a class="weather-question" href="/running/#run-weather">Do I run slower in the heat? <span>→</span></a>
+  <a class="weather-question" href="/running/#run-weather">Do I run slower in the heat? <span aria-hidden="true">→</span></a>
 </section>
 
-  <a class="globe" href="/orbit-lab/?maneuver=rendezvous">
-    <img src="/assets/img/orbit-lab.webp" width="900" height="600" loading="lazy" alt="" />
-    <div>
-      <h2>Tracking a satellite through a burn <span aria-hidden="true">→</span></h2>
-      <p>Use multiple ground sites to track maneuvers</p>
+  <section class="experiments">
+    <div class="section-title">
+      <h2>Experiments</h2>
+      <a href="/experiments/" aria-label="See all experiments">See all <span aria-hidden="true">→</span></a>
     </div>
-  </a>
+
+    <a href="/orbit-lab/?maneuver=rendezvous">Tracking a satellite through a burn</a>
+
+    <a href="/one-more-look/">Is this orbit worth another look?</a>
+
+    <a href="/thoughts/2023/interactive-double-pendulum/">Chaos in a double pendulum</a>
+
+    <a href="/kvae/">Tracking a bouncing ball with a KVAE</a>
+
+  </section>
 </div>
-<a class="honest" href="/about/">I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar. <span>About me&nbsp;→</span></a>
 <section>
   <div class="section-title">
-    <h2>Everything else</h2>
-    <a href="/experiments/">All experiments <span aria-hidden="true">→</span></a>
-  </div>
-  <ul class="index" role="list">
-
-    <li><a href="/radar-study/">When do later readings make tracking worse?</a> <small>2026</small></li>
-
-    <li><a href="/one-more-look/">Is this orbit worth another look?</a> <small>2026</small></li>
-
-    <li><a href="/lsq-iod/">Which part of an orbit should I correct?</a> <small>2026</small></li>
-
-    <li><a href="/kvae/">Tracking a bouncing ball with a KVAE</a> <small>2026</small></li>
-
-    <li><a href="/thoughts/2023/interactive-double-pendulum/">Chaos in a double pendulum</a> <small>2023</small></li>
-
-    <li><a href="/thoughts/2023/activation-functions/">Activation functions and their slopes</a> <small>2023</small></li>
-
-    <li><a href="/kalman-filter/">Radar tracking with Kalman filters</a> <small>2022</small></li>
-
-    <li><a href="/thoughts/2022/macro-factor-is-the-best/">Why I paid for MacroFactor</a> <small>2022</small></li>
-
-    <li><a href="/thoughts/2022/podcasts-ruined-my-life/">Podcasts ruined my life</a> <small>2022</small></li>
-
-    <li><a href="/publications/">Three papers on satellites and debris</a> <small>2017–2019</small></li>
-  </ul>
-</section>
-<section>
-  <div class="section-title">
-    <h2>Outside work</h2>
+    <h2>Photos</h2>
     <a href="/photos/">All photos <span aria-hidden="true">→</span></a>
   </div>
   <div class="contact-sheet">
@@ -452,6 +402,11 @@
     });
   </script></span
       ><a href="mailto:dwight@dwght.com">dwight@dwght.com</a>
+        <span class="socials">
+          <a href="https://www.instagram.com/dtemp93/">Instagram</a>
+          <a href="https://x.com/dwight_temple_" aria-label="X (Dwight Temple)">X</a>
+        </span>
+
     </footer>
   </body>
 </html>
