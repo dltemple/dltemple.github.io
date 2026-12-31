@@ -25,11 +25,9 @@
 <section class="mileage">
   <a class="mileage-heading" href="/running/?year=all">
     <h2>Running</h2>
-    <span>All years →</span>
+    <span>All years <span aria-hidden="true">→</span></span>
   </a>
-  <p>
-    <strong>{{ miles | divided_by: 1000 }},{{ miles | slice: -3, 3 }} miles</strong> · {{ runs | divided_by: 1000 }},{{ runs | slice: -3, 3 }} runs
-  </p>
+  <p>{{ miles | divided_by: 1000 }},{{ miles | slice: -3, 3 }} miles · {{ runs | divided_by: 1000 }},{{ runs | slice: -3, 3 }} runs</p>
   <div class="mileage-bars" role="group" aria-label="Miles run by year">
     {% for year in years %}
       {% assign distance = distances[forloop.index0] %}
@@ -37,16 +35,16 @@
       <a
         href="/running/?year={{ year }}"
         style="--height: {{ distance | times: 100.0 | divided_by: peak | round: 2 }}%"
-        aria-label="{{ year }}, {{ annual }} miles"
+        aria-label="{{ year }}: {{ annual | round }} miles"
         title="{{ year }} · {{ annual }} miles"
       >
+        <span>{{ year }}</span>
         <span class="mileage-column"
           ><span>{{ annual | round }}</span><i></i
         ></span>
-        <span>{{ year }}</span>
       </a>
     {% endfor %}
   </div>
   <small>Whole miles by year · Through {{ log.through | date: '%b %-d, %Y' }}</small>
-  <a class="weather-question" href="/running/#run-weather">Do I run slower in the heat? <span>→</span></a>
+  <a class="weather-question" href="/running/#run-weather">Do I run slower in the heat? <span aria-hidden="true">→</span></a>
 </section>

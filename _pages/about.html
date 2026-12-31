@@ -5,82 +5,67 @@ preview:
   image: dwight-temple.png
   alt: Dwight Temple on the black sand beach in Vík, Iceland.
 permalink: /
-styles: [notebook, run-times]
+styles: [home]
+experiments:
+  - /orbit-lab/?maneuver=rendezvous
+  - /one-more-look/
+  - /thoughts/2023/interactive-double-pendulum/
+  - /kvae/
 ---
 
 <section class="intro">
   <h1>Dwight <i>Temple</i></h1>
   <div class="bio">
-    <p class="claim">I find something niche and obsess over it until I figure it out, like <a href="/milky-way-streak/">what flew through this photo</a>.</p>
-    <p>I’m a staff machine learning engineer at <a href="#ramp-work">Ramp</a>. I helped build the model that checks every Ramp card purchase for fraud. Before that, I worked at Apple and tracked satellites at ExoAnalytic.</p>
+    <p class="claim">
+      I find something niche and obsess over it until I figure it out<span class="compact"
+        >, like <a href="/milky-way-streak/">what flew through this photo</a></span
+      >.
+    </p>
+    <p>
+      I’m a staff machine learning engineer at <span class="compact">Ramp.</span>
+      <span class="expanded"
+        ><a href="#ramp-work">Ramp</a>. I helped build the model that checks every Ramp card purchase for fraud. Before that, I worked at Apple and
+        tracked satellites at ExoAnalytic.</span
+      >
+    </p>
     <div class="contact">
-      <a class="email" href="mailto:{{ site.email }}"><span aria-hidden="true">✉︎</span> Email me</a>
-      <a href="https://github.com/dltemple">GitHub <span aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a href="https://www.instagram.com/dtemp93/">Instagram <span aria-hidden="true">↗</span></a>
-      <a href="https://x.com/dwight_temple_" aria-label="Dwight Temple on X">X <span aria-hidden="true">↗</span></a>
+      <a href="mailto:{{ site.email }}">Email me</a>
+      <a href="https://github.com/dltemple">GitHub</a>
+      <a href="https://www.linkedin.com/in/dtemp93/">LinkedIn</a>
     </div>
   </div>
   {% include finding.html %}
-</section>
-<section>
-  <div class="section-title">
-    <h2 id="ramp-work">My work at Ramp</h2>
-    <a href="/blog/">All writing <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="ramp-lead">
-    <div>
-      <h3><a href="/transaction-transformer/">Why we rolled back our fraud model</a></h3>
-      <p>At the same number of flags, it caught 32% more fraud dollars. It also took too long to answer, so we pulled it, fixed it, and relaunched in less than a day.</p>
-      <b aria-hidden="true">See what went wrong&nbsp;→</b>
-    </div>
-    <div class="slip">{% include run-times.html %}</div>
-  </div>
-  <ul class="work-notes" role="list">
+  <section id="ramp-work">
+    <h2><a href="/transaction-transformer/">Why we rolled back our fraud model</a></h2>
+    <p>
+      <span class="expanded"
+        >We padded every request to 32 purchases, even for a single swipe. After the fix, median runtime fell from 145&nbsp;ms to 65&nbsp;ms.</span
+      >
+      <span class="compact">One swipe meant scoring 31 empty slots. We&nbsp;cut median runtime from 145 to 65&nbsp;ms.</span>
+    </p>
     {% for article in site.data.ramp %} {% unless article.study %}
-    <li>
-      <a href="{{ article.url }}">
-        <h3>{{ article.subject }} <span aria-hidden="true">↗</span></h3>
-        <p>{{ article.note }}</p>
-        <small>{{ article.date | date: '%b %Y' }}{% if article.coauthor %} · With {{ article.coauthor }}{% endif %}</small>
-      </a>
-    </li>
+    <div class="expanded work-link">
+      <a href="{{ article.url }}">{{ article.subject }} <span aria-hidden="true">↗</span></a>
+      {% if article.coauthor %}<small>With {{ article.coauthor }}</small>{% endif %}
+    </div>
     {% endunless %} {% endfor %}
-    <li>
-      <a href="https://www.anthropic.com/claude-fable-and-mythos-5-1">
-        <h3>Anthropic quoted me in the Claude Fable 5.1 launch <span aria-hidden="true">↗</span></h3>
-        <p>“For anything research, greenfield or long-horizon, I would absolutely use Claude Fable 5.1 as the orchestrator.”</p>
-        <small>Sep 2026</small>
-      </a>
-    </li>
-  </ul>
+  </section>
 </section>
 <div class="features">
   {% include mileage.html %}
-  <a class="globe" href="/orbit-lab/?maneuver=rendezvous">
-    <img src="/assets/img/orbit-lab.webp" width="900" height="600" loading="lazy" alt="" />
-    <div>
-      <h2>Tracking a satellite through a burn <span aria-hidden="true">→</span></h2>
-      <p>Use multiple ground sites to track maneuvers</p>
+  <section class="experiments">
+    <div class="section-title">
+      <h2>Experiments</h2>
+      <a href="/experiments/" aria-label="See all experiments">See all <span aria-hidden="true">→</span></a>
     </div>
-  </a>
+    {% for link in page.experiments %} {% assign path = link | split: '?' | first %} {% assign post = site.posts | where: 'url', path | first %}
+    <a href="{{ link }}">{{ post.short_title | default: post.title | escape }}</a>
+    {% endfor %}
+  </section>
 </div>
-<a class="honest" href="/about/">I’d love to say there’s something uniquely special about me in my about me, but I’m not a liar. <span>About me&nbsp;→</span></a>
 <section>
   <div class="section-title">
-    <h2>Everything else</h2>
-    <a href="/experiments/">All experiments <span aria-hidden="true">→</span></a>
-  </div>
-  <ul class="index" role="list">
-    {% for post in site.posts %} {% unless post.url == '/milky-way-streak/' or post.url == '/transaction-transformer/' or post.url == '/orbit-lab/' %}
-    <li><a href="{{ post.url }}">{{ post.short_title | default: post.title | escape }}</a> <small>{{ post.date | date: '%Y' }}</small></li>
-    {% endunless %} {% endfor %}
-    <li><a href="/publications/">Three papers on satellites and debris</a> <small>2017–2019</small></li>
-  </ul>
-</section>
-<section>
-  <div class="section-title">
-    <h2>Outside work</h2>
+    <h2>Photos</h2>
     <a href="/photos/">All photos <span aria-hidden="true">→</span></a>
   </div>
   <div class="contact-sheet">
