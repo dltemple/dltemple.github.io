@@ -134,37 +134,6 @@ html {
   }
 }
 
-.split {
-  padding: clamp(80px, 11vw, 130px) 0;
-}
-.evidence {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 7%;
-  align-items: center;
-  margin-top: 52px;
-}
-.evidence a {
-  text-decoration: none;
-}
-.quote > span {
-  color: var(--muted);
-  font-size: 1rem;
-}
-.slip > b {
-  font-weight: 400;
-  color: var(--accent);
-}
-.quote q {
-  display: block;
-  margin-top: 12px;
-  font: 400 clamp(1.7rem, 3.2vw, 2.5rem) / 1.15 var(--display);
-  letter-spacing: -0.01em;
-}
-.evidence a:hover :is(b, span) {
-  text-decoration: underline;
-}
-
 .records {
   text-align: center;
 }
@@ -255,6 +224,7 @@ html {
 .full h2 {
   max-width: 13ch;
 }
+.work p,
 .full p {
   margin: 18px 0 0;
   font-size: 1.2rem;
@@ -306,6 +276,7 @@ html {
   vector-effect: non-scaling-stroke;
 }
 
+.work,
 .papers {
   padding: clamp(80px, 11vw, 130px) 0;
 }
@@ -375,10 +346,6 @@ html {
 }
 
 @media (max-width: 760px) {
-  .evidence {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
   .opening {
     grid-template-columns: 1fr;
     gap: 26px;

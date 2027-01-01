@@ -2,8 +2,8 @@
 
     python3 _scripts/second-rocket.py [inputs/]
 
-Needs NumPy, SciPy and Pillow. The orbit never sees the photo. Writes assets/data/second-rocket.json for the page. With the inputs/
-folder from milky-way-streak.py, it also counts how often a public object would pass the same test by accident.
+Needs NumPy, SciPy, and Pillow. The fit uses only the sightings. Writes assets/data/second-rocket.json for the page.
+With the inputs/ folder from milky-way-streak.py, it also checks other orbits for alignments over 24 hours.
 """
 
 import json
@@ -20,9 +20,8 @@ import sgp4
 
 photo = import_module("milky-way-streak")
 STATIONS = {"4171": (52.8344, 6.3785, 0.010), "4172": (52.3713, 5.2580, -0.003)}
-BRIGHT, FAINT = (2099.5, 3415.8), (2148.3, 3500.0)  # the line's two ends in the photo, in pixels
+BRIGHT, FAINT = (2099.5, 3415.8), (2148.3, 3500.0)  # bright end and a point along the faint part, in pixels
 AIR = 0.76
-WATCHED = 444  # objects in the observers' list of orbits
 
 
 def read_sightings(path):
@@ -75,30 +74,36 @@ def fit_orbit(start, times, stations, seen):
     return orbit(best), np.linalg.norm(gaps(best).reshape(-1, 3), axis=1)
 
 
-def count_accidents(inputs, bright, faint, opened):
-    """In a day of tries, how many public objects come within a quarter degree of both ends, moving the right way?"""
+def check_alignments(inputs, bright, faint, opened):
+    """Count objects passing near the bright end with a path along the streak in the right direction."""
     orbits = photo.read_orbits(inputs)
     seconds = np.arange(-43200, 43201, 2)
     times = opened + seconds * photo.SECOND
-    here = np.array([photo.observer(photo.SUMMIT, time) for time in times])
-    found = 0
-    for orbit in orbits.values():
+    here = photo.observer(photo.SUMMIT, times)
+    modeled = 0
+    matches = {}
+    above = set()
+    for key, orbit in orbits.items():
         away = sgp4.position(orbit, times)
-        if away is None:
+        if away is None or not np.isfinite(away).all():
             continue
+        modeled += 1
         with np.errstate(invalid="ignore"):
             directions = (away - here) / np.linalg.norm(away - here, axis=1)[:, None]
             close = np.nonzero(np.nan_to_num(photo.apart(directions, bright), nan=180)[4:-4] < 0.25)[0] + 4
-        minutes = set()
         for k in close:
             side = np.cross(directions[k - 4], directions[k + 4])
             aligned = abs(90 - photo.apart(side / np.linalg.norm(side), faint)) < 0.25
             if aligned and (directions[k] - directions[k - 4]) @ (bright - faint) > 0:
-                minutes.add(seconds[k] // 60)
-        found += len(minutes)
-    chance = found / (len(orbits) * 86400 / 10)
-    print(f"accidents: {found} among {len(orbits)} public objects in 24 hours")
-    print(f"  so 1 in {1 / (chance * WATCHED):,.0f} for {WATCHED} objects, each given 5 s either side of the shutter closing")
+                offset = abs(seconds[k] - photo.EXPOSURE)
+                matches[key] = min(offset, matches.get(key, offset))
+                zenith = photo.unit(photo.sidereal(times[k]) + photo.SUMMIT[1], photo.SUMMIT[0])
+                if directions[k] @ zenith > 0:
+                    above.add(key)
+    print(f"{len(matches)} of {modeled} public objects aligned in 24 hours ({len(orbits) - modeled} skipped)")
+    print(f"  {len(above)} aligned above the horizon")
+    if matches:
+        print(f"  nearest sampled alignment: {min(matches.values())} s from estimated shutter close")
 
 
 def main():
@@ -122,15 +127,16 @@ def main():
         height = np.degrees(np.arcsin(directions[shutter] @ zenith))
         nights = len(set(np.floor(times[chosen] - 0.2)))
         print(f"{name}: {chosen.sum()} sightings on {nights} nights, typically {np.median(off):.3f} degrees from the orbit")
-        print(f"  passes {photo.apart(directions[k], bright):.2f} degrees from the bright end, {seconds[k]:.1f} s after the shutter opened")
+        print(f"  {photo.apart(directions[shutter[-1]], bright):.3f} degrees from the bright end at estimated shutter close")
+        print(f"  closest: {photo.apart(directions[k], bright):.3f} degrees, {seconds[k] - photo.EXPOSURE:+.1f} s from shutter close")
         up = np.linalg.norm(sgp4.position(orbit, np.array([opened]))[0]) - 6371
-        print(f"  the faint end is {beside:.2f} degrees off its path")
+        print(f"  the faint point is {beside:.3f} degrees off the line of travel")
         print(f"  {distance[shutter[10]]:.0f} km away, {up:.0f} km above the ground, {height[10]:.1f} degrees above the horizon")
         out[name] = {"sightings": int(chosen.sum()), "nights": nights, "path": np.round(spots, 1).tolist(), "second": round(seconds[k], 1)}
         out[name] |= {"km": np.round(distance[shutter]).astype(int).tolist(), "height": np.round(height, 2).tolist()}
     (root / "second-rocket.json").write_text(json.dumps(out, separators=(",", ":")) + "\n")
     if len(sys.argv) > 1:
-        count_accidents(Path(sys.argv[1]), bright, faint, opened)
+        check_alignments(Path(sys.argv[1]), bright, faint, opened)
 
 
 if __name__ == "__main__":

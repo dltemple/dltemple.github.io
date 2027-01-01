@@ -1,13 +1,12 @@
 ---
 layout: default
 title: What flew through my photo?
-share_title: What flew through my photo? Two dead rockets
-description: Two dead rockets cross my 20-second photo of the Milky Way. The stars in the same picture helped me work out which ones.
+description: I traced one streak in my Milky Way photo to a Zenit-2 rocket stage. Sightings by Cees Bassa and Leo Barhorst point to an Atlas V stage for the second.
 permalink: /milky-way-streak/
 preview:
   image: milky-way-streak.jpg
-  alt: Two rocket stages, launched in 1992 and 2012, marked in a photo of the Milky Way taken in Hawaii.
-last_modified_at: 2026-12-19
+  alt: Two streaks marked in a photo of the Milky Way over Hawaii. A circle magnifies the fainter one.
+last_modified_at: 2027-01-01
 feed:
   excerpt_only: true
 styles: [milky-way-streak]
@@ -21,21 +20,21 @@ styles: [milky-way-streak]
     <time datetime="{{ page.last_modified_at | date: '%F' }}">Updated {{ page.last_modified_at | date: '%b %-d, %Y' }}</time>
   </div>
   <h1>{{ page.title }}</h1>
-  <p>I took this picture of the Milky Way in Hawaii in September 2019. There’s a thin line near the top left, and a much fainter one near the horizon. Both of them are dead rockets. The first was launched in 1992. The second was launched in 2012 for the National Reconnaissance Office, and its orbit wasn’t public. We used the stars to figure out exactly what each one was.</p>
+  <p>I took this picture of the Milky Way in Hawaii in September 2019. The stars helped me trace the line near the top left to a Zenit‑2 rocket stage from 1992. For the much fainter line near the horizon, I used 49 sightings by Cees Bassa and Leo Barhorst. I think I caught an Atlas V stage, too.</p>
   <div class="sky streak-photo">
     {% include photo.liquid id="astro1" eager=true sizes="(max-width: 760px) 160vw, 1000px" alt="The Milky Way standing over a dark horizon. A thin,
-    straight line crosses the stars near the top left." %}
+    straight line crosses the stars near the top left. A fainter line is circled near the horizon." %}
     <svg viewBox="0 0 6000 4000" aria-hidden="true">
       <path d="M1690 290 1650 273 1449 752 1489 769" />
       <circle cx="2126" cy="3462" r="130" />
     </svg>
   </div>
-  <small class="streak-caption">The bracket marks the first line, and the circle marks the second. Nikon D5200, 14 mm lens at f/2.8, ISO 3200, 20 seconds.</small>
+  <small class="streak-caption">The bracket marks <a href="#zenit-2">the bright streak</a>, and the circle marks <a href="#atlas-v">the faint streak</a>. Nikon D5200, 14 mm lens at f/2.8, ISO 3200, 20 seconds.</small>
   <noscript><p>Turn on JavaScript to try each step yourself. The text has all of the results.</p></noscript>
   <p id="streak-failure" hidden>The measurements couldn’t load, so the interactive steps are missing. The text has all of the results.</p>
 
   <h2>The line itself</h2>
-  <p>I warped the frame and then calculated brightness along its trajectory.</p>
+  <p>I straightened the bright streak and measured the light along it. To put seconds on the chart, I assumed the object moved at a steady speed for the full 20 seconds.</p>
   <section class="experiment night" aria-label="Brightness along the line" hidden>
     <img
       id="line-strip"
@@ -48,18 +47,18 @@ styles: [milky-way-streak]
     <canvas
       id="line-chart"
       role="img"
-      aria-label="Brightness along the line. It stays close to its usual level for all 20 seconds, then drops to zero at both ends."
+      aria-label="Brightness along the line. It stays nearly constant across the middle and falls off sharply at both ends."
     ></canvas>
     <div class="night-panel">
       <div class="night-setting">
-        <label for="line-second">Seconds into the exposure</label>
+        <label for="line-second">Estimated time into the exposure</label>
         <output for="line-second">10.0 s</output>
       </div>
       <input type="range" id="line-second" min="0" max="20" step="0.2" value="10" />
       <p class="night-readout" aria-live="polite"><b>100%</b> of its usual brightness.</p>
     </div>
   </section>
-  <p>A meteor flares and fades in a second or two while a plane’s flashing lights would leave a row of dots. This line starts sharply, stays about the same brightness, and stops sharply. The object was already moving when the shutter opened and was still moving when it closed. A satellite reflecting sunlight would look exactly like that.</p>
+  <p>I don’t see a meteor’s flare or a row of dots from a plane’s flashing lights. The streak starts and stops sharply, and it’s about as bright all the way across. That made me wonder if a satellite was reflecting sunlight the whole time the shutter was open.</p>
 
   <h2>Matching the stars</h2>
   <p>To find a satellite, I need to know its direction, and the stars tell us that (astrology??). You can drag the star map until Scorpius and Sagittarius match the photo.</p>
@@ -81,7 +80,7 @@ styles: [milky-way-streak]
   <p>I added fainter stars and corrected for lens distortion. In all, 553 stars from the catalog landed on a star, typically within 0.7 of a pixel. That let me turn any pixel into a direction.</p>
 
   <h2>Finding the day</h2>
-  <p>Two of the bright dots aren’t in the star catalog because they’re Jupiter and Saturn. Stars keep the same spacing from month to month while planets move among them. Change the date to see where the two planets would’ve been.</p>
+  <p>Two of the bright dots are Jupiter and Saturn. Change the date and watch them move among the stars. The chart shows whichever planet is farther from its dot that evening.</p>
   <section class="experiment night" id="day" aria-label="Find the date from the planets" hidden>
     <div class="sky" id="planet-sky">
       {% include photo.liquid id="astro1" sizes="(max-width: 760px) 182vw, 1820px" alt="" %}
@@ -93,17 +92,14 @@ styles: [milky-way-streak]
         <canvas
           id="planet-chart"
           role="img"
-          aria-label="Distance between the planets and the two dots from June through December 2019. It drops to almost zero in late September."
+          aria-label="The larger of the two planet errors, in degrees, from June through December 2019. It’s smallest on September 22."
         ></canvas>
         <div class="scrub"><input type="range" id="planet-day" aria-label="Evening in 2019" min="1" max="213" value="45" /></div>
       </div>
       <p class="night-readout" aria-live="polite"><strong>July 15, 2019.</strong> Jupiter misses its dot by <b class="bad">1.63°</b> and Saturn by <b class="bad">2.85°</b>.</p>
     </div>
   </section>
-  <p>
-    From June through December 2019, both planets land on their dots on one evening, September 22. One day earlier or later, Jupiter is already off by
-    about 0.1°.
-  </p>
+  <p>From June through December 2019, September 22 is the only evening both come within 0.05° of their dots. One day either side, Jupiter misses by about 0.12°.</p>
 
   <h2>Finding the time and latitude</h2>
   <p>
@@ -146,15 +142,15 @@ styles: [milky-way-streak]
       </div>
     </div>
   </section>
-  <p>Air bends the light from stars, so a star near the horizon looks higher than it is. The lower the star, the more it’s lifted. Each dot in the chart is a star from the picture. With the wrong time or latitude, the dots miss the curve for real air. At 7:38 PM and 20.5° north, they follow it.</p>
-  <p>That’s from the south end of Maui. The air lifted the stars about three quarters as much as it would at sea level. Thinner air bends light less, so I must’ve been somewhere high up (I was at about 10k feet above sea level!).</p>
+  <p>Air bends starlight. The closer a star is to the horizon, the farther up it appears. At 20.5° north, near the south end of Maui, the dots follow the curve for thin air. The lift is about three quarters of what I’d expect at sea level.</p>
+  <p>The stars can’t tell me the clock time unless I pick a longitude. At the longitude of Haleakalā’s summit, I get 7:38 PM.</p>
 
   <h2>Finding the satellite</h2>
-  <p>Now I had a direction, a latitude, and a time. The stars can’t tell me how far east or west I was, so I used the summit of Haleakalā and checked it afterward. CelesTrak publishes satellite orbits, and the Internet Archive had saved copies from that month. I figured out where 3,439 objects would’ve been in my photo.</p>
+  <p>I tried the summit first. The Internet Archive had saved several of CelesTrak’s orbit lists that month. I could track 2,731 of the 3,439 objects on them. Move the shutter time to see where they’d have been. The count includes tracks just outside the photo.</p>
   <section class="experiment night" id="overhead" aria-label="Find the satellite" hidden>
     <div class="sky" id="overhead-sky">
       {% include photo.liquid id="astro1" sizes="(max-width: 760px) 130vw, 1000px" alt="" %}
-      <canvas role="img" aria-label="Where each object would have crossed the photo in 20 seconds. The line from the photo is in gold."></canvas>
+      <canvas role="img" aria-label="Predicted tracks during the exposure. A bracket marks the bright streak. Some tracks fall outside the frame."></canvas>
     </div>
     <div class="night-panel">
       <div class="night-key">
@@ -169,18 +165,15 @@ styles: [milky-way-streak]
         ></canvas>
         <div class="scrub"><input type="range" id="overhead-time" aria-label="Time the shutter opened" min="0" max="3030" /></div>
       </div>
-      <p class="night-readout" aria-live="polite"><strong>8:16:38 PM.</strong> 16 objects in view. The closest, COSMOS 2251 DEB (36543), misses the line by <b class="bad">11°</b>.</p>
+      <p class="night-readout" aria-live="polite"><strong>8:16:38 PM.</strong> 16 tracks near the frame. The closest, COSMOS 2251 DEB (36543), misses the line by <b class="bad">11°</b>.</p>
       <div class="night-buttons">
         <button type="button" id="overhead-camera">Camera’s clock</button>
         <button type="button" class="night-go" id="overhead-match">Closest match</button>
       </div>
     </div>
   </section>
-  <p>Within three minutes of my camera’s time, nothing comes closer than 6.8°. Within three minutes of the time from the stars, one object matches both ends of the line within 0.05°. In the whole 50 minutes on the chart, the next closest misses by 1.1°. I think we found a match!</p>
-  <p>
-    It’s listed as <b>SL-16 R/B, number 22220</b>. The match is tight enough to set my clock. The shutter opened at 7:38:47 PM. The
-    stars on their own had put it 14 seconds earlier, and they’re only good to about 12 seconds. The camera was almost 38 minutes fast.
-  </p>
+  <p>Within three minutes of my camera’s time, the best match misses by 6.8°. Within three minutes of the time I got from the stars, one object comes within 0.05° of each end of the line. Across the full chart, the next closest object misses by 1.1°.</p>
+  <p>It’s listed as <b>SL-16 R/B, number 22220</b>. From the summit, its best match puts the shutter opening at 7:38:47 PM, 14 seconds later than the stars did. My camera was almost 38 minutes fast.</p>
 
   <h2>Trying other places</h2>
   <p>
@@ -210,14 +203,14 @@ styles: [milky-way-streak]
       </div>
     </div>
   </section>
-  <p>Only a thin strip puts the object on the line. It crosses the latitude from the stars just off the south coast of Maui, about ten miles from the summit of Haleakalā. Haleakalā is the one place on the strip that fits.</p>
+  <p>The strip crosses the latitude from the stars just off the south coast of Maui, about ten miles from the summit of Haleakalā. Of the five places on the map, the summit fits best.</p>
 
   <h2>Looking for mistakes</h2>
-  <p>Since orbital elements lose accuracy over time, I repeated the match with two different sets, one from 6 days before the photo and one from 3 days after. Both sets place the object on the line at the same second, with errors of 0.06° and 0.04°, respectively.</p>
-  <p>It is also possible for something to line up by chance. To check for this, I performed the same search one, two, and three hours before and after the photo, and the closest that anything came was 0.57°.</p>
-  <p>Additionally, a satellite is only visible if it is illuminated by the sun. The sun was 19° below my horizon, but the object was 843 km up and still in sunlight.</p>
+  <p>I had two estimates of this orbit. One was for six days before I took the photo, the other for three days after. Both put the shutter opening at about 7:38:47 PM. The older one missed by 0.06°, the newer one by 0.04°.</p>
+  <p>I shifted the search one, two, and three hours either side of the time I got from the stars. The best match in those six searches missed by 0.57°.</p>
+  <p>The sun was 19° below my horizon, but the object was 843 km up and still in sunlight.</p>
 
-  <h2>What it is</h2>
+  <h2 id="zenit-2">The Zenit‑2 stage</h2>
   <p>Object 22220 is the second stage of a Zenit‑2 rocket that has been in orbit since 1992. It is dead debris at this point, so nobody can steer it. In 2021, researchers ranked the 50 most concerning derelict objects in low Earth orbit, and this one came in at number two.</p>
   <dl class="facts">
     <div>
@@ -239,13 +232,13 @@ styles: [milky-way-streak]
   </dl>
   <p>As luck would have it, a <a href="https://amostech.com/">conference on tracking things in space</a> had wrapped up on Maui just two days before I took the photo, and my <a href="/publications/#amos-2019">paper on spotting debris in telescope images</a> was part of it!</p>
 
-  <h2>The second line</h2>
-  <p>There is also a second line near the horizon. It is much fainter than the first, and none of the 3,439 objects that I checked fit it. When I first wrote this page, I guessed that it might be uncataloged on purpose. That was close. The object is in the catalog, but its orbit wasn’t public.</p>
-  <p>The United States doesn’t publish the orbits of some of its military launches, so independent observers measure them instead. In 2019, Cees Bassa and Leo Barhorst were doing this from the Netherlands and posting their measurements to a mailing list. I took their 49 sightings of one rocket stage, from nine nights between August 30 and October 31, and fit an orbit to them. The photo is not part of the fit.</p>
+  <h2 id="atlas-v">The faint streak</h2>
+  <p>The likely match is object 38770, the upper stage of the Atlas V that launched NROL-36 for the National Reconnaissance Office in 2012. It wasn’t on any of the September 2019 CelesTrak lists I checked.</p>
+  <p>In 2019, Cees Bassa and Leo Barhorst tracked that stage from the Netherlands and posted their measurements to <a href="https://satobs.org/seesat/">SeeSat-L</a>. I fit an orbit to their 49 sightings from nine nights between August 30 and October 31. I didn’t use my photo in the fit.</p>
   <section class="experiment night" aria-label="Compare the second line with an orbit from other people’s sightings" hidden>
     <div class="sky" id="second-sky">
       <img src="/assets/img/milky-way-second.webp" width="990" height="750" alt="" loading="lazy" />
-      <canvas role="img" aria-label="A short, faint line among a few stars. Dots mark where the orbit puts the rocket at each second. They run along the line."></canvas>
+      <canvas role="img" aria-label="The faint streak with one dot per second along the predicted path of the Atlas V stage."></canvas>
     </div>
     <div class="night-panel">
       <div class="night-key"><span style="--key: var(--mint)">Where the orbit puts it, one dot per second</span></div>
@@ -260,9 +253,10 @@ styles: [milky-way-streak]
       </div>
     </div>
   </section>
-  <p>That orbit passes within 0.02° of both ends of the line. The rocket was about 2 seconds ahead of it. If I only use the 14 sightings from before the photo, the orbit misses by a quarter of a degree, which is half the width of the Moon.</p>
-  <p>To see how often this would happen by accident, I ran the same test on the 3,439 public objects for a full day. There are 444 objects on the list that these observers keep, and one of them would pass this close to the line at the right moment about once in 4,000 tries.</p>
-  <p>The object is number 38770, the upper stage of the Atlas V that launched NROL-36 for the National Reconnaissance Office. It was 670 km up and only 6° above my horizon. The line is about three times brighter at one end. There is more air to look through near the horizon, but that only explains some of it, so the stage may have been tumbling.</p>
+  <p>I used the Zenit‑2 pass to estimate when the shutter closed. At that instant, the Atlas V orbit puts the stage 0.20° from the bright end of the streak. It comes within 0.007° of that spot 2.1 seconds later. The start is too faint to pin down, so I drew a line back along the predicted direction of travel. A point on the faint part of the streak is 0.023° from that line.</p>
+  <p>With just the 14 sightings from before the photo, the closest pass misses the bright end by 0.24°, about half the width of the Moon.</p>
+  <p>I checked the 2,731 orbits from CelesTrak every two seconds for a day. Sixteen objects lined up with the streak to within a quarter of a degree. All 16 were below my horizon when they lined up.</p>
+  <p>The orbit puts the stage 670 km up and only 6° above my horizon. The streak is brighter at one end. I wonder if the stage was tumbling.</p>
   <dl class="facts">
     <div>
       <dt>Launched</dt>
@@ -273,7 +267,7 @@ styles: [milky-way-streak]
       <dd>2,340 km</dd>
     </div>
     <div>
-      <dt>First public orbit I found</dt>
+      <dt>First orbit I found on SatChecker</dt>
       <dd>May 7, 2024</dd>
     </div>
     <div>
@@ -281,12 +275,12 @@ styles: [milky-way-streak]
       <dd>March 28, 2026</dd>
     </div>
   </dl>
-  <p>The second rocket fell back into the atmosphere in March 2026. The first one is still up there.</p>
+  <p>The Atlas V stage fell back into the atmosphere in March 2026. The Zenit‑2 stage is still up there.</p>
 
   <h2>Check it yourself</h2>
-  <p>From the site repository, run this to repeat the search from my saved measurements.</p>
+  <p>Run this from the site repository to repeat the bright streak comparison with the 226 tracks I saved near the frame.</p>
   <pre><code>node _scripts/milky-way-streak.mjs</code></pre>
-  <p>This one fits the second rocket’s orbit again from the 49 sightings.</p>
+  <p>This one fits the Atlas V orbit from the sightings. To repeat the daylong check, pass the folder of archived CelesTrak lists as an argument.</p>
   <pre><code>python3 _scripts/second-rocket.py</code></pre>
   <p>
     <a id="streak-data" href="/assets/data/milky-way-streak.json" download>Download the measurements (JSON)</a> ·
@@ -300,9 +294,10 @@ styles: [milky-way-streak]
     <summary>How I measured and matched everything</summary>
     <p>The first step is to detect the stars in the full-resolution photo (6,000 × 4,000 pixels) and compare the angles between pairs of bright stars to the angles in the catalog. This results in an initial estimate of where the camera was pointed without needing to know the location or the time. From there, I solve for the direction, focal length, lens distortion, and offset of the camera. The lens model has two terms for radial distortion and two for a lens that is slightly off center. The first version of this page left out the last two, which put the stars’ time a full minute off. The 0.7 pixel error is the root mean square over both axes.</p>
     <p>To solve for the time and latitude, I repeat the camera fit and also solve for the point directly overhead (the zenith) and the strength of the atmospheric refraction. The result is a latitude of 20.54° north with a standard error of 0.09°, and a refraction of 76% of the sea-level value. The time has a standard error of 12 seconds. The solution converges to the same place even when it is initialized as far away as the equator or 35° north, or up to an hour too early. The curves in the chart are from Saemundsson’s refraction formula, and the 10,000-foot curve is set to 73% based on the standard atmosphere. One caveat is that the stars only provide the local time, so converting it to a clock time requires assuming the longitude of Maui.</p>
-    <p>The position of each object is propagated using SGP4, which is the model that these orbital elements are intended for. My implementation agrees with the published test cases to about 10 cm. The 3,439 objects consist of the active satellites, the brightest objects, and the debris from a satellite that was destroyed in a 2009 collision, as listed by CelesTrak in September 2019. Keep in mind that many old rocket stages and other pieces of debris are not included in those lists. The error for each object is the root mean square of its distance from the two ends of the line.</p>
-    <p>For the second rocket, I solve for six orbital elements and drag. The sightings land about 0.07° from the orbit they produce. The line starts too faint to measure, so I compare the orbit with its bright end, where the shutter closed, and with its direction. An accidental match means that an object comes within 0.25° of both ends, moves the right way, and does it within 5 seconds of the shutter closing.</p>
-    <p>For the map, each location uses the timing that fits it best (within six minutes). Haleakalā and Mauna Kea are at their true elevations, and everywhere else is at sea level.</p>
+    <p>I found 3,439 distinct objects in CelesTrak’s <code>active</code>, <code>visual</code>, <code>resource</code>, and <code>cosmos-2251-debris</code> lists. My version of SGP4 skips the 708 that take 225 minutes or longer to go around Earth. It agrees with the published test cases I tried to within about 10 cm.</p>
+    <p>For the bright streak, I tried both directions of travel and took the root mean square of the errors at the two ends. For the slider, I saved positions every ten seconds, including a margin of 300 pixels around the photo. I interpolate between those positions. If a track misses by less than 1°, I try shifting the opening time by up to half a second either way, in tenths of a second. I use the closest match both to draw the track and to plot its error.</p>
+    <p>For the Atlas V stage, I fit six orbital elements and drag. The median error across the 49 sightings was 0.07°. I checked the CelesTrak orbits for 12 hours either side of the estimated shutter opening. I counted an object once if it came within 0.25° of the bright end from the faint side and its line of travel came within 0.25° of the faint point. I could miss a pass between samples or an object missing from the lists.</p>
+    <p>Each spot on the map gets the timing that fits it best. The shading assumes an elevation of 3 km. The two summit buttons use their actual elevations. The other buttons and any spot you tap use sea level.</p>
   </details>
   <details>
     <summary>Data and credits</summary>

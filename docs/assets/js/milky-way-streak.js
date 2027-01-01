@@ -313,6 +313,7 @@ function showStarMap(data) {
 function showPlanets(data) {
   const input = get("planet-day");
   const days = data.planets.jupiter.path.map((_, day) => astro.planetsOn(data, day));
+  input.max = days.length - 1;
   const worst = days.map((planets) => Math.max(...planets.map((planet) => planet.miss)));
   const dateOf = (day) => new Date(Date.parse(data.planets.from) + (day - 1) * 86400000);
   const format = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
@@ -335,8 +336,11 @@ function showPlanets(data) {
   });
   const paintChart = surface(get("planet-chart"), (ctx, width, height) => {
     const plot = axes(ctx, width, height, {
-      x: { range: [1, 213], ticks: MONTHS.map((month, i) => [(Date.UTC(2019, 5 + i, 15) - Date.parse(data.planets.from)) / 86400000 + 1, month]) },
-      y: { range: [0, 16], ticks: [0, 5, 10, 15].map((n) => [n, n + "°"]) },
+      x: {
+        range: [1, days.length - 1],
+        ticks: MONTHS.map((month, i) => [(Date.UTC(2019, 5 + i, 15) - Date.parse(data.planets.from)) / 86400000 + 1, month]),
+      },
+      y: { range: [0, 20], ticks: [0, 5, 10, 15, 20].map((n) => [n, n + "°"]) },
     });
     stroke(
       ctx,
@@ -464,6 +468,7 @@ function showAir(data) {
 async function showTraffic(data) {
   const input = get("overhead-time");
   const traffic = astro.readTraffic(data);
+  input.max = traffic.length;
   const nearest = (second) => traffic.during(second).reduce((best, object) => (object.miss < best.miss ? object : best), { miss: 180 });
   const misses = [];
   for (let second = 0; second <= traffic.length; second++) {
@@ -532,7 +537,7 @@ async function showTraffic(data) {
     objects = traffic.during(second);
     best = objects.reduce((low, object) => (object.miss < low.miss ? object : low));
     input.setAttribute("aria-valuetext", hour);
-    readout("overhead-time").innerHTML = `<strong>${hour}.</strong> ${objects.length} objects in view. The closest, ${best.name} (${
+    readout("overhead-time").innerHTML = `<strong>${hour}.</strong> ${objects.length} tracks near the frame. The closest, ${best.name} (${
       best.id
     }), misses the line by <b class="${best.miss < 0.1 ? "" : "bad"}">${degrees(best.miss)}</b>.`;
     paintSky();

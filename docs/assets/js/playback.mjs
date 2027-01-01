@@ -1,4 +1,4 @@
-// `pace` is milliseconds per frame, or a function that returns it. `draw` runs at each new frame. `glide` runs on every screen refresh with the share of the trip that's done.
+// `pace` is milliseconds per frame. `glide` interpolates between consecutive frames.
 export function createPlayback(button, pace, draw, glide) {
   let request = null;
   let previous;
@@ -22,9 +22,9 @@ export function createPlayback(button, pace, draw, glide) {
       const index = Math.floor(exact);
       if (index !== previous) draw(index);
       previous = index;
-      glide?.((exact - start) / (end - start), start, end);
-      if (index === end) pause();
-      else request = requestAnimationFrame(tick);
+      if (index === end) return pause();
+      glide?.(exact - index, index, index + 1);
+      request = requestAnimationFrame(tick);
     }
     request = requestAnimationFrame(tick);
   }

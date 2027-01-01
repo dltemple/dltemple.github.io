@@ -192,34 +192,37 @@ export function readTraffic(data) {
   const { step, objects } = data.traffic;
   const ends = data.streak.ends.map((end) => unproject(data.camera, end));
   const tracks = objects.map(([name, id, first, path]) => {
-    const spots = [];
-    for (let i = 0; i < path.length; i += 2) spots.push([path[i], path[i + 1]]);
+    const sky = [];
+    for (let i = 0; i < path.length; i += 2) sky.push(unproject(data.camera, [path[i], path[i + 1]]));
     const start = first * step;
-    return { name, id, start, end: start + (spots.length - 1) * step, spots, sky: spots.map((spot) => unproject(data.camera, spot)) };
+    return { name, id, start, last: start + (sky.length - 1) * step - EXPOSURE, sky };
   });
-  const at = (track, list, seconds) => {
+  function direction(track, seconds) {
     const k = (seconds - track.start) / step;
-    const i = Math.floor(k);
-    return i < 0 || i + 1 >= list.length ? null : mix(list[i], list[i + 1], k - i);
-  };
-  // Where each object would have been drawn if the shutter opened this many seconds into the hour.
+    const i = Math.min(Math.floor(k), track.sky.length - 2);
+    return normalize(mix(track.sky[i], track.sky[i + 1], k - i));
+  }
+  function match(track, time) {
+    const from = direction(track, time);
+    const to = direction(track, time + EXPOSURE);
+    return { from, to, miss: missBy(from, to, ends) };
+  }
   function during(seconds) {
     return tracks.flatMap((track) => {
-      if (seconds < track.start || seconds + EXPOSURE >= track.end) return [];
-      const from = at(track, track.spots, seconds);
-      const to = at(track, track.spots, seconds + EXPOSURE);
-      if (!from || !to) return [];
-      const missAt = (time) => {
-        const first = at(track, track.sky, time);
-        const last = at(track, track.sky, time + EXPOSURE);
-        return first && last ? missBy(normalize(first), normalize(last), ends) : 180;
-      };
-      let miss = missAt(seconds);
-      if (miss < 1) for (let shift = -0.5; shift <= 0.5; shift += 0.1) miss = Math.min(miss, missAt(seconds + shift));
-      return [{ name: track.name, id: track.id, from, to, miss }];
+      if (seconds < track.start || seconds > track.last) return [];
+      let best = match(track, seconds);
+      if (best.miss < 1) {
+        for (let tenth = -5; tenth <= 5; tenth++) {
+          const time = seconds + tenth / 10;
+          if (time < track.start || time > track.last) continue;
+          const candidate = match(track, time);
+          if (candidate.miss < best.miss) best = candidate;
+        }
+      }
+      return [{ name: track.name, id: track.id, from: project(data.camera, best.from), to: project(data.camera, best.to), miss: best.miss }];
     });
   }
-  return { during, length: 3030, from: data.traffic.from };
+  return { during, length: Math.max(...tracks.map((track) => track.last)), from: data.traffic.from };
 }
 
 // The stage's best match to the line from any spot on Earth, giving each spot its best timing within six minutes.

@@ -23,7 +23,7 @@ const playback = createPlayback(
   show,
   (share, start, end) => {
     const [from, to] = [flight.frames[start].t, flight.frames[end].t];
-    view.draw(flight, slider.valueAsNumber, from + share * (to - from));
+    if (to > from) view.draw(flight, start, from + share * (to - from));
   }
 );
 const chart = get("orbit-errors");
@@ -31,8 +31,6 @@ const errors = get("orbit-error").querySelectorAll("b");
 const events = get("orbit-events");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const riding = () => angle.value === "ride";
-// Open just before the reading that follows the gap. Up close, open on the first burn.
-const opening = () => (riding() ? firstBurn : previewEnd);
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const km = (n) => number.format(n >= 100 ? Math.round(n) : n) + " km";
 const list = new Intl.ListFormat("en-US");
@@ -54,8 +52,6 @@ const flights = {
 let flight;
 let earlier;
 let frame;
-let previewEnd;
-let firstBurn;
 let chartWidth;
 let chartHeight;
 
@@ -188,6 +184,8 @@ function saveLink() {
 
 // Pass what changed to compare the new flight with the one before it.
 function update(change) {
+  playback.pause();
+  if (!change) frame = null;
   const preset = maneuver.value;
   if (angle.value === "oblique" && !frame) view.setView(angle.value, preset);
   earlier = change ? flight : null;
@@ -222,39 +220,33 @@ function update(change) {
   // Give the prediction and correction separate stops at the same instant.
   flight.frames = flight.frames.flatMap((f) => (f.observation ? [{ ...f, before: true, estimate: f.prior, error: f.priorError }, f] : [f]));
   slider.max = flight.frames.length - 1;
-  previewEnd = readings.length ? flight.frames.indexOf(readings[0]) - 1 : flight.frames.length - 1;
-  firstBurn = flight.frames.findIndex((f) => f.t === (flight.events[0]?.t ?? 1800) + 120);
+  const beforeReading = readings.length ? flight.frames.indexOf(readings[0]) - 1 : flight.frames.length - 1;
   const landmarks = flight.events.map((event) => [event.name, flight.frames.findIndex((f) => f.t === event.t), event.label]);
-  if (readings.length) landmarks.push(["Before", previewEnd, "Before the reading"], ["After", previewEnd + 1, "After the reading"]);
+  if (readings.length) landmarks.push(["Before", beforeReading, "Before the reading"], ["After", beforeReading + 1, "After the reading"]);
   events.replaceChildren();
   for (const mark of landmarks.sort((a, b) => a[1] - b[1])) landmark(...mark);
 
   const position = frame && flight.frames.findIndex((f) => f.t === frame.t && (!f.observation || !!f.before === !!frame.before));
-  jump(position ?? opening());
+  const opening = riding() ? flight.frames.findIndex((f) => f.t === (flight.events[0]?.t ?? 1800) + 120) : beforeReading;
+  show(position ?? opening);
 }
 
 const preset = query.get("maneuver");
 if (Object.hasOwn(flights, preset)) maneuver.value = preset;
 
-if (query.get("view") === "ride" && angle.querySelector("[value=ride]")) {
-  angle.value = "ride";
-  view.setView("ride");
-}
+angle.value = query.get("view") === "ride" && angle.querySelector("[value=ride]") ? "ride" : "oblique";
+if (riding()) view.setView("ride");
 
 maneuver.onchange = () => {
-  frame = null;
   update();
   saveLink();
 };
 mainSensor.onchange = () => update("Changing the main sensor");
 get("orbit-noise").onchange = () => update("Changing the noise");
 angle.onchange = () => {
-  const untouched = slider.valueAsNumber === previewEnd;
+  playback.pause();
   view.setView(angle.value, maneuver.value);
   saveLink();
-  if (!riding() || !untouched) return;
-  jump(opening());
-  if (!reducedMotion.matches) playback.toggle(opening() - 30, opening());
 };
 for (const [id, factor] of [
   ["orbit-closer", 1.35],
@@ -271,7 +263,6 @@ globe.onkeydown = (event) => {
 };
 slider.oninput = () => jump(slider.valueAsNumber);
 play.onclick = () => {
-  preview = false;
   const end = flight.frames.length - 1;
   playback.toggle(slider.valueAsNumber === end ? 0 : slider.valueAsNumber, end);
 };
@@ -280,6 +271,19 @@ chart.onclick = (event) => {
   const index = flight.frames.findIndex((f) => f.t >= time);
   jump(index < 0 ? flight.frames.length - 1 : index);
 };
+
+const stacked = matchMedia("(max-width: 850px)");
+function orderControls() {
+  const stage = globe.closest(".orbit-stage");
+  const ground = get("orbit-stations").closest(".orbit-ground");
+  const sensors = mainSensor.closest(".orbit-sensors");
+  const active = document.activeElement;
+  if (stacked.matches) stage.after(ground, sensors);
+  else stage.before(sensors, ground);
+  if (active !== document.activeElement) active.focus();
+}
+if (stacked.matches) orderControls();
+stacked.addEventListener("change", orderControls);
 
 get("orbit-console").hidden = false;
 showStations();
@@ -294,17 +298,9 @@ new ResizeObserver(() => {
   drawChart();
 }).observe(chart);
 
-let preview = !reducedMotion.matches;
 new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) playback.pause();
-  else if (preview && !document.hidden) {
-    preview = false;
-    if (slider.valueAsNumber === opening()) playback.toggle(Math.max(0, opening() - (riding() ? 30 : 90)), opening());
-  }
 }).observe(get("orbit-console"));
 reducedMotion.addEventListener("change", () => {
-  if (reducedMotion.matches) {
-    preview = false;
-    playback.pause();
-  }
+  if (reducedMotion.matches) playback.pause();
 });
