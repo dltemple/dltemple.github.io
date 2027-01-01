@@ -1,6 +1,6 @@
 import { STATIONS, simulate } from "./maneuvers.mjs";
 import { createOrbitView } from "./orbit-view.mjs";
-import { createPlayback } from "./playback.mjs";
+import { createPlayback } from "./playback.mjs?v=2";
 
 const get = (id) => document.getElementById(id);
 const maneuver = get("maneuver");

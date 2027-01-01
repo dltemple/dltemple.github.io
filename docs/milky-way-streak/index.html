@@ -81,7 +81,7 @@
       </nav>
     </header>
     <main id="main">
-      <script type="module" src="/assets/js/milky-way-streak.js"></script>
+      <script type="module" src="/assets/js/milky-way-streak.js?v=2"></script>
 <article class="interactive">
   <div class="post-meta">
     <a href="/experiments/#tracking">← Experiments</a>
@@ -254,8 +254,9 @@
   <p>Air bends starlight. The closer a star is to the horizon, the farther up it appears. At 20.5° north, near the south end of Maui, the dots follow the curve for thin air. The lift is about three quarters of what I’d expect at sea level.</p>
   <p>The stars can’t tell me the clock time unless I pick a longitude. At the longitude of Haleakalā’s summit, I get 7:38 PM.</p>
 
-  <h2>Finding the satellite</h2>
-  <p>I tried the summit first. The Internet Archive had saved several of CelesTrak’s orbit lists that month. I could track 2,731 of the 3,439 objects on them. Move the shutter time to see where they’d have been. The count includes tracks just outside the photo.</p>
+  <h2 id="zenit-2">The bright streak</h2>
+  <p>From the summit of Haleakalā, the predicted track of a Zenit‑2 rocket stage comes within 0.05° of each end of the streak. The next closest object on the whole chart misses by 1.1°.</p>
+  <p>The Internet Archive had saved several of CelesTrak’s orbit lists that month. I could track 2,731 of the 3,439 objects on them. Move the shutter time to see where they’d have been. The count includes tracks just outside the photo.</p>
   <section class="experiment night" id="overhead" aria-label="Find the satellite" hidden>
     <div class="sky" id="overhead-sky">
       <img
@@ -295,8 +296,7 @@
       </div>
     </div>
   </section>
-  <p>Within three minutes of my camera’s time, the best match misses by 6.8°. Within three minutes of the time I got from the stars, one object comes within 0.05° of each end of the line. Across the full chart, the next closest object misses by 1.1°.</p>
-  <p>It’s listed as <b>SL-16 R/B, number 22220</b>. From the summit, its best match puts the shutter opening at 7:38:47 PM, 14 seconds later than the stars did. My camera was almost 38 minutes fast.</p>
+  <p>Within three minutes of my camera’s time, the best match misses by 6.8°. I repeated the search around the time I got from the stars and found the Zenit‑2 stage, listed as <b>SL-16 R/B, number 22220</b>. Its best match puts the shutter opening at 7:38:47 PM, 14 seconds later than the stars did. My camera was almost 38 minutes fast.</p>
 
   <h2>Trying other places</h2>
   <p>
@@ -347,7 +347,7 @@
   <p>I shifted the search one, two, and three hours either side of the time I got from the stars. The best match in those six searches missed by 0.57°.</p>
   <p>The sun was 19° below my horizon, but the object was 843 km up and still in sunlight.</p>
 
-  <h2 id="zenit-2">The Zenit‑2 stage</h2>
+  <h2>The Zenit‑2 stage</h2>
   <p>Object 22220 is the second stage of a Zenit‑2 rocket that has been in orbit since 1992. It is dead debris at this point, so nobody can steer it. In 2021, researchers ranked the 50 most concerning derelict objects in low Earth orbit, and this one came in at number two.</p>
   <dl class="facts">
     <div>
@@ -420,7 +420,7 @@
   <p>This one fits the Atlas V orbit from the sightings. To repeat the daylong check, pass the folder of archived CelesTrak lists as an argument.</p>
   <pre><code>python3 _scripts/second-rocket.py</code></pre>
   <p>
-    <a id="streak-data" href="/assets/data/milky-way-streak.json" download>Download the measurements (JSON)</a> ·
+    <a id="streak-data" href="/assets/data/milky-way-streak.json?v=2" download>Download the measurements (JSON)</a> ·
     <a href="https://github.com/dltemple/dltemple.github.io/blob/master/assets/js/sky.mjs">Camera, air, and orbit math</a> ·
     <a href="https://github.com/dltemple/dltemple.github.io/blob/master/_scripts/milky-way-streak.py">From the photo to the measurements</a> ·
     <a href="/assets/data/second-rocket-sightings.txt" download>Download the 49 sightings</a> ·

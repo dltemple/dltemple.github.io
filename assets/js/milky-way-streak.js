@@ -1,4 +1,4 @@
-import * as astro from "./sky.mjs";
+import * as astro from "./sky.mjs?v=2";
 
 const gold = "#ffbe60";
 const mint = "#77f8de";
