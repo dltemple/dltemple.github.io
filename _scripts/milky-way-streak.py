@@ -370,7 +370,8 @@ def main(path, inputs):
 
     orbits = read_orbits(inputs)
     window = sorted((*closest(orbit, streak, star_start, 180), orbit["name"], key) for key, orbit in orbits.items())
-    print(f"{len(orbits)} objects checked within 3 minutes of the star time")
+    checked = sum(1 for gap, *_ in window if gap < 999)
+    print(f"{checked} of {len(orbits)} orbits checked within 3 minutes of the star time")
     for gap, when, name, key in window[:3]:
         print(f"  {name} #{key} misses by {gap:.2f} degrees at {clock(when)}")
     stage = orbits[window[0][3]]
@@ -397,7 +398,7 @@ def main(path, inputs):
     wide = [i for i in range(len(stars)) if (magnitude[i] < 4.2 or number[i] in line_stars) and stars[i] @ center > 0.2]
     place = {int(number[i]): k for k, i in enumerate(wide)}
 
-    # Every object that crosses the frame between 7:30 and 8:21 PM, as pixels every ten seconds.
+    # A 20-second track needs three consecutive samples in or near the photo.
     first = CAMERA_CLOCK - 46.63 / 1440
     times = first + np.arange(0, 3061, 10) * SECOND
     traffic = []
@@ -437,7 +438,7 @@ def main(path, inputs):
             "jupiter": {"seen": [4004.3, 1384.4], "path": rounded(read_planet(inputs / "jupiter.txt"), 3)},
             "saturn": {"seen": [2331.8, 793.0], "path": rounded(read_planet(inputs / "saturn.txt"), 3)},
         },
-        "traffic": {"from": round(first, 7), "step": 10, "checked": len(orbits), "objects": traffic},
+        "traffic": {"from": round(first, 7), "step": 10, "listed": len(orbits), "checked": checked, "objects": traffic},
         "stage": {"from": round(start - 360 * SECOND, 7), "step": 4, "km": rounded(sgp4.position(stage, start + np.arange(-360, 381, 4) * SECOND), 2)},
     }
     data["islands"] = read_islands(inputs / "states.zip")
